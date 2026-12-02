@@ -80,7 +80,7 @@ site-power-rh-graci/
 ├── astro.config.mjs                # Configuração do Astro (site e base GitHub Pages)
 ├── package.json                    # Dependências e scripts npm
 ├── tsconfig.json                   # Tipagem TypeScript
-├── DESIGN-SYSTEM.md                # Especificação normativa do Design System
+├── .MD/DESIGN-SYSTEM.md          # Especificação normativa do Design System (dentro da pasta .MD)
 └── README.md                       # Esta documentação
 ```
 
@@ -88,6 +88,6 @@ site-power-rh-graci/
 
 ## 🎨 Design System First & Fidelidade Visual
 
-- **Tokens Preservados:** Nenhuma regra de CSS ou token do [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md) foi alterada. Os estilos continuam 100% canônicos em `public/assets/css/`.
+- **Tokens Preservados:** Nenhuma regra de CSS ou token do [DESIGN-SYSTEM.md](.MD/DESIGN-SYSTEM.md) foi alterada. Os estilos continuam 100% canônicos em `public/assets/css/`.
 - **Zero Ruptura:** A experiência visual é rigorosamente idêntica (pixel-perfect) à versão homologada, com a vantagem de que qualquer alteração de texto ou imagem agora é feita em componentes de 30 a 50 linhas em vez de um arquivo de 900 linhas.
 - **Pronto para Escala:** Para criar novas rotas (ex: `/sobre`, `/servicos/lideranca`), basta criar um arquivo em `src/pages/` reaproveitando `<Layout><S0Header /> ... <Footer /></Layout>`.
