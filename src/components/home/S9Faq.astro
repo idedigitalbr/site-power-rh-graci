@@ -29,17 +29,18 @@ const { faq } = siteContent;
       </div>
 
       <div class="faq-accordion-list">
-        {faq.items.map((item) => (
+        {faq.items.map((item, idx) => (
           <div class={`faq-item-final ${item.isOpenDefault ? 'active' : ''}`.trim()}>
             <button
               type="button"
               class="faq-btn-trigger"
               aria-expanded={item.isOpenDefault ? 'true' : 'false'}
+              aria-controls={`faq-answer-${idx}`}
             >
               <span>{item.question}</span>
-              <span class="faq-chevron-icon">▼</span>
+              <span class="faq-chevron-icon" aria-hidden="true">▼</span>
             </button>
-            <div class="faq-answer-body">
+            <div class="faq-answer-body" id={`faq-answer-${idx}`}>
               {item.answer}
             </div>
           </div>

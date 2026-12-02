@@ -400,14 +400,14 @@ const governanca = solucoes.items[2];
     display: grid;
     grid-template-columns: 1.48fr 1fr;
     gap: 18px;
-    height: 345px;
+    min-height: 345px;
   }
 
   .solucoes-row-bottom {
     display: grid;
     grid-template-columns: 1.48fr 1fr;
     gap: 18px;
-    height: 380px;
+    min-height: 380px;
   }
 
   .solucao-card-processos .solucao-subitens-list {
@@ -506,10 +506,13 @@ const governanca = solucoes.items[2];
     transition: all 300ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .solucao-card-navy:hover {
+  .solucao-card-navy:hover,
+  .solucao-card-navy:focus-visible {
     transform: translateY(-5px);
     box-shadow: 0 22px 42px -8px rgba(5, 26, 44, 0.35), 0 0 16px -2px rgba(200, 138, 59, 0.2);
     border-color: rgba(200, 138, 59, 0.65);
+    outline: 2px solid #C88A3B;
+    outline-offset: 2px;
   }
 
   .solucao-card-navy:hover .solucao-arrow-btn {
@@ -556,10 +559,13 @@ const governanca = solucoes.items[2];
     transition: all 300ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .solucao-card-light:hover {
+  .solucao-card-light:hover,
+  .solucao-card-light:focus-visible {
     transform: translateY(-5px);
     box-shadow: 0 20px 42px -6px rgba(184, 123, 46, 0.5), 0 0 16px rgba(255, 255, 255, 0.25);
     border-color: rgba(255, 255, 255, 0.5);
+    outline: 2px solid #01243E;
+    outline-offset: 2px;
   }
 
   .solucao-card-light .card-icon-gold {

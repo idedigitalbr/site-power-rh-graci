@@ -15,7 +15,7 @@ const service = siteContent.servicos['advisory-negocios-cultura'];
 ---
 
 <Layout title={service.meta.title} description={service.meta.description}>
-  <S0Header currentPage="servicos" />
+  <S0Header currentPage="servicos" currentServiceSlug={service.slug} />
   <main>
     <ServicoHero service={service} />
     <ServicosNavSelector currentSlug={service.slug} />
@@ -23,6 +23,7 @@ const service = siteContent.servicos['advisory-negocios-cultura'];
     <ServicoPilaresMinimal service={service} />
     <ServicoAutoridadeMetodo service={service} />
     <S8Depoimentos serviceSlug={service.slug} />
+    <ServicosNavSelector currentSlug={service.slug} variant="bottom" />
     <S10CtaBanner />
   </main>
   <Footer />

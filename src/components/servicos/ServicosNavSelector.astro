@@ -4,9 +4,10 @@ import Container from '../ui/Container.astro';
 
 interface Props {
   currentSlug: string;
+  variant?: 'top' | 'bottom';
 }
 
-const { currentSlug } = Astro.props;
+const { currentSlug, variant = 'top' } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 import { solucoesOficiais } from '../../data/servicosOficiais';
@@ -19,7 +20,7 @@ const servicesList = solucoesOficiais.map((s, i) => ({
 
 ---
 
-<section class="section-servicos-selector" aria-label="Navegar entre outras soluções">
+<section class={`section-servicos-selector ${variant === 'bottom' ? 'is-bottom' : ''}`.trim()} aria-label="Navegar entre outras soluções">
   <Container size="wide">
     <div class="selector-inner-box">
       <div class="selector-title-side">
@@ -57,6 +58,13 @@ const servicesList = solucoesOficiais.map((s, i) => ({
     padding: 24px 0;
     background-color: #FFFFFF;
     border-bottom: 1px solid rgba(1, 36, 62, 0.08);
+  }
+
+  .section-servicos-selector.is-bottom {
+    border-bottom: none;
+    border-top: 1px solid rgba(1, 36, 62, 0.08);
+    padding: 28px 0 32px;
+    background-color: #FAF7F2;
   }
 
   .selector-inner-box {

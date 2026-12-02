@@ -6,8 +6,9 @@ import { solucoesOficiais } from '../../data/servicosOficiais';
 
 interface Props {
   currentPage?: 'home' | 'sobre' | 'servicos' | 'contato' | 'privacidade' | 'design-system';
+  currentServiceSlug?: string;
 }
-const { currentPage = 'home' } = Astro.props;
+const { currentPage = 'home', currentServiceSlug } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const { navigation } = siteContent;
 const homeUrl = currentPage === 'home' ? '#inicio' : `${base}/`;
@@ -23,8 +24,8 @@ const contactUrl = currentPage === 'contato' ? '#inicio-contato' : `${base}/cont
       </a>
 
       <ul class="nav-links-final desktop-nav">
-        <li><a href={homeUrl} class={`nav-link-final ${currentPage === 'home' ? 'active' : ''}`}>Home</a></li>
-        <li><a href={aboutUrl} class={`nav-link-final ${currentPage === 'sobre' ? 'active' : ''}`}>Sobre</a></li>
+        <li><a href={homeUrl} class={`nav-link-final ${currentPage === 'home' ? 'active' : ''}`} aria-current={currentPage === 'home' ? 'page' : undefined}>Home</a></li>
+        <li><a href={aboutUrl} class={`nav-link-final ${currentPage === 'sobre' ? 'active' : ''}`} aria-current={currentPage === 'sobre' ? 'page' : undefined}>Sobre</a></li>
         <li>
           <details class="solutions-dropdown">
             <summary class={`nav-link-final solutions-trigger ${currentPage === 'servicos' ? 'active' : ''}`} aria-label="Abrir menu de soluções">
@@ -33,18 +34,31 @@ const contactUrl = currentPage === 'contato' ? '#inicio-contato' : `${base}/cont
             </summary>
             <div class="solutions-menu">
               <span class="solutions-kicker">NOSSAS SOLUÇÕES</span>
-              {solucoesOficiais.map((s, i) => (
-                <a class="solution-link" href={`${base}/servicos/${s.slug}`}>
-                  <span class="solution-number">{String(i + 1).padStart(2,'0')}</span>
-                  <span>{s.title}</span>
-                  <span class="solution-arrow" aria-hidden="true">↗</span>
-                </a>
-              ))}
-              <a class="all-solutions-link" href={`${base}/servicos`}>Ver todas as soluções <span aria-hidden="true">→</span></a>
+              {solucoesOficiais.map((s, i) => {
+                const isActiveService = currentServiceSlug === s.slug;
+                return (
+                  <a
+                    class={`solution-link ${isActiveService ? 'is-active' : ''}`}
+                    href={`${base}/servicos/${s.slug}`}
+                    aria-current={isActiveService ? 'page' : undefined}
+                  >
+                    <span class="solution-number">{String(i + 1).padStart(2,'0')}</span>
+                    <span>{s.title}</span>
+                    <span class="solution-arrow" aria-hidden="true">↗</span>
+                  </a>
+                );
+              })}
+              <a
+                class={`all-solutions-link ${currentPage === 'servicos' && !currentServiceSlug ? 'is-active' : ''}`}
+                href={`${base}/servicos`}
+                aria-current={currentPage === 'servicos' && !currentServiceSlug ? 'page' : undefined}
+              >
+                Ver todas as soluções <span aria-hidden="true">→</span>
+              </a>
             </div>
           </details>
         </li>
-        <li><a href={contactUrl} class={`nav-link-final ${currentPage === 'contato' ? 'active' : ''}`}>Contato</a></li>
+        <li><a href={contactUrl} class={`nav-link-final ${currentPage === 'contato' ? 'active' : ''}`} aria-current={currentPage === 'contato' ? 'page' : undefined}>Contato</a></li>
       </ul>
 
       <div class="desktop-cta">
@@ -57,16 +71,33 @@ const contactUrl = currentPage === 'contato' ? '#inicio-contato' : `${base}/cont
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </summary>
         <div class="mobile-nav-panel">
-          <a href={homeUrl}>Home</a>
-          <a href={aboutUrl}>Sobre</a>
+          <a href={homeUrl} class={currentPage === 'home' ? 'is-active' : ''} aria-current={currentPage === 'home' ? 'page' : undefined}>Home</a>
+          <a href={aboutUrl} class={currentPage === 'sobre' ? 'is-active' : ''} aria-current={currentPage === 'sobre' ? 'page' : undefined}>Sobre</a>
           <details class="mobile-solutions">
-            <summary>Soluções <span aria-hidden="true">⌄</span></summary>
+            <summary class={currentPage === 'servicos' ? 'is-active' : ''}>Soluções <span aria-hidden="true">⌄</span></summary>
             <div class="mobile-submenu">
-              {solucoesOficiais.map(s => <a href={`${base}/servicos/${s.slug}`}>{s.title}</a>)}
-              <a href={`${base}/servicos`}>Ver todas as soluções</a>
+              {solucoesOficiais.map(s => {
+                const isActiveService = currentServiceSlug === s.slug;
+                return (
+                  <a
+                    href={`${base}/servicos/${s.slug}`}
+                    class={isActiveService ? 'is-active' : ''}
+                    aria-current={isActiveService ? 'page' : undefined}
+                  >
+                    {s.title}
+                  </a>
+                );
+              })}
+              <a
+                href={`${base}/servicos`}
+                class={currentPage === 'servicos' && !currentServiceSlug ? 'is-active' : ''}
+                aria-current={currentPage === 'servicos' && !currentServiceSlug ? 'page' : undefined}
+              >
+                Ver todas as soluções
+              </a>
             </div>
           </details>
-          <a href={contactUrl}>Contato</a>
+          <a href={contactUrl} class={currentPage === 'contato' ? 'is-active' : ''} aria-current={currentPage === 'contato' ? 'page' : undefined}>Contato</a>
           <a class="mobile-contact" href={navigation.cta.href} target="_blank" rel="noopener noreferrer">Entrar em contato</a>
         </div>
       </details>
@@ -116,6 +147,15 @@ const contactUrl = currentPage === 'contato' ? '#inicio-contato' : `${base}/cont
         document.activeElement?.blur?.();
       }
     });
+
+    const headerEl = document.querySelector('.site-header-final');
+    if (headerEl) {
+      const syncScrolled = () => {
+        headerEl.classList.toggle('is-scrolled', window.scrollY > 12);
+      };
+      syncScrolled();
+      window.addEventListener('scroll', syncScrolled, { passive: true });
+    }
   })();
 </script>
 
@@ -132,10 +172,12 @@ const contactUrl = currentPage === 'contato' ? '#inicio-contato' : `${base}/cont
   .solutions-dropdown[open] .solutions-menu, .solutions-dropdown:hover .solutions-menu, .solutions-dropdown:focus-within .solutions-menu { display:block; }
   .solutions-kicker { display:block; font-size:10px; font-weight:800; letter-spacing:.15em; color:#B07427; margin:3px 10px 11px; }
   .solution-link { display:grid; grid-template-columns:22px minmax(0,1fr) 14px; align-items:center; gap:10px; padding:12px 10px; border-radius:9px; text-decoration:none; color:#123049; font-size:13px; font-weight:600; line-height:1.4; }
-  .solution-link:hover, .solution-link:focus-visible { background:#FAF7F2; color:#98621E; outline-offset:2px; }
+  .solution-link:hover, .solution-link:focus-visible, .solution-link.is-active { background:#FAF7F2; color:#98621E; outline-offset:2px; }
+  .solution-link.is-active { font-weight:700; }
   .solution-number { color:#B07427; font-size:11px; font-weight:800; }
   .solution-arrow { opacity:.65; }
   .all-solutions-link { display:flex; justify-content:space-between; padding:12px 10px 5px; margin-top:8px; border-top:1px solid #EDE7DD; font-size:12px; font-weight:700; color:#9A621D; text-decoration:none; }
+  .all-solutions-link.is-active { text-decoration:underline; }
   .mobile-nav { display:none; position:relative; }
   .mobile-nav-trigger { display:flex; align-items:center; gap:8px; cursor:pointer; list-style:none; font-weight:700; color:#0A1F33; }
   .mobile-nav-trigger::-webkit-details-marker, .mobile-solutions summary::-webkit-details-marker { display:none; }
@@ -144,10 +186,10 @@ const contactUrl = currentPage === 'contato' ? '#inicio-contato' : `${base}/cont
   .mobile-nav-panel::before { content:""; position:absolute; top:-20px; right:0; left:0; height:20px; }
   .mobile-nav-panel > a, .mobile-solutions > summary { display:block; padding:13px 14px; color:#123049; font-size:14px; text-decoration:none; border-radius:7px; }
   .mobile-solutions summary { cursor:pointer; font-weight:700; display:flex; justify-content:space-between; }
-  .mobile-nav-panel > a:hover, .mobile-solutions > summary:hover { background:#FAF7F2; }
+  .mobile-nav-panel > a:hover, .mobile-solutions > summary:hover, .mobile-nav-panel > a.is-active, .mobile-solutions > summary.is-active { background:#FAF7F2; color:#9A621D; font-weight:700; }
   .mobile-submenu { display:flex; flex-direction:column; padding:0 4px 8px 16px; }
   .mobile-submenu a { padding:11px 10px; font-size:13px; text-decoration:none; color:#475569; border-left:2px solid #EDE7DD; line-height:1.35; }
-  .mobile-submenu a:hover { color:#9A621D; border-color:#C88A3B; }
+  .mobile-submenu a:hover, .mobile-submenu a.is-active { color:#9A621D; border-color:#C88A3B; font-weight:700; }
   .mobile-nav-panel > .mobile-contact { color:#FFF; background:#092238; text-align:center; font-weight:700; margin-top:6px; }
   @media (max-width:860px) {
     .site-header-final .desktop-nav, .site-header-final .desktop-cta { display:none; }

@@ -40,11 +40,15 @@ const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).toString();
     <!-- Open Graph / Redes Sociais -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="PowerRH" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={`${siteOrigin}${base}/assets/imagens-diversas/logo-powerrh.png`} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${siteOrigin}${base}/assets/imagens-diversas/logo-powerrh.png`} />
 
     <!-- Google Fonts: Inter, Alex Brush (Assinatura Oficial) e JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

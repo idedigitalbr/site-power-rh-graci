@@ -114,7 +114,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
             action="#"
             method="POST"
             class="s2-form-fields"
+            data-endpoint=""
+            novalidate
           >
+            <!-- Honeypot anti-spam -->
+            <div class="s2-honeypot-field" aria-hidden="true">
+              <label for="s2-website">Não preencha este campo</label>
+              <input type="text" id="s2-website" name="website" tabindex="-1" autocomplete="off" />
+            </div>
             <!-- Campo Nome -->
             <div class="s2-input-field">
               <div class="s2-input-box">
@@ -203,23 +210,134 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 <script is:inline>
   (() => {
+    const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    const formatPhoneBR = (value) => {
+      const digits = value.replace(/\D/g, '').slice(0, 11);
+      if (digits.length <= 2) return digits;
+      if (digits.length <= 6) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+      if (digits.length <= 10) return `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6)}`;
+      return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
+    };
+
     const initHomeForm = () => {
       const form = document.getElementById('home-diagnostico-form');
       const feedback = document.getElementById('home-form-feedback');
-      if (!form || !feedback || form.dataset.initialized === 'true') return;
+      const submitBtn = form?.querySelector('.s2-btn-submit');
+      if (!form || !feedback || !submitBtn || form.dataset.initialized === 'true') return;
       form.dataset.initialized = 'true';
 
-      form.addEventListener('submit', (e) => {
+      const mountedAt = Date.now();
+      let lastSubmitAt = 0;
+      const defaultBtnText = submitBtn.textContent?.trim() || 'SOLICITAR DIAGNÓSTICO →';
+
+      const phoneInput = form.querySelector('input[name="telefone"]');
+      phoneInput?.addEventListener('input', () => {
+        phoneInput.value = formatPhoneBR(phoneInput.value);
+      });
+
+      const clearFieldErrors = () => {
+        form.querySelectorAll('[aria-invalid="true"]').forEach((el) => el.removeAttribute('aria-invalid'));
+      };
+
+      const showError = (msg, invalidField) => {
+        feedback.hidden = false;
+        feedback.classList.remove('is-success');
+        feedback.classList.add('is-error');
+        feedback.setAttribute('role', 'alert');
+        feedback.textContent = msg;
+        if (invalidField) {
+          invalidField.setAttribute('aria-invalid', 'true');
+          invalidField.focus();
+        }
+      };
+
+      form.querySelectorAll('input, select').forEach((field) => {
+        field.addEventListener('input', () => field.removeAttribute('aria-invalid'));
+        field.addEventListener('change', () => field.removeAttribute('aria-invalid'));
+      });
+
+      form.addEventListener('submit', async (e) => {
         e.preventDefault();
-        if (!form.reportValidity()) return;
+        clearFieldErrors();
 
         const data = new FormData(form);
+        const honeypot = String(data.get('website') || '').trim();
+        if (honeypot) {
+          feedback.hidden = false;
+          feedback.classList.remove('is-error');
+          feedback.classList.add('is-success');
+          feedback.textContent = 'Solicitação registrada.';
+          return;
+        }
+
+        const now = Date.now();
+        if (now - mountedAt < 1500) {
+          showError('Aguarde um instante antes de enviar sua solicitação.');
+          return;
+        }
+        if (lastSubmitAt && now - lastSubmitAt < 5000) {
+          showError('Sua solicitação acabou de ser enviada. Aguarde alguns segundos antes de tentar novamente.');
+          return;
+        }
+
+        const nomeEl = form.querySelector('[name="nome"]');
+        const emailEl = form.querySelector('[name="email"]');
+        const telEl = form.querySelector('[name="telefone"]');
+        const empresaEl = form.querySelector('[name="empresa"]');
+        const ajudaEl = form.querySelector('[name="ajuda"]');
+
         const nome = String(data.get('nome') || '').trim();
         const email = String(data.get('email') || '').trim();
         const telefone = String(data.get('telefone') || '').trim();
         const empresa = String(data.get('empresa') || '').trim();
         const ajuda = String(data.get('ajuda') || '').trim();
+        const telDigits = telefone.replace(/\D/g, '');
 
+        if (nome.length < 2) {
+          showError('Por favor, informe seu nome completo.', nomeEl);
+          return;
+        }
+        if (!EMAIL_REGEX.test(email)) {
+          showError('Por favor, informe um e-mail corporativo válido.', emailEl);
+          return;
+        }
+        if (telDigits.length < 10) {
+          showError('Por favor, informe um telefone ou WhatsApp válido com DDD.', telEl);
+          return;
+        }
+        if (empresa.length < 2) {
+          showError('Por favor, informe o nome da sua empresa.', empresaEl);
+          return;
+        }
+        if (!ajuda) {
+          showError('Por favor, selecione o maior desafio atual da empresa.', ajudaEl);
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.setAttribute('aria-busy', 'true');
+        submitBtn.textContent = 'PREPARANDO SOLICITAÇÃO...';
+
+        const endpoint = (form.dataset.endpoint || '').trim();
+        if (endpoint) {
+          try {
+            const resp = await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify({ nome, email, telefone, empresa, ajuda, origem: 'home-s2' }),
+            });
+            if (!resp.ok) throw new Error('Falha no envio');
+          } catch {
+            submitBtn.disabled = false;
+            submitBtn.removeAttribute('aria-busy');
+            submitBtn.textContent = defaultBtnText;
+            showError('Não foi possível concluir o envio automático. Utilize os links diretos pelo WhatsApp ou e-mail.');
+            return;
+          }
+        }
+
+        lastSubmitAt = Date.now();
         const mensagem = [
           'Olá, Graciete! Gostaria de solicitar um diagnóstico inicial pela PowerRH.',
           '',
@@ -231,19 +349,39 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         ].join('\n');
 
         const waUrl = `https://wa.me/5591992992091?text=${encodeURIComponent(mensagem)}`;
+        const mailtoSubject = encodeURIComponent(`Solicitação de Diagnóstico — ${empresa}`);
+        const mailtoBody = encodeURIComponent(mensagem.replace(/\*/g, ''));
+        const mailtoUrl = `mailto:contato@powerrh.com.br?subject=${mailtoSubject}&body=${mailtoBody}`;
         const opened = window.open(waUrl, '_blank', 'noopener,noreferrer');
 
+        submitBtn.disabled = false;
+        submitBtn.removeAttribute('aria-busy');
+        submitBtn.textContent = defaultBtnText;
+
         feedback.hidden = false;
+        feedback.classList.remove('is-error');
+        feedback.classList.add('is-success');
+        feedback.setAttribute('role', 'status');
         feedback.innerHTML = '';
-        const textNode = document.createTextNode('Solicitação preparada para envio via WhatsApp. ');
-        const link = document.createElement('a');
-        link.href = waUrl;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        link.className = 's2-feedback-link';
-        link.textContent = opened ? 'Abrir conversa novamente →' : 'Clique aqui para concluir o envio →';
+
+        const textNode = document.createTextNode('Solicitação validada e preparada para envio. ');
+        const waLink = document.createElement('a');
+        waLink.href = waUrl;
+        waLink.target = '_blank';
+        waLink.rel = 'noopener noreferrer';
+        waLink.className = 's2-feedback-link';
+        waLink.textContent = opened ? 'Abrir WhatsApp novamente →' : 'Enviar pelo WhatsApp →';
+
+        const sep = document.createTextNode(' · ');
+        const mailLink = document.createElement('a');
+        mailLink.href = mailtoUrl;
+        mailLink.className = 's2-feedback-link';
+        mailLink.textContent = 'Enviar por e-mail';
+
         feedback.appendChild(textNode);
-        feedback.appendChild(link);
+        feedback.appendChild(waLink);
+        feedback.appendChild(sep);
+        feedback.appendChild(mailLink);
       });
     };
 
@@ -257,11 +395,32 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 </script>
 
 <style>
+  .s2-honeypot-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+
   .s2-privacy-link {
     color: #E2B777;
     text-decoration: underline;
     text-underline-offset: 2px;
     margin-left: 4px;
+  }
+
+  .s2-input[aria-invalid="true"],
+  .s2-select[aria-invalid="true"] {
+    outline: 2px solid #F87171;
+    outline-offset: 1px;
+  }
+
+  .s2-btn-submit:disabled {
+    opacity: 0.72;
+    cursor: wait;
   }
 
   .s2-form-feedback {
@@ -274,6 +433,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     font-size: 12.5px;
     line-height: 1.45;
     text-align: left !important;
+  }
+
+  .s2-form-feedback.is-error {
+    background: rgba(185, 28, 28, 0.24);
+    border-color: rgba(248, 113, 113, 0.65);
+    color: #FEE2E2;
   }
 
   .s2-form-feedback[hidden] {

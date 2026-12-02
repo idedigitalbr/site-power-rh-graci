@@ -46,7 +46,7 @@ export interface DifferentialItem {
   name: string;
   title?: string;
   desc: string;
-  iconType: 'star' | 'puzzle' | 'chart' | 'award';
+  iconType: 'star' | 'puzzle' | 'chart' | 'award' | 'target' | 'shield';
 }
 
 export interface TestimonialItem {
@@ -263,8 +263,8 @@ export const siteContent = {
     headlineHighlight: 'pessoas e estratégia',
     headlineSuffix: 'caminham juntas.',
     subtitle: 'Conectamos decisões sobre pessoas, cultura, processos e estrutura aos resultados do negócio, a partir do pensamento sistêmico.',
-    ctaText: 'ADVISORY ESTRATÉGICO',
-    ctaHref: 'https://wa.me/5591992992091?text=Ol%C3%A1%2C+gostaria+de+conversar+sobre+Advisory+Estrat%C3%A9gico+com+a+PowerRH',
+    ctaText: 'ADVISOR ESTRATÉGICO',
+    ctaHref: 'https://wa.me/5591992992091?text=Ol%C3%A1%2C+gostaria+de+conversar+sobre+Advisor+Estrat%C3%A9gico+com+a+PowerRH',
     miniBadges: [
       { line1: 'VISÃO', line2: 'ESTRATÉGICA' },
       { line1: 'FOCO EM', line2: 'RESULTADOS' },
@@ -406,28 +406,28 @@ export const siteContent = {
     title: 'Diferenciais que fazem a diferença.',
     items: [
       {
-        name: 'Visão Estratégica',
-        title: 'Visão Estratégica',
-        desc: 'Conectamos pessoas aos objetivos do negócio.',
-        iconType: 'star',
+        name: 'Senioridade Executiva',
+        title: 'Senioridade Executiva',
+        desc: 'Mais de 30 anos de vivência prática à mesa de decisões complexas em empresas e grupos familiares.',
+        iconType: 'award',
       },
       {
-        name: 'Abordagem Personalizada',
-        title: 'Abordagem Personalizada',
-        desc: 'Soluções sob medida para a sua realidade.',
+        name: 'Pragmatismo e Método',
+        title: 'Pragmatismo e Método',
+        desc: 'Diagnóstico objetivo, prioridades claras e planos aplicáveis à realidade de cada operação, sem fórmulas prontas.',
+        iconType: 'target',
+      },
+      {
+        name: 'Atuação Próxima',
+        title: 'Atuação Próxima',
+        desc: 'Acompanhamento direto junto a sócios, conselhos e lideranças com visão sistêmica de pessoas e negócio.',
         iconType: 'puzzle',
       },
       {
-        name: 'Foco em Resultados',
-        title: 'Foco em Resultados',
-        desc: 'Projetos práticos e mensuráveis.',
-        iconType: 'chart',
-      },
-      {
-        name: 'Experiência Comprovada',
-        title: 'Experiência Comprovada',
-        desc: '+30 anos de experiência transformando organizações.',
-        iconType: 'award',
+        name: 'Confidencialidade',
+        title: 'Confidencialidade',
+        desc: 'Discrição executiva e sigilo absoluto em temas sensíveis de governança, sucessão e estrutura.',
+        iconType: 'shield',
       },
     ] as DifferentialItem[],
     destaque: {
@@ -497,7 +497,7 @@ export const siteContent = {
       'Conversa direta com a especialista',
       'Soluções sob medida para a sua realidade',
     ],
-    ctaText: 'ADVISORY ESTRATÉGICO →',
+    ctaText: 'ADVISOR ESTRATÉGICO →',
     ctaHref: '/contato',
   },
 

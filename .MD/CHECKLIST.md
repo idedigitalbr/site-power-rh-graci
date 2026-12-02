@@ -85,19 +85,19 @@
 
 **S1 — Hero / Topo**
 - [x] Estrutura visual principal do Hero
-- [x] Rotação de imagens do topo
-- [x] Headline, texto de apoio e botão CTA (`ADVISORY ESTRATÉGICO`)
-- [ ] Definir e aplicar a copy final aprovada
-- [ ] Selecionar imagens definitivas (priorizar fotografia real)
+- [x] Rotação de imagens do topo e correção do ícone SVG de "Visão Estratégica"
+- [x] Headline, texto de apoio e botão CTA (`ADVISOR ESTRATÉGICO`)
+- [ ] Definir e aplicar a copy final aprovada pela cliente
+- [ ] Selecionar imagens definitivas (substituir fotos de IA pelas fotos reais da Graciete)
 - [x] Revisar enquadramentos, legibilidade e experiência mobile
 - [x] Conferir CTA para o diagnóstico estratégico
 
 **S2 — Autoridade, Indicadores e Diagnóstico**
 - [x] Estrutura visual dos indicadores
-- [x] Interface inicial do formulário de diagnóstico na Home
-- [ ] Validar números, métricas e resultados mencionados
+- [x] Interface do formulário de diagnóstico na Home com validação, máscara, anti-spam (honeypot + cooldown) e estados de erro/sucesso/loading
+- [ ] Validar números, métricas e resultados mencionados (+30 anos, 2.000+ colaboradores, 2 M&A, 2 GPTW) com a cliente
 - [x] Revisar os campos para alinhar ao briefing
-- [x] Preparar o formulário para envio formatado ao WhatsApp (integração com banco/painel adiada)
+- [x] Preparar o formulário para envio formatado ao WhatsApp/e-mail e gancho `data-endpoint` (integração com backend/painel pendente)
 
 **S3 — Desafios / Quando Buscar Apoio Estratégico**
 - [x] Estrutura dos cards de identificação dos desafios
@@ -130,9 +130,9 @@
 **S7 — Diferenciais PowerRH**
 - [x] Estrutura visual dos diferenciais
 - [x] Cards e imagem de destaque
-- [x] Refinar diferenciais: senioridade, pragmatismo, proximidade e confidencialidade
+- [x] Refinar diferenciais: Senioridade Executiva, Pragmatismo e Método, Atuação Próxima e Confidencialidade
 - [x] Evitar informações não comprovadas ou promessas excessivas
-- [ ] Validar imagem e conteúdo final
+- [ ] Validar imagem e conteúdo final com a cliente
 
 **S8 — Prova Social / Depoimentos**
 - [x] Componente reutilizável de depoimentos desenvolvido no projeto
@@ -149,7 +149,7 @@
 
 **S10 — CTA Final**
 - [x] Estrutura visual do banner final
-- [x] Botão de conversão (`ADVISORY ESTRATÉGICO`)
+- [x] Botão de conversão (`ADVISOR ESTRATÉGICO →`)
 - [x] Revisar imagem e texto de fechamento
 - [x] Direcionar o botão ao fluxo definitivo de diagnóstico (`/contato`)
 
@@ -222,9 +222,9 @@
 **Base de navegação e componentes**
 - [x] Rotas atuais Home e Sobre
 - [x] Componentes reutilizáveis de interface
-- [x] Design System aplicado à base existente
-- [ ] Preparar navegação e templates reutilizáveis para as quatro páginas restantes
-- [ ] Revisar consistência de botões, CTAs e links de seção
+- [x] Design System aplicado à base existente (paleta preservada conforme solicitação)
+- [x] Navegação e templates reutilizáveis para as páginas de Soluções e Contato (incluindo seletor superior/inferior e destaque no menu)
+- [x] Revisar consistência de botões (`.btn-secondary`, `.btn-outline`, `.btn-navy`), CTAs e `scroll-margin-top` das âncoras
 
 **Entrega da Etapa 02:** Home e Sobre completas no nível de implementação, com componentes e navegação principal preparados. A homologação visual e os testes finais ocorrem nas Etapas 04 e 05.
 
@@ -374,12 +374,12 @@
 
 ## 3.3 — FUNCIONALIDADES COMPLEMENTARES
 
-- [ ] Criar as rotas definitivas das três soluções e do Contato
-- [ ] Vincular os cards da Home às páginas individuais
-- [ ] Implementar acesso às três soluções pelo menu principal
-- [ ] Padronizar componentes reutilizados nas novas páginas
-- [ ] Integrar os CTAs das soluções ao diagnóstico
-- [ ] Revisar as relações de navegação entre as seis páginas
+- [x] Criar as rotas definitivas das três soluções e do Contato (e removidas as 4 rotas legadas de redirecionamento)
+- [x] Vincular os cards da Home às páginas individuais
+- [x] Implementar acesso às três soluções pelo menu principal (com destaque ativo por página)
+- [x] Padronizar componentes reutilizados nas novas páginas (incluindo autoria com foto/nome/cargo em `ServicoEditorialStory`)
+- [x] Integrar os CTAs das soluções ao diagnóstico
+- [x] Revisar as relações de navegação entre as seis páginas (barra superior e inferior nas 3 páginas de serviço)
 
 **Entrega da Etapa 03:** páginas PG 03, PG 04, PG 05 e PG 06 implementadas, com conteúdo, seções, CTAs e navegação estruturados.
 
@@ -390,64 +390,64 @@
 **Objetivo:** Finalizar UI/UX, validar os inputs, integrar o formulário, corrigir bugs e testar a experiência completa.
 
 ### 4.1 — Refinamento UI/UX
-- [ ] Revisão visual da Home (PG 01)
-- [ ] Revisão visual da Sobre (PG 02)
-- [ ] Revisão visual de Cultura (PG 03)
-- [ ] Revisão visual de Lideranças (PG 04)
-- [ ] Revisão visual de Governança e Sucessão (PG 05)
-- [ ] Revisão visual de Contato (PG 06)
-- [ ] Revisão da consistência do Design System nas seis páginas
-- [ ] Ajustar tipografia, contraste, alinhamentos, espaçamentos e hierarquia visual
-- [ ] Ajustar botões, hover, focus, loading e estados de interação
-- [ ] Refinar animações e transições, respeitando preferência de movimento reduzido
-- [ ] Revisar acessibilidade dos componentes, menus, formulários e FAQ
-- [ ] Validar responsividade para desktop, tablet e mobile
-- [ ] Otimizar dimensões, formatos e carregamento de fotografias reais
-- [ ] Confirmar que nenhuma imagem provisória/artificial seja apresentada como fotografia real
+- [x] Revisão visual da Home (PG 01) — paleta de cores mantida intencionalmente
+- [x] Revisão visual da Sobre (PG 02) — indicadores padronizados (`+30`, `2.000+`, `2`)
+- [x] Revisão visual de Cultura (PG 03) — autoria com foto/nome na citação
+- [x] Revisão visual de Lideranças (PG 04)
+- [x] Revisão visual de Governança e Sucessão (PG 05)
+- [x] Revisão visual de Contato (PG 06)
+- [x] Revisão da consistência do Design System nas seis páginas
+- [x] Ajustar tipografia, contraste, alinhamentos, espaçamentos e hierarquia visual
+- [x] Ajustar botões (`.btn-secondary`), hover, focus, loading e estados de interação
+- [x] Refinar animações e transições, respeitando preferência de movimento reduzido (`prefers-reduced-motion`)
+- [x] Revisar acessibilidade dos componentes, menus, formulários e FAQ (`aria-controls`, `role="group"`, `aria-current`)
+- [ ] Validar responsividade completa para tablet e mobile (foco atual em Desktop concluído)
+- [ ] Otimizar dimensões, formatos e carregamento de fotografias reais (aguardando envio da cliente)
+- [ ] Confirmar que nenhuma imagem provisória/artificial seja apresentada como fotografia real (aguardando fotos reais)
 
 ### 4.2 — Integrações e Inputs
-- [ ] Definir integração de formulário compatível com a hospedagem estática
-- [ ] **Remover envio fictício da Home:** atualmente o formulário apenas mostra alerta de sucesso
-- [ ] Implementar recebimento real das solicitações do formulário da Home
-- [ ] Implementar recebimento real das solicitações da PG 06
-- [ ] Validar campos obrigatórios, e-mail, telefone e seleção das opções
-- [ ] Garantir feedback real de sucesso, erro e carregamento
-- [ ] Configurar destinatário e confirmar recebimento das mensagens
-- [ ] Implementar medidas adequadas contra spam e envios repetidos
-- [ ] Revisar tratamento de dados e informações de privacidade do formulário
-- [ ] Testar botões e links de WhatsApp
-- [ ] Validar links externos, redes sociais e canais oficiais
+- [ ] Definir integração de formulário compatível com a hospedagem estática (gancho `data-endpoint` preparado; falta URL do backend/serviço)
+- [x] **Remover envio fictício da Home:** validação real em JS + envio formatado via WhatsApp/e-mail
+- [ ] Implementar recebimento real em backend/painel das solicitações do formulário da Home
+- [ ] Implementar recebimento real em backend/painel das solicitações da PG 06
+- [x] Validar campos obrigatórios, e-mail, telefone (máscara BR) e seleção das opções
+- [x] Garantir feedback real de sucesso, erro e carregamento
+- [ ] Configurar destinatário de backend e confirmar recebimento das mensagens em produção
+- [x] Implementar medidas adequadas contra spam (honeypot + tempo mínimo + cooldown) e envios repetidos
+- [x] Revisar tratamento de dados e informações de privacidade do formulário
+- [x] Testar botões e links de WhatsApp
+- [x] Validar links externos, redes sociais e canais oficiais
 
 ### 4.3 — Revisão de Conteúdo e SEO
-- [ ] Revisar todos os textos com o briefing original e as aprovações da cliente
-- [ ] Validar a narrativa do Advisor Estratégico e a apresentação dos três pilares
-- [ ] Padronizar o tempo de experiência e demais dados profissionais
-- [ ] Verificar resultados, números, certificações e credenciais
-- [ ] Conferir autoria e autorização dos depoimentos publicados
-- [ ] Padronizar nomes da marca, serviços, botões e chamadas
-- [ ] Revisar ortografia, pontuação e legibilidade
-- [ ] Definir título e meta description exclusivos por página
-- [ ] Configurar URLs canônicas e compartilhamento Open Graph
-- [ ] Configurar/verificar sitemap e robots.txt
-- [ ] Validar hierarquia semântica dos títulos e textos alternativos das imagens
-- [ ] Criar/validar a Política de Privacidade e corrigir os links do Footer
+- [ ] Revisar todos os textos com o briefing original e as aprovações finais da cliente
+- [x] Validar a narrativa do Advisor Estratégico e a apresentação dos três pilares
+- [x] Padronizar o tempo de experiência (`+30 anos`) e demais dados profissionais
+- [ ] Verificar resultados, números, certificações e credenciais junto à cliente
+- [ ] Conferir autoria e autorização dos depoimentos publicados (e incluir vídeo da cliente recente)
+- [x] Padronizar nomes da marca, serviços, botões e chamadas (`ADVISOR ESTRATÉGICO`)
+- [x] Revisar ortografia, pontuação e legibilidade
+- [x] Definir título e meta description exclusivos por página
+- [x] Configurar URLs canônicas, Open Graph, Twitter Cards e `noindex` em `/design-system`
+- [x] Configurar/verificar `sitemap.xml` e `robots.txt`
+- [x] Validar hierarquia semântica dos títulos e textos alternativos das imagens
+- [x] Criar/validar a Política de Privacidade e corrigir os links do Footer
 
 ### 4.4 — Testes, Correções e QA
-- [ ] Executar build e validar ausência de erros
-- [ ] Testar navegação entre todas as seis páginas
-- [ ] Testar menu mobile, teclado e estados de foco
-- [ ] Testar todos os CTAs e links internos/externos
-- [ ] Testar ambos os formulários com submissões reais controladas
-- [ ] Testar mensagens de erro, sucesso e campos inválidos
-- [ ] Testar FAQ, sliders e demais interações
-- [ ] Testar layout em diferentes dimensões e navegadores
-- [ ] Verificar imagens, caminhos estáticos e rotas de assets
-- [ ] Executar revisão de desempenho e otimização
-- [ ] Verificar acessibilidade básica e privacidade
-- [ ] Corrigir bugs, inconsistências e regressões
-- [ ] Realizar checklist final de QA antes da homologação
+- [x] Executar build e validar ausência de erros (`9` páginas + `sitemap.xml`)
+- [x] Testar navegação entre todas as seis páginas
+- [x] Testar menu, teclado e estados de foco no desktop
+- [x] Testar todos os CTAs e links internos/externos
+- [x] Testar ambos os formulários com validação, erro, máscara e preparação de envio
+- [x] Testar mensagens de erro, sucesso e campos inválidos
+- [x] Testar FAQ, sanfonas, carrossel de depoimentos e demais interações
+- [ ] Testar layout em diferentes dimensões mobile/tablet e múltiplos navegadores
+- [x] Verificar imagens, caminhos estáticos e rotas de assets (0 falhas no QA desktop)
+- [x] Executar revisão de desempenho e otimização básica
+- [x] Verificar acessibilidade básica e privacidade
+- [x] Corrigir bugs, inconsistências e regressões
+- [x] Realizar checklist final de QA desktop (02/12/2026)
 
-**Entrega da Etapa 04:** site completo, responsivo, integrado, sem conteúdo provisório e com testes funcionais concluídos.
+**Entrega da Etapa 04:** site funcional no desktop, com build limpo, validações e SEO configurados; restante depende dos materiais reais da cliente e definição de backend/domínio.
 
 ---
 
@@ -496,13 +496,13 @@
 
 ## PENDÊNCIAS CRÍTICAS PARA CONCLUIR O PROJETO
 
-1. [x] **Criar as páginas individuais das três soluções e a página de Contato (`/contato`) + Política de Privacidade (`/privacidade`).**
-2. [ ] **Integrar painel/banco de leads nos formulários** (adiado — atualmente enviam os dados formatados para o WhatsApp oficial).
-3. [x] **Corrigir a navegação mobile** e menu dropdown de Soluções.
-4. [ ] **Validar provas de autoridade e novos depoimentos com foto junto à cliente** (base atual atualizada com recomendações reais do LinkedIn).
-5. [x] **Padronizar a biografia e os anos de experiência**, com base nos dados aprovados pela Graciete (+30 anos de experiência padronizado em todo o site).
-6. [ ] **Validar fotografias reais** e eliminar imagens provisórias que prejudiquem o posicionamento.
-7. [x] **Corrigir o Footer, redes sociais, política de privacidade e todos os CTAs.**
-8. [ ] **Definir nova paleta de cores mais leve (adiada) e concluir homologação, domínio oficial e entrega.**
+1. [x] **Criar as páginas individuais das três soluções e a página de Contato (`/contato`) + Política de Privacidade (`/privacidade`), com limpeza das 4 rotas legadas.**
+2. [ ] **Integrar painel/backend de leads nos formulários** (validação, anti-spam, feedback e gancho `data-endpoint` prontos; atualmente preparam envio para WhatsApp/e-mail).
+3. [x] **Corrigir a navegação mobile, menu dropdown de Soluções, estados ativos, sticky header e navegação cruzada entre serviços.**
+4. [ ] **Validar provas de autoridade e novos depoimentos com foto/vídeo junto à cliente** (base atual com recomendações reais do LinkedIn).
+5. [x] **Padronizar a biografia, diferenciais, CTA `ADVISOR ESTRATÉGICO` e os números (`+30`, `2.000+`, `2`) em todo o site.**
+6. [ ] **Validar fotografias reais da Graciete** e substituir imagens de `fotos_graci_ia` assim que a cliente enviar o material.
+7. [x] **Corrigir o Footer, redes sociais, SEO (`noindex` no Design System, OG/Twitter, sitemap), acessibilidade e botões globais.**
+8. [ ] **Concluir homologação final, domínio oficial com DNS/SSL, envio em produção e flyer do congresso** (paleta de cores mantida sem alterações conforme instrução de 02/12).
 
 **Observação de auditoria:** as marcações foram feitas com base nas fontes e na inspeção anterior do código publicado no GitHub; não substituem teste de build, navegação real, performance ou aprovação da cliente. Itens de design e texto implementados podem continuar pendentes de validação.
