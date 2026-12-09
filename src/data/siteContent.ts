@@ -317,8 +317,8 @@ export const siteContent = {
   },
 
   quandoHora: {
-    eyebrow: 'QUANDO É HORA',
-    title: 'Quando é a hora certa de contar com um apoio estratégico de advisory?',
+    eyebrow: 'CENÁRIOS DE TRANSIÇÃO',
+    title: 'Quando é a hora certa de contar com um Advisory Estratégico?',
     items: [
       {
         id: 1,
