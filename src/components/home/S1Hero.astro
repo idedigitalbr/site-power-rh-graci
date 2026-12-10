@@ -4,9 +4,15 @@ import Container from '../ui/Container.astro';
 import Button from '../ui/Button.astro';
 import GoldenArcs from '../ui/GoldenArcs.astro';
 import { siteContent } from '../../data/siteContent';
+import { instanceSuffix } from '../../lib/sectionInstances';
+import { fieldMark, isEditorPreview, uploadedImage } from '@velocity-astro/cms-astro';
 
-const { hero } = siteContent;
+const hero = { ...siteContent.hero, ...Astro.props };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const ctaHref = typeof Astro.props.ctaUrl === 'string' && (Astro.props.ctaUrl as string).trim()
+  ? (/^https?:\/\//i.test(Astro.props.ctaUrl as string) ? Astro.props.ctaUrl as string : `${base}${(Astro.props.ctaUrl as string).startsWith('/') ? '' : '/'}${Astro.props.ctaUrl}`)
+  : hero.ctaHref;
+const suffix = instanceSuffix(typeof Astro.props.instanceId === 'string' ? Astro.props.instanceId : undefined);
 
 // Apenas as fotos oficiais da pasta 01_HOME_HERO_TOPO
 const heroImages = [
@@ -15,20 +21,26 @@ const heroImages = [
   'topo-hero (3).webp',
   'topo-hero (4).webp',
 ];
+const uploaded = typeof Astro.props.photo === 'string' ? uploadedImage(Astro.props.photo) : undefined;
+const imageUrls = uploaded ? [uploaded.url] : heroImages.map((name) => `${base}/assets/imagens-diversas/fotos_graci_ia/01_HOME_HERO_TOPO/${encodeURI(name)}`);
+const editing = isEditorPreview();
+const subtitleHtml = typeof hero.subtitle === 'object' && hero.subtitle !== null && 'html' in hero.subtitle ? String(hero.subtitle.html) : null;
 ---
 
-<section class="hero-final-section" id="inicio">
+<section class="hero-final-section" id={`inicio${suffix}`}>
   <!-- Camada de Imagem Panorâmica em Slideshow Suave (Sem setas, troca direta e leve a cada 20s) -->
-  <div class="hero-bg-media-layer" id="heroMediaLayer" aria-hidden="true">
-    {heroImages.map((imgName, idx) => (
+  <div class="hero-bg-media-layer" id={`heroMediaLayer${suffix}`} aria-hidden="true">
+    {imageUrls.map((imageUrl, idx) => (
       <img
-        src={`${base}/assets/imagens-diversas/fotos_graci_ia/01_HOME_HERO_TOPO/${encodeURI(imgName)}`}
+        src={imageUrl}
         alt="Graciete Corrêa — Consultoria Estratégica em Pessoas"
         class={`hero-bg-media-img ${idx === 0 ? 'is-active' : ''}`}
         loading={idx === 0 ? 'eager' : 'lazy'}
         fetchpriority={idx === 0 ? 'high' : 'auto'}
         decoding="async"
         data-slide-index={idx}
+        data-inline-image-field={idx === 0 ? 'photo' : undefined}
+        {...(idx === 0 ? fieldMark('photo') : {})}
       />
     ))}
     <div class="hero-bg-media-gradient"></div>
@@ -43,17 +55,15 @@ const heroImages = [
       <div class="hero-copy-box">
         <span class="hero-eyebrow-final">{hero.eyebrow}</span>
         <h1 class="hero-title-final">
-          {hero.headlinePrefix}<br />
+          <span>{hero.headlinePrefix}</span><br />
           quando <span class="highlight-gold">{hero.headlineHighlight}</span><br />
-          {hero.headlineSuffix}
+          <span>{hero.headlineSuffix}</span>
         </h1>
-        <p class="hero-subtitle-final">
-          {hero.subtitle}
-        </p>
+        {subtitleHtml !== null ? <div class="hero-subtitle-final" set:html={subtitleHtml} /> : <p class="hero-subtitle-final">{hero.subtitle}</p>}
 
         <div>
-          <Button href={hero.ctaHref} variant="hero-pill" whatsapp={true}>
-            {hero.ctaText}
+          <Button href={ctaHref} variant="hero-pill" whatsapp={true} {...fieldMark('ctaUrl')}>
+            <span>{hero.ctaText}</span>
           </Button>
         </div>
 
@@ -101,10 +111,12 @@ const heroImages = [
   </Container>
 </section>
 
-<script is:inline>
+<script is:inline define:vars={{ suffix, editing }}>
   (() => {
+    if (editing) return;
     function initHeroSlideshow() {
-      const slides = document.querySelectorAll('#heroMediaLayer .hero-bg-media-img');
+      const root = document.querySelector('#heroMediaLayer' + suffix);
+      const slides = root ? root.querySelectorAll('.hero-bg-media-img') : [];
       if (slides.length <= 1) return;
 
       let current = 0;

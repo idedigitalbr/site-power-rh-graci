@@ -3,6 +3,7 @@ import Container from '../ui/Container.astro';
 import Button from '../ui/Button.astro';
 import { siteContent } from '../../data/siteContent';
 import { solucoesOficiais } from '../../data/servicosOficiais';
+import { single, partMark, uploadedImage } from '@velocity-astro/cms-astro';
 
 interface Props {
   currentPage?: 'home' | 'sobre' | 'servicos' | 'contato' | 'privacidade' | 'design-system';
@@ -11,29 +12,35 @@ interface Props {
 const { currentPage = 'home', currentServiceSlug } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const { navigation } = siteContent;
+const edited = await single(Astro, 'site-navigation');
+const label = (key: string, fallback: string) => typeof edited?.[key] === 'string' ? edited[key] as string : fallback;
+const ctaUrl = /^https?:\/\//i.test(label('ctaUrl', navigation.cta.href)) ? label('ctaUrl', navigation.cta.href) : navigation.cta.href;
+const uploadedLogo = typeof edited?.logo === 'string' ? uploadedImage(edited.logo as string) : undefined;
+const logoUrl = uploadedLogo?.url ?? `${base}/assets/imagens-diversas/logo-powerrh.png`;
+const logoAlt = label('logoAlt', 'PowerRH — Pessoas que transformam negócios');
 const homeUrl = currentPage === 'home' ? '#inicio' : `${base}/`;
 const aboutUrl = currentPage === 'sobre' ? '#inicio-sobre' : `${base}/sobre`;
 const contactUrl = currentPage === 'contato' ? '#inicio-contato' : `${base}/contato`;
 ---
 
-<header class="site-header-final">
+<header class="site-header-final" {...partMark({ 'site-navigation': edited })}>
   <Container size="wide">
     <nav class="site-nav-final" aria-label="Navegação principal">
       <a href={homeUrl} class="brand-link-final" aria-label="PowerRH — Página inicial">
-        <img src={`${base}/assets/imagens-diversas/logo-powerrh.png`} alt="PowerRH — Pessoas que transformam negócios" class="brand-logo-img" width="180" height="46" loading="eager" decoding="async" />
+        <img src={logoUrl} alt={logoAlt} class="brand-logo-img" width="180" height="46" loading="eager" decoding="async" />
       </a>
 
       <ul class="nav-links-final desktop-nav">
-        <li><a href={homeUrl} class={`nav-link-final ${currentPage === 'home' ? 'active' : ''}`} aria-current={currentPage === 'home' ? 'page' : undefined}>Home</a></li>
-        <li><a href={aboutUrl} class={`nav-link-final ${currentPage === 'sobre' ? 'active' : ''}`} aria-current={currentPage === 'sobre' ? 'page' : undefined}>Sobre</a></li>
+        <li><a href={homeUrl} class={`nav-link-final ${currentPage === 'home' ? 'active' : ''}`} aria-current={currentPage === 'home' ? 'page' : undefined}>{label('home', 'Home')}</a></li>
+        <li><a href={aboutUrl} class={`nav-link-final ${currentPage === 'sobre' ? 'active' : ''}`} aria-current={currentPage === 'sobre' ? 'page' : undefined}>{label('about', 'Sobre')}</a></li>
         <li>
           <details class="solutions-dropdown">
             <summary class={`nav-link-final solutions-trigger ${currentPage === 'servicos' ? 'active' : ''}`} aria-label="Abrir menu de soluções">
-              Soluções
+              {label('solutions', 'Soluções')}
               <svg class="chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </summary>
             <div class="solutions-menu">
-              <span class="solutions-kicker">NOSSAS SOLUÇÕES</span>
+              <span class="solutions-kicker">{label('solutionsKicker', 'NOSSAS SOLUÇÕES')}</span>
               {solucoesOficiais.map((s, i) => {
                 const isActiveService = currentServiceSlug === s.slug;
                 return (
@@ -53,16 +60,16 @@ const contactUrl = currentPage === 'contato' ? '#inicio-contato' : `${base}/cont
                 href={`${base}/servicos`}
                 aria-current={currentPage === 'servicos' && !currentServiceSlug ? 'page' : undefined}
               >
-                Ver todas as soluções <span aria-hidden="true">→</span>
+                {label('allSolutionsText', 'Ver todas as soluções')} <span aria-hidden="true">→</span>
               </a>
             </div>
           </details>
         </li>
-        <li><a href={contactUrl} class={`nav-link-final ${currentPage === 'contato' ? 'active' : ''}`} aria-current={currentPage === 'contato' ? 'page' : undefined}>Contato</a></li>
+        <li><a href={contactUrl} class={`nav-link-final ${currentPage === 'contato' ? 'active' : ''}`} aria-current={currentPage === 'contato' ? 'page' : undefined}>{label('contact', 'Contato')}</a></li>
       </ul>
 
       <div class="desktop-cta">
-        <Button href={navigation.cta.href} variant="gold" whatsapp={true}>{navigation.cta.text}</Button>
+        <Button href={ctaUrl} variant="gold" whatsapp={true}>{label('ctaText', navigation.cta.text)}</Button>
       </div>
 
       <details class="mobile-nav">
@@ -71,10 +78,10 @@ const contactUrl = currentPage === 'contato' ? '#inicio-contato' : `${base}/cont
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </summary>
         <div class="mobile-nav-panel">
-          <a href={homeUrl} class={currentPage === 'home' ? 'is-active' : ''} aria-current={currentPage === 'home' ? 'page' : undefined}>Home</a>
-          <a href={aboutUrl} class={currentPage === 'sobre' ? 'is-active' : ''} aria-current={currentPage === 'sobre' ? 'page' : undefined}>Sobre</a>
+          <a href={homeUrl} class={currentPage === 'home' ? 'is-active' : ''} aria-current={currentPage === 'home' ? 'page' : undefined}>{label('home', 'Home')}</a>
+          <a href={aboutUrl} class={currentPage === 'sobre' ? 'is-active' : ''} aria-current={currentPage === 'sobre' ? 'page' : undefined}>{label('about', 'Sobre')}</a>
           <details class="mobile-solutions">
-            <summary class={currentPage === 'servicos' ? 'is-active' : ''}>Soluções <span aria-hidden="true">⌄</span></summary>
+            <summary class={currentPage === 'servicos' ? 'is-active' : ''}>{label('solutions', 'Soluções')} <span aria-hidden="true">⌄</span></summary>
             <div class="mobile-submenu">
               {solucoesOficiais.map(s => {
                 const isActiveService = currentServiceSlug === s.slug;
@@ -93,12 +100,12 @@ const contactUrl = currentPage === 'contato' ? '#inicio-contato' : `${base}/cont
                 class={currentPage === 'servicos' && !currentServiceSlug ? 'is-active' : ''}
                 aria-current={currentPage === 'servicos' && !currentServiceSlug ? 'page' : undefined}
               >
-                Ver todas as soluções
+                {label('allSolutionsText', 'Ver todas as soluções')}
               </a>
             </div>
           </details>
-          <a href={contactUrl} class={currentPage === 'contato' ? 'is-active' : ''} aria-current={currentPage === 'contato' ? 'page' : undefined}>Contato</a>
-          <a class="mobile-contact" href={navigation.cta.href} target="_blank" rel="noopener noreferrer">Entrar em contato</a>
+          <a href={contactUrl} class={currentPage === 'contato' ? 'is-active' : ''} aria-current={currentPage === 'contato' ? 'page' : undefined}>{label('contact', 'Contato')}</a>
+          <a class="mobile-contact" href={ctaUrl} target="_blank" rel="noopener noreferrer">{label('ctaMobile', 'Entrar em contato')}</a>
         </div>
       </details>
     </nav>

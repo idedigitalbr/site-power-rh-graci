@@ -1,4 +1,5 @@
 ---
+export const prerender = false;
 // sobre.astro — Página Oficial "Sobre Nós" da PowerRH (Graciete Corrêa)
 import Layout from '../layouts/Layout.astro';
 import S0Header from '../components/common/S0Header.astro';
@@ -15,8 +16,13 @@ import SobreGaleriaAtuacao from '../components/sobre/SobreGaleriaAtuacao.astro';
 import S8Depoimentos from '../components/home/S8Depoimentos.astro';
 import S10CtaBanner from '../components/home/S10CtaBanner.astro';
 import { siteContent } from '../data/siteContent';
+import { entryPage, sectionMark } from '@velocity-astro/cms-astro';
+import { blocks } from '../components/blocks';
+import { sectionInstances } from '../lib/sectionInstances';
 
 const { sobrePage } = siteContent;
+const cmsPage = await entryPage(Astro, { types: ['pages'] });
+const cmsSections = sectionInstances(Array.isArray(cmsPage?.entry.data.body) ? cmsPage.entry.data.body : []);
 ---
 
 <Layout
@@ -26,6 +32,10 @@ const { sobrePage } = siteContent;
   <S0Header currentPage="sobre" />
   
   <main>
+    {cmsPage ? cmsSections.map((section) => {
+      const Block = blocks[section.block];
+      return Block && <div {...sectionMark(section.id, section.data)}><Block {...section.data} blockKey={section.block} instanceId={section.instanceId} {...(section.block === 'home-depoimentos' ? { variant: 'carousel' } : {})} /></div>;
+    }) : <>
     <!-- S1: Topo Herozinho -->
     <SobreHero />
 
@@ -46,6 +56,7 @@ const { sobrePage } = siteContent;
 
     <!-- Banner Comercial Executivo de Conversão (Reaproveitamento da Home) -->
     <S10CtaBanner />
+    </>}
   </main>
 
   <Footer />

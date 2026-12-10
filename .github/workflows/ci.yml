@@ -1,0 +1,37 @@
+name: Validar site PowerRH (Astro + Velocity)
+
+# Só valida o build. A publicação deixou de ser feita no GitHub Pages:
+# o site com Velocity CMS precisa de um servidor Node (veja o README).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: powerrh-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter código
+        uses: actions/checkout@v4
+
+      - name: Configurar Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+
+      - name: Instalar dependências
+        run: bun install --frozen-lockfile
+
+      - name: Compilar Astro
+        run: bun run build
+
+      - name: Conferir artefatos do servidor
+        run: test -f dist/server/entry.mjs

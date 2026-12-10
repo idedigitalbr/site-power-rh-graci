@@ -3,14 +3,18 @@
   "type": "module",
   "version": "1.0.0",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "deploy": "node scripts/deploy-gh-pages.cjs",
-    "astro": "astro"
+    "dev": "bun ./node_modules/astro/bin/astro.mjs dev",
+    "build": "bun ./node_modules/astro/bin/astro.mjs build",
+    "preview": "bun ./node_modules/astro/bin/astro.mjs preview",
+    "astro": "bun ./node_modules/astro/bin/astro.mjs",
+    "seed": "bun cms/seed.mjs",
+    "upgrade": "bun cms/upgrade.mjs",
+    "backup": "bun cms/backup.mjs"
   },
   "dependencies": {
+    "@astrojs/node": "^11.1.15",
     "@tailwindcss/vite": "^4.3.3",
+    "@velocity-astro/cms-astro": "0.1.0-beta.34",
     "astro": "^7.4.0",
     "tailwindcss": "^4.3.3"
   }

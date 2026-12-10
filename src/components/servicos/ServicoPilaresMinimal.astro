@@ -3,18 +3,21 @@
 import Container from '../ui/Container.astro';
 import SectionHeader from '../ui/SectionHeader.astro';
 import type { ServiceDetail } from '../../data/siteContent';
+import { instanceSuffix } from '../../lib/sectionInstances';
 
 interface Props {
   service: ServiceDetail;
+  instanceId?: string;
 }
 
 const { service } = Astro.props;
+const suffix = instanceSuffix(Astro.props.instanceId);
 const { modules } = service;
 // Seleciona os 3 principais módulos para manter o layout limpo e sem poluição
 const displayModules = modules.items;
 ---
 
-<section class="section-pilares-minimal" id="pilares-atuacao">
+<section class="section-pilares-minimal" id={`pilares-atuacao${suffix}`}>
   <Container size="wide">
     <SectionHeader
       eyebrow={modules.eyebrow}

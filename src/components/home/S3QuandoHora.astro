@@ -6,7 +6,12 @@ import GoldenArcs from '../ui/GoldenArcs.astro';
 import OrganicTransition from '../ui/OrganicTransition.astro';
 import { siteContent } from '../../data/siteContent';
 
-const { quandoHora } = siteContent;
+const quandoHora = {
+  ...siteContent.quandoHora,
+  eyebrow: Astro.props.eyebrow ?? siteContent.quandoHora.eyebrow,
+  title: Astro.props.title ?? siteContent.quandoHora.title,
+  items: siteContent.quandoHora.items.map((item, index) => ({ ...item, text: Astro.props[`card${index + 1}`] ?? item.text })),
+};
 ---
 
 <section class="section-quando-hora">

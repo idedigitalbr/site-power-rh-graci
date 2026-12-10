@@ -1,18 +1,21 @@
 ---
 import Container from '../ui/Container.astro';
 import { sobrePropostaOficial } from '../../data/servicosOficiais';
+import { instanceSuffix } from '../../lib/sectionInstances';
+const suffix = instanceSuffix(typeof Astro.props.instanceId === 'string' ? Astro.props.instanceId : undefined);
+const proposta = { ...sobrePropostaOficial, eyebrow: Astro.props.eyebrow ?? sobrePropostaOficial.eyebrow, title: Astro.props.title ?? sobrePropostaOficial.title, tagline: Astro.props.tagline ?? 'Advisory de Negócios e Consultoria em Desenvolvimento Humano e Organizacional (DHO).', paragraphs: sobrePropostaOficial.paragraphs.map((value, index) => Astro.props[`paragraph${index + 1}`] ?? value) };
 ---
-<section id="sobre-powerrh" class="sobre-proposta">
+<section id={`sobre-powerrh${suffix}`} class="sobre-proposta">
   <Container size="wide">
     <div class="proposta-layout">
       <div class="proposta-intro">
-        <span class="proposta-eyebrow">{sobrePropostaOficial.eyebrow}</span>
-        <h2>{sobrePropostaOficial.title}</h2>
+        <span class="proposta-eyebrow">{proposta.eyebrow}</span>
+        <h2>{proposta.title}</h2>
         <div class="proposta-mark" aria-hidden="true"></div>
-        <p>Advisory de Negócios e Consultoria em Desenvolvimento Humano e Organizacional (DHO).</p>
+        <p>{proposta.tagline}</p>
       </div>
       <div class="proposta-textos">
-        {sobrePropostaOficial.paragraphs.map((paragraph, i) => (
+        {proposta.paragraphs.map((paragraph, i) => (
           <p class={i === 0 ? 'proposta-lead' : ''}>{paragraph}</p>
         ))}
       </div>

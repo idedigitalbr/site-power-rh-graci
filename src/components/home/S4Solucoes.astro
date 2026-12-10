@@ -2,16 +2,38 @@
 // S4Solucoes.astro — Seção Nossas Soluções com layout Bento editorial assimétrico refinado
 import Container from '../ui/Container.astro';
 import { siteContent } from '../../data/siteContent';
+import { instanceSuffix } from '../../lib/sectionInstances';
+import { uploadedImage } from '@velocity-astro/cms-astro';
 
-const { solucoes } = siteContent;
+const original = siteContent.solucoes;
+const suffix = instanceSuffix(typeof Astro.props.instanceId === 'string' ? Astro.props.instanceId : undefined);
+const value = (key: string, fallback: string) => typeof Astro.props[key] === 'string' && (Astro.props[key] as string).trim() ? Astro.props[key] as string : fallback;
+const solucoes = { ...original,
+  eyebrow: value('eyebrow', original.eyebrow),
+  items: original.items.map((item, index) => {
+    const n = index + 1;
+    return {
+      ...item,
+      title: value(`solutionTitle${n}`, item.title),
+      alt: value(`solutionAlt${n}`, item.alt),
+      url: value(`solutionUrl${n}`, `/servicos/${item.slug}`),
+      subitems: item.subitems.map((subitem, d) => value(`solutionSub${n}x${d + 1}`, subitem)),
+    };
+  }),
+};
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const link = (value: string) => /^https?:\/\//i.test(value) ? value : `${base}${value.startsWith('/') ? '' : '/'}${value}`;
+const imageSrc = (key: string, fallback: string) => {
+  const uploaded = typeof Astro.props[key] === 'string' ? uploadedImage(Astro.props[key] as string) : undefined;
+  return uploaded?.url ?? `${base}/${fallback}`;
+};
 
 const cultura = solucoes.items[0];
 const lideranca = solucoes.items[1];
 const governanca = solucoes.items[2];
 ---
 
-<section class="section-solucoes-modern" id="solucoes">
+<section class="section-solucoes-modern" id={`solucoes${suffix}`}>
   <!-- Linhas decorativas douradas de fundo (curvas refinadas nas laterais) -->
   <div class="solucoes-bg-decor" aria-hidden="true">
     <svg class="decor-line-left" viewBox="0 0 360 600" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -33,8 +55,8 @@ const governanca = solucoes.items[2];
         <span class="eyebrow-line" aria-hidden="true"></span>
       </div>
       <h2 class="solucoes-main-title">
-        Três pilares integrados para<br />
-        fortalecer a gestão e os resultados.
+        {value('headingFirst', 'Três pilares integrados para')}<br />
+        {value('headingSecond', 'fortalecer a gestão e os resultados.')}
       </h2>
     </div>
 
@@ -46,7 +68,7 @@ const governanca = solucoes.items[2];
         <!-- Foto Ampla da Reunião Executiva -->
         <div class="solucao-media-card photo-wide">
           <img
-            src={`${base}/${cultura.image}`}
+            src={imageSrc('solutionImage1', cultura.image)}
             alt={cultura.alt}
             class="bento-photo-img"
             loading="lazy"
@@ -55,9 +77,8 @@ const governanca = solucoes.items[2];
 
         <!-- Card Navy: Advisory de Negócios e Cultura -->
         <a
-          href={`${base}/servicos/${cultura.slug}`}
+          href={link(cultura.url)}
           class="solucao-card-navy"
-          aria-label={`Conhecer página de ${cultura.title}`}
         >
           <div class="card-navy-header">
             <!-- Ícone Gold: 2 Pessoas / Comunidade -->
@@ -83,7 +104,7 @@ const governanca = solucoes.items[2];
                   <polyline points="12 6 12 12 14 14"></polyline>
                 </svg>
               </div>
-              <span class="subitem-title">Planejamento estratégico</span>
+              <span class="subitem-title">{cultura.subitems[0]}</span>
             </div>
 
             <div class="subitem-row">
@@ -95,7 +116,7 @@ const governanca = solucoes.items[2];
                   <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
                 </svg>
               </div>
-              <span class="subitem-title">Governança e sucessão familiar</span>
+              <span class="subitem-title">{cultura.subitems[1]}</span>
             </div>
 
             <div class="subitem-row">
@@ -104,7 +125,7 @@ const governanca = solucoes.items[2];
                   <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
                 </svg>
               </div>
-              <span class="subitem-title">Cultura organizacional</span>
+              <span class="subitem-title">{cultura.subitems[2]}</span>
             </div>
           </div>
 
@@ -127,9 +148,8 @@ const governanca = solucoes.items[2];
           
           <!-- Card Light: Pessoas, Liderança e Performance com Curva Orgânica Quente no Canto -->
           <a
-            href={`${base}/servicos/${lideranca.slug}`}
+            href={link(lideranca.url)}
             class="solucao-card-light"
-            aria-label={`Conhecer página de ${lideranca.title}`}
           >
             <!-- Curva Orgânica Fluida em Tom Areia/Creme Quente -->
             <div class="organic-wave-corner" aria-hidden="true">
@@ -163,7 +183,7 @@ const governanca = solucoes.items[2];
                     <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
                   </svg>
                 </div>
-                <span class="subitem-title">Engenharia de equipes</span>
+              <span class="subitem-title">{lideranca.subitems[0]}</span>
               </div>
 
               <div class="subitem-row">
@@ -173,7 +193,7 @@ const governanca = solucoes.items[2];
                     <circle cx="12" cy="7" r="4"></circle>
                   </svg>
                 </div>
-                <span class="subitem-title">Desenvolvimento de lideranças</span>
+              <span class="subitem-title">{lideranca.subitems[1]}</span>
               </div>
 
               <div class="subitem-row">
@@ -184,7 +204,7 @@ const governanca = solucoes.items[2];
                     <line x1="6" y1="20" x2="6" y2="14"></line>
                   </svg>
                 </div>
-                <span class="subitem-title">Performance</span>
+              <span class="subitem-title">{lideranca.subitems[2]}</span>
               </div>
             </div>
 
@@ -202,20 +222,19 @@ const governanca = solucoes.items[2];
           <!-- Foto Retrato do Líder / Facilitador -->
           <div class="solucao-media-card photo-portrait">
             <img
-              src={`${base}/${lideranca.image}`}
-              alt={lideranca.alt}
-              class="bento-photo-img"
-              loading="lazy"
-            />
+            src={imageSrc('solutionImage2', lideranca.image)}
+            alt={lideranca.alt}
+            class="bento-photo-img"
+            loading="lazy"
+          />
           </div>
         </div>
 
         <!-- Card Processos e Estrutura Organizacional -->
         <a
-          href={`${base}/servicos/${governanca.slug}`}
+          href={link(governanca.url)}
           class="solucao-card-navy solucao-card-processos"
-          style={`--card-bg-img: url('${base}/${governanca.image}');`}
-          aria-label={`Conhecer página de ${governanca.title}`}
+          style={`--card-bg-img: url('${imageSrc('solutionImage3', governanca.image)}');`}
         >
           <div class="card-navy-header">
             <!-- Ícone Gold: Relógio / Estrutura e Governança -->
@@ -243,7 +262,7 @@ const governanca = solucoes.items[2];
                   <path d="M6.5 10v3h11v-3M12 13v1"></path>
                 </svg>
               </div>
-              <span class="subitem-title">Design organizacional</span>
+              <span class="subitem-title">{governanca.subitems[0]}</span>
             </div>
 
             <div class="subitem-row">
@@ -252,7 +271,7 @@ const governanca = solucoes.items[2];
                   <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
                 </svg>
               </div>
-              <span class="subitem-title">Mapeamento e processos</span>
+              <span class="subitem-title">{governanca.subitems[1]}</span>
             </div>
 
             <div class="subitem-row">
@@ -262,7 +281,7 @@ const governanca = solucoes.items[2];
                   <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
                 </svg>
               </div>
-              <span class="subitem-title">Cargos, Carreiras e Salários</span>
+              <span class="subitem-title">{governanca.subitems[2]}</span>
             </div>
 
             <div class="subitem-row">
@@ -273,7 +292,7 @@ const governanca = solucoes.items[2];
                   <path d="M6 20v-4"></path>
                 </svg>
               </div>
-              <span class="subitem-title">RH estratégico e sistemas de gestão</span>
+              <span class="subitem-title">{governanca.subitems[3]}</span>
             </div>
           </div>
 

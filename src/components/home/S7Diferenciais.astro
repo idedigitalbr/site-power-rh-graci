@@ -4,12 +4,17 @@ import Container from '../ui/Container.astro';
 import GoldenArcs from '../ui/GoldenArcs.astro';
 import OrganicTransition from '../ui/OrganicTransition.astro';
 import { siteContent } from '../../data/siteContent';
+import { instanceSuffix } from '../../lib/sectionInstances';
+import { uploadedImage } from '@velocity-astro/cms-astro';
 
-const { diferenciais } = siteContent;
+const suffix = instanceSuffix(typeof Astro.props.instanceId === 'string' ? Astro.props.instanceId : undefined);
+const original = siteContent.diferenciais;
+const diferenciais = { ...original, eyebrow: Astro.props.eyebrow ?? original.eyebrow, title: Astro.props.title ?? original.title, items: original.items.map((item, index) => ({ ...item, name: Astro.props[`itemName${index + 1}`] ?? item.name, desc: Astro.props[`itemDesc${index + 1}`] ?? item.desc })), destaque: { ...original.destaque, title: Astro.props.highlightTitle ?? original.destaque.title, desc: Astro.props.highlightDesc ?? original.destaque.desc } };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const uploaded = typeof Astro.props.photo === 'string' ? uploadedImage(Astro.props.photo) : undefined;
 ---
 
-<section class="section-diferenciais-final" id="diferenciais">
+<section class="section-diferenciais-final" id={`diferenciais${suffix}`}>
   <!-- Transição Orgânica Sutil (cor exata de S6 #FFFFFF) -->
   <OrganicTransition position="top" fill="#FFFFFF" direction="sweep-b" height={32} />
 
@@ -77,7 +82,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <div class="diferenciais-destaque-card">
           <div class="destaque-card-image-box">
             <img
-              src={`${base}/${diferenciais.destaque.image}`}
+              src={uploaded?.url ?? `${base}/${diferenciais.destaque.image}`}
               alt={diferenciais.destaque.title}
               class="destaque-card-img"
               loading="lazy"

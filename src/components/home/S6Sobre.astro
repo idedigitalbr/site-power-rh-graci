@@ -4,12 +4,20 @@ import Container from '../ui/Container.astro';
 import GoldenArcs from '../ui/GoldenArcs.astro';
 import Button from '../ui/Button.astro';
 import { siteContent } from '../../data/siteContent';
+import { instanceSuffix } from '../../lib/sectionInstances';
+import { uploadedImage } from '@velocity-astro/cms-astro';
 
-const { sobre } = siteContent;
+const suffix = instanceSuffix(typeof Astro.props.instanceId === 'string' ? Astro.props.instanceId : undefined);
+const original = siteContent.sobre;
+const sobre = { ...original, eyebrow: Astro.props.eyebrow ?? original.eyebrow, name: Astro.props.name ?? original.name, title: Astro.props.title ?? original.title, bio: Astro.props.bio ?? original.bio, ctaText: Astro.props.ctaText ?? original.ctaText, credentials: original.credentials.map((item, index) => ({ ...item, text: Astro.props[`credential${index + 1}`] ?? item.text })) };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const ctaUrl = typeof Astro.props.ctaUrl === 'string' && (Astro.props.ctaUrl as string).trim()
+  ? (/^https?:\/\//i.test(Astro.props.ctaUrl as string) ? Astro.props.ctaUrl as string : `${base}${(Astro.props.ctaUrl as string).startsWith('/') ? '' : '/'}${Astro.props.ctaUrl}`)
+  : `${base}${sobre.ctaHref}`;
+const uploaded = typeof Astro.props.photo === 'string' ? uploadedImage(Astro.props.photo) : undefined;
 ---
 
-<section class="section-sobre-final" id="sobre">
+<section class="section-sobre-final" id={`sobre${suffix}`}>
   <!-- Arcos Dourados Finos Orgânicos na margem direita -->
   <GoldenArcs position="right" variant="arcs-right" />
 
@@ -19,7 +27,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <div class="sobre-photo-container">
         <div class="sobre-img-box">
           <img
-            src={`${base}/${sobre.image}`}
+            src={uploaded?.url ?? `${base}/${sobre.image}`}
             alt={`${sobre.name} — ${sobre.title}`}
             class="sobre-photo-final"
             loading="lazy"
@@ -76,7 +84,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         </div>
 
         <div class="sobre-cta-wrap">
-          <Button href={`${base}${sobre.ctaHref}`} variant="gold">
+          <Button href={ctaUrl} variant="gold">
             {sobre.ctaText}
           </Button>
         </div>

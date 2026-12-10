@@ -4,12 +4,25 @@ import Container from '../ui/Container.astro';
 import SectionHeader from '../ui/SectionHeader.astro';
 import OrganicTransition from '../ui/OrganicTransition.astro';
 import { siteContent } from '../../data/siteContent';
+import { instanceSuffix } from '../../lib/sectionInstances';
 
+const suffix = instanceSuffix(typeof Astro.props.instanceId === 'string' ? Astro.props.instanceId : undefined);
 const { sobrePage } = siteContent;
-const { fundamentos } = sobrePage;
+const original = sobrePage.fundamentos;
+const value = (key: string, fallback: string) => typeof Astro.props[key] === 'string' && (Astro.props[key] as string).trim() ? Astro.props[key] as string : fallback;
+const fundamentos = { ...original, eyebrow: value('eyebrow', original.eyebrow), subtitle: value('subtitle', original.subtitle), items: original.items.map((item, index) => {
+  const n = index + 1;
+  return { ...item,
+    title: value(`itemTitle${n}`, item.title),
+    desc: value(`itemDesc${n}`, item.desc),
+    accordionLabel: value(`accordionLabel${n}`, item.accordionLabel),
+    accordionLabelOpen: value(`accordionLabelOpen${n}`, item.accordionLabelOpen),
+    highlights: item.highlights.map((highlight, h) => value(`highlight${n}x${h + 1}`, highlight)),
+  };
+}) };
 ---
 
-<section class="section-fundamentos-final" id="fundamentos">
+<section class="section-fundamentos-final" id={`fundamentos${suffix}`}>
   <!-- Transição Orgânica Sutil (cor exata da seção anterior #FFFFFF) -->
   <OrganicTransition position="top" fill="#FFFFFF" direction="sweep-b" height={32} />
 
@@ -59,8 +72,8 @@ const { fundamentos } = sobrePage;
               type="button"
               class="fundamento-accordion-toggle"
               aria-expanded="false"
-              aria-controls={`accordion-panel-${item.id}`}
-              id={`accordion-btn-${item.id}`}
+              aria-controls={`accordion-panel-${item.id}${suffix}`}
+              id={`accordion-btn-${item.id}${suffix}`}
               data-label-closed={item.accordionLabel || 'Ver compromissos e diferenciais'}
               data-label-open={item.accordionLabelOpen || 'Ocultar diferenciais'}
             >
@@ -76,10 +89,10 @@ const { fundamentos } = sobrePage;
             </button>
 
             <div
-              id={`accordion-panel-${item.id}`}
+              id={`accordion-panel-${item.id}${suffix}`}
               class="fundamento-accordion-panel"
               role="region"
-              aria-labelledby={`accordion-btn-${item.id}`}
+              aria-labelledby={`accordion-btn-${item.id}${suffix}`}
             >
               <div class="fundamento-accordion-inner">
                 <ul class="fundamento-highlights-list">

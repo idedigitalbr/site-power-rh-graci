@@ -4,32 +4,42 @@ import Container from '../ui/Container.astro';
 import Button from '../ui/Button.astro';
 import GoldenArcs from '../ui/GoldenArcs.astro';
 import { siteContent } from '../../data/siteContent';
+import { instanceSuffix } from '../../lib/sectionInstances';
+import { fieldMark, uploadedImage } from '@velocity-astro/cms-astro';
 
-const { ctaBanner } = siteContent;
+const suffix = instanceSuffix(typeof Astro.props.instanceId === 'string' ? Astro.props.instanceId : undefined);
+const original = siteContent.ctaBanner;
+const value = (key: string, fallback: string) => typeof Astro.props[key] === 'string' ? Astro.props[key] as string : fallback;
+const headingFirst = value('headingFirst', 'Vamos conversar sobre');
+const headingHighlight = value('headingHighlight', 'futuro da sua empresa?');
+const ctaBanner = { ...original, desc: value('desc', original.desc), ctaText: value('ctaText', original.ctaText), ctaHref: value('ctaUrl', original.ctaHref), checklist: original.checklist.map((item, index) => value(`check${index + 1}`, item)) };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const uploaded = typeof Astro.props.photo === 'string' ? uploadedImage(Astro.props.photo) : undefined;
 const ctaHref = ctaBanner.ctaHref.startsWith('http')
   ? ctaBanner.ctaHref
   : `${base}${ctaBanner.ctaHref}`;
 const isWhatsappCta = ctaHref.includes('wa.me') || ctaHref.includes('whatsapp');
 ---
 
-<section class="section-cta-final-banner" id="cta-final">
+<section class="section-cta-final-banner" id={`cta-final${suffix}`}>
   <Container size="wide">
     <div class="cta-banner-wrapper">
       <div class="cta-banner-inner-grid">
         <!-- Coluna 1: Foto da Reunião Estratégica com Executivos -->
         <div class="cta-banner-photo-col">
           <img
-            src={`${base}/${ctaBanner.image}`}
-            alt="Graciete Corrêa em reunião executiva estratégica com líderes empresariais"
+            src={uploaded?.url ?? `${base}/${ctaBanner.image}`}
+            alt={value('photoAlt', 'Graciete Corrêa em reunião executiva estratégica com líderes empresariais')}
             loading="lazy"
+            data-inline-image-field="photo"
+            {...fieldMark('photo')}
           />
           <div class="cta-banner-photo-gradient"></div>
         </div>
 
         <!-- Coluna 2: Título e Descrição Comercial -->
         <div class="cta-banner-content-col">
-          <h2 class="cta-banner-heading" set:html={ctaBanner.heading} />
+          <h2 class="cta-banner-heading"><span>{headingFirst}</span><br />o <span class="highlight-gold">{headingHighlight}</span></h2>
           <p class="cta-banner-sub">
             {ctaBanner.desc}
           </p>
@@ -52,8 +62,9 @@ const isWhatsappCta = ctaHref.includes('wa.me') || ctaHref.includes('whatsapp');
               variant="gold"
               class="w-full text-center flex items-center justify-center py-3.5 px-6.5"
               whatsapp={isWhatsappCta}
+              {...fieldMark('ctaUrl')}
             >
-              {ctaBanner.ctaText}
+              <span>{ctaBanner.ctaText}</span>
             </Button>
           </div>
         </div>

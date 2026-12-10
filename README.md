@@ -1,93 +1,50 @@
-# 🚀 PowerRH — Consultoria Estratégica em Pessoas (Astro)
+# PowerRH — ambiente local
 
-> **Cliente:** Graciete Corrêa  
-> **Repositório:** [idedigitalbr/site-power-rh-graci](https://github.com/idedigitalbr/site-power-rh-graci)  
-> **Deploy GitHub Pages:** [https://idedigitalbr.github.io/site-power-rh-graci/](https://idedigitalbr.github.io/site-power-rh-graci/)  
-> **Framework:** [Astro](https://astro.build/) (Static Site Generation — SSG)
+Site institucional da PowerRH / Graciete Corrêa. A migração para o Velocity CMS está concluída em validação local na branch `codex/velocity-cms-local`. O GitHub Pages foi despublicado; esta branch não deve ser publicada automaticamente.
 
----
+## Executar no computador
 
-## ⚡ Como Rodar o Projeto Localmente
+Requisitos testados: Windows, Bun 1.4.4, Astro 7.4.0, Vite 8.3.4 e Tailwind CSS 4.3.3. O runtime dos scripts abaixo é o Bun. A integração usa Velocity CMS 0.1.0-beta.34 e o adaptador `@astrojs/node` 11.1.15; Node.js 24.16.0 está instalado, mas não é o runtime dos comandos principais.
 
-```bash
-# 1. Instalar dependências (apenas na primeira vez)
-npm install
-
-# 2. Iniciar o servidor de desenvolvimento local
-npm run dev
-
-# O site abrirá em: http://localhost:4321/site-power-rh-graci/ (com redirecionamento automático)
-
-# 3. Compilar versão estática de produção
-npm run build
-
-# 4. Pré-visualizar a build de produção localmente
-npm run preview
+```powershell
+bun install --frozen-lockfile
+bun run seed
+bun run dev
 ```
 
----
+Acesse o site em http://localhost:4321/ e o painel em http://localhost:4321/admin. O seed inicializa conteúdo e formulários ausentes; não recria seções removidas de páginas já existentes. Para configurar uma nova instalação, copie `.env.example` para `.env` e use o inicializador oficial do Velocity para gerar um segredo privado e criar o primeiro administrador. Nunca envie `.env` ao Git.
 
-## 🌐 Páginas do Projeto
+Para obter um link de acesso temporário para um administrador já cadastrado:
 
-| Página | Descrição | Rota Astro / GitHub Pages | Arquivo Fonte |
-| :--- | :--- | :--- | :--- |
-| **✨ Site Oficial PowerRH** | Versão definitiva pixel-perfect com fotografia executiva, paleta ouro/navy e componentes modulares | [`/`](https://idedigitalbr.github.io/site-power-rh-graci/) | `src/pages/index.astro` |
-| **🏛️ Sobre Nós** | História institucional, trajetória da fundadora Graciete Corrêa, métricas de autoridade, fundamentos (missão, visão, valores) e tríade estratégica | [`/sobre`](https://idedigitalbr.github.io/site-power-rh-graci/sobre) | `src/pages/sobre.astro` |
-| **📐 Design System** | Biblioteca viva de componentes, tokens semânticos e documentação visual oficial (link no rodapé) | [`/design-system`](https://idedigitalbr.github.io/site-power-rh-graci/design-system) | `src/pages/design-system.astro` |
-
----
-
-## 📁 Arquitetura Modular de Componentes (Padrão S0 a S10)
-
-As seções estão organizadas de forma modular em `src/`:
-
-```text
-site-power-rh-graci/
-├── public/
-│   └── assets/                     # CSS, tokens e acervo fotográfico servidos estaticamente
-│       ├── css/
-│       │   ├── tokens.css          # Design Tokens (cores, tipografia, espaçamentos)
-│       │   ├── base.css            # Reset moderno e utilitários
-│       │   ├── components.css      # Componentes de interface reutilizáveis
-│       │   ├── design-system.css   # Import mestre do Design System
-│       │   └── site-final.css      # Camada executiva (ouro, dark navy, hero)
-│       └── imagens-diversas/
-│           └── fotos_graci_ia/     # Acervo fotográfico em alta resolução
-├── src/
-│   ├── components/
-│   │   ├── common/                 # Componentes compartilhados globais
-│   │   │   ├── S0Header.astro      # Cabeçalho unificado com emblema ouro e navegação
-│   │   │   ├── Footer.astro        # Rodapé oceânico institucional com 4 colunas
-│   │   │   └── ViewSwitcher.astro  # Switcher de navegação entre as 4 visões
-│   │   └── home/                   # Seções cronológicas da Home (S1 a S10)
-│   │       ├── S1Hero.astro        # Hero section + formulário de diagnóstico flutuante
-│   │       ├── S2Metrics.astro     # Faixa arredondada com métricas e prova rápida
-│   │       ├── S3QuandoHora.astro  # 4 cards "Quando é hora de apoio estratégico"
-│   │       ├── S4Solucoes.astro    # 3 cards de soluções com fotografia executiva
-│   │       ├── S5Processo.astro    # Método em 4 etapas (Diagnóstico a Evolução)
-│   │       ├── S6Sobre.astro       # Sobre a Fundadora Graciete Corrêa + credenciais
-│   │       ├── S7Diferenciais.astro # Diferenciais estratégicos + card de impacto
-│   │       ├── S8Depoimentos.astro # Grade de depoimentos de clientes com avatares
-│   │       ├── S9Faq.astro         # Acordeão interativo de dúvidas frequentes
-│   │       └── S10CtaBanner.astro  # Banner comercial com foto e checklist de conversão
-│   ├── layouts/
-│   │   └── Layout.astro            # Head, SEO, Meta tags, Google Fonts e scripts
-│   └── pages/
-│       ├── index.astro             # Página inicial (Versão Final v2)
-│       ├── wireframe.astro         # Wireframe neutro com conteúdo (v1)
-│       ├── skeleton.astro          # Skeleton blueprint (v0)
-│       └── design-system.astro     # Catálogo vivo do Design System
-├── astro.config.mjs                # Configuração do Astro (site e base GitHub Pages)
-├── package.json                    # Dependências e scripts npm
-├── tsconfig.json                   # Tipagem TypeScript
-├── .MD/DESIGN-SYSTEM.md          # Especificação normativa do Design System (dentro da pasta .MD)
-└── README.md                       # Esta documentação
+```powershell
+bun node_modules/@velocity-astro/cms-astro/bin/velocity-cms.mjs link SEU_EMAIL
 ```
 
----
+O Velocity utiliza link de acesso ou passkey; não usa a senha informada para outros serviços. O link é temporário e deve ser tratado como credencial.
 
-## 🎨 Design System First & Fidelidade Visual
+## Build e backup
 
-- **Tokens Preservados:** Nenhuma regra de CSS ou token do [DESIGN-SYSTEM.md](.MD/DESIGN-SYSTEM.md) foi alterada. Os estilos continuam 100% canônicos em `public/assets/css/`.
-- **Zero Ruptura:** A experiência visual é rigorosamente idêntica (pixel-perfect) à versão homologada, com a vantagem de que qualquer alteração de texto ou imagem agora é feita em componentes de 30 a 50 linhas em vez de um arquivo de 900 linhas.
-- **Pronto para Escala:** Para criar novas rotas (ex: `/sobre`, `/servicos/lideranca`), basta criar um arquivo em `src/pages/` reaproveitando `<Layout><S0Header /> ... <Footer /></Layout>`.
+```powershell
+bun run build
+# Executar o build com Bun após configurar .env:
+bun --env-file=.env ./dist/server/entry.mjs
+bun run backup
+```
+
+O banco local padrão é `cms/data.db`, e as mídias enviadas ficam em `cms/media/`. Os backups são salvos em `cms/backups/`, excluídos do Git. Consulte [.MD/BACKUP-LOCAL.md](.MD/BACKUP-LOCAL.md) para backup e restauração. O `.env`, banco, mídias e backups podem conter informações privadas e não devem ser compartilhados sem cuidado. As imagens enviadas ao CMS são públicas pela rota `/media`; não use essa biblioteca para documentos privados.
+
+## Situação da migração
+
+O CMS possui painel, autenticação, páginas, mídia, formulários e CRM. Os dois formulários locais registram contatos e oportunidades; empresa, desafio e número de colaboradores são associados ao contato quando fornecidos. O funil inicial contém as nove etapas solicitadas. A home, Sobre, Contato, Privacidade, o índice de Serviços e as três páginas de detalhe estão conectados ao editor: textos, imagens, links e listas são editáveis, e seções repetidas recebem IDs próprios para não duplicar âncoras.
+
+Foram testados login por link, logout, proteção da API sem sessão, edição e publicação visual, upload e exclusão de imagem, criação, reordenação e remoção de seções, criação e exclusão de página, validação dos dois formulários, honeypot, limite de envios, criação de contatos e oportunidades com campos personalizados, importação e exportação restritas, movimentação no funil, persistência após reinício, build com Bun e servidor de produção. O ciclo de passkey também foi validado no Chrome com autenticador virtual (cadastro, saída, entrada e remoção); cada pessoa cadastra a própria passkey no dispositivo que usa. As 8 rotas foram comparadas com a versão anterior em 1440×900 e 390×844: seis ficaram idênticas e as diferenças restantes são textos novos editados no CMS. Na home, o Lighthouse marcou 96 em acessibilidade, 100 em boas práticas e 100 em SEO; o único aviso é contraste de textos dourados, mantido porque a paleta está aprovada.
+
+O estado detalhado dos testes está em [.MD/CHECKLIST-VELOCITY.md](.MD/CHECKLIST-VELOCITY.md). Restam decisões externas: revisar o contraste da paleta aprovada e contratar uma auditoria externa de segurança. O CMS é uma versão beta e não passou por auditoria externa, conforme documentação oficial. O `package-lock.json` foi removido e o antigo workflow de publicação no GitHub Pages foi substituído por `.github/workflows/ci.yml`, que apenas instala com Bun e valida o build; não há publicação automática. As canônicas, o Open Graph, o sitemap e o robots usam a origem da requisição, então funcionam em qualquer domínio; `PUBLIC_SITE_URL` é um override opcional para proxy/CDN que não repasse o Host público e, quando preenchida, também trava o site no domínio configurado.
+
+## Estrutura
+
+- `src/pages/` — páginas e rotas públicas; `src/components/` — seções e componentes.
+- `src/data/` — conteúdo original e adaptação dos serviços ao CMS.
+- `cms/model.mjs` e `cms/seed.mjs` — modelo e inicialização local do Velocity.
+- `public/assets/` e `public/fonts/` — estilos, imagens originais e fontes locais com licenças.
+- `.MD/DESIGN-SYSTEM.md` — regras visuais existentes.

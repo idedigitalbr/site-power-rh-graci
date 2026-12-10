@@ -22,7 +22,7 @@ export const solucoesOficiais = [
         "Planejamento, metas e indicadores precisam orientar as decisões do dia a dia."
       ],
       [
-        "Transição familiar em construção",
+        "Sucessão familiar em preparação",
         "Sócios, família e gestão executiva precisam esclarecer papéis e preparar os sucessores."
       ]
     ],
@@ -108,11 +108,11 @@ export const solucoesOficiais = [
         "Gestores precisam assumir responsabilidades e decidir com mais clareza."
       ],
       [
-        "Potenciais e funções desalinhados",
+        "Perfis profissionais e funções desalinhados",
         "É importante conhecer perfis comportamentais, pontos fortes e aderência às responsabilidades."
       ],
       [
-        "Avaliação que não vira desenvolvimento",
+        "Avaliação sem impacto no desenvolvimento",
         "Feedbacks e planos individuais precisam ser construídos e acompanhados."
       ]
     ],
@@ -120,9 +120,9 @@ export const solucoesOficiais = [
       [
         "Engenharia de equipes",
         "ASSESSMENT E PERFIS",
-        "Assessment e análise de perfis comportamentais, pontos fortes e aderência às responsabilidades de cada função.",
+        "Avaliação de perfis comportamentais (assessment), identificação de pontos fortes e análise da compatibilidade com as responsabilidades de cada função.",
         [
-          "Assessment e perfis comportamentais",
+          "Avaliação de perfis comportamentais (assessment)",
           "Análise de pontos fortes",
           "Aderência às responsabilidades de cada função"
         ]
@@ -130,7 +130,7 @@ export const solucoesOficiais = [
       [
         "Desenvolvimento de lideranças e líderes de líderes",
         "FORMAÇÃO E MENTORIAS",
-        "Programas e mentorias para quem assume a primeira gestão e para executivos.",
+        "Programas e mentorias para novos gestores e executivos.",
         [
           "Desenvolvimento de novos gestores",
           "Formação de líderes de líderes",
@@ -140,7 +140,7 @@ export const solucoesOficiais = [
       [
         "Performance",
         "FEEDBACK E PDI",
-        "Apoio a líderes e profissionais na leitura da avaliação de desempenho, na condução de feedbacks e na construção e acompanhamento de Planos de Desenvolvimento Individual (PDIs).",
+        "Apoio a líderes e profissionais na leitura da avaliação de desempenho, na condução de feedbacks e na construção e no acompanhamento de planos de desenvolvimento individual (PDIs).",
         [
           "Leitura da avaliação de desempenho",
           "Condução de feedbacks",
@@ -214,11 +214,11 @@ export const solucoesOficiais = [
         [
           "Organogramas e responsabilidades",
           "Níveis de decisão",
-          "Relações e interfaces entre áreas"
+          "Integração e relacionamento entre áreas"
         ]
       ],
       [
-        "Mapeamento e melhoria de processos de Pessoas",
+        "Mapeamento e melhoria de processos de pessoas",
         "FLUXOS E PROCEDIMENTOS",
         "Revisão dos fluxos de trabalho, definição de responsáveis e construção de procedimentos e rotinas de acompanhamento para reduzir retrabalho e dependência de pessoas-chave.",
         [
@@ -284,7 +284,7 @@ export const solucoesOficiais = [
 export const servicosHubOficial = {
   "meta": {
     "title": "Soluções PowerRH | Advisory de Negócios e DHO",
-    "description": "Conheça os três pilares da PowerRH: Advisory de Negócios e Cultura, Pessoas Liderança e Performance, Processos e Estrutura Organizacional."
+    "description": "Conheça os três pilares da PowerRH: Advisory de Negócios e Cultura, Pessoas, Liderança e Performance, Processos e Estrutura Organizacional."
   },
   "hero": {
     "eyebrow": "NOSSAS SOLUÇÕES",
@@ -345,7 +345,7 @@ export const servicosHubOficial = {
       "image": "assets/imagens-diversas/fotos_graci_ia/03_SOLUCAO_CULTURA_E_ESTRUTURA/24_design_organizacional.webp",
       "highlights": [
         "Design organizacional",
-        "Mapeamento e melhoria de processos de Pessoas",
+        "Mapeamento e melhoria de processos de pessoas",
         "Plano de Cargos, Carreiras e Salários",
         "RH estratégico e sistemas de gestão de pessoas"
       ],
@@ -441,7 +441,7 @@ export const servicosDetalhadosOficiais = {
         },
         {
           "id": 3,
-          "title": "Transição familiar em construção",
+          "title": "Sucessão familiar em preparação",
           "desc": "Sócios, família e gestão executiva precisam esclarecer papéis e preparar os sucessores.",
           "iconType": "growth"
         }
@@ -633,13 +633,13 @@ export const servicosDetalhadosOficiais = {
         },
         {
           "id": 2,
-          "title": "Potenciais e funções desalinhados",
+          "title": "Perfis profissionais e funções desalinhados",
           "desc": "É importante conhecer perfis comportamentais, pontos fortes e aderência às responsabilidades.",
           "iconType": "chaos"
         },
         {
           "id": 3,
-          "title": "Avaliação que não vira desenvolvimento",
+          "title": "Avaliação sem impacto no desenvolvimento",
           "desc": "Feedbacks e planos individuais precisam ser construídos e acompanhados.",
           "iconType": "growth"
         }
@@ -654,9 +654,9 @@ export const servicosDetalhadosOficiais = {
           "number": "01",
           "title": "Engenharia de equipes",
           "subtitle": "ASSESSMENT E PERFIS",
-          "desc": "Assessment e análise de perfis comportamentais, pontos fortes e aderência às responsabilidades de cada função.",
+          "desc": "Avaliação de perfis comportamentais (assessment), identificação de pontos fortes e análise da compatibilidade com as responsabilidades de cada função.",
           "deliverables": [
-            "Assessment e perfis comportamentais",
+            "Avaliação de perfis comportamentais (assessment)",
             "Análise de pontos fortes",
             "Aderência às responsabilidades de cada função"
           ]
@@ -665,7 +665,7 @@ export const servicosDetalhadosOficiais = {
           "number": "02",
           "title": "Desenvolvimento de lideranças e líderes de líderes",
           "subtitle": "FORMAÇÃO E MENTORIAS",
-          "desc": "Programas e mentorias para quem assume a primeira gestão e para executivos.",
+          "desc": "Programas e mentorias para novos gestores e executivos.",
           "deliverables": [
             "Desenvolvimento de novos gestores",
             "Formação de líderes de líderes",
@@ -676,7 +676,7 @@ export const servicosDetalhadosOficiais = {
           "number": "03",
           "title": "Performance",
           "subtitle": "FEEDBACK E PDI",
-          "desc": "Apoio a líderes e profissionais na leitura da avaliação de desempenho, na condução de feedbacks e na construção e acompanhamento de Planos de Desenvolvimento Individual (PDIs).",
+          "desc": "Apoio a líderes e profissionais na leitura da avaliação de desempenho, na condução de feedbacks e na construção e no acompanhamento de planos de desenvolvimento individual (PDIs).",
           "deliverables": [
             "Leitura da avaliação de desempenho",
             "Condução de feedbacks",
@@ -812,7 +812,7 @@ export const servicosDetalhadosOficiais = {
       "floatingBadge": "Advisory e Desenvolvimento Humano e Organizacional",
       "pills": [
         "Design organizacional",
-        "Mapeamento e melhoria de processos de Pessoas",
+        "Mapeamento e melhoria de processos de pessoas",
         "Plano de Cargos, Carreiras e Salários",
         "RH estratégico e sistemas de gestão de pessoas"
       ],
@@ -857,12 +857,12 @@ export const servicosDetalhadosOficiais = {
           "deliverables": [
             "Organogramas e responsabilidades",
             "Níveis de decisão",
-            "Relações e interfaces entre áreas"
+            "Integração e relacionamento entre áreas"
           ]
         },
         {
           "number": "02",
-          "title": "Mapeamento e melhoria de processos de Pessoas",
+          "title": "Mapeamento e melhoria de processos de pessoas",
           "subtitle": "FLUXOS E PROCEDIMENTOS",
           "desc": "Revisão dos fluxos de trabalho, definição de responsáveis e construção de procedimentos e rotinas de acompanhamento para reduzir retrabalho e dependência de pessoas-chave.",
           "deliverables": [
@@ -1010,6 +1010,6 @@ export const sobrePropostaOficial = {
   "paragraphs": [
     "A PowerRH atua com Advisory de Negócios e Consultoria em Desenvolvimento Humano e Organizacional (DHO). Apoia empresários, sócios e executivos a desenvolver uma visão estratégica a partir do pensamento sistêmico, compreendendo como as decisões sobre pessoas, cultura, processos e estrutura afetam os resultados da empresa.",
     "Na prática, ajudamos a liderança a construir um modelo de gestão a partir do pensamento estratégico para definir os resultados que deseja alcançar, identificar o que favorece ou limita essas entregas, estabelecer prioridades e acompanhar a execução. A partir dessa direção, apoiamos a empresa a estruturar seus processos, desenvolver pessoas e capacitar líderes para assumir responsabilidades e tomar decisões com mais autonomia.",
-    "Atuamos especialmente com empresas familiares (ou empresas de dono) que desejam profissionalizar a gestão, preparar sucessores e preservar seu legado. Nosso trabalho ajuda a criar as condições para que a empresa cresça de forma sustentável, mantenha a consistência dos resultados e esteja preparada para dar continuidade ao negócio ao longo das gerações."
+    "Atuamos especialmente com empresas familiares e negócios liderados por seus proprietários que desejam profissionalizar a gestão, preparar sucessores e preservar seu legado. Nosso trabalho ajuda a criar as condições para que a empresa cresça de forma sustentável, mantenha a consistência dos resultados e esteja preparada para dar continuidade ao negócio ao longo das gerações."
   ]
 };

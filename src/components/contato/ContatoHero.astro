@@ -1,0 +1,39 @@
+---
+import Container from '../ui/Container.astro';
+import GoldenArcs from '../ui/GoldenArcs.astro';
+import { uploadedImage } from '@velocity-astro/cms-astro';
+import { instanceSuffix } from '../../lib/sectionInstances';
+import '../../styles/contact.css';
+const heroData = Astro.props;
+const suffix = instanceSuffix(typeof Astro.props.instanceId === 'string' ? Astro.props.instanceId : undefined);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const photo = typeof heroData.photo === 'string' ? uploadedImage(heroData.photo) : undefined;
+---
+<section class="hero-final-section contato-hero-section" id={`inicio-contato${suffix}`}>
+      <div class="hero-bg-media-layer" aria-hidden="true">
+        <img
+          src={photo?.url ?? `${base}/assets/imagens-diversas/fotos_graci_ia/07_CTA_FINAL_E_CONTATO/59_reuniao_fechamento.webp`}
+          alt="Reunião estratégica de diagnóstico com a PowerRH"
+          class="hero-bg-media-img is-active"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+        <div class="hero-bg-media-gradient"></div>
+      </div>
+
+      <GoldenArcs position="right" variant="arcs-right" />
+
+      <Container size="wide" class="hero-container-relative">
+        <div class="contato-hero-copy">
+          <span class="hero-eyebrow-final">{heroData.eyebrow ?? 'DIAGNÓSTICO ESTRATÉGICO'}</span>
+          <h1 class="hero-title-final">
+            {heroData.titleFirst ?? 'Vamos conversar sobre'}<br />
+            o <span class="highlight-gold">{heroData.titleHighlight ?? 'próximo ciclo da sua empresa.'}</span>
+          </h1>
+          <p class="hero-subtitle-final">
+            {heroData.description ?? 'Solicite uma reunião estratégica confidencial para analisar desafios de cultura, liderança, estrutura e sucessão com uma visão sistêmica do negócio.'}
+          </p>
+        </div>
+      </Container>
+    </section>

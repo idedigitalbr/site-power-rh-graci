@@ -3,74 +3,80 @@
 import Container from '../ui/Container.astro';
 import GoldenArcs from '../ui/GoldenArcs.astro';
 import type { ServiceDetail } from '../../data/siteContent';
+import { instanceSuffix } from '../../lib/sectionInstances';
 
 interface Props {
   service: ServiceDetail;
+  content?: Record<string, unknown>;
+  instanceId?: string;
 }
 
 const { service } = Astro.props;
+const suffix = instanceSuffix(Astro.props.instanceId);
+const content = Astro.props.content;
+const value = (key: string, fallback: string) => typeof content?.[key] === 'string' ? content[key] as string : fallback;
 ---
 
-<section class="section-autoridade-metodo" id="metodo-atuacao">
+<section class="section-autoridade-metodo" id={`metodo-atuacao${suffix}`}>
   <GoldenArcs position="left" variant="arcs-left" />
 
   <Container size="wide">
     <div class="autoridade-header-center">
-      <span class="hero-eyebrow-final" style="color: #ECC78A;">MÉTODO &amp; CREDENCIAIS</span>
+      <span class="hero-eyebrow-final" style="color: #ECC78A;">{value('eyebrow', 'MÉTODO & CREDENCIAIS')}</span>
       <h2 class="autoridade-title-h2">
-        Experiência executiva para decisões que não cabem em fórmulas prontas.
+        {value('title', 'Experiência executiva para decisões que não cabem em fórmulas prontas.')}
       </h2>
       <p class="autoridade-subtitle-lead">
-        A PowerRH alia +30 anos de experiência executiva nas corporações a uma atuação discreta e sob medida ao lado do empresário.
+        {value('description', 'A PowerRH alia +30 anos de experiência executiva nas corporações a uma atuação discreta e sob medida ao lado do empresário.')}
       </p>
     </div>
 
     <!-- 4 Indicadores de Autoridade Executiva -->
     <div class="autoridade-kpis-grid">
       <div class="kpi-box-item">
-        <span class="kpi-number">+30</span>
-        <span class="kpi-label">Anos de experiência executiva em Gente e Gestão</span>
+        <span class="kpi-number">{value('metricNumber1', '+30')}</span>
+        <span class="kpi-label">{value('metricLabel1', 'Anos de experiência executiva em Gente e Gestão')}</span>
       </div>
       <div class="kpi-box-item">
-        <span class="kpi-number">2</span>
-        <span class="kpi-label">Grandes operações de M&amp;A estruturadas e integradas</span>
+        <span class="kpi-number">{value('metricNumber2', '2')}</span>
+        <span class="kpi-label">{value('metricLabel2', 'Grandes operações de M&A estruturadas e integradas')}</span>
       </div>
       <div class="kpi-box-item">
-        <span class="kpi-number">2</span>
-        <span class="kpi-label">Certificações GPTW conquistadas sob sua liderança</span>
+        <span class="kpi-number">{value('metricNumber3', '2')}</span>
+        <span class="kpi-label">{value('metricLabel3', 'Certificações GPTW conquistadas sob sua liderança')}</span>
       </div>
       <div class="kpi-box-item">
-        <span class="kpi-number">100%</span>
-        <span class="kpi-label">Compromisso ético de sigilo e confidencialidade (NDA)</span>
+        <span class="kpi-number">{value('metricNumber4', '100%')}</span>
+        <span class="kpi-label">{value('metricLabel4', 'Compromisso ético de sigilo e confidencialidade (NDA)')}</span>
       </div>
     </div>
 
     <!-- Metodologia em Barra Horizontal Minimalista -->
     <div class="metodo-horizontal-strip">
       <div class="metodo-strip-intro">
-        <span class="strip-eyebrow">NOSSO PROCESSO</span>
-        <strong class="strip-title">Como o trabalho acontece:</strong>
+        <span class="strip-eyebrow">{value('processEyebrow', 'NOSSO PROCESSO')}</span>
+        <strong class="strip-title">{value('processTitle', 'Como o trabalho acontece:')}</strong>
       </div>
 
       <div class="metodo-strip-phases">
         <div class="phase-col">
           <span class="phase-num">01</span>
-          <span class="phase-name">Diagnóstico &amp; Escuta</span>
+          <span class="phase-name">{value('phase1', 'Diagnóstico & Escuta')}</span>
         </div>
         <div class="phase-arrow">→</div>
         <div class="phase-col">
           <span class="phase-num">02</span>
-          <span class="phase-name">Desenho Sob Medida</span>
+          <span class="phase-name">{value('phase2', 'Desenho Sob Medida')}</span>
         </div>
         <div class="phase-arrow">→</div>
         <div class="phase-col">
           <span class="phase-num">03</span>
-          <span class="phase-name">Implantação Lado a Lado</span>
+          <span class="phase-name">{value('phase3', 'Implantação Lado a Lado')}</span>
         </div>
         <div class="phase-arrow">→</div>
         <div class="phase-col">
           <span class="phase-num">04</span>
-          <span class="phase-name">Sustentação &amp; Governança</span>
+          <span class="phase-name">{value('phase4', 'Sustentação & Governança')}</span>
         </div>
       </div>
     </div>

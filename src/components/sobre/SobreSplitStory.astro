@@ -3,13 +3,24 @@
 import Container from '../ui/Container.astro';
 import GoldenArcs from '../ui/GoldenArcs.astro';
 import { siteContent } from '../../data/siteContent';
+import { instanceSuffix } from '../../lib/sectionInstances';
+import { uploadedImage } from '@velocity-astro/cms-astro';
 
+const suffix = instanceSuffix(typeof Astro.props.instanceId === 'string' ? Astro.props.instanceId : undefined);
 const { sobrePage } = siteContent;
-const { historia } = sobrePage;
+const original = sobrePage.historia;
+const value = (key: string, fallback: string) => typeof Astro.props[key] === 'string' ? Astro.props[key] as string : fallback;
+const historia = { ...original, eyebrow: value('eyebrow', original.eyebrow), founderName: value('founderName', original.founderName), founderRole: value('founderRole', original.founderRole), subtitle: value('subtitle', '+30 ANOS DE EXPERIÊNCIA E TRANSFORMAÇÃO CORPORATIVA'), quote: value('quote', original.quote), paragraphs: original.paragraphs.map((paragraph, index) => value(`paragraph${index + 1}`, paragraph)), credentials: original.credentials.map((credential, index) => ({ ...credential, text: value(`credential${index + 1}`, credential.text) })) };
+const indicators = [
+  ['+30', 'ANOS DE EXPERIÊNCIA EXECUTIVA'],
+  ['2.000+', 'COLABORADORES SOB GESTÃO'],
+  ['2', 'OPERAÇÕES DE M&A ESTRUTURADAS'],
+].map(([number, label], index) => ({ number: value(`indicatorNumber${index + 1}`, number), label: value(`indicatorLabel${index + 1}`, label) }));
+const uploaded = typeof Astro.props.photo === 'string' ? uploadedImage(Astro.props.photo) : undefined;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
-<section class="section-sobre-final" id="sobre-historia">
+<section class="section-sobre-final" id={`sobre-historia${suffix}`}>
   <!-- Arcos Dourados Finos Orgânicos na margem direita (Padrão Home S6) -->
   <GoldenArcs position="right" variant="arcs-right" />
 
@@ -19,7 +30,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <div class="sobre-photo-container">
         <div class="sobre-img-box">
           <img
-            src={`${base}/${historia.image}`}
+            src={uploaded?.url ?? `${base}/${historia.image}`}
             alt={`${historia.founderName} — ${historia.founderRole}`}
             class="sobre-photo-final"
             loading="lazy"
@@ -30,7 +41,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <span class="sobre-quote-mark" aria-hidden="true">“</span>
           <p class="sobre-quote-text">{historia.quote}</p>
           <footer class="sobre-quote-footer">
-            <strong>{historia.founderName}</strong> · Advisor especialista em estratégia de negócios e pessoas
+            <strong>{historia.founderName}</strong> · {historia.founderRole}
           </footer>
         </blockquote>
       </div>
@@ -39,7 +50,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <div class="sobre-details-col">
         <span class="hero-eyebrow-final" style="margin-bottom: 4px;">{historia.eyebrow}</span>
         <h2 class="sobre-name-final">{historia.founderName}</h2>
-        <span class="sobre-subtitle-gold">+30 ANOS DE EXPERIÊNCIA E TRANSFORMAÇÃO CORPORATIVA</span>
+        <span class="sobre-subtitle-gold">{historia.subtitle}</span>
 
         <p class="sobre-bio-text sobre-bio-lead">
           {historia.paragraphs[0]}
@@ -47,7 +58,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
         {historia.paragraphs.length > 1 && (
           <div class="bio-expandable-wrap" data-bio-accordion>
-            <div class="bio-expandable-panel" id="sobre-bio-extra" role="region">
+            <div class="bio-expandable-panel" id={`sobre-bio-extra${suffix}`} role="region">
               <div class="bio-expandable-inner">
                 {historia.paragraphs.slice(1).map((paragraph) => (
                   <p class="sobre-bio-text sobre-bio-extra-p">
@@ -61,7 +72,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
               type="button"
               class="bio-toggle-btn"
               aria-expanded="false"
-              aria-controls="sobre-bio-extra"
+              aria-controls={`sobre-bio-extra${suffix}`}
               data-bio-toggle
             >
               <span data-bio-label>Ver mais sobre a trajetória</span>
@@ -111,18 +122,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
         <!-- Indicadores / KPIs Consolidados com a ID Visual de Métricas da Home -->
         <div class="sobre-metrics-bar">
-          <div class="sobre-metric-box">
-            <span class="sobre-metric-num">+30</span>
-            <span class="sobre-metric-lbl">ANOS DE EXPERIÊNCIA EXECUTIVA</span>
-          </div>
-          <div class="sobre-metric-box">
-            <span class="sobre-metric-num">2.000+</span>
-            <span class="sobre-metric-lbl">COLABORADORES SOB GESTÃO</span>
-          </div>
-          <div class="sobre-metric-box">
-            <span class="sobre-metric-num">2</span>
-            <span class="sobre-metric-lbl">OPERAÇÕES DE M&amp;A ESTRUTURADAS</span>
-          </div>
+          {indicators.map((indicator) => (
+            <div class="sobre-metric-box">
+              <span class="sobre-metric-num">{indicator.number}</span>
+              <span class="sobre-metric-lbl">{indicator.label}</span>
+            </div>
+          ))}
         </div>
       </div>
     </div>

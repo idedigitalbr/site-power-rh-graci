@@ -1,0 +1,24 @@
+import S1Hero from './home/S1Hero.astro';
+import S2Metrics from './home/S2Metrics.astro';
+import S3QuandoHora from './home/S3QuandoHora.astro';
+import S4Solucoes from './home/S4Solucoes.astro';
+import S5Processo from './home/S5Processo.astro';
+import S6Sobre from './home/S6Sobre.astro';
+import S7Diferenciais from './home/S7Diferenciais.astro';
+import S8Depoimentos from './home/S8Depoimentos.astro';
+import S9Faq from './home/S9Faq.astro';
+import S10CtaBanner from './home/S10CtaBanner.astro';
+import SobreHero from './sobre/SobreHero.astro';
+import SobreProposta from './sobre/SobreProposta.astro';
+import SobreSplitStory from './sobre/SobreSplitStory.astro';
+import SobreFundamentos from './sobre/SobreFundamentos.astro';
+import SobreGaleriaAtuacao from './sobre/SobreGaleriaAtuacao.astro';
+import ContatoHero from './contato/ContatoHero.astro';
+import ContatoFormulario from './contato/ContatoFormulario.astro';
+import PrivacidadeConteudo from './common/PrivacidadeConteudo.astro';
+import ServicosHubHero from './servicos/ServicosHubHero.astro';
+import ServicosHubCards from './servicos/ServicosHubCards.astro';
+import ServicoBlock from './servicos/ServicoBlock.astro';
+import EditableContent from './editor/EditableContent.astro';
+
+export const blocks = { 'editor-content': EditableContent, 'home-hero': S1Hero, 'home-diagnostico': S2Metrics, 'home-cenarios': S3QuandoHora, 'home-solucoes': S4Solucoes, 'home-processo': S5Processo, 'home-fundadora': S6Sobre, 'home-diferenciais': S7Diferenciais, 'home-depoimentos': S8Depoimentos, 'home-faq': S9Faq, 'home-cta': S10CtaBanner, 'sobre-hero': SobreHero, 'sobre-proposta': SobreProposta, 'sobre-historia': SobreSplitStory, 'sobre-fundamentos': SobreFundamentos, 'sobre-galeria': SobreGaleriaAtuacao, 'contato-hero': ContatoHero, 'contato-formulario': ContatoFormulario, 'privacidade-conteudo': PrivacidadeConteudo, 'servicos-hub-hero': ServicosHubHero, 'servicos-hub-cards': ServicosHubCards, 'servico-hero': ServicoBlock, 'servico-nav': ServicoBlock, 'servico-historia': ServicoBlock, 'servico-pilares': ServicoBlock, 'servico-metodo': ServicoBlock, 'servico-depoimentos': ServicoBlock, 'servico-nav-fim': ServicoBlock, 'servico-cta': ServicoBlock };

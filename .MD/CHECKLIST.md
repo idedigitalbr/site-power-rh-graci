@@ -5,10 +5,66 @@
 **Projeto:** Website institucional e páginas de soluções  
 **Tecnologia:** Astro 7 + Tailwind CSS 4  
 **Repositório:** https://github.com/idedigitalbr/site-power-rh-graci  
-**Prévia atual:** https://idedigitalbr.github.io/site-power-rh-graci/  
-**Status:** No ar na prévia desde 27/11/2026 — aguardando validações, backend de leads e domínio oficial  
-**Atualização:** 02/12/2026 — checklist da IDE atualizado com o estado real conferido no ar e com o responsável de cada pendência (`Falta o/a ...:`)
+**Prévia atual:** http://localhost:4321/ (ambiente local com Velocity CMS). O GitHub Pages foi despublicado em 09/12/2026 e não deve ser republicado.  
+**Status:** Validação local avançada em 10/12/2026 — site, CMS/CRM, formulários, SEO e passkey validados; os 10 rascunhos do CMS foram publicados no banco local (0 restantes) e 33 correções de texto foram aplicadas e publicadas. Falta validar o conteúdo com o Edmundo e a Graciete (triagem dos 107 apontamentos textuais), receber material da Graciete, completar o editor inline e decidir hospedagem/domínio, auditoria de segurança e contraste (externos).  
+**Atualização:** 10/12/2026 — status reconciliado após a publicação dos 10 rascunhos (autorização do CEO e backup prévio), a remoção do resíduo de teste do CRM e a publicação de 33 correções textuais; banco conferido em modo somente leitura. Consulte `.MD/CHECKLIST-VELOCITY.md`, `.MD/AUDITORIA-TEXTUAL-2026-12-10.md` e `.MD/EDITOR-INLINE-PLANO.md`.
 **Referências:** Minuta original da Graciete, estudo estratégico do Edmundo e auditoria técnica do repositório.
+
+## SITUAÇÃO EM 10/12/2026
+
+Esta seção separa o que já foi verificado do que depende de aprovação ou de terceiros. As etapas abaixo mantêm o histórico e o detalhe de cada item.
+
+### Feito e verificado (sem depender de terceiros)
+- **Build e servidor de produção locais:** `bun run build` concluiu; as 8 rotas públicas, `/admin`, `/sitemap.xml`, `/robots.txt` e `/media` responderam 200; rota inexistente em 404 e API sem sessão em 401.
+- **Autenticação:** login por link e ciclo completo de passkey validados em 09/12/2026 com o autenticador virtual do Chrome (cadastro, logout, login e remoção). A tabela de passkeys ficou com 0 credenciais (conferido no banco em 10/12/2026); cada pessoa cadastra a própria passkey no dispositivo que usa.
+- **Formulários e CRM:** os dois formulários registram envio, contato e oportunidade no Velocity, com validação, máscara, honeypot, cooldown e limite de envios; testes feitos com dados fictícios no ambiente local.
+- **Endereço canônico dinâmico:** `src/lib/siteOrigin.ts` usa `PUBLIC_SITE_URL` quando definida e, sem ela, a origem da requisição. O domínio definitivo é decisão externa e não bloqueia a validação local.
+- **Design System:** overflow horizontal em 390 px e 360 px corrigido nesta sessão (tabelas com rolagem interna e cabeçalho móvel ajustado).
+- **SEO e acessibilidade locais:** títulos, descrições, canônicas, Open Graph, sitemap, robots e um H1 por rota; Lighthouse da Home em 96/100/100. O aviso de contraste em textos dourados permanece como decisão externa, pois a paleta está aprovada.
+- **GitHub Pages e Git:** despublicado em 09/12/2026 e não deve ser republicado. A branch `codex/velocity-cms-local` foi apagada; a política é main-only. A `main` local está no commit `aeff72b`; o envio ao GitHub ainda não foi feito e aguarda ordem do CEO.
+- **10 entradas do CMS publicadas:** os rascunhos de `index`, `sobre`, `contato`, `privacidade`, `servicos`, `servico-advisory`, `servico-pessoas` e das três páginas de detalhe foram publicados no banco local em 10/12/2026, com autorização do CEO e backup prévio; consulta de 10/12 confirma 0 rascunhos restantes.
+- **Resíduo de teste do CRM removido:** em 10/12/2026, o contato, a oportunidade e o envio fictícios foram apagados; o banco local tem 0 contatos, 0 oportunidades e 0 envios.
+
+### Feito, aguardando aprovação ou publicação
+- **107 apontamentos textuais:** 33 correções foram aplicadas e publicadas no CMS em 10/12/2026; a triagem ainda registra decisões editoriais, confirmações factuais/jurídicas e conflitos com o padrão em aberto. A triagem segue com o Edmundo (texto, metodologia e negócio) e com a Graciete (fatos, credenciais e depoimentos).
+- **Páginas PG 01–PG 06:** implementadas e navegáveis na prévia local, mas nenhuma pode ser marcada como concluída enquanto o texto e/ou as fotos não forem aprovados.
+- **Editor inline:** funciona para texto simples e dois pontos de imagem na Home; falta a experiência completa descrita abaixo.
+
+### Pendente por responsável
+
+| Responsável | Itens abertos | Frentes principais |
+|---|---:|---|
+| Will (código) | 27 | completar o editor inline, deploy e testes em produção, tablet/navegadores |
+| Edmundo (texto, metodologia, negócio) | 18 | concluir a triagem dos 107 IDs, copy final, metodologia, números, depoimentos e canais |
+| Graciete (foto, vídeo, material pessoal e fatos) | 9 | fotos reais, vídeo/depoimentos, validação de credenciais e números ⏳ |
+| Edmundo + Graciete | 22 | aprovações conjuntas de textos, posicionamento, FAQ, páginas e homologação |
+| Externo | 4 | hospedagem/domínio (2 itens, etapas 01 e 05), auditoria de segurança do CMS beta e contraste da paleta aprovada |
+
+Contagem por linha `[ ]` do checklist; a mesma tarefa pode aparecer em mais de uma etapa, por isso o total supera o número de tarefas únicas. Itens compartilhados aparecem na linha “Edmundo + Graciete”.
+
+## EDITOR INLINE — ESTADO EM 10/12/2026
+
+- [x] Editor visual: integrar abertura e chamada final da Home e registrar a seção reutilizável Texto e imagem. Ver [editor visual](EDITOR-VISUAL.md).
+- [x] Home: oferecer atalho de edição para usuários autenticados.
+- [ ] Completar e validar a edição inline da Home, usando Comercial do Norte e End Control como referência. O protótipo local atual abre pela barra Astro e salva/publica pelo Velocity; ainda não atende toda a experiência nem todos os elementos solicitados — Falta o Will: completar e validar com o usuário.
+
+### Retomada do editor inline (10/12/2026)
+
+**Branch:** `main` (linha única de trabalho desde 10/12/2026; a branch `codex/velocity-cms-local` foi apagada). Plano detalhado em `.MD/EDITOR-INLINE-PLANO.md`. **Sem commit, deploy ou alteração no site online.** A pasta de trabalho já continha muitas alterações anteriores; não descartar nem reverter mudanças alheias a esta tarefa.
+
+- [x] Protótipo local conectado à sessão e API do Velocity: identifica texto simples na Home, oferece edição inline, rascunho e publicação; dois pontos de imagem têm controle de upload.
+- [x] Validação isolada em cópia temporária do banco: salvamento de rascunho, recarga, publicação e persistência de mídia passaram. Nenhuma alteração de conteúdo foi publicada no banco real.
+- [ ] Comparar e adaptar as implementações reais de `idedigitalbr/loja-comercial-do-norte` e `idedigitalbr/site-end-controll`; o protótipo atual não equivale ainda ao editor desses projetos — Falta o Will.
+- [ ] Corrigir a edição de texto: há campos não editáveis, correspondência por texto pode falhar em conteúdo duplicado/fragmentado e falta toolbar rich text (título, seleção, cor, tamanho, negrito/itálico etc.) — Falta o Will.
+- [ ] Ampliar para imagens da Home e biblioteca de mídia; acrescentar substituição, remoção, enquadramento/alt e edição contextual de ícones, botões, backgrounds, seções, slides e listas — Falta o Will.
+- [ ] Adicionar desfazer/refazer, conflito de revisão, acessibilidade e cobrir salvamento/preview/publicação sem publicar acidentalmente o rascunho inteiro preexistente — Falta o Will.
+- [ ] Verificar dados expostos nos atributos `data-inline-values` do HTML público; limitar ao conteúdo necessário ou usar outra forma segura de carregar dados — Falta o Will.
+- [x] Inconsistência de esquema do subtítulo da Home resolvida: `cms/model.mjs` declara `hero.subtitle` como richtext, o rascunho usa objeto richtext, a Home renderiza o parágrafo e o publish foi testado em cópia do banco (10/12/2026).
+- [ ] Validar fluxo visual com o usuário em `http://localhost:4321/`, desktop e mobile, e rodar `bun run build` e `bunx velocity-cms check` após correções — Falta o Will.
+
+**Arquivos centrais do protótipo:** `public/velocity-inline-editor.js`, `public/velocity-inline-launcher.js`, `src/editor/toolbar-app.js`, `src/pages/index.astro`, `src/components/home/S1Hero.astro`, `src/components/home/S10CtaBanner.astro`, `src/layouts/Layout.astro`, `cms/model.mjs`. O CSS/ponte do Velocity deve ser revisado antes de ampliar.
+
+**Atenção ao retomar:** seguir `AGENTS.md` e `.agents/cms.md`; preservar o banco e seus backups existentes (`cms/backups/`, incluindo `2026-12-10T14-21-10-688Z`); verificar os servidores locais que já podem estar rodando antes de iniciar outros. Não fazer deploy nem republicar o GitHub Pages; a política é trabalhar na `main` (main-only), sem criar branches.
 
 > **Critério das marcações**  
 > `[x]` = atividade identificada como produzida/implementada; não significa aprovação final.  
@@ -17,16 +73,28 @@
 > `⏳` no fim do item = só a Graciete resolve (só ela pode mandar/aprovar aquilo).  
 > **Uma página só pode ser marcada como concluída quando todas as suas pendências estiverem resolvidas.**
 
+## CMS — RASCUNHOS PUBLICADOS (10/12/2026)
+
+**Atualização:** os 10 rascunhos foram publicados no banco local em 10/12/2026 pelo orquestrador, com autorização do CEO e backup prévio (`2026-12-10T14-21-10-688Z`). Consulta somente leitura de 10/12: 17 entradas ativas, todas com `status=published` e **0 com `data` diferente de `published_data`** (`index`, `sobre`, `contato`, `privacidade`, `servicos`, `servico-advisory`, `servico-pessoas` e as três páginas de detalhe). O publish da Home havia sido testado antes numa cópia do banco.
+
+- [x] Confirmar no banco local as 10 entradas com rascunho pendente de publicação.
+- [x] Testar o publish da Home em cópia do banco, incluindo o subtítulo richtext; a entrada ficou sem diferença pendente na cópia.
+- [x] Publicar os 10 rascunhos no banco local em 10/12/2026, com autorização do CEO e backup prévio; consulta de 10/12 confirma 0 rascunhos restantes.
+- [x] Remover o contato, a oportunidade e o envio fictícios `test@gmail.com` (10/12/2026) do banco local; consulta de 10/12 confirma 0 contatos, 0 oportunidades e 0 envios.
+- [ ] Validar o texto final das entradas publicadas com o Edmundo (texto) e a Graciete (fatos, fotos e depoimentos) ⏳. A publicação foi autorizada pelo CEO; não há registro de aprovação final de conteúdo.
+
 ## MAPA DE PÁGINAS — ESCOPO ATUAL
 
 | Código | Página pública | Etapa | Situação |
 |---|---|---|---|
-| PG 01 | Home | 02 — Core | No ar (aguardando validações) |
-| PG 02 | A PowerRH / Sobre | 02 — Core | No ar (aguardando validações) |
-| PG 03 | Advisory de Negócios e Cultura | 03 — Complementar | No ar (aguardando validação de textos) |
-| PG 04 | Pessoas, Liderança e Performance | 03 — Complementar | No ar (aguardando validação de textos) |
-| PG 05 | Processos e Estrutura Organizacional | 03 — Complementar | No ar (aguardando validação de textos) |
-| PG 06 | Contato / Diagnóstico Estratégico | 03 — Complementar | No ar (aguardando painel/backend) |
+| PG 01 | Home | 02 — Core | Prévia local; publicado no CMS; copy final em revisão |
+| PG 02 | A PowerRH / Sobre | 02 — Core | Prévia local; publicado no CMS; texto e foto pendentes |
+| PG 03 | Advisory de Negócios e Cultura | 03 — Complementar | Prévia local; publicado no CMS; textos em validação |
+| PG 04 | Pessoas, Liderança e Performance | 03 — Complementar | Prévia local; publicado no CMS; textos em validação |
+| PG 05 | Processos e Estrutura Organizacional | 03 — Complementar | Prévia local; publicado no CMS; textos em validação |
+| PG 06 | Contato / Diagnóstico Estratégico | 03 — Complementar | Prévia local; formulário/CRM validados; publicado no CMS |
+
+**Rotas atuais:** 8 públicas (as 6 páginas do mapa + índice de Serviços + Política de Privacidade) e a rota técnica `/design-system` (`noindex`). O GitHub Pages está despublicado; “prévia local” significa `http://localhost:4321/`.
 
 **Decisão de arquitetura:** a minuta original reunia as três especialidades na aba “Soluções”. Para o escopo operacional atual, **cada solução terá uma página própria**. O item “Soluções” do menu servirá para acessar essas três páginas; **não há uma PG Soluções genérica prevista neste checklist**. As rotas definitivas serão definidas na implementação.
 
@@ -68,12 +136,12 @@
 - [x] Estruturação de páginas, componentes e arquivos estáticos
 - [x] Configuração dos estilos globais e tokens visuais
 - [x] Configuração da base de rotas públicas
-- [x] Configuração de prévia no GitHub Pages
-- [x] Criação de rotina de build/deploy da prévia
-- [ ] Confirmar ambiente de produção, domínio e responsáveis pela publicação — Falta o Edmundo: definir o domínio oficial e a hospedagem
-- [ ] Definir o serviço/fluxo de recebimento dos formulários de diagnóstico (site estático) — Falta o Will: definir e ligar o serviço de recebimento
+- [x] Configuração de prévia no GitHub Pages (histórico: prévia publicada em 27/11/2026 e despublicada em 09/12/2026; não republicar)
+- [x] Criação de rotina de build/deploy da prévia (histórico: `deploy.yml` removido; o CI atual só valida o build com Bun, sem publicar)
+- [ ] Confirmar ambiente de produção, hospedagem e responsáveis pela publicação — Externo (decisão do Edmundo com a cliente/fornecedor): o domínio não bloqueia a validação local, pois a origem canônica é dinâmica (`src/lib/siteOrigin.ts`) e `PUBLIC_SITE_URL` é opcional
+- [x] Definir o serviço/fluxo de recebimento dos formulários de diagnóstico — endpoint nativo do Velocity CMS configurado e validado localmente; falta confirmar em produção depois do deploy
 
-**Entrega da Etapa 01:** escopo e arquitetura de seis páginas validados, Design System alinhado, materiais-base aprovados e projeto tecnicamente preparado.
+**Entrega da Etapa 01:** escopo e arquitetura de seis páginas definidos, Design System alinhado e projeto tecnicamente preparado; a aprovação dos materiais-base continua com o Edmundo e a Graciete.
 
 ---
 
@@ -95,12 +163,12 @@
 - [x] Conferir CTA para o diagnóstico estratégico
 
 **S2 — Autoridade, Indicadores e Diagnóstico**
-> **S2 A** = autoridade e números (validação: Graciete/Edmundo) · **S2 B** = formulário de diagnóstico (quem resolve é só o Will, não depende deles)
+> **S2 A** = autoridade e números (validação: Graciete/Edmundo) · **S2 B** = formulário de diagnóstico (já validado localmente pelo Will, não depende deles)
 - [x] Estrutura visual dos indicadores
 - [x] Interface do formulário de diagnóstico na Home com validação, máscara, anti-spam (honeypot + cooldown) e estados de erro/sucesso/loading
 - [ ] Validar números, métricas e resultados mencionados (+30 anos, 2.000+ colaboradores, 2 M&A, 2 GPTW) — Falta a Graciete/Edmundo: validar os números
 - [x] Revisar os campos para alinhar ao briefing
-- [x] Preparar o formulário para envio formatado ao WhatsApp/e-mail e gancho `data-endpoint` (integração com backend/painel pendente)
+- [x] Preparar o formulário para envio ao endpoint nativo do Velocity, mantendo WhatsApp/e-mail como confirmação (validado localmente; produção pendente)
 
 **S3 — Desafios / Quando Buscar Apoio Estratégico**
 - [x] Estrutura dos cards de identificação dos desafios
@@ -126,7 +194,7 @@
 - [x] Estrutura da apresentação da fundadora
 - [x] Texto biográfico inicial e credenciais
 - [x] Corrigir inconsistências de tempo de experiência no conteúdo (+30 anos de experiência padronizado)
-- [x] Título da fundadora atualizado para **Advisor especialista em estratégia de negócios e pessoas** (pedido da reunião de 19/11, conferido no ar)
+- [x] Título da fundadora atualizado para **Advisor especialista em estratégia de negócios e pessoas** (pedido da reunião de 19/11, conferido na prévia); a nomenclatura segue em validação no ID 14 da auditoria textual
 - [ ] Revisar a trajetória executiva e as qualificações com o material original — Falta a Graciete/Edmundo: aprovar a revisão da trajetória
 - [ ] Substituir/validar imagem definitiva — Falta a Graciete: enviar a foto real definitiva ⏳
 - [x] Confirmar o link de apresentação para PG 02 — Sobre
@@ -135,7 +203,7 @@
 - [x] Estrutura visual dos diferenciais
 - [x] Cards e imagem de destaque
 - [x] Refinar diferenciais: Senioridade Executiva, Pragmatismo e Método, Atuação Próxima e Confidencialidade
-- [x] Evitar informações não comprovadas ou promessas excessivas
+- [x] Evitar informações não comprovadas ou promessas excessivas (revisão de redação aplicada; a validação final do conteúdo continua no item abaixo)
 - [ ] Validar conteúdo final dos diferenciais — Falta o Edmundo: validar o conteúdo
 
 **S8 — Prova Social / Depoimentos**
@@ -143,7 +211,7 @@
 - [x] Incluir a seção na Home
 - [x] Substituir os depoimentos provisórios/não verificados por recomendações públicas do LinkedIn
 - [ ] Selecionar referências profissionais reais disponibilizadas pela cliente — Falta a Graciete: enviar depoimentos completos novos ⏳
-- [ ] Validar nomes, cargos e recortes dos depoimentos — Falta o Edmundo: validar recortes e cargos dos que já estão no ar
+- [ ] Validar nomes, cargos e recortes dos depoimentos — Falta o Edmundo: validar recortes e cargos dos que já estão na prévia
 - [x] Preservar o posicionamento de discrição e confidencialidade
 
 **S9 — Perguntas Frequentes**
@@ -176,7 +244,7 @@
 **S3 — Missão, Visão e Valores**
 - [x] Estrutura visual dos fundamentos institucionais (formato sanfona)
 - [x] Revisar missão e visão conforme texto original
-- [x] Validar os valores: pragmatismo, resultados, senioridade, confidencialidade, humanismo e perenidade
+- [ ] Validar os valores: pragmatismo, resultados, senioridade, confidencialidade, humanismo e perenidade — Falta o Edmundo: confirmar se os valores e a redação estão aprovados (IDs 33 e 34 da auditoria)
 - [x] Refinar apresentação e hierarquia de conteúdo
 
 **S4 — Metodologia / Áreas de Atuação / Galeria**
@@ -190,7 +258,7 @@
 - [x] Componente de depoimentos incluído na página Sobre (em formato carrossel)
 - [x] Retirar depoimentos não comprovados atualmente cadastrados
 - [x] Selecionar depoimentos reais do material da cliente/LinkedIn
-- [ ] Validar autoria e cargo dos depoimentos — Falta o Edmundo: validar os que já estão no ar
+- [ ] Validar autoria e cargo dos depoimentos — Falta o Edmundo: validar os que já estão na prévia
 
 **S6 — CTA Final**
 - [x] Estrutura do CTA de fechamento
@@ -199,11 +267,11 @@
 
 ## 2.2 — TELA DE LOGIN
 
-**N/A — O website institucional não prevê autenticação ou login.**
+**N/A no site público — O website institucional não prevê autenticação ou login para visitantes. O login do Velocity fica em `/admin` e é ferramenta de edição, não área do cliente.**
 
 ## 2.3 — PÁGINAS DASHBOARD (INTERNAS)
 
-**N/A — Não há painel administrativo ou área restrita prevista no escopo atual.**
+**N/A no escopo do site institucional — O Velocity CMS tem painel administrativo próprio (`/admin`), validado localmente, mas ele é a ferramenta de edição e não uma dashboard pública ou área do cliente.**
 
 ## 2.4 — COMPONENTES E FUNCIONALIDADES CORE
 
@@ -216,6 +284,7 @@
 - [x] Revisar estados ativos, âncoras e comportamento sticky
 
 **Footer / Rodapé**
+- [x] Atualizar faixa inferior com Termos & Privacidade, login do CMS e crédito com logo e link da IDE Digital.
 - [x] Estrutura visual do rodapé
 - [x] Identidade visual e ícones sociais
 - [x] Substituir URLs genéricas de Instagram/LinkedIn pelos perfis oficiais (LinkedIn verificado em 02/12: o correto é `linkedin.com/in/gracietecorreacoach`; o `/in/gracietecoach` dá página não encontrada)
@@ -230,7 +299,7 @@
 - [x] Navegação e templates reutilizáveis para as páginas de Soluções e Contato (incluindo seletor superior/inferior e destaque no menu)
 - [x] Revisar consistência de botões (`.btn-secondary`, `.btn-outline`, `.btn-navy`), CTAs e `scroll-margin-top` das âncoras
 
-**Entrega da Etapa 02:** Home e Sobre completas no nível de implementação, com componentes e navegação principal preparados. A homologação visual e os testes finais ocorrem nas Etapas 04 e 05.
+**Entrega da Etapa 02:** Home e Sobre com implementação concluída e componentes/navegação preparados. A validação de texto, as fotos reais e a homologação continuam pendentes; os testes finais ocorrem nas Etapas 04 e 05.
 
 ---
 
@@ -338,11 +407,11 @@
 - [x] Campo: Maior desafio atual da empresa (opções)
 - [x] Botão: Solicitar Reunião de Diagnóstico
 - [x] Validação, máscara, anti-spam e feedback de erro/sucesso implementados
-- [ ] Recebimento real das solicitações em backend/painel — Falta o Will: ligar o endpoint (hoje o envio vai por WhatsApp/e-mail)
+- [x] Recebimento real das solicitações em backend/painel — Velocity CMS registra envio, contato e oportunidade; WhatsApp/e-mail seguem como confirmação (validado localmente)
 
 **S3 — Compromisso de Confidencialidade**
 - [x] Compromisso de sigilo apresentado
-- [x] Informação e link de privacidade (página `/privacidade` no ar)
+- [x] Informação e link de privacidade (página `/privacidade` na prévia local); o texto jurídico ainda depende de validação (IDs 83 e 86 da auditoria)
 
 **S4 — Contato Direto**
 - [x] WhatsApp e e-mail oficiais exibidos
@@ -351,7 +420,7 @@
 
 ## 3.2 — DEMAIS PÁGINAS DASHBOARD (INTERNAS)
 
-**N/A — Não há dashboard ou módulos internos previstos.**
+**N/A no escopo do site institucional — o painel do Velocity CMS (`/admin`) cobre a edição de conteúdo, mas não há dashboard ou módulos internos para o cliente.**
 
 ## 3.3 — FUNCIONALIDADES COMPLEMENTARES
 
@@ -362,7 +431,7 @@
 - [x] Integrar os CTAs das soluções ao diagnóstico
 - [x] Revisar as relações de navegação entre as seis páginas (barra superior e inferior nas 3 páginas de serviço)
 
-**Entrega da Etapa 03:** páginas PG 03, PG 04, PG 05 e PG 06 implementadas, com conteúdo, seções, CTAs e navegação estruturados.
+**Entrega da Etapa 03:** páginas PG 03, PG 04, PG 05 e PG 06 implementadas, com conteúdo, seções, CTAs e navegação estruturados; os textos ainda dependem de validação do Edmundo e as fotos, da Graciete.
 
 ---
 
@@ -382,53 +451,53 @@
 - [x] Ajustar botões (`.btn-secondary`), hover, focus, loading e estados de interação
 - [x] Refinar animações e transições, respeitando preferência de movimento reduzido (`prefers-reduced-motion`)
 - [x] Revisar acessibilidade dos componentes, menus, formulários e FAQ (`aria-controls`, `role="group"`, `aria-current`)
-- [ ] Validar responsividade completa para tablet e mobile (foco atual em Desktop concluído) — Falta o Will: validar quando o foco voltar a ser mobile/tablet
+- [ ] Validar responsividade completa em tablet e múltiplos navegadores — Falta o Will: a revisão em 390 × 844 foi feita nas 9 rotas e o overflow do Design System foi corrigido em 390/360; falta tablet e outros navegadores
 - [ ] Otimizar dimensões, formatos e carregamento de fotografias reais — Falta a Graciete: enviar as fotografias reais ⏳
 - [ ] Confirmar que nenhuma imagem provisória/artificial seja apresentada como fotografia real — Falta a Graciete: enviar as fotos reais pra troca ⏳
 
 ### 4.2 — Integrações e Inputs
-- [ ] Definir integração de formulário compatível com a hospedagem estática (gancho `data-endpoint` preparado; falta URL do backend/serviço) — Falta o Will: definir e ligar o backend/serviço
+- [x] Definir integração de formulário com backend: endpoint nativo do Velocity CMS configurado e validado localmente (produção depende do deploy; o domínio é decisão externa e não altera o endpoint)
 - [x] **Remover envio fictício da Home:** validação real em JS + envio formatado via WhatsApp/e-mail
-- [ ] Implementar recebimento real em backend/painel das solicitações do formulário da Home — Falta o Will: implementar o recebimento
-- [ ] Implementar recebimento real em backend/painel das solicitações da PG 06 — Falta o Will: implementar o recebimento
+- [x] Implementar recebimento real em backend/painel das solicitações do formulário da Home — envio, contato e oportunidade validados no Velocity CMS local
+- [x] Implementar recebimento real em backend/painel das solicitações da PG 06 — envio, contato e oportunidade com empresa/desafio/colaboradores validados no Velocity CMS local
 - [x] Validar campos obrigatórios, e-mail, telefone (máscara BR) e seleção das opções
 - [x] Garantir feedback real de sucesso, erro e carregamento
-- [ ] Configurar destinatário de backend e confirmar recebimento das mensagens em produção — Falta o Will: configurar e testar em produção (depois do domínio oficial)
+- [ ] Confirmar recebimento real das mensagens no ambiente publicado — Falta o Will: testar depois do deploy (não depende de domínio próprio)
 - [x] Implementar medidas adequadas contra spam (honeypot + tempo mínimo + cooldown) e envios repetidos
 - [x] Revisar tratamento de dados e informações de privacidade do formulário
 - [x] Testar botões e links de WhatsApp
-- [x] Validar links externos, redes sociais e canais oficiais
+- [x] Validar links externos, redes sociais e canais oficiais (links verificados; a confirmação dos canais segue no item da PG 06)
 
 ### 4.3 — Revisão de Conteúdo e SEO
-- [ ] Revisar todos os textos com o briefing original e as aprovações finais — Falta o Edmundo: revisão final dos textos
+- [ ] Revisar todos os textos com o briefing original e as aprovações finais — Falta o Edmundo: concluir a triagem dos 107 IDs (33 correções já aplicadas e publicadas no CMS em 10/12; restam decisões editoriais, confirmações factuais/jurídicas e conflitos com o padrão)
 - [x] Validar a narrativa do Advisor Estratégico e a apresentação dos três pilares
 - [x] Padronizar o tempo de experiência (`+30 anos`) e demais dados profissionais
 - [ ] Verificar resultados, números, certificações e credenciais — Falta a Graciete/Edmundo: verificar
-- [ ] Conferir autoria dos depoimentos publicados — Falta o Edmundo: conferir; Falta a Graciete: enviar o vídeo da cliente recente pra incluir ⏳
+- [ ] Conferir autoria dos depoimentos exibidos na prévia — Falta o Edmundo: conferir; Falta a Graciete: enviar o vídeo da cliente recente pra incluir ⏳
 - [x] Padronizar nomes da marca, serviços, botões e chamadas (`ADVISOR ESTRATÉGICO`)
-- [x] Revisar ortografia, pontuação e legibilidade
+- [ ] Revisar ortografia, pontuação e legibilidade — Falta o Edmundo: a auditoria de 10/12/2026 ainda registra itens pendentes de decisão editorial, confirmação factual/jurídica e conflitos com o padrão
 - [x] Definir título e meta description exclusivos por página
 - [x] Configurar URLs canônicas, Open Graph, Twitter Cards e `noindex` em `/design-system`
 - [x] Configurar/verificar `sitemap.xml` e `robots.txt`
 - [x] Validar hierarquia semântica dos títulos e textos alternativos das imagens
-- [x] Criar/validar a Política de Privacidade e corrigir os links do Footer
+- [x] Criar a Política de Privacidade e corrigir os links do Footer; o texto jurídico segue pendente de validação (IDs 83 e 86 da auditoria)
 
 ### 4.4 — Testes, Correções e QA
 - [x] Executar build e validar ausência de erros (`9` páginas + `sitemap.xml`)
-- [x] Testar navegação entre todas as seis páginas
+- [x] Testar navegação entre todas as rotas públicas (8)
 - [x] Testar menu, teclado e estados de foco no desktop
 - [x] Testar todos os CTAs e links internos/externos
-- [x] Testar ambos os formulários com validação, erro, máscara e preparação de envio
+- [x] Testar ambos os formulários com validação, erro, máscara e envio ao CRM local
 - [x] Testar mensagens de erro, sucesso e campos inválidos
 - [x] Testar FAQ, sanfonas, carrossel de depoimentos e demais interações
-- [ ] Testar layout em diferentes dimensões mobile/tablet e múltiplos navegadores — Falta o Will: testar quando o foco voltar a ser mobile/tablet
+- [ ] Testar layout em tablet, múltiplos navegadores e interações móveis — Falta o Will: a varredura em 390 × 844 foi feita nas 9 rotas e o overflow do Design System foi corrigido em 390/360; falta tablet e outros navegadores
 - [x] Verificar imagens, caminhos estáticos e rotas de assets (0 falhas no QA desktop)
 - [x] Executar revisão de desempenho e otimização básica
 - [x] Verificar acessibilidade básica e privacidade
 - [x] Corrigir bugs, inconsistências e regressões
 - [x] Realizar checklist final de QA desktop (02/12/2026)
 
-**Entrega da Etapa 04:** site funcional no desktop, com build limpo, validações e SEO configurados; restante depende dos materiais reais da cliente e definição de backend/domínio.
+**Entrega da Etapa 04:** site funcional no desktop, com build limpo, validações e SEO configurados; o restante depende da aprovação de texto, dos materiais da cliente, do editor inline e de decisões externas (hospedagem, segurança e contraste).
 
 ---
 
@@ -437,7 +506,10 @@
 **Objetivo:** Homologar o site, publicar a versão definitiva, validar produção e formalizar a entrega.
 
 ### 5.1 — Homologação
-- [x] Apresentar versão final à cliente (prévia lançada em 27/11/2026)
+
+**Pré-requisito:** concluir a triagem dos 107 IDs da auditoria textual e validar o conteúdo das 10 entradas já publicadas no CMS antes de marcar qualquer página como homologada.
+
+- [x] Apresentar versão final à cliente (prévia lançada em 27/11/2026; hoje despublicada)
 - [ ] Validar PG 01 — Home — Falta a Graciete/Edmundo: validar na homologação final
 - [ ] Validar PG 02 — A PowerRH / Sobre — Falta a Graciete/Edmundo: validar na homologação final
 - [ ] Validar PG 03 — Advisory de Negócios e Cultura — Falta a Graciete/Edmundo: validar na homologação final
@@ -449,29 +521,39 @@
 - [ ] Obter aprovação final para publicação — Falta a Graciete/Edmundo: aprovar a versão final
 
 ### 5.2 — Deploy / Publicação
-- [ ] Confirmar domínio oficial e hospedagem definitiva — Falta o Edmundo: definir o domínio e a hospedagem
-- [ ] Configurar DNS, SSL/HTTPS e ambiente de produção — Falta o Will: configurar depois da definição do domínio
-- [ ] Ajustar base path/rotas conforme o domínio definitivo — Falta o Will: ajustar
-- [ ] Revisar arquivos e links que não devem ficar públicos (ex.: Design System) — Falta o Will: revisar
+
+> **Estado do Git em 10/12/2026:** a `main` local tem o commit único `aeff72b`; o remoto ainda está em `e67ae49`. O envio ao GitHub não foi feito e aguarda ordem do CEO. A branch `codex/velocity-cms-local` foi apagada (política main-only).
+
+- [ ] Confirmar hospedagem e domínio definitivos — Externo (decisão do Edmundo com a cliente/fornecedor); não bloqueia a validação local
+- [ ] Configurar DNS, SSL/HTTPS e ambiente de produção — Falta o Will: configurar depois da definição da hospedagem
+- [ ] Ajustar base path/rotas somente se a hospedagem usar subpasta — Falta o Will: com domínio próprio na raiz `/`, a origem dinâmica já cobre canônicas, OG, sitemap e robots
+- [ ] Revisar arquivos e links que não devem ficar públicos (ex.: Design System) — Falta o Will: decidir se `/design-system` fica acessível em produção (hoje com `noindex`)
 - [ ] Executar build final de produção — Falta o Will: executar
 - [ ] Realizar deploy da versão homologada — Falta o Will: fazer o deploy
-- [ ] Testar as seis URLs no domínio oficial — Falta o Will: testar
-- [ ] Confirmar recebimento real dos formulários em produção — Falta o Will: confirmar (depende do backend ligado)
-- [ ] Verificar SEO, robots, sitemap e compartilhamento social no domínio oficial — Falta o Will: verificar
+- [ ] Testar todas as rotas públicas (8) no ambiente publicado — Falta o Will: testar
+- [ ] Confirmar recebimento real dos formulários em produção — Falta o Will: confirmar (depende do deploy, não do domínio)
+- [ ] Verificar SEO, robots, sitemap e compartilhamento social no ambiente publicado — Falta o Will: verificar
 - [ ] Verificar HTTPS, redirecionamentos e links externos — Falta o Will: verificar
 
 ### 5.3 — Entrega e Lançamento
-- [ ] Atualizar README e documentação para refletir a estrutura real do site — Falta o Will: atualizar (organização dos .md feita em 02/12/2026)
+- [ ] Atualizar README e documentação para refletir a estrutura real do site — Falta o Will: o README local já descreve o ambiente e a origem dinâmica; falta a versão de entrega
 - [ ] Revisar organização do repositório e registrar a versão entregue — Falta o Will: registrar na entrega
 - [ ] Documentar domínio, hospedagem e serviço de formulários — Falta o Will: documentar
 - [ ] Organizar backup e acessos de manutenção — Falta o Edmundo: organizar os acessos com a equipe
 - [ ] Fornecer orientações de atualização de conteúdo e imagens — Falta o Edmundo: passar as orientações pra cliente
-- [ ] Realizar lançamento oficial do site no domínio definitivo — Falta o Edmundo: conduzir o lançamento com a Graciete
+- [ ] Realizar lançamento oficial do site no endereço definitivo — Falta o Edmundo: conduzir o lançamento com a Graciete
 - [ ] Acompanhar o funcionamento inicial e corrigir eventuais incidentes — Falta o Will: acompanhar
 - [ ] Formalizar a entrega ao cliente — Falta o Edmundo: formalizar a entrega
 - [ ] Registrar encerramento e aprovação do projeto — Falta o Edmundo: registrar o encerramento
 
-**Entrega da Etapa 05:** site público no domínio definitivo, homologado, documentado e entregue.
+**Entrega da Etapa 05:** site público no endereço definitivo, homologado, documentado e entregue.
+
+---
+
+## PENDÊNCIAS EXTERNAS (NÃO DEPENDEM DO CÓDIGO)
+
+- [ ] Contratar auditoria externa de segurança do Velocity CMS (beta) antes de publicar dados reais — Externo.
+- [ ] Revisar o contraste dos textos dourados sobre fundo claro mantendo a paleta aprovada (aviso do Lighthouse: acessibilidade 96) — Externo, com decisão do Edmundo e da Graciete.
 
 ---
 
@@ -480,19 +562,34 @@
 - [ ] Definir a foto final do flyer — Falta a Graciete: enviar/definir a foto dela ⏳
 - [ ] Definir os serviços-chave que entram no flyer — Falta o Edmundo: definir os serviços-chave
 - [ ] Cotar a impressão do flyer — Falta o Edmundo: cotar com a Fabíola
-- [ ] Montar o flyer com QR Code pro formulário de captura de leads — Falta o Will: montar o flyer e vincular o QR à URL definitiva do formulário (depois do domínio oficial)
+- [ ] Montar o flyer com QR Code pro formulário de captura de leads — Falta o Will: montar o flyer e vincular o QR à URL pública do formulário depois do deploy
 
 ---
 
 ## PENDÊNCIAS CRÍTICAS PARA CONCLUIR O PROJETO
 
 1. [x] **Criar as páginas individuais das três soluções e a página de Contato (`/contato`) + Política de Privacidade (`/privacidade`), com limpeza das 4 rotas legadas.**
-2. [ ] **Integrar painel/backend de leads nos formulários** (validação, anti-spam, feedback e gancho `data-endpoint` prontos; atualmente preparam envio para WhatsApp/e-mail).
+2. [x] **Integrar painel/backend de leads nos formulários** — Velocity CMS registra envio, contato e oportunidade, com validação, anti-spam e feedback; validado localmente, falta publicar e confirmar em produção.
 3. [x] **Corrigir a navegação mobile, menu dropdown de Soluções, estados ativos, sticky header e navegação cruzada entre serviços.**
-4. [ ] **Validar provas de autoridade e novos depoimentos com foto/vídeo junto à cliente** (base atual com recomendações reais do LinkedIn).
-5. [x] **Padronizar a biografia, diferenciais, CTA `ADVISOR ESTRATÉGICO` e os números (`+30`, `2.000+`, `2`) em todo o site.**
-6. [ ] **Validar fotografias reais da Graciete** e substituir imagens de `fotos_graci_ia` assim que a cliente enviar o material.
+4. [ ] **Validar provas de autoridade e novos depoimentos com foto/vídeo junto à cliente** (base atual com recomendações reais do LinkedIn) — Falta a Graciete e o Edmundo.
+5. [x] **Padronizar a biografia, diferenciais, CTA `ADVISOR ESTRATÉGICO` e os números (`+30`, `2.000+`, `2`) em todo o site** (padronização aplicada; a verificação factual dos números segue pendente).
+6. [ ] **Validar fotografias reais da Graciete** e substituir imagens de `fotos_graci_ia` assim que a cliente enviar o material — Falta a Graciete ⏳.
 7. [x] **Corrigir o Footer, redes sociais, SEO (`noindex` no Design System, OG/Twitter, sitemap), acessibilidade e botões globais.**
-8. [ ] **Concluir homologação final, domínio oficial com DNS/SSL, envio em produção e flyer do congresso** (paleta de cores mantida sem alterações conforme instrução de 02/12).
+8. [ ] **Homologar e publicar** — depende da validação de textos e materiais (Graciete/Edmundo), da decisão de hospedagem/domínio (externo), da confirmação dos formulários em produção (Will) e do flyer do congresso (Edmundo/Will/Graciete). Paleta mantida sem alterações conforme instrução de 02/12.
 
-**Observação de auditoria:** as marcações foram feitas com base nas fontes e na inspeção anterior do código publicado no GitHub; não substituem teste de build, navegação real, performance ou aprovação da cliente. Itens de design e texto implementados podem continuar pendentes de validação.
+**Observação de auditoria:** as marcações foram conferidas no código local, no banco (somente leitura) e na prévia em 10/12/2026; não substituem aprovação de texto, homologação da cliente, auditoria externa de segurança/contraste nem teste no ambiente publicado. Itens implementados podem continuar pendentes de validação.
+
+## Revisão textual e QA local — 10/12/2026
+
+- [x] Registro dos 107 apontamentos em `.MD/AUDITORIA-TEXTUAL-2026-12-10.md`, com status por ID.
+- [x] Correções seguras aplicadas no código e no Design System (14 IDs) e 32 alterações preparadas em rascunho no CMS (histórico; os rascunhos foram publicados em 10/12/2026); detalhes e evidências constam no relatório.
+- [x] Nove rotas locais inspecionadas em 1440 × 900 e 390 × 844; menu de soluções e validação de campo obrigatório do Contato observados sem envio.
+- [x] Overflow horizontal do Design System em 390 px corrigido (tabelas com rolagem interna e cabeçalho móvel); capturas em `.tmp-ds-390-fix*.png`.
+- [x] Incompatibilidade do subtítulo richtext da Home resolvida e publish testado em cópia do banco; build e `velocity-cms check` sem erros (1 aviso de cache).
+- [x] 33 correções de texto aplicadas e publicadas no CMS em 10/12/2026 (0 rascunhos restantes no banco local).
+- [ ] Concluir a classificação e a validação dos 107 IDs — Falta o Edmundo (texto, fatos e negócio).
+- [ ] Aplicar no código as correções restantes aprovadas na triagem dos 107 IDs (33 já foram aplicadas e publicadas no CMS em 10/12/2026) — Falta o Will.
+- [ ] Validar e aprovar o conteúdo das 10 entradas já publicadas no CMS (a publicação de 10/12 foi autorizada pelo CEO) — Falta o Edmundo/Graciete.
+- [ ] Concluir os testes de formulários com rede interceptada (sucesso, erro, carregamento e lentidão), sem enviar dados reais — Falta o Will: a falha de rede já foi testada no formulário de Contato em 10/12; faltam os demais cenários.
+
+> Itens repetidos da primeira passagem foram consolidados nesta seção; o histórico permanece no relatório de auditoria e no `.MD/CHECKLIST-VELOCITY.md`.

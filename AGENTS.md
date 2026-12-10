@@ -17,3 +17,5 @@ Site institucional da PowerRH (Graciete Corrêa), em Astro, publicado em https:/
 - Edmundo: líder da equipe, valida texto, metodologia e conteúdo de negócio
 - Will (Willzada): programador, executa o site
 - Graciete: cliente, só entra no que só ela pode fazer (foto dela, vídeo dela, material pessoal dela)
+
+- This site uses Velocity CMS. Before changing content types, pages, sections, forms, menus or how the site is deployed, read `.agents/cms.md` and use the `cms-*` skills.

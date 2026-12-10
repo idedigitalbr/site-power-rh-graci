@@ -29,6 +29,7 @@ export interface SolutionItem {
   alt: string;
   iconType: 'culture' | 'leadership' | 'governance';
   slug: string;
+  subitems: string[];
 }
 
 export interface ProcessStepItem {
@@ -292,7 +293,7 @@ export const siteContent = {
     },
     {
       number: '2',
-      label: 'operações de M&A na trajetória',
+      label: 'operações de fusões e aquisições (M&A) na trajetória',
       iconType: 'handshake',
     },
     {
@@ -318,7 +319,7 @@ export const siteContent = {
 
   quandoHora: {
     eyebrow: 'CENÁRIOS DE TRANSIÇÃO',
-    title: 'Quando é a hora certa de contar com um Advisory Estratégico?',
+    title: 'Quando é a hora certa de contar com serviços de advisory estratégico?',
     items: [
       {
         id: 1,
@@ -337,7 +338,7 @@ export const siteContent = {
       },
       {
         id: 4,
-        text: 'Avaliações, feedbacks e indicadores precisam gerar desenvolvimento e acompanhamento.',
+        text: 'Avaliações, feedbacks e indicadores precisam orientar o desenvolvimento das pessoas e o acompanhamento dos resultados.',
         iconType: 'growth',
       },
     ] as PainPointItem[],
@@ -354,6 +355,7 @@ export const siteContent = {
       image: s.image,
       alt: s.title + ' — PowerRH',
       iconType: (['culture','leadership','governance'] as const)[i],
+      subitems: s.modules.map((m) => m[0] as string),
     })) as SolutionItem[],
   },
 
@@ -364,7 +366,7 @@ export const siteContent = {
       {
         step: '01',
         title: 'Diagnóstico',
-        desc: 'Escuta confidencial e leitura sistêmica da realidade, cultura e desafios do negócio.',
+        desc: 'Escuta confidencial e leitura sistêmica da realidade, da cultura e dos desafios do negócio.',
       },
       {
         step: '02',
@@ -374,7 +376,7 @@ export const siteContent = {
       {
         step: '03',
         title: 'Implementação',
-        desc: 'Atuação sênior, próxima e discreta lado a lado com o empresário e a liderança.',
+        desc: 'Atuação sênior e discreta, lado a lado com o empresário e as lideranças.',
       },
       {
         step: '04',
@@ -388,7 +390,7 @@ export const siteContent = {
     eyebrow: 'SOBRE A FUNDADORA',
     name: 'Graciete Corrêa',
     title: 'ADVISOR ESPECIALISTA EM ESTRATÉGIA DE NEGÓCIOS E PESSOAS',
-    bio: 'Executiva de Gente e Gestão, Advisor Comportamental e de Negócios e fundadora da PowerRH, com +30 anos de experiência executiva. Apoia empresários, sócios e executivos a conectar a estratégia às decisões sobre cultura, pessoas, processos e estrutura.',
+    bio: 'Executiva de Gente e Gestão, advisor comportamental e de negócios e fundadora da PowerRH, com mais de 30 anos de experiência executiva. Apoia empresários, sócios e executivos a conectar a estratégia às decisões sobre cultura, pessoas, processos e estrutura.',
     ctaText: 'CONHEÇA SUA TRAJETÓRIA →',
     ctaHref: '/sobre',
     floatingPill: '+30 anos de experiência executiva.',
@@ -402,8 +404,8 @@ export const siteContent = {
   },
 
   diferenciais: {
-    eyebrow: 'POR QUE POWER RH —',
-    title: 'Diferenciais que fazem a diferença.',
+    eyebrow: 'POR QUE ESCOLHER A POWERRH?',
+    title: 'O que distingue nossa atuação.',
     items: [
       {
         name: 'Senioridade Executiva',
@@ -420,7 +422,7 @@ export const siteContent = {
       {
         name: 'Atuação Próxima',
         title: 'Atuação Próxima',
-        desc: 'Acompanhamento direto junto a sócios, conselhos e lideranças com visão sistêmica de pessoas e negócio.',
+        desc: 'Acompanhamento direto de sócios, conselhos e lideranças, com uma visão sistêmica das pessoas e do negócio.',
         iconType: 'puzzle',
       },
       {
@@ -439,7 +441,7 @@ export const siteContent = {
 
   depoimentos: {
     eyebrow: 'RECOMENDAÇÕES PROFISSIONAIS',
-    title: 'O que profissionais que trabalharam com Graciete dizem',
+    title: 'O que dizem os profissionais que trabalharam com Graciete',
     items: [
       {
         quote: 'Especialista em implantação de governança corporativa e em processos de sucessão',
@@ -467,14 +469,14 @@ export const siteContent = {
 
   faq: {
     eyebrow: 'DÚVIDAS FREQUENTES',
-    title: 'Perguntas frequentes',
+    title: 'Conheça melhor nossa forma de atuação',
     desc: 'Confira as respostas para as dúvidas mais comuns sobre o formato de trabalho da PowerRH.',
     ctaText: 'ENTRAR EM CONTATO',
     ctaHref: 'https://wa.me/5591992992091?text=Ol%C3%A1%2C+tenho+uma+d%C3%BAvida+sobre+a+PowerRH',
     items: [
       {
         question: 'Quais tipos de empresas a PowerRH atende?',
-        answer: 'Apoiamos empresários, sócios e executivos, especialmente de empresas familiares ou empresas de dono que desejam profissionalizar a gestão, desenvolver lideranças, organizar processos e preparar sucessores.',
+        answer: 'Apoiamos empresários, sócios e executivos, especialmente de empresas familiares e negócios liderados por seus proprietários que desejam profissionalizar a gestão, desenvolver lideranças, organizar processos e preparar sucessores.',
         isOpenDefault: true,
       },
       {

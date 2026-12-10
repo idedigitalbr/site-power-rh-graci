@@ -3,17 +3,24 @@
 import Container from '../ui/Container.astro';
 import SectionHeader from '../ui/SectionHeader.astro';
 import { siteContent } from '../../data/siteContent';
+import { instanceSuffix } from '../../lib/sectionInstances';
 
 interface Props {
   variant?: 'grid' | 'carousel';
   serviceSlug?: string;
+  [key: string]: unknown;
 }
 
 const { variant = 'grid', serviceSlug } = Astro.props;
-const { depoimentos } = siteContent;
+const suffix = instanceSuffix(typeof Astro.props.instanceId === 'string' ? Astro.props.instanceId : undefined);
+const original = siteContent.depoimentos;
+const value = (key: string, fallback: string) => typeof Astro.props[key] === 'string' ? Astro.props[key] as string : fallback;
+const depoimentos = { ...original, eyebrow: value('eyebrow', original.eyebrow), title: value('title', original.title), items: original.items.map((item, index) => ({ ...item, quote: value(`quote${index + 1}`, item.quote), author: value(`author${index + 1}`, item.author), role: value(`role${index + 1}`, item.role) })) };
 
 const singleCard = serviceSlug
-  ? depoimentos.items.find((item) => item.serviceSlug === serviceSlug) || depoimentos.items[0]
+  ? (typeof Astro.props.quote === 'string'
+    ? { quote: Astro.props.quote, author: value('author', depoimentos.items[0].author), role: value('role', depoimentos.items[0].role), serviceTag: value('serviceTag', depoimentos.items[0].serviceTag ?? '') }
+    : depoimentos.items.find((item) => item.serviceSlug === serviceSlug) || depoimentos.items[0])
   : null;
 
 const getInitials = (author: string) =>
@@ -24,10 +31,10 @@ const getInitials = (author: string) =>
     .join('');
 ---
 
-<section class="section-depoimentos-final" id="depoimentos">
+<section class="section-depoimentos-final" id={`depoimentos${suffix}`}>
   <Container size="wide">
     <SectionHeader
-      eyebrow={singleCard ? 'RECOMENDAÇÃO EM DESTAQUE' : depoimentos.eyebrow}
+      eyebrow={singleCard ? value('singleEyebrow', 'RECOMENDAÇÃO EM DESTAQUE') : depoimentos.eyebrow}
       title={depoimentos.title}
       center={true}
     />

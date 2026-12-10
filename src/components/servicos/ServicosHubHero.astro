@@ -4,22 +4,41 @@ import Container from '../ui/Container.astro';
 import Button from '../ui/Button.astro';
 import GoldenArcs from '../ui/GoldenArcs.astro';
 import type { ServicosHubData } from '../../data/siteContent';
+import { siteContent } from '../../data/siteContent';
+import { uploadedImage } from '@velocity-astro/cms-astro';
+import { instanceSuffix } from '../../lib/sectionInstances';
 
 interface Props {
-  hubData: ServicosHubData;
+  hubData?: ServicosHubData;
+  instanceId?: string;
+  [key: string]: unknown;
 }
 
-const { hubData } = Astro.props;
+const hubData = Astro.props.hubData ?? siteContent.servicosHub;
+const suffix = instanceSuffix(Astro.props.instanceId);
+const value = (key: string, fallback: string) => typeof Astro.props[key] === 'string' && (Astro.props[key] as string).trim() ? Astro.props[key] as string : fallback;
 const { hero } = hubData;
+const data = {
+  eyebrow: value('eyebrow', hero.eyebrow),
+  titlePrefix: value('titlePrefix', hero.titlePrefix),
+  titleHighlight: value('titleHighlight', hero.titleHighlight),
+  titleSuffix: value('titleSuffix', hero.titleSuffix),
+  lead: value('lead', hero.lead),
+  ctaText: value('ctaText', hero.ctaText),
+  ctaHref: value('ctaUrl', hero.ctaHref),
+  exploreText: value('exploreText', 'Explorar as três soluções ↓'),
+  pills: hero.pills.map((pill, index) => value(`pill${index + 1}`, pill)),
+};
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const uploaded = typeof Astro.props.photo === 'string' ? uploadedImage(Astro.props.photo) : undefined;
 ---
 
-<section class="hero-final-section hub-hero-custom" id="inicio-solucoes">
+<section class="hero-final-section hub-hero-custom" id={`inicio-solucoes${suffix}`}>
   <!-- Imagem Panorâmica Oficial com Gradiente Branco à Esquerda -->
   <div class="hero-bg-media-layer" aria-hidden="true">
     <img
-      src={`${base}/assets/imagens-diversas/fotos_graci_ia/01_HOME_HERO_TOPO/topo-hero (4).webp`}
-      alt="PowerRH — Portfólio de Soluções e Advisory Executivo"
+      src={uploaded?.url ?? `${base}/assets/imagens-diversas/fotos_graci_ia/01_HOME_HERO_TOPO/topo-hero (4).webp`}
+      alt={value('photoAlt', 'PowerRH — Portfólio de Soluções e Advisory Executivo')}
       class="hero-bg-media-img is-active"
       loading="eager"
       fetchpriority="high"
@@ -34,29 +53,29 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <div class="hero-panoramic-layout">
       <!-- Coluna Principal com Texto em Alto Contraste -->
       <div class="hero-copy-box">
-        <span class="hero-eyebrow-final">{hero.eyebrow}</span>
+        <span class="hero-eyebrow-final">{data.eyebrow}</span>
 
         <h1 class="hero-title-final">
-          {hero.titlePrefix}<br />
-          <span class="highlight-gold">{hero.titleHighlight}</span><br />
-          {hero.titleSuffix}
+          {data.titlePrefix}<br />
+          <span class="highlight-gold">{data.titleHighlight}</span><br />
+          {data.titleSuffix}
         </h1>
 
         <p class="hero-subtitle-final">
-          {hero.lead}
+          {data.lead}
         </p>
 
         <div class="hero-cta-group">
-          <Button href={hero.ctaHref} variant="hero-pill" whatsapp={true}>
-            {hero.ctaText}
+          <Button href={data.ctaHref} variant="hero-pill" whatsapp={true}>
+            {data.ctaText}
           </Button>
           <Button href="#grade-solucoes" variant="secondary">
-            Explorar as 3 soluções ↓
+            {data.exploreText}
           </Button>
         </div>
 
         <div class="hero-mini-badges-row">
-          {hero.pills.map((pill) => (
+          {data.pills.map((pill) => (
             <div class="hero-mini-badge-item">
               <div class="mini-badge-icon">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C48D47" stroke-width="2">

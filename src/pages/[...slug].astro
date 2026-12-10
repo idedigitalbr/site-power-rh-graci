@@ -1,0 +1,25 @@
+---
+export const prerender = false;
+import Layout from '../layouts/Layout.astro';
+import S0Header from '../components/common/S0Header.astro';
+import Footer from '../components/common/Footer.astro';
+import { blocks } from '../components/blocks';
+import { entryPage, sectionMark } from '@velocity-astro/cms-astro';
+import { sectionInstances } from '../lib/sectionInstances';
+
+const page = await entryPage(Astro, { types: ['pages'] });
+if (!page) return new Response(null, { status: 404 });
+const sections = sectionInstances(Array.isArray(page.entry.data.body) ? page.entry.data.body : []);
+const title = typeof page.entry.data.title === 'string' ? page.entry.data.title : 'PowerRH';
+---
+
+<Layout title={title}>
+  <S0Header />
+  <main>
+    {sections.map((section) => {
+      const Block = blocks[section.block];
+      return Block && <div {...sectionMark(section.id, section.data)}><Block {...section.data} blockKey={section.block} instanceId={section.instanceId} /></div>;
+    })}
+  </main>
+  <Footer />
+</Layout>

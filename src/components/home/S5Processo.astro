@@ -5,7 +5,11 @@ import GoldenArcs from '../ui/GoldenArcs.astro';
 import OrganicTransition from '../ui/OrganicTransition.astro';
 import { siteContent } from '../../data/siteContent';
 
-const { processo } = siteContent;
+const processo = { ...siteContent.processo,
+  eyebrow: Astro.props.eyebrow ?? siteContent.processo.eyebrow,
+  title: Astro.props.title ?? siteContent.processo.title,
+  steps: siteContent.processo.steps.map((step, index) => ({ ...step, title: Astro.props[`stepTitle${index + 1}`] ?? step.title, desc: Astro.props[`stepDesc${index + 1}`] ?? step.desc })),
+};
 ---
 
 <section class="section-processo-final">

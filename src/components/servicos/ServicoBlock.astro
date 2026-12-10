@@ -1,0 +1,36 @@
+---
+import { single, partMark } from '@velocity-astro/cms-astro';
+import { siteContent } from '../../data/siteContent';
+import { applyServiceContent, applyServiceModules } from '../../data/serviceCms';
+import ServicoHero from './ServicoHero.astro';
+import ServicosNavSelector from './ServicosNavSelector.astro';
+import ServicoEditorialStory from './ServicoEditorialStory.astro';
+import ServicoPilaresMinimal from './ServicoPilaresMinimal.astro';
+import ServicoAutoridadeMetodo from './ServicoAutoridadeMetodo.astro';
+import S8Depoimentos from '../home/S8Depoimentos.astro';
+import S10CtaBanner from '../home/S10CtaBanner.astro';
+
+const choices = {
+  'advisory-negocios-cultura': 'servico-advisory',
+  'pessoas-lideranca-performance': 'servico-pessoas',
+  'processos-estrutura-organizacional': 'servico-processos',
+};
+const routeSlug = Astro.url.pathname.split('/').filter(Boolean).at(-1);
+const slug = routeSlug && routeSlug in choices ? routeSlug : 'advisory-negocios-cultura';
+const typeKey = choices[slug];
+const content = await single(Astro, typeKey);
+const detailKey = typeKey.replace('servico-', 'detalhes-');
+const details = await single(Astro, detailKey);
+const method = await single(Astro, 'metodo-servicos');
+const service = applyServiceModules(applyServiceContent(siteContent.servicos[slug], content), details);
+const { blockKey } = Astro.props;
+const instanceId = typeof Astro.props.instanceId === 'string' ? Astro.props.instanceId : undefined;
+---
+{blockKey === 'servico-hero' && <div {...partMark({ [typeKey]: content })}><ServicoHero service={service} instanceId={instanceId} /></div>}
+{blockKey === 'servico-nav' && <ServicosNavSelector currentSlug={service.slug} instanceId={instanceId} />}
+{blockKey === 'servico-historia' && <div {...partMark({ [typeKey]: content })}><ServicoEditorialStory service={service} instanceId={instanceId} /></div>}
+{blockKey === 'servico-pilares' && <div {...partMark({ [detailKey]: details })}><ServicoPilaresMinimal service={service} instanceId={instanceId} /></div>}
+{blockKey === 'servico-metodo' && <div {...partMark({ 'metodo-servicos': method })}><ServicoAutoridadeMetodo service={service} content={method} instanceId={instanceId} /></div>}
+{blockKey === 'servico-depoimentos' && <S8Depoimentos {...Astro.props} serviceSlug={service.slug} />}
+{blockKey === 'servico-nav-fim' && <ServicosNavSelector currentSlug={service.slug} variant="bottom" instanceId={instanceId} />}
+{blockKey === 'servico-cta' && <S10CtaBanner {...Astro.props} />}

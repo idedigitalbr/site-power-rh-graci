@@ -1,4 +1,5 @@
 ---
+export const prerender = false;
 import Layout from '../layouts/Layout.astro';
 import S0Header from '../components/common/S0Header.astro';
 import Footer from '../components/common/Footer.astro';
@@ -14,24 +15,30 @@ import S8Depoimentos from '../components/home/S8Depoimentos.astro';
 import S9Faq from '../components/home/S9Faq.astro';
 import S10CtaBanner from '../components/home/S10CtaBanner.astro';
 import { siteContent } from '../data/siteContent';
+import { entryPage, sectionMark } from '@velocity-astro/cms-astro';
+import { blocks } from '../components/blocks';
+import { sectionInstances } from '../lib/sectionInstances';
+const cmsPage = await entryPage(Astro, { types: ['pages'] });
+const cmsSections = sectionInstances(Array.isArray(cmsPage?.entry.data.body) ? cmsPage.entry.data.body : []);
 ---
 
 <Layout
   title={siteContent.meta.title}
   description={siteContent.meta.description}
 >
+  {cmsPage && <div id="velocity-inline-entry" data-entry-id={cmsPage.entry.id} hidden></div>}
+  <script src="/velocity-inline-editor.js" is:inline defer></script>
+  {!import.meta.env.DEV && <script src="/velocity-inline-launcher.js" is:inline defer></script>}
+  <!-- O schema de rich text só é baixado quando o editor inline abre (com sessão). -->
+  <script>
+    window.velocityLoadRichTextSchema = () => import('@velocity-astro/cms-core').then((module) => module.richTextSchema);
+  </script>
   <S0Header />
   <main>
-    <S1Hero />
-    <S2Metrics />
-    <S3QuandoHora />
-    <S4Solucoes />
-    <S5Processo />
-    <S6Sobre />
-    <S7Diferenciais />
-    <S8Depoimentos />
-    <S9Faq />
-    <S10CtaBanner />
+    {cmsPage ? cmsSections.map((section) => {
+      const Block = blocks[section.block];
+      return Block && <div data-inline-section={section.id} {...sectionMark(section.id, section.data)}><Block {...section.data} blockKey={section.block} instanceId={section.instanceId} /></div>;
+    }) : <><S1Hero /><S2Metrics /><S3QuandoHora /><S4Solucoes /><S5Processo /><S6Sobre /><S7Diferenciais /><S8Depoimentos /><S9Faq /><S10CtaBanner /></>}
   </main>
   <Footer />
 </Layout>

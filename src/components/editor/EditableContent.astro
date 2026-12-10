@@ -1,0 +1,36 @@
+---
+import { fieldMark, uploadedImage } from '@velocity-astro/cms-astro';
+import Container from '../ui/Container.astro';
+import Button from '../ui/Button.astro';
+
+interface Props {
+  title?: string;
+  copy?: { html: string };
+  photo?: string;
+  photoAlt?: string;
+  buttonText?: string;
+  buttonUrl?: string;
+}
+
+const { title, copy, photo, photoAlt = '', buttonText, buttonUrl } = Astro.props;
+const image = photo ? uploadedImage(photo) : undefined;
+// This HTML is rendered by Velocity from a validated rich-text document.
+const copyHtml = copy?.html ?? '';
+---
+
+<section class="py-12 md:py-20">
+  <Container size="wide">
+    <div class:list={['grid items-center gap-8', image && 'md:grid-cols-2']}>
+      <div class="grid justify-items-start gap-4">
+        {title && <h2 class="text-3xl font-bold" data-inline-field="title" {...fieldMark('title')}>{title}</h2>}
+        {copyHtml && <div class="space-y-3 [&_a]:underline" data-inline-field="copy" {...fieldMark('copy')} set:html={copyHtml} />}
+        {buttonText && buttonUrl && (
+          <Button href={buttonUrl} data-inline-field="buttonUrl" {...fieldMark('buttonUrl')}>
+            <span data-inline-field="buttonText" {...fieldMark('buttonText')}>{buttonText}</span>
+          </Button>
+        )}
+      </div>
+      {image && <img class="w-full rounded-2xl" src={image.url} alt={photoAlt} loading="lazy" data-inline-field="photo" data-inline-alt="photoAlt" {...fieldMark('photo')} />}
+    </div>
+  </Container>
+</section>

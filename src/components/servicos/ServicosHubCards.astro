@@ -4,32 +4,59 @@ import Container from '../ui/Container.astro';
 import SectionHeader from '../ui/SectionHeader.astro';
 import Button from '../ui/Button.astro';
 import type { ServicosHubData } from '../../data/siteContent';
+import { siteContent } from '../../data/siteContent';
+import { uploadedImage } from '@velocity-astro/cms-astro';
+import { instanceSuffix } from '../../lib/sectionInstances';
 
 interface Props {
-  hubData: ServicosHubData;
+  hubData?: ServicosHubData;
+  instanceId?: string;
+  [key: string]: unknown;
 }
 
-const { hubData } = Astro.props;
-const { intro, cards } = hubData;
+const hubData = Astro.props.hubData ?? siteContent.servicosHub;
+const suffix = instanceSuffix(Astro.props.instanceId);
+const value = (key: string, fallback: string) => typeof Astro.props[key] === 'string' && (Astro.props[key] as string).trim() ? Astro.props[key] as string : fallback;
+const { intro } = hubData;
+const cards = hubData.cards.map((card, index) => {
+  const n = index + 1;
+  return {
+    ...card,
+    title: value(`cardTitle${n}`, card.title),
+    category: value(`cardCategory${n}`, card.category),
+    desc: value(`cardDesc${n}`, card.desc),
+    ctaLabel: value(`cardCta${n}`, 'Conhecer esta solução →'),
+    highlights: card.highlights.map((highlight, h) => value(`cardHighlight${n}x${h + 1}`, highlight)),
+  };
+});
+const introData = {
+  eyebrow: value('introEyebrow', intro.eyebrow),
+  title: value('introTitle', intro.title),
+  subtitle: value('introSubtitle', intro.subtitle),
+};
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const imageSrc = (key: string, fallback: string) => {
+  const uploaded = typeof Astro.props[key] === 'string' ? uploadedImage(Astro.props[key] as string) : undefined;
+  return uploaded?.url ?? `${base}/${fallback}`;
+};
 ---
 
-<section class="section-hub-cards" id="grade-solucoes">
+<section class="section-hub-cards" id={`grade-solucoes${suffix}`}>
   <Container size="wide">
     <SectionHeader
-      eyebrow={intro.eyebrow}
-      title={intro.title}
-      subtitle={intro.subtitle}
+      eyebrow={introData.eyebrow}
+      title={introData.title}
+      subtitle={introData.subtitle}
       center={true}
     />
 
     <div class="hub-editorial-cards-grid">
-      {cards.map((card) => (
+      {cards.map((card, index) => (
         <article class="hub-editorial-card">
           <!-- Imagem Executiva com Aspect Ratio Impecável -->
           <div class="hub-card-photo-box">
             <img
-              src={`${base}/${card.image}`}
+              src={imageSrc(`cardImage${index + 1}`, card.image)}
               alt={card.title}
               class="hub-card-photo-img"
               loading="lazy"
@@ -62,7 +89,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
                 variant="gold"
                 class="w-full text-center flex items-center justify-center py-3.5"
               >
-                Conhecer esta solução →
+                {card.ctaLabel}
               </Button>
             </div>
           </div>

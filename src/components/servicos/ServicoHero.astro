@@ -4,21 +4,24 @@ import Container from '../ui/Container.astro';
 import Button from '../ui/Button.astro';
 import GoldenArcs from '../ui/GoldenArcs.astro';
 import type { ServiceDetail } from '../../data/siteContent';
+import { instanceSuffix } from '../../lib/sectionInstances';
 
 interface Props {
   service: ServiceDetail;
+  instanceId?: string;
 }
 
 const { service } = Astro.props;
+const suffix = instanceSuffix(Astro.props.instanceId);
 const { hero } = service;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
-<section class="hero-final-section servico-hero-custom" id="inicio-servico">
+<section class="hero-final-section servico-hero-custom" id={`inicio-servico${suffix}`}>
   <!-- Camada de Imagem Panorâmica em Fundo com Gradiente Oficial (Branco à esquerda, foto à direita) -->
   <div class="hero-bg-media-layer" aria-hidden="true">
     <img
-      src={`${base}/${hero.image}`}
+      src={hero.image.startsWith('/') ? hero.image : `${base}/${hero.image}`}
       alt={`${service.shortTitle} — PowerRH Consultoria Estratégica`}
       class="hero-bg-media-img is-active"
       loading="eager"

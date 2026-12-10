@@ -2,17 +2,20 @@
 // ServicoEditorialStory.astro — Narrativa editorial profunda sobre a dor do decisor (Estilo SobreSplitStory)
 import Container from '../ui/Container.astro';
 import GoldenArcs from '../ui/GoldenArcs.astro';
+import { instanceSuffix } from '../../lib/sectionInstances';
 import type { ServiceDetail } from '../../data/siteContent';
 
 interface Props {
   service: ServiceDetail;
+  instanceId?: string;
 }
 
 const { service } = Astro.props;
+const suffix = instanceSuffix(Astro.props.instanceId);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
-<section class="section-editorial-story" id="frente-editorial">
+<section class="section-editorial-story" id={`frente-editorial${suffix}`}>
   <GoldenArcs position="right" variant="arcs-right" />
 
   <Container size="wide">
@@ -21,7 +24,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <div class="editorial-media-col">
         <div class="editorial-photo-box">
           <img
-            src={`${base}/${service.differential.image}`}
+            src={service.differential.image.startsWith('/') ? service.differential.image : `${base}/${service.differential.image}`}
             alt={`${service.shortTitle} — Graciete Corrêa`}
             class="editorial-photo-img"
             loading="lazy"
@@ -61,7 +64,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <p class="quote-body">{service.differential.quote}</p>
           <footer class="quote-author-footer">
             <img
-              src={`${base}/${service.differential.image}`}
+              src={service.differential.image.startsWith('/') ? service.differential.image : `${base}/${service.differential.image}`}
               alt={service.differential.founderName}
               class="quote-author-avatar"
               width="40"

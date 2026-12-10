@@ -1,4 +1,5 @@
 ---
+export const prerender = false;
 import Layout from '../layouts/Layout.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
@@ -247,7 +248,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
     .rule-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
       gap: var(--space-5);
       margin-top: var(--space-4);
     }
@@ -351,6 +352,80 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       vertical-align: middle;
       font-size: 13px;
     }
+
+    /* Em telas estreitas, a tabela rola dentro do painel; a página não ganha rolagem horizontal. */
+    .ds-table-scroll {
+      margin-top: var(--space-6);
+      max-width: 100%;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      background-color: var(--bg-surface);
+    }
+
+    .ds-table-scroll:focus-visible {
+      outline: 2px solid var(--color-gold);
+      outline-offset: 2px;
+    }
+
+    .ds-table-scroll > .type-specimen-table,
+    .ds-table-scroll > .btn-specimen-table {
+      margin-top: 0;
+      border: 0;
+      border-radius: 0;
+    }
+
+    .ds-back-short {
+      display: none;
+    }
+
+    .ds-table-hint {
+      display: none;
+      margin: var(--space-4) 0 0;
+      font-size: var(--font-size-xs);
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 640px) {
+      .ds-table-hint {
+        display: block;
+      }
+
+      .ds-table-scroll {
+        margin-top: var(--space-2);
+      }
+
+      .ds-preview-nav {
+        height: auto;
+        min-height: 72px;
+        padding: var(--space-3) 0;
+      }
+
+      .ds-preview-nav .brand-tagline,
+      .ds-preview-nav .nav-actions .badge {
+        display: none;
+      }
+
+      .ds-preview-nav .nav-actions {
+        gap: var(--space-2);
+      }
+
+      .ds-preview-nav .nav-actions .btn-gold {
+        font-size: 12px;
+        padding: 8px 12px;
+        white-space: nowrap;
+      }
+
+      .ds-back-long {
+        display: none;
+      }
+
+      .ds-back-short {
+        display: inline;
+      }
+    }
   </style>
   <!-- Custom DS Styles -->
 
@@ -379,7 +454,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
             v2.0 • Astro + Tailwind + Tokens
           </span>
           <a href={`${base}/`} class="btn-gold" style="font-size: 13px; padding: 8px 18px; text-decoration: none;">
-            ← Voltar para o Site Oficial
+            <span class="ds-back-long">← Voltar para o Site Oficial</span>
+            <span class="ds-back-short">← Site</span>
           </a>
         </div>
       </div>
@@ -663,7 +739,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
               <span class="rule-badge-good">✓ Sentence case</span>
             </div>
             <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.5; margin: 0 0 12px;">
-              <strong>JAMAIS utilizar tudo maiúscula (UPPERCASE) em títulos!</strong> Títulos corporativos devem ser digitados em caixa natural (Sentence case), com apenas a letra inicial em maiúscula. Isso preserva tom consultivo elegante, humanizado e de prestígio editorial.
+              <strong>JAMAIS utilizar tudo maiúscula (UPPERCASE) em títulos!</strong> Títulos corporativos devem ser digitados em caixa natural (Sentence case), com inicial maiúscula, preservando nomes próprios e siglas. Isso preserva tom consultivo elegante, humanizado e de prestígio editorial.
             </p>
             <div style="background: var(--bg-surface-subtle); padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--border-hairline); display: flex; flex-direction: column; gap: 6px;">
               <div style="font-size: 13px; font-weight: 800; color: #0A1C2E;">
@@ -763,6 +839,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <span class="badge" style="background: var(--color-gold-light); color: var(--color-gold-dark); border-color: var(--color-gold-border);">Sentence case</span>
         </div>
 
+        <p class="ds-table-hint">Deslize a tabela para o lado para ver todas as colunas →</p>
+        <div class="ds-table-scroll" role="region" aria-label="Tabela de especificação dos headlines" tabindex="0">
         <table class="type-specimen-table">
           <thead>
             <tr>
@@ -835,7 +913,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
               <td><code>-0.015em</code></td>
               <td>
                 <h3 style="font-size: 18px; font-weight: 700; color: #0B1B2C; margin: 0;">
-                  Cultura & Estrutura Organizacional
+                  Advisory de Negócios e Cultura
                 </h3>
               </td>
             </tr>
@@ -854,6 +932,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
             </tr>
           </tbody>
         </table>
+        </div>
       </div>
 
       <!-- ===================================================================
@@ -965,7 +1044,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
             </div>
             <div style="display: flex; align-items: baseline; gap: 12px;">
               <span class="s2-metric-number" style="margin: 0; font-size: 36px;">+9.000</span>
-              <span style="font-size: 13px; font-weight: 600; color: #4A5568;">pessoas desenvolvidas com método e governança</span>
+              <span style="font-size: 13px; font-weight: 600; color: #4A5568;">exemplo de indicador visual (dado demonstrativo)</span>
             </div>
           </div>
         </div>
@@ -1124,7 +1203,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
                 Em Superfície Escura (Navy Deep #01243E & Rodapé Institucional)
               </div>
               <div style="font-size: 12.5px; color: rgba(255, 255, 255, 0.75); margin-top: 2px;">
-                Ouro metálico sobre fundo azul marinho profundo é a assinatura máxima de autoridade da marca.
+                Ouro metálico sobre fundo azul-marinho profundo é a assinatura máxima de autoridade da marca.
               </div>
             </div>
             <span class="badge" style="background: rgba(200, 138, 59, 0.2); color: #E5AF63; border-color: rgba(200, 138, 59, 0.4);">
@@ -1192,7 +1271,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           </div>
           <div style="max-width: 380px;">
             <button type="button" class="btn-form-submit" style="width: 100%; height: 42px;">
-              SOLICITAR DIAGNÓSTICO GRATUITO →
+              SOLICITAR DIAGNÓSTICO →
             </button>
           </div>
         </div>
@@ -1207,6 +1286,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <span class="badge">Tokens Semânticos</span>
         </div>
 
+        <p class="ds-table-hint">Deslize a tabela para o lado para ver todas as colunas →</p>
+        <div class="ds-table-scroll" role="region" aria-label="Tabela técnica de referência dos botões" tabindex="0">
         <table class="btn-specimen-table">
           <thead>
             <tr>
@@ -1274,6 +1355,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
             </tr>
           </tbody>
         </table>
+        </div>
       </div>
 
       <!-- ===================================================================
@@ -1332,7 +1414,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <form action="#" method="POST" onsubmit="event.preventDefault();">
             <div class="form-group">
               <label class="form-label" for="preview-nome">Seu nome</label>
-              <input type="text" id="preview-nome" class="form-control" placeholder="Ex: Roberto Almeida">
+              <input type="text" id="preview-nome" class="form-control" placeholder="Ex: Robson Lodi">
             </div>
 
             <div class="form-group">
@@ -1354,15 +1436,15 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
               <label class="form-label" for="preview-servico">Como podemos ajudar?</label>
               <select id="preview-servico" class="form-select">
                 <option value="">Selecione uma área de foco...</option>
-                <option value="cultura">Cultura & Estrutura Organizacional</option>
-                <option value="lideranca">Liderança & Desenvolvimento</option>
-                <option value="governanca">Governança & Sucessão Familiar</option>
+                <option value="cultura">Advisory de Negócios e Cultura</option>
+                <option value="lideranca">Pessoas, Liderança e Performance</option>
+                <option value="governanca">Processos e Estrutura Organizacional</option>
                 <option value="outro">Outro desafio de RH / Pessoas</option>
               </select>
             </div>
 
             <button type="submit" class="btn-form-submit" style="width: 100%; height: 46px; margin-top: var(--space-4); font-size: 13px;">
-              SOLICITAR DIAGNÓSTICO GRATUITO →
+              SOLICITAR DIAGNÓSTICO →
             </button>
 
             <div class="form-security-note">
@@ -1370,7 +1452,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
                 <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
               </svg>
-              Seus dados estão seguros conosco. Não compartilhamos informações.
+              Tratamos suas informações com confidencialidade. Consulte nossa Política de Privacidade.
             </div>
           </form>
         </div>
@@ -1400,7 +1482,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           </div>
           <div>
             <div class="metric-value">+120</div>
-            <div class="metric-label">empresas atendidas com sucesso</div>
+            <div class="metric-label">exemplo de indicador (dado demonstrativo)</div>
           </div>
         </div>
 
@@ -1410,7 +1492,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           </div>
           <div>
             <div class="metric-value">+9.000</div>
-            <div class="metric-label">pessoas desenvolvidas</div>
+            <div class="metric-label">exemplo de indicador (dado demonstrativo)</div>
           </div>
         </div>
 
@@ -1420,7 +1502,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           </div>
           <div>
             <div class="metric-value">95%</div>
-            <div class="metric-label">de satisfação dos clientes</div>
+            <div class="metric-label">exemplo de percentual (dado demonstrativo)</div>
           </div>
         </div>
 
@@ -1480,14 +1562,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <div class="solutions-grid">
         <div class="card-solution">
           <div class="card-solution-image-wrap">
-            <img src={`${base}/assets/imagens-diversas/fotos_graci_ia/03_SOLUCAO_CULTURA_E_ESTRUTURA/21_diagnostico_de_cultura.webp`} alt="Cultura & Estrutura" class="card-solution-image">
+            <img src={`${base}/assets/imagens-diversas/fotos_graci_ia/03_SOLUCAO_CULTURA_E_ESTRUTURA/21_diagnostico_de_cultura.webp`} alt="Advisory de Negócios e Cultura" class="card-solution-image">
           </div>
           <div class="card-solution-bar">
             <div class="card-solution-info">
               <div class="card-solution-icon">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
               </div>
-              <span class="card-solution-title">Cultura & Estrutura</span>
+              <span class="card-solution-title">Advisory de Negócios e Cultura</span>
             </div>
             <div class="card-solution-arrow">→</div>
           </div>
@@ -1495,14 +1577,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
         <div class="card-solution">
           <div class="card-solution-image-wrap">
-            <img src={`${base}/assets/imagens-diversas/fotos_graci_ia/04_SOLUCAO_LIDERANCA_E_DESENVOLVIMENTO/08_lideranca_people_culture.webp`} alt="Liderança & Desenvolvimento" class="card-solution-image">
+            <img src={`${base}/assets/imagens-diversas/fotos_graci_ia/04_SOLUCAO_LIDERANCA_E_DESENVOLVIMENTO/08_lideranca_people_culture.webp`} alt="Pessoas, Liderança e Performance" class="card-solution-image">
           </div>
           <div class="card-solution-bar">
             <div class="card-solution-info">
               <div class="card-solution-icon">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
               </div>
-              <span class="card-solution-title">Liderança & Desenv.</span>
+              <span class="card-solution-title">Pessoas, Liderança e Performance</span>
             </div>
             <div class="card-solution-arrow">→</div>
           </div>
@@ -1510,14 +1592,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
         <div class="card-solution">
           <div class="card-solution-image-wrap">
-            <img src={`${base}/assets/imagens-diversas/fotos_graci_ia/05_SOLUCAO_GOVERNANCA_E_SUCESSAO/41_fundador_e_sucessor.webp`} alt="Governança & Sucessão" class="card-solution-image">
+            <img src={`${base}/assets/imagens-diversas/fotos_graci_ia/05_SOLUCAO_GOVERNANCA_E_SUCESSAO/41_fundador_e_sucessor.webp`} alt="Processos e Estrutura Organizacional" class="card-solution-image">
           </div>
           <div class="card-solution-bar">
             <div class="card-solution-info">
               <div class="card-solution-icon">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="4"></circle></svg>
               </div>
-              <span class="card-solution-title">Governança & Sucessão</span>
+              <span class="card-solution-title">Processos e Estrutura Organizacional</span>
             </div>
             <div class="card-solution-arrow">→</div>
           </div>
@@ -1535,7 +1617,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <span class="section-eyebrow">Seção 07</span>
         <h2 class="section-title">Timeline do Método ("Como Trabalhamos")</h2>
         <p class="section-subtitle">
-          Sequência linear de 4 passos com conectores horizontais e badges numeradas para transmitir clareza operacional.
+          Sequência linear de 4 passos com conectores horizontais e marcadores numerados para transmitir clareza operacional.
         </p>
       </div>
 
@@ -1562,7 +1644,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <div class="step-card">
             <div class="step-badge">04</div>
             <div class="step-title">Evolução</div>
-            <div class="step-desc">Acompanhamos indicadores, calibramos rituais e garantimos a sustentação a longo prazo.</div>
+            <div class="step-desc">Acompanhamos indicadores e ajustamos práticas para favorecer a sustentação dos resultados a longo prazo.</div>
           </div>
         </div>
       </div>
@@ -1589,14 +1671,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
             <div>
               <div class="testimonial-quote-icon">“</div>
               <p class="testimonial-text">
-                A PowerRH nos ajudou a estruturar nosso RH e a fortalecer nossa cultura. O impacto nos resultados operacionais e no clima foi imediato e evidente.
+                Especialista em implantação de governança corporativa e em processos de sucessão
               </p>
             </div>
             <div class="testimonial-author">
-              <div class="testimonial-avatar" style="display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 13px;">ML</div>
+              <div class="testimonial-avatar" style="display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 13px;">WG</div>
               <div>
-                <div class="testimonial-author-name">Mariana Lopes</div>
-                <div class="testimonial-author-role">CEO, Grupo Vértice</div>
+                <div class="testimonial-author-name">Walter Garcia</div>
+                <div class="testimonial-author-role">CFO · Recomendação profissional no LinkedIn</div>
               </div>
             </div>
           </div>
@@ -1605,14 +1687,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
             <div>
               <div class="testimonial-quote-icon">“</div>
               <p class="testimonial-text">
-                Profissionalismo, sensibilidade e visão estratégica impecável. Uma parceria de confiança que realmente fez a diferença para o crescimento do nosso negócio.
+                Voltaria a tê-la em meu time sem qualquer tipo de hesitação.
               </p>
             </div>
             <div class="testimonial-author">
-              <div class="testimonial-avatar" style="display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 13px;">RA</div>
+              <div class="testimonial-avatar" style="display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 13px;">RL</div>
               <div>
-                <div class="testimonial-author-name">Roberto Almeida</div>
-                <div class="testimonial-author-role">Diretor, TechBrasil</div>
+                <div class="testimonial-author-name">Robson Lodi</div>
+                <div class="testimonial-author-role">Gestor de Remuneração e Benefícios · Recomendação no LinkedIn</div>
               </div>
             </div>
           </div>
@@ -1621,14 +1703,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
             <div>
               <div class="testimonial-quote-icon">“</div>
               <p class="testimonial-text">
-                A Graciete tem uma capacidade única de conectar pessoas, estratégia e governança. Recomendo com absoluta tranquilidade para qualquer empresário.
+                Sempre se destacou pela sua visão estratégica transformada em execução com excelência.
               </p>
             </div>
             <div class="testimonial-author">
-              <div class="testimonial-avatar" style="display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 13px;">CM</div>
+              <div class="testimonial-avatar" style="display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 13px;">GH</div>
               <div>
-                <div class="testimonial-author-name">Carla Mendes</div>
-                <div class="testimonial-author-role">Sócia, Mendes & Associados</div>
+                <div class="testimonial-author-name">Gilbert Asdrúbal Hernández Lourenço</div>
+                <div class="testimonial-author-role">Executivo comercial · Recomendação no LinkedIn</div>
               </div>
             </div>
           </div>
@@ -1654,19 +1736,19 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
                 </button>
               </h4>
               <div class="accordion-body">
-                Atendemos empresas de médio e grande porte, organizações familiares em fase de profissionalização ou sucessão, bem como empresas em franca expansão que necessitam consolidar sua estrutura de gestão de pessoas.
+                Apoiamos empresários, sócios e executivos conforme as necessidades de cada organização.
               </div>
             </div>
 
             <div class="accordion-item">
               <h4 class="accordion-header">
                 <button type="button" class="accordion-trigger" aria-expanded="false">
-                  <span>Como funciona o diagnóstico inicial gratuito?</span>
+                  <span>Como funciona o diagnóstico inicial?</span>
                   <span class="accordion-icon">+</span>
                 </button>
               </h4>
               <div class="accordion-body">
-                Realizamos uma reunião estratégica individual com a fundadora ou diretoria para mapear os pontos críticos de pessoas, gargalos de liderança e oportunidades imediatas de melhoria, sem compromisso de contratação.
+                A conversa inicial busca compreender os desafios da organização e as prioridades de atuação.
               </div>
             </div>
 
@@ -1678,7 +1760,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
                 </button>
               </h4>
               <div class="accordion-body">
-                100% personalizados. Não aplicamos fórmulas genéricas. Cada arquitetura de cargos, rito de cultura ou mentoria é desenhada com base no momento e no setor específico do cliente.
+                Os projetos são personalizados conforme a realidade de cada organização.
               </div>
             </div>
           </div>
@@ -1741,7 +1823,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <div>
           <div class="brand-name" style="color: var(--color-white); margin-bottom: var(--space-3);">PowerRH</div>
           <p style="font-size: var(--font-size-sm); color: var(--color-gray-400); max-width: 320px;">
-            Consultoria estratégica em pessoas, liderança, cultura e estratégia para empresas que querem crescer de forma sustentável.
+            Advisory de negócios e consultoria em Desenvolvimento Humano e Organizacional (DHO).
           </p>
         </div>
 
@@ -1752,17 +1834,17 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
             <li><a href="#cores" class="footer-link">Cores & Tokens</a></li>
             <li><a href="#tipografia" class="footer-link">Tipografia</a></li>
             <li><a href="#cards" class="footer-link">Componentes</a></li>
-            <li><a href="index-wireframe.html" class="footer-link">Wireframe do Site</a></li>
+            <li><a href={`${base}/`} class="footer-link">Página inicial</a></li>
           </ul>
         </div>
 
         <div>
           <div class="footer-col-title">Soluções</div>
           <ul class="footer-links">
-            <li><a href="#cards" class="footer-link">Cultura & Estrutura</a></li>
-            <li><a href="#cards" class="footer-link">Liderança & Desenvolvimento</a></li>
-            <li><a href="#cards" class="footer-link">Governança & Sucessão</a></li>
-            <li><a href="#formularios" class="footer-link">Diagnóstico Gratuito</a></li>
+            <li><a href="#cards" class="footer-link">Advisory de Negócios e Cultura</a></li>
+            <li><a href="#cards" class="footer-link">Pessoas, Liderança e Performance</a></li>
+            <li><a href="#cards" class="footer-link">Processos e Estrutura Organizacional</a></li>
+            <li><a href="#formularios" class="footer-link">Diagnóstico</a></li>
           </ul>
         </div>
 
@@ -1775,7 +1857,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       </div>
 
       <div class="footer-bottom">
-        <div>© 2024 PowerRH. Todos os direitos reservados.</div>
+        <div>© 2026 PowerRH. Todos os direitos reservados.</div>
         <div class="footer-bottom-links">
           <span>Política de Privacidade</span>
           <span>Termos de Uso</span>

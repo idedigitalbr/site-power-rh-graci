@@ -29,9 +29,9 @@ const {
     )
   )}
   
-  <h2 class={center ? 'section-title-center-final' : 'processo-title-final'} set:html={title} />
+  <h2 class={center ? 'section-title-center-final' : 'processo-title-final'}>{title.split(/<br\s*\/?\s*>/i).map((line, index) => <>{index > 0 && <br />}{line}</>)}</h2>
 
   {subtitle && (
-    <p class="section-subtitle" style="max-width: 680px; margin: 12px auto 0;" set:html={subtitle} />
+    <p class="section-subtitle" style="max-width: 680px; margin: 12px auto 0;">{subtitle}</p>
   )}
 </div>

@@ -1,37 +1,59 @@
 ---
 // S2Metrics.astro — Seção S2: Métricas de autoridade + Copy estratégico + Formulário de diagnóstico
 import Container from '../ui/Container.astro';
+import { siteForm } from '@velocity-astro/cms-astro';
 import { siteContent } from '../../data/siteContent';
+import { instanceSuffix } from '../../lib/sectionInstances';
 
-const { metrics, s2Consultoria } = siteContent;
+const suffix = instanceSuffix(typeof Astro.props.instanceId === 'string' ? Astro.props.instanceId : undefined);
+const helpOptions = [
+  'Reduzir a sobrecarga operacional do fundador',
+  'Desenvolver lideranças intermediárias',
+  'Iniciar ou organizar a sucessão familiar',
+  'Compreender e modelar a cultura organizacional',
+  'Melhorar o design organizacional, os processos ou o modelo de gestão',
+  'Outro desafio estratégico',
+].map((option, index) => typeof Astro.props[`helpOption${index + 1}`] === 'string' && (Astro.props[`helpOption${index + 1}`] as string).trim() ? Astro.props[`helpOption${index + 1}`] as string : option);
+const helpPlaceholder = typeof Astro.props.helpPlaceholder === 'string' ? Astro.props.helpPlaceholder as string : 'Qual é o maior desafio atual da sua empresa?';
+const metrics = siteContent.metrics.map((item, index) => ({ ...item, number: Astro.props[`metricNumber${index + 1}`] ?? item.number, label: Astro.props[`metricLabel${index + 1}`] ?? item.label }));
+const original = siteContent.s2Consultoria;
+const s2Consultoria = { ...original,
+  eyebrow: Astro.props.eyebrow ?? original.eyebrow,
+  headlinePrefix: Astro.props.headlinePrefix ?? original.headlinePrefix,
+  headlineMiddle: Astro.props.headlineMiddle ?? original.headlineMiddle,
+  headlineHighlight: Astro.props.headlineHighlight ?? original.headlineHighlight,
+  description: Astro.props.description ?? original.description,
+  form: { ...original.form, title: Astro.props.formTitle ?? original.form.title, desc: Astro.props.formDesc ?? original.form.desc, buttonText: Astro.props.buttonText ?? original.form.buttonText, securityText: Astro.props.securityText ?? original.form.securityText },
+};
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const cmsForm = await siteForm(Astro, 'diagnostico-home', { about: { type: 'pages', slug: 'index' } });
 ---
 
-<section class="section-s2-consultoria" id="formulario-diagnostico">
+<section class="section-s2-consultoria" id={`formulario-diagnostico${suffix}`}>
   <!-- Linhas decorativas orgânicas douradas no background à esquerda -->
   <div class="s2-bg-lines" aria-hidden="true">
     <svg viewBox="0 0 700 700" fill="none" xmlns="http://www.w3.org/2000/svg" class="s2-lines-svg">
-      <ellipse cx="-40" cy="350" rx="420" ry="260" stroke="url(#gold-arc-1)" stroke-width="1.8" />
-      <ellipse cx="-90" cy="350" rx="540" ry="340" stroke="url(#gold-arc-2)" stroke-width="1.4" />
-      <ellipse cx="-140" cy="350" rx="660" ry="430" stroke="url(#gold-arc-3)" stroke-width="1.2" />
-      <ellipse cx="-190" cy="350" rx="780" ry="520" stroke="url(#gold-arc-4)" stroke-width="1" />
+      <ellipse cx="-40" cy="350" rx="420" ry="260" stroke={`url(#gold-arc-1${suffix})`} stroke-width="1.8" />
+      <ellipse cx="-90" cy="350" rx="540" ry="340" stroke={`url(#gold-arc-2${suffix})`} stroke-width="1.4" />
+      <ellipse cx="-140" cy="350" rx="660" ry="430" stroke={`url(#gold-arc-3${suffix})`} stroke-width="1.2" />
+      <ellipse cx="-190" cy="350" rx="780" ry="520" stroke={`url(#gold-arc-4${suffix})`} stroke-width="1" />
       <defs>
-        <linearGradient id="gold-arc-1" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id={`gold-arc-1${suffix}`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stop-color="#C88A3B" stop-opacity="0.5" />
           <stop offset="65%" stop-color="#E2B777" stop-opacity="0.25" />
           <stop offset="100%" stop-color="#FCFAF7" stop-opacity="0" />
         </linearGradient>
-        <linearGradient id="gold-arc-2" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id={`gold-arc-2${suffix}`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stop-color="#C88A3B" stop-opacity="0.38" />
           <stop offset="70%" stop-color="#E2B777" stop-opacity="0.18" />
           <stop offset="100%" stop-color="#FCFAF7" stop-opacity="0" />
         </linearGradient>
-        <linearGradient id="gold-arc-3" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id={`gold-arc-3${suffix}`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stop-color="#C88A3B" stop-opacity="0.26" />
           <stop offset="80%" stop-color="#E2B777" stop-opacity="0.1" />
           <stop offset="100%" stop-color="#FCFAF7" stop-opacity="0" />
         </linearGradient>
-        <linearGradient id="gold-arc-4" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id={`gold-arc-4${suffix}`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stop-color="#C88A3B" stop-opacity="0.16" />
           <stop offset="100%" stop-color="#FCFAF7" stop-opacity="0" />
         </linearGradient>
@@ -110,17 +132,19 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           </div>
 
           <form
-            id="home-diagnostico-form"
+            id={`home-diagnostico-form${suffix}`}
             action="#"
             method="POST"
             class="s2-form-fields"
-            data-endpoint=""
+            data-endpoint={cmsForm?.action ?? ""}
             novalidate
           >
+            {cmsForm && Object.entries(cmsForm.hidden).map(([name, value]) => <input type="hidden" name={name} value={value} />)}
+            {cmsForm && <input type="text" name={cmsForm.trap} tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px" />}
             <!-- Honeypot anti-spam -->
             <div class="s2-honeypot-field" aria-hidden="true">
-              <label for="s2-website">Não preencha este campo</label>
-              <input type="text" id="s2-website" name="website" tabindex="-1" autocomplete="off" />
+              <label for={`s2-website${suffix}`}>Não preencha este campo</label>
+              <input type="text" id={`s2-website${suffix}`} name="website" tabindex="-1" autocomplete="off" />
             </div>
             <!-- Campo Nome -->
             <div class="s2-input-field">
@@ -129,7 +153,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
                   <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                   <circle cx="12" cy="7" r="4"></circle>
                 </svg>
-                <input type="text" id="s2-nome" name="nome" placeholder="Seu nome" class="s2-input" required />
+                <input type="text" id={`s2-nome${suffix}`} name="nome" aria-label="Seu nome" placeholder="Seu nome" class="s2-input" required />
               </div>
             </div>
 
@@ -140,7 +164,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                   <polyline points="22,6 12,13 2,6"></polyline>
                 </svg>
-                <input type="email" id="s2-email" name="email" placeholder="E-mail" class="s2-input" required />
+                <input type="email" id={`s2-email${suffix}`} name="email" aria-label="E-mail" placeholder="E-mail" class="s2-input" required />
               </div>
             </div>
 
@@ -150,7 +174,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
                 <svg class="s2-field-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
                 </svg>
-                <input type="tel" id="s2-telefone" name="telefone" placeholder="Telefone/WhatsApp" class="s2-input" required />
+                <input type="tel" id={`s2-telefone${suffix}`} name="telefone" aria-label="Telefone ou WhatsApp" placeholder="Telefone/WhatsApp" class="s2-input" required />
               </div>
             </div>
 
@@ -161,7 +185,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
                   <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
                   <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
                 </svg>
-                <input type="text" id="s2-empresa" name="empresa" placeholder="Nome da empresa" class="s2-input" required />
+                <input type="text" id={`s2-empresa${suffix}`} name="empresa" aria-label="Nome da empresa" placeholder="Nome da empresa" class="s2-input" required />
               </div>
             </div>
 
@@ -171,14 +195,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
                 <svg class="s2-field-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
                 </svg>
-                <select id="s2-ajuda" name="ajuda" class="s2-select" required>
-                  <option value="" disabled selected>Qual o maior desafio atual?</option>
-                  <option value="Reduzir a sobrecarga operacional do fundador">Reduzir a sobrecarga operacional do fundador</option>
-                  <option value="Desenvolver a média liderança">Desenvolver a média liderança</option>
-                  <option value="Iniciar ou organizar a sucessão familiar">Iniciar ou organizar a sucessão familiar</option>
-                  <option value="Compreender e modelar a cultura organizacional">Compreender e modelar a cultura organizacional</option>
-                  <option value="Melhorar o design organizacional, processos ou modelo de gestão">Melhorar o design organizacional, processos ou modelo de gestão</option>
-                  <option value="Outro desafio estratégico">Outro desafio estratégico</option>
+                <select id={`s2-ajuda${suffix}`} name="ajuda" aria-label="Qual é o maior desafio atual da sua empresa?" class="s2-select" required>
+                  <option value="" disabled selected>{helpPlaceholder}</option>
+                  {helpOptions.map((option) => <option value={option}>{option}</option>)}
                 </select>
               </div>
             </div>
@@ -188,7 +207,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
               {s2Consultoria.form.buttonText}
             </button>
 
-            <p id="home-form-feedback" class="s2-form-feedback" role="status" aria-live="polite" hidden></p>
+            <p id={`home-form-feedback${suffix}`} class="s2-form-feedback" role="status" aria-live="polite" hidden></p>
 
             <!-- Nota de Segurança -->
             <div class="s2-security-badge">
@@ -208,7 +227,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   </Container>
 </section>
 
-<script is:inline>
+<script is:inline define:vars={{ suffix }}>
   (() => {
     const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -221,8 +240,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     };
 
     const initHomeForm = () => {
-      const form = document.getElementById('home-diagnostico-form');
-      const feedback = document.getElementById('home-form-feedback');
+      const form = document.getElementById('home-diagnostico-form' + suffix);
+      const feedback = document.getElementById('home-form-feedback' + suffix);
       const submitBtn = form?.querySelector('.s2-btn-submit');
       if (!form || !feedback || !submitBtn || form.dataset.initialized === 'true') return;
       form.dataset.initialized = 'true';
@@ -299,7 +318,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           return;
         }
         if (!EMAIL_REGEX.test(email)) {
-          showError('Por favor, informe um e-mail corporativo válido.', emailEl);
+          showError('Por favor, informe um e-mail válido.', emailEl);
           return;
         }
         if (telDigits.length < 10) {
@@ -320,12 +339,19 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         submitBtn.textContent = 'PREPARANDO SOLICITAÇÃO...';
 
         const endpoint = (form.dataset.endpoint || '').trim();
-        if (endpoint) {
+        if (!endpoint) {
+          submitBtn.disabled = false;
+          submitBtn.removeAttribute('aria-busy');
+          submitBtn.textContent = defaultBtnText;
+          showError('O formulário está temporariamente indisponível.');
+          return;
+        }
+        {
           try {
             const resp = await fetch(endpoint, {
               method: 'POST',
-              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-              body: JSON.stringify({ nome, email, telefone, empresa, ajuda, origem: 'home-s2' }),
+              headers: { Accept: 'application/json' },
+              body: data,
             });
             if (!resp.ok) throw new Error('Falha no envio');
           } catch {
@@ -339,7 +365,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
         lastSubmitAt = Date.now();
         const mensagem = [
-          'Olá, Graciete! Gostaria de solicitar um diagnóstico inicial pela PowerRH.',
+          'Olá, Graciete! Gostaria de solicitar uma reunião de diagnóstico com a PowerRH.',
           '',
           `*Nome:* ${nome}`,
           `*E-mail:* ${email}`,

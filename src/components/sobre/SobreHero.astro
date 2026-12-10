@@ -4,9 +4,22 @@ import Container from '../ui/Container.astro';
 import Button from '../ui/Button.astro';
 import GoldenArcs from '../ui/GoldenArcs.astro';
 import { siteContent } from '../../data/siteContent';
+import { instanceSuffix } from '../../lib/sectionInstances';
+import { uploadedImage } from '@velocity-astro/cms-astro';
 
 const { sobrePage } = siteContent;
+const suffix = instanceSuffix(typeof Astro.props.instanceId === 'string' ? Astro.props.instanceId : undefined);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const value = (key: string, fallback: string) => typeof Astro.props[key] === 'string' && (Astro.props[key] as string).trim() ? Astro.props[key] as string : fallback;
+const badges = [
+  ['+30 ANOS', 'DE EXPERIÊNCIA'],
+  ['ADVISORY', 'E DHO'],
+  ['VISÃO', 'SISTÊMICA'],
+  ['ATUAÇÃO', 'EM TODO BRASIL'],
+].map(([line1, line2], index) => ({ line1: value(`badge${index + 1}Line1`, line1), line2: value(`badge${index + 1}Line2`, line2) }));
+const uploaded = typeof Astro.props.photo === 'string' ? uploadedImage(Astro.props.photo) : undefined;
+const ctaValue = value('ctaUrl', '#sobre-historia');
+const ctaUrl = /^https?:\/\//i.test(ctaValue) ? ctaValue : ctaValue.startsWith('#') ? ctaValue : `${base}${ctaValue.startsWith('/') ? '' : '/'}${ctaValue}`;
 
 // Fotos oficiais executivas para o background panorâmico suave
 const heroBgImages = [
@@ -15,12 +28,12 @@ const heroBgImages = [
 ];
 ---
 
-<section class="hero-final-section sobre-hero-custom" id="inicio-sobre">
+<section class="hero-final-section sobre-hero-custom" id={`inicio-sobre${suffix}`}>
   <!-- Camada de Imagem Panorâmica em Fundo com Gradiente Oficial Dark Navy -->
   <div class="hero-bg-media-layer" aria-hidden="true">
     <img
-      src={`${base}/assets/imagens-diversas/fotos_graci_ia/${heroBgImages[0]}`}
-      alt="PowerRH — Sobre Nós"
+      src={uploaded?.url ?? `${base}/assets/imagens-diversas/fotos_graci_ia/${heroBgImages[0]}`}
+      alt={value('photoAlt', 'PowerRH — Sobre Nós')}
       class="hero-bg-media-img is-active"
       loading="eager"
       fetchpriority="high"
@@ -36,24 +49,24 @@ const heroBgImages = [
     <div class="hero-panoramic-layout">
       <!-- Coluna Principal: Copywriting, Headline e Selos Oficiais da Home -->
       <div class="hero-copy-box">
-        <span class="hero-eyebrow-final">SOBRE A POWERRH</span>
+        <span class="hero-eyebrow-final">{value('eyebrow', 'SOBRE A POWERRH')}</span>
         
         <h1 class="hero-title-final">
-          Uma gestão mais estratégica<br />
-          para <span class="highlight-gold">negócios preparados.</span>
+          {value('titleFirst', 'Uma gestão mais estratégica')}<br />
+          para <span class="highlight-gold">{value('titleHighlight', 'negócios preparados.')}</span>
         </h1>
 
         <p class="sobre-manifesto-motto">
-          Honrar o passado. Estruturar o futuro.
+          {value('motto', 'Honrar o passado. Estruturar o futuro.')}
         </p>
 
         <p class="hero-subtitle-final">
-          {sobrePage.hero.lead}
+          {Astro.props.lead ?? sobrePage.hero.lead}
         </p>
 
         <div class="hero-cta-group">
-          <Button href="#sobre-historia" variant="hero-pill">
-            Conheça nossa trajetória
+          <Button href={ctaUrl} variant="hero-pill">
+            {value('ctaText', 'Conheça nossa trajetória')}
           </Button>
         </div>
 
@@ -69,8 +82,8 @@ const heroBgImages = [
               </svg>
             </div>
             <div class="mini-badge-text">
-              <span>+30 ANOS</span>
-              <span>DE EXPERIÊNCIA</span>
+              <span>{badges[0].line1}</span>
+              <span>{badges[0].line2}</span>
             </div>
           </div>
 
@@ -81,8 +94,8 @@ const heroBgImages = [
               </svg>
             </div>
             <div class="mini-badge-text">
-              <span>ADVISORY</span>
-              <span>E DHO</span>
+              <span>{badges[1].line1}</span>
+              <span>{badges[1].line2}</span>
             </div>
           </div>
 
@@ -93,8 +106,8 @@ const heroBgImages = [
               </svg>
             </div>
             <div class="mini-badge-text">
-              <span>VISÃO</span>
-              <span>SISTÊMICA</span>
+              <span>{badges[2].line1}</span>
+              <span>{badges[2].line2}</span>
             </div>
           </div>
 
@@ -105,8 +118,8 @@ const heroBgImages = [
               </svg>
             </div>
             <div class="mini-badge-text">
-              <span>ATUAÇÃO</span>
-              <span>EM TODO BRASIL</span>
+              <span>{badges[3].line1}</span>
+              <span>{badges[3].line2}</span>
             </div>
           </div>
         </div>

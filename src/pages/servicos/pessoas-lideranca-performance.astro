@@ -1,4 +1,5 @@
 ---
+export const prerender = false;
 import Layout from '../../layouts/Layout.astro';
 import S0Header from '../../components/common/S0Header.astro';
 import Footer from '../../components/common/Footer.astro';
@@ -10,21 +11,26 @@ import ServicoAutoridadeMetodo from '../../components/servicos/ServicoAutoridade
 import S8Depoimentos from '../../components/home/S8Depoimentos.astro';
 import S10CtaBanner from '../../components/home/S10CtaBanner.astro';
 import { siteContent } from '../../data/siteContent';
+import { single, partMark, entryPage, sectionMark } from '@velocity-astro/cms-astro';
+import { applyServiceContent } from '../../data/serviceCms';
+import { blocks } from '../../components/blocks';
+import { sectionInstances } from '../../lib/sectionInstances';
 
-const service = siteContent.servicos['pessoas-lideranca-performance'];
+const cmsContent = await single(Astro, 'servico-pessoas');
+const service = applyServiceContent(siteContent.servicos['pessoas-lideranca-performance'], cmsContent);
+const cmsPage = await entryPage(Astro, { types: ['pages'] });
+const sections = sectionInstances(Array.isArray(cmsPage?.entry.data.body) ? cmsPage.entry.data.body : []);
 ---
 
 <Layout title={service.meta.title} description={service.meta.description}>
   <S0Header currentPage="servicos" currentServiceSlug={service.slug} />
   <main>
-    <ServicoHero service={service} />
-    <ServicosNavSelector currentSlug={service.slug} />
-    <ServicoEditorialStory service={service} />
-    <ServicoPilaresMinimal service={service} />
-    <ServicoAutoridadeMetodo service={service} />
-    <S8Depoimentos serviceSlug={service.slug} />
-    <ServicosNavSelector currentSlug={service.slug} variant="bottom" />
-    <S10CtaBanner />
+    {cmsPage ? sections.map((section) => {
+      const Block = blocks[section.block];
+      return Block && <div {...sectionMark(section.id, section.data)}><Block {...section.data} blockKey={section.block} instanceId={section.instanceId} /></div>;
+    }) : <>
+      <ServicoHero service={service} /><ServicosNavSelector currentSlug={service.slug} /><ServicoEditorialStory service={service} /><ServicoPilaresMinimal service={service} /><ServicoAutoridadeMetodo service={service} /><S8Depoimentos serviceSlug={service.slug} /><ServicosNavSelector currentSlug={service.slug} variant="bottom" /><S10CtaBanner />
+    </>}
   </main>
   <Footer />
 </Layout>

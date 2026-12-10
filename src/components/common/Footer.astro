@@ -2,6 +2,7 @@
 // Footer.astro — Rodapé minimalista e compacto (estilo +B Farma / Villa Plaza)
 import Container from '../ui/Container.astro';
 import { siteContent } from '../../data/siteContent';
+import { single, partMark, uploadedImage } from '@velocity-astro/cms-astro';
 
 interface Props {
   compactTop?: boolean;
@@ -9,10 +10,16 @@ interface Props {
 
 const { compactTop = false } = Astro.props;
 const { footer } = siteContent;
+const edited = await single(Astro, 'site-footer');
+const url = (key: string, fallback: string) => typeof edited?.[key] === 'string' && /^https?:\/\//i.test(edited[key] as string) ? edited[key] as string : fallback;
+const copyright = typeof edited?.copyright === 'string' ? edited.copyright : footer.copyright;
+const label = (key: string, fallback: string) => typeof edited?.[key] === 'string' ? edited[key] as string : fallback;
+const uploadedLogo = typeof edited?.logo === 'string' ? uploadedImage(edited.logo as string) : undefined;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const logoUrl = uploadedLogo?.url ?? `${base}/assets/imagens-diversas/logo-powerrh.png`;
 ---
 
-<footer class="site-footer-wrapper">
+<footer class="site-footer-wrapper" {...partMark({ 'site-footer': edited })}>
   <!-- 1. Corpo Principal Centralizado (Cor dourada suave da seção) -->
   <div class={`footer-main-strip ${compactTop ? 'footer-compact-top' : ''}`.trim()}>
     <Container size="wide">
@@ -20,8 +27,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <!-- Logo Centralizado Compacto Oficial PowerRH -->
         <a href={`${base}/`} class="footer-compact-brand" aria-label="PowerRH - Voltar ao início">
           <img
-            src={`${base}/assets/imagens-diversas/logo-powerrh.png`}
-            alt="PowerRH — Pessoas que transformam negócios"
+            src={logoUrl}
+            alt={label('logoAlt', 'PowerRH — Pessoas que transformam negócios')}
             class="footer-logo-img"
             width="196"
             height="50"
@@ -34,11 +41,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <div class="footer-social-circles">
           <!-- Instagram -->
           <a
-            href={footer.socialLinks.find(s => s.name === 'Instagram')?.href || 'https://instagram.com'}
+            href={url('instagram', footer.socialLinks.find(s => s.name === 'Instagram')?.href || 'https://instagram.com')}
             target="_blank"
             rel="noopener noreferrer"
             class="footer-circle-mini"
-            aria-label="Instagram da PowerRH"
+            aria-label="Instagram de Graciete Corrêa"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
@@ -49,7 +56,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
           <!-- LinkedIn -->
           <a
-            href={footer.socialLinks.find(s => s.name === 'LinkedIn')?.href || 'https://linkedin.com'}
+            href={url('linkedin', footer.socialLinks.find(s => s.name === 'LinkedIn')?.href || 'https://linkedin.com')}
             target="_blank"
             rel="noopener noreferrer"
             class="footer-circle-mini"
@@ -64,7 +71,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
           <!-- WhatsApp -->
           <a
-            href={footer.socialLinks.find(s => s.name === 'WhatsApp')?.href || 'https://wa.me/5591992992091'}
+            href={url('whatsapp', footer.socialLinks.find(s => s.name === 'WhatsApp')?.href || 'https://wa.me/5591992992091')}
             target="_blank"
             rel="noopener noreferrer"
             class="footer-circle-mini"
@@ -83,15 +90,17 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <div class="footer-bottom-mini-strip">
     <Container size="wide">
       <div class="footer-mini-bar-inner">
-        <div class="footer-mini-copy">{footer.copyright}</div>
+        <div class="footer-mini-copy">{copyright}</div>
         <div class="footer-mini-legal">
-          <a href={`${base}/sobre`} class="footer-mini-link">Sobre Nós</a>
-          <span class="footer-mini-bullet">•</span>
-          <a href={`${base}/servicos`} class="footer-mini-link">Nossas Soluções</a>
-          <span class="footer-mini-bullet">•</span>
-          <a href={`${base}/contato`} class="footer-mini-link">Contato</a>
-          <span class="footer-mini-bullet">•</span>
-          <a href={`${base}/privacidade`} class="footer-mini-link">Política de Privacidade</a>
+          <a href={`${base}/privacidade`} class="footer-mini-link">Termos &amp; Privacidade</a>
+          <span class="footer-mini-bullet" aria-hidden="true">•</span>
+          <a href={`${base}/admin`} class="footer-mini-link">Login</a>
+        </div>
+        <div class="footer-mini-credit">
+          <span>Desenvolvido por:</span>
+          <a href="https://digital.ideinstituto.com.br/" target="_blank" rel="noopener noreferrer" aria-label="IDE Digital (abre em nova aba)">
+            <img src={`${base}/assets/imagens-diversas/logo-dev-idedigital.png`} alt="IDE Digital" width="100" height="23" loading="lazy" decoding="async" />
+          </a>
         </div>
       </div>
     </Container>
@@ -200,7 +209,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 0.015em;
     color: #62778C;
     flex-wrap: wrap;
@@ -210,6 +219,19 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
   .footer-mini-copy {
     color: #62778C;
+  }
+
+  .footer-mini-legal,
+  .footer-mini-credit {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .footer-mini-credit img {
+    display: block;
+    width: 90px;
+    height: auto;
   }
 
   .footer-mini-bullet {
@@ -251,7 +273,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     .footer-mini-bar-inner {
       flex-direction: column;
       text-align: center;
-      gap: 4px;
+      gap: 10px;
     }
   }
 </style>
