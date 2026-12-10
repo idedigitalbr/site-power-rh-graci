@@ -13,12 +13,12 @@ const sections = sectionInstances(Array.isArray(page.entry.data.body) ? page.ent
 const title = typeof page.entry.data.title === 'string' ? page.entry.data.title : 'PowerRH';
 ---
 
-<Layout title={title}>
+<Layout title={title} entryId={page.entry.id}>
   <S0Header />
   <main>
     {sections.map((section) => {
       const Block = blocks[section.block];
-      return Block && <div {...sectionMark(section.id, section.data)}><Block {...section.data} blockKey={section.block} instanceId={section.instanceId} /></div>;
+      return Block && <div data-inline-section={section.id} {...sectionMark(section.id, section.data)}><Block {...section.data} blockKey={section.block} instanceId={section.instanceId} /></div>;
     })}
   </main>
   <Footer />

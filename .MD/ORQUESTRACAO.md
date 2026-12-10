@@ -7,9 +7,9 @@
 
 ## Plano de integração Git (main-only)
 
-- `main` e `codex/velocity-cms-local` apontam hoje para o mesmo commit `e67ae49`; todo o trabalho está sem commit.
-- Sequência: agentes terminam → revisão → remover `.tmp-*` → `git add -A` → conferir que `.env`, `cms/data.db`, `cms/media` e `cms/backups` ficaram fora → commit único → `git checkout main` → `git merge --ff-only codex/velocity-cms-local` → apagar a branch local → permanecer na `main`.
-- Sem push e sem deploy sem ordem do CEO. `origin/main` continua em `e67ae49` até autorização.
+- A branch de trabalho é apenas `main`. No início desta execução, o HEAD local era `793b246` e `origin/main` era `e67ae49`; a branch `codex/velocity-cms-local` já tinha sido removida.
+- Sequência nesta linha: revisão do diff → garantir ausência de `.tmp-*` e arquivos privados → commit direto em `main`.
+- Sem push e sem deploy sem ordem do CEO; o commit local não altera o GitHub Pages.
 
 
 ## Glossário rápido (para o CEO)
@@ -18,17 +18,19 @@
 - **Publicado:** a versão que o site mostra. Publicar = promover o rascunho a publicado **no banco local**.
 - **Publicar não é deploy:** não vai para a internet, não mexe no GitHub Pages e não altera o site online. É reversível por backup e histórico de revisões.
 
-**Atualizado:** 10/12/2026 11:00
+**Atualizado:** 10/12/2026 15:30
+
+**Estado final desta execução:** `main` contém o commit local desta execução, dois commits à frente de `origin/main` (`e67ae49`). Sem push, deploy ou publicação externa. O editor inline foi ampliado para as oito rotas CMS; o build concluiu, `velocity-cms check` reportou 0 erros e 1 aviso de cache. O teste de revisão foi feito com dois clientes da API local (200/409) e os dados originais foram restaurados. Ver o quadro abaixo e `.MD/CHECKLIST-VELOCITY.md`.
 
 ## Placar
 
 | Indicador | Valor |
 |---|---|
 | Documentos com agente dedicado | 4/4 |
-| Entregas concluídas | 4/4 na primeira onda; nova onda: CHECKLIST-VELOCITY (101/107) e CHECKLIST geral (214/294) refeitos |
+| Entregas concluídas | 4/4 na primeira onda; editor inline e checklists atualizados nesta retomada |
 | Pendências por dono (CHECKLIST geral) | Will 27 · Edmundo 18 · Graciete 9 · Edmundo+Graciete 22 · externo 4 |
 | Agentes de apoio | 2 (higiene do CRM: concluída) |
-| Itens verificados nesta sessão | 6 (schema/publish, overflow 390/360, formulário, build/check, publicação dos 10 rascunhos, 33 correções de texto) |
+| Itens verificados nesta sessão | 8 (marcas e rotas CMS, render desktop/mobile, cobertura HTML, conflito 409/restauração, build, check, backup e privacidade no Git) |
 | Bloqueios de decisão | 0 (CEO autorizou publicar os seguros após a triagem) |
 | Decisões externas | 3 (contraste da paleta, auditoria de segurança, hospedagem/domínio) |
 
@@ -36,11 +38,11 @@
 
 | # | Agente | Documento | Entrega | Status | Próximo passo |
 |---|---|---|---|---|---|
-| 1 | Auditoria | `.MD/AUDITORIA-TEXTUAL-2026-12-10.md` | Triagem dos 107 IDs + status no próprio doc + `.MD/AUDITORIA-TRIAGEM.md` | Em execução | Categorizar A–F e separar o que é seguro, editorial e cliente |
-| 2 | Editor | `.MD/EDITOR-VISUAL.md` | Comparação com as 2 referências + plano P0/P1 + atualização do doc | **Entregue** (P0 implementado, build aprovado) | Validar visualmente com sessão real |
-| 3 | Checklist Velocity | `.MD/CHECKLIST-VELOCITY.md` | Reconciliação item a item com evidência | **Entregue** (11 itens abertos) | Revisar a entrega e atualizar build/decisões do CEO |
-| 4 | Checklist geral | `.MD/CHECKLIST.md` | Status real + responsáveis + próximos 5 passos | Em execução | Reorganizar pendências por Will/Edmundo/Graciete/externo |
-| 5 | Higiene de dados | CRM local | Remover contato “test”, 1 oportunidade e 1 envio | Em execução | Backup → apagar via API → conferir contagens |
+| 1 | Auditoria | `.MD/AUDITORIA-TRIAGEM.md` + `.MD/RESPOSTAS-TEXTO.md` | Triagem dos 107 IDs e perguntas por responsável | **Entregue; aguardando respostas** | Edmundo/Graciete preencherem e validarem as 26 respostas pendentes |
+| 2 | Editor | `.MD/EDITOR-VISUAL.md` | Plano e atualização do editor inline P0 | **Implementado em código** | Will validar a barra/toolbar com sessão CMS real; API beta limita P1 |
+| 3 | Checklist Velocity | `.MD/CHECKLIST-VELOCITY.md` | Reconciliação com evidência local | **Atualizado** | Validar visual autenticado e aguardar decisões do CEO |
+| 4 | Checklist geral | `.MD/CHECKLIST.md` | Estado e responsáveis | **Atualizado** | Edmundo/Graciete revisarem conteúdo; Will concluir sessão visual |
+| 5 | Higiene de dados | CRM local | Remover dados fictícios do teste | **Concluída em 10/12** | Sem ação pendente |
 
 ## Feito e verificado nesta sessão (não depende de agente)
 
@@ -55,10 +57,10 @@
 | Prioridade | Pendência | Depende de |
 |---|---|---|
 | P0 | Publicar os 10 rascunhos (39 campos editoriais) | **Feito em 10/12**: 10 entradas publicadas no banco local, 0 rascunhos restantes; backup `2026-12-10T14-21-10-688Z` |
-| P0 | Aplicar as 19 correções seguras (categoria B) da triagem | Orquestrador (sem depender de terceiros) |
+| P0 | Aplicar as 19 correções seguras (categoria B) da triagem | **Feito** com backup e publicação local em 10/12 |
 | P0 | Revisão ID a ID da auditoria (107 itens) | Agente 1 + confirmação de Edmundo/Graciete |
-| P1 | Editor inline: toolbar rich text, conflito de revisão, mídia, undo/redo, `data-inline-values` | Plano do Agente 2 + APIs do Velocity |
-| P1 | Commitar o trabalho na branch `codex/velocity-cms-local` | Decisão do CEO |
+| P1 | Editor inline: marcas, conflito 409, cobertura, rich text, mídia, undo/redo | Marcas, cobertura, undo/redo e conflito implementados; validação visual de sessão real pendente; recursos de mídia avançada aguardam API |
+| P1 | Commit local na `main` | **Feito** nesta execução; sem push |
 | P2 | Contraste da paleta (mantido por decisão) | Auditoria externa/acessibilidade |
 | P2 | Auditoria externa de segurança | Contratação |
 | P2 | Hospedagem/domínio definitivos | Decisão externa |
@@ -69,6 +71,16 @@
 2. **Editor P0** — implementar o plano do Agente 2 em blocos, com testes.
 3. **Segurança** — headers, rate limit, uploads, exposição de `data-inline-values`, dependências.
 4. **SEO/conteúdo** — metadados, sitemap e textos finais após validação de Edmundo.
+
+## Atualização de execução — editor inline (10/12/2026)
+
+- Marcas explícitas nos campos da Home (17) e wrappers com ID de seção nas oito rotas CMS; o layout carrega editor e ID da entrada somente nessas rotas.
+- O relatório de cobertura expõe “Abrir no painel” para rich text que o editor inline não preserva.
+- Teste local do conflito por revisão: gravação da aba A lógica recebeu 200; a gravação com revisão antiga da aba B recebeu 409; dados originais restaurados. A verificação final mostrou `index` publicado e sem conteúdo divergente.
+- Validação visual de desktop (1440×900) e celular (390×844): 10 seções e 17 marcas na Home; zero `data-inline-values` e zero overflow horizontal. O navegador não tinha sessão CMS, então barra, toolbar e foco do editor autenticado seguem pendentes de validação por Will.
+- Bloqueios pela API beta.34: publicação/revisão/merge e presença por campo, crop/focal point e alt na biblioteca de mídia.
+- `.MD/RESPOSTAS-TEXTO.md` registra 26 IDs pendentes e 0 respostas recebidas. Nada textual foi alterado nesta execução.
+- Próximo passo: Will validar a interface autenticada; push e deploy aguardam ordem explícita do CEO.
 
 ## Protocolo de atualização
 

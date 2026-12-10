@@ -40,6 +40,7 @@ const subtitleHtml = typeof hero.subtitle === 'object' && hero.subtitle !== null
         decoding="async"
         data-slide-index={idx}
         data-inline-image-field={idx === 0 ? 'photo' : undefined}
+        data-inline-field={idx === 0 ? 'photo' : undefined}
         {...(idx === 0 ? fieldMark('photo') : {})}
       />
     ))}
@@ -53,17 +54,17 @@ const subtitleHtml = typeof hero.subtitle === 'object' && hero.subtitle !== null
     <div class="hero-panoramic-layout">
       <!-- Coluna Esquerda: Copywriting, Headline e Mini-Badges -->
       <div class="hero-copy-box">
-        <span class="hero-eyebrow-final">{hero.eyebrow}</span>
+        <span class="hero-eyebrow-final" data-inline-field="eyebrow">{hero.eyebrow}</span>
         <h1 class="hero-title-final">
-          <span>{hero.headlinePrefix}</span><br />
-          quando <span class="highlight-gold">{hero.headlineHighlight}</span><br />
-          <span>{hero.headlineSuffix}</span>
+          <span data-inline-field="headlinePrefix">{hero.headlinePrefix}</span><br />
+          quando <span class="highlight-gold" data-inline-field="headlineHighlight">{hero.headlineHighlight}</span><br />
+          <span data-inline-field="headlineSuffix">{hero.headlineSuffix}</span>
         </h1>
-        {subtitleHtml !== null ? <div class="hero-subtitle-final" set:html={subtitleHtml} /> : <p class="hero-subtitle-final">{hero.subtitle}</p>}
+        {subtitleHtml !== null ? <div class="hero-subtitle-final" data-inline-field="subtitle" set:html={subtitleHtml} /> : <p class="hero-subtitle-final" data-inline-field="subtitle">{hero.subtitle}</p>}
 
         <div>
-          <Button href={ctaHref} variant="hero-pill" whatsapp={true} {...fieldMark('ctaUrl')}>
-            <span>{hero.ctaText}</span>
+          <Button href={ctaHref} variant="hero-pill" whatsapp={true} data-inline-field="ctaUrl" {...fieldMark('ctaUrl')}>
+            <span data-inline-field="ctaText">{hero.ctaText}</span>
           </Button>
         </div>
 

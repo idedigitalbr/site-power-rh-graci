@@ -21,13 +21,14 @@ const sections = sectionInstances(Array.isArray(cmsPage?.entry.data.body) ? cmsP
 <Layout
   title={cmsPage?.entry.data.title ?? servicosHub.meta.title}
   description={servicosHub.meta.description}
+  entryId={cmsPage?.entry.id}
 >
   <S0Header currentPage="servicos" />
 
   <main>
     {cmsPage ? sections.map((section) => {
       const Block = blocks[section.block];
-      return Block && <div {...sectionMark(section.id, section.data)}><Block {...section.data} blockKey={section.block} hubData={servicosHub} instanceId={section.instanceId} /></div>;
+      return Block && <div data-inline-section={section.id} {...sectionMark(section.id, section.data)}><Block {...section.data} blockKey={section.block} hubData={servicosHub} instanceId={section.instanceId} /></div>;
     }) : <><ServicosHubHero hubData={servicosHub} /><ServicosHubCards hubData={servicosHub} /><S8Depoimentos /><S10CtaBanner /></>}
   </main>
 

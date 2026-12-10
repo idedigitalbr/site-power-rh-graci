@@ -28,13 +28,14 @@ const cmsSections = sectionInstances(Array.isArray(cmsPage?.entry.data.body) ? c
 <Layout
   title={sobrePage.meta.title}
   description={sobrePage.meta.description}
+  entryId={cmsPage?.entry.id}
 >
   <S0Header currentPage="sobre" />
   
   <main>
     {cmsPage ? cmsSections.map((section) => {
       const Block = blocks[section.block];
-      return Block && <div {...sectionMark(section.id, section.data)}><Block {...section.data} blockKey={section.block} instanceId={section.instanceId} {...(section.block === 'home-depoimentos' ? { variant: 'carousel' } : {})} /></div>;
+      return Block && <div data-inline-section={section.id} {...sectionMark(section.id, section.data)}><Block {...section.data} blockKey={section.block} instanceId={section.instanceId} {...(section.block === 'home-depoimentos' ? { variant: 'carousel' } : {})} /></div>;
     }) : <>
     <!-- S1: Topo Herozinho -->
     <SobreHero />

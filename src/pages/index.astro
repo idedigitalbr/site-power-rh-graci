@@ -25,14 +25,8 @@ const cmsSections = sectionInstances(Array.isArray(cmsPage?.entry.data.body) ? c
 <Layout
   title={siteContent.meta.title}
   description={siteContent.meta.description}
+  entryId={cmsPage?.entry.id}
 >
-  {cmsPage && <div id="velocity-inline-entry" data-entry-id={cmsPage.entry.id} hidden></div>}
-  <script src="/velocity-inline-editor.js" is:inline defer></script>
-  {!import.meta.env.DEV && <script src="/velocity-inline-launcher.js" is:inline defer></script>}
-  <!-- O schema de rich text só é baixado quando o editor inline abre (com sessão). -->
-  <script>
-    window.velocityLoadRichTextSchema = () => import('@velocity-astro/cms-core').then((module) => module.richTextSchema);
-  </script>
   <S0Header />
   <main>
     {cmsPage ? cmsSections.map((section) => {

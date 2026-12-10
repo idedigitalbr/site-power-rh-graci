@@ -11,12 +11,12 @@ import { sectionInstances } from '../lib/sectionInstances';
 const cmsPage = await entryPage(Astro, { types: ['pages'] });
 const sections = sectionInstances(Array.isArray(cmsPage?.entry.data.body) ? cmsPage.entry.data.body : []);
 ---
-<Layout title="Contato e Diagnóstico Estratégico — PowerRH | Graciete Corrêa" description="Solicite uma reunião estratégica de diagnóstico com Graciete Corrêa, Advisor especialista em estratégia de negócios e pessoas.">
+<Layout title="Contato e Diagnóstico Estratégico — PowerRH | Graciete Corrêa" description="Solicite uma reunião estratégica de diagnóstico com Graciete Corrêa, Advisor especialista em estratégia de negócios e pessoas." entryId={cmsPage?.entry.id}>
   <S0Header currentPage="contato" />
   <main>
     {cmsPage ? sections.map((section) => {
       const Block = blocks[section.block];
-      return Block && <div {...sectionMark(section.id, section.data)}><Block {...section.data} blockKey={section.block} instanceId={section.instanceId} /></div>;
+      return Block && <div data-inline-section={section.id} {...sectionMark(section.id, section.data)}><Block {...section.data} blockKey={section.block} instanceId={section.instanceId} /></div>;
     }) : <><ContatoHero /><ContatoFormulario /></>}
   </main>
   <Footer compactTop={true} />

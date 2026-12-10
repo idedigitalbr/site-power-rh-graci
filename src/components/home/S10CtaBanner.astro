@@ -31,6 +31,8 @@ const isWhatsappCta = ctaHref.includes('wa.me') || ctaHref.includes('whatsapp');
             src={uploaded?.url ?? `${base}/${ctaBanner.image}`}
             alt={value('photoAlt', 'Graciete Corrêa em reunião executiva estratégica com líderes empresariais')}
             loading="lazy"
+            data-inline-field="photo"
+            data-inline-alt="photoAlt"
             data-inline-image-field="photo"
             {...fieldMark('photo')}
           />
@@ -39,8 +41,8 @@ const isWhatsappCta = ctaHref.includes('wa.me') || ctaHref.includes('whatsapp');
 
         <!-- Coluna 2: Título e Descrição Comercial -->
         <div class="cta-banner-content-col">
-          <h2 class="cta-banner-heading"><span>{headingFirst}</span><br />o <span class="highlight-gold">{headingHighlight}</span></h2>
-          <p class="cta-banner-sub">
+          <h2 class="cta-banner-heading"><span data-inline-field="headingFirst">{headingFirst}</span><br />o <span class="highlight-gold" data-inline-field="headingHighlight">{headingHighlight}</span></h2>
+          <p class="cta-banner-sub" data-inline-field="desc">
             {ctaBanner.desc}
           </p>
         </div>
@@ -48,10 +50,10 @@ const isWhatsappCta = ctaHref.includes('wa.me') || ctaHref.includes('whatsapp');
         <!-- Coluna 3: Checklist Dourado e Botão CTA -->
         <div class="cta-banner-actions-col">
           <ul class="cta-checklist-final">
-            {ctaBanner.checklist.map((item) => (
+            {ctaBanner.checklist.map((item, index) => (
               <li class="cta-check-item-final">
                 <span class="cta-check-gold-icon">✓</span>
-                <span>{item}</span>
+                <span data-inline-field={`check${index + 1}`}>{item}</span>
               </li>
             ))}
           </ul>
@@ -62,9 +64,10 @@ const isWhatsappCta = ctaHref.includes('wa.me') || ctaHref.includes('whatsapp');
               variant="gold"
               class="w-full text-center flex items-center justify-center py-3.5 px-6.5"
               whatsapp={isWhatsappCta}
+              data-inline-field="ctaUrl"
               {...fieldMark('ctaUrl')}
             >
-              <span>{ctaBanner.ctaText}</span>
+              <span data-inline-field="ctaText">{ctaBanner.ctaText}</span>
             </Button>
           </div>
         </div>

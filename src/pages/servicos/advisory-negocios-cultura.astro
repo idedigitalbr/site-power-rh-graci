@@ -22,12 +22,12 @@ const cmsPage = await entryPage(Astro, { types: ['pages'] });
 const sections = sectionInstances(Array.isArray(cmsPage?.entry.data.body) ? cmsPage.entry.data.body : []);
 ---
 
-<Layout title={service.meta.title} description={service.meta.description}>
+<Layout title={service.meta.title} description={service.meta.description} entryId={cmsPage?.entry.id}>
   <S0Header currentPage="servicos" currentServiceSlug={service.slug} />
   <main>
     {cmsPage ? sections.map((section) => {
       const Block = blocks[section.block];
-      return Block && <div {...sectionMark(section.id, section.data)}><Block {...section.data} blockKey={section.block} instanceId={section.instanceId} /></div>;
+      return Block && <div data-inline-section={section.id} {...sectionMark(section.id, section.data)}><Block {...section.data} blockKey={section.block} instanceId={section.instanceId} /></div>;
     }) : <>
       <ServicoHero service={service} /><ServicosNavSelector currentSlug={service.slug} /><ServicoEditorialStory service={service} /><ServicoPilaresMinimal service={service} /><ServicoAutoridadeMetodo service={service} /><S8Depoimentos serviceSlug={service.slug} /><ServicosNavSelector currentSlug={service.slug} variant="bottom" /><S10CtaBanner />
     </>}

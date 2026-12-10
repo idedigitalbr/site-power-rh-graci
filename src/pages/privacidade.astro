@@ -17,12 +17,13 @@ const pageTitle = typeof cmsPage?.entry.data.title === 'string' ? cmsPage.entry.
 <Layout
   title={pageTitle}
   description="Política de Privacidade, tratamento de dados e compromisso de confidencialidade da PowerRH."
+  entryId={cmsPage?.entry.id}
 >
   <S0Header currentPage="privacidade" />
 
   {cmsPage ? sections.map((section) => {
     const Block = blocks[section.block];
-    return Block && <div {...sectionMark(section.id, section.data)}><Block {...section.data} blockKey={section.block} instanceId={section.instanceId} /></div>;
+    return Block && <div data-inline-section={section.id} {...sectionMark(section.id, section.data)}><Block {...section.data} blockKey={section.block} instanceId={section.instanceId} /></div>;
   }) : <PrivacidadeConteudo />}
 
   <Footer compactTop={true} />

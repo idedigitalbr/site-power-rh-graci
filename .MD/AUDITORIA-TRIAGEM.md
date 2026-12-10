@@ -234,3 +234,9 @@ Sem decisão de negócio. Ainda **não aplicadas**; a maioria está no CMS e dep
 - **Continuam pendentes de Edmundo/Graciete:** decisões de posicionamento, metodologia, autoria de citações, escopo do mapeamento, cargo oficial definitivo e aprovação final dos textos.
 - **E (01, 04, 22):** mantidos de propósito (CTA oficial e numeração aprovada).
 - **F (2):** técnicos/duplicados, sem ação de conteúdo.
+
+## Atualização de execução — 10/12/2026
+
+- As 19 correções seguras da categoria B e as decisões C/D autorizadas anteriormente constam acima; esta execução não alterou textos de negócio nem o banco CMS.
+- Criado `.MD/RESPOSTAS-TEXTO.md` com perguntas e responsáveis: **26 IDs pendentes, 0 respondidos**. Os IDs 01, 04 e 22 permanecem preservados.
+- O editor inline foi ampliado para as páginas CMS; nenhum apontamento editorial desta auditoria foi resolvido por inferência.

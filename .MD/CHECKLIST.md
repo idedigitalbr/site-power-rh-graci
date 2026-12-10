@@ -6,8 +6,8 @@
 **Tecnologia:** Astro 7 + Tailwind CSS 4  
 **Repositório:** https://github.com/idedigitalbr/site-power-rh-graci  
 **Prévia atual:** http://localhost:4321/ (ambiente local com Velocity CMS). O GitHub Pages foi despublicado em 09/12/2026 e não deve ser republicado.  
-**Status:** Validação local avançada em 10/12/2026 — site, CMS/CRM, formulários, SEO e passkey validados; os 10 rascunhos do CMS foram publicados no banco local (0 restantes) e 33 correções de texto foram aplicadas e publicadas. Falta validar o conteúdo com o Edmundo e a Graciete (triagem dos 107 apontamentos textuais), receber material da Graciete, completar o editor inline e decidir hospedagem/domínio, auditoria de segurança e contraste (externos).  
-**Atualização:** 10/12/2026 — status reconciliado após a publicação dos 10 rascunhos (autorização do CEO e backup prévio), a remoção do resíduo de teste do CRM e a publicação de 33 correções textuais; banco conferido em modo somente leitura. Consulte `.MD/CHECKLIST-VELOCITY.md`, `.MD/AUDITORIA-TEXTUAL-2026-12-10.md` e `.MD/EDITOR-INLINE-PLANO.md`.
+**Status:** Validação local avançada em 10/12/2026 — site, CMS/CRM, formulários, SEO e passkey validados; 10 rascunhos publicados no banco local (0 restantes) e 33 correções de texto aplicadas. O editor inline agora cobre as oito rotas CMS e seus campos marcados; resta validar a interface autenticada com uma sessão CMS. A revisão de conteúdo continua com Edmundo e Graciete; hospedagem/domínio, auditoria de segurança e contraste permanecem externos.
+**Atualização:** 10/12/2026 — editor inline ampliado, conflito 409 testado na API local e conteúdo restaurado com backup prévio (`cms/backups/2026-12-10T18-21-16-008Z`). Alterações locais commitadas na `main`; sem push. Consulte `.MD/CHECKLIST-VELOCITY.md`, `.MD/AUDITORIA-TRIAGEM.md`, `.MD/RESPOSTAS-TEXTO.md` e `.MD/EDITOR-INLINE-PLANO.md`.
 **Referências:** Minuta original da Graciete, estudo estratégico do Edmundo e auditoria técnica do repositório.
 
 ## SITUAÇÃO EM 10/12/2026
@@ -21,14 +21,14 @@ Esta seção separa o que já foi verificado do que depende de aprovação ou de
 - **Endereço canônico dinâmico:** `src/lib/siteOrigin.ts` usa `PUBLIC_SITE_URL` quando definida e, sem ela, a origem da requisição. O domínio definitivo é decisão externa e não bloqueia a validação local.
 - **Design System:** overflow horizontal em 390 px e 360 px corrigido nesta sessão (tabelas com rolagem interna e cabeçalho móvel ajustado).
 - **SEO e acessibilidade locais:** títulos, descrições, canônicas, Open Graph, sitemap, robots e um H1 por rota; Lighthouse da Home em 96/100/100. O aviso de contraste em textos dourados permanece como decisão externa, pois a paleta está aprovada.
-- **GitHub Pages e Git:** despublicado em 09/12/2026 e não deve ser republicado. A branch `codex/velocity-cms-local` foi apagada; a política é main-only. A `main` local está no commit `aeff72b`; o envio ao GitHub ainda não foi feito e aguarda ordem do CEO.
+- **GitHub Pages e Git:** despublicado em 09/12/2026 e não deve ser republicado. A branch `codex/velocity-cms-local` foi apagada; a política é main-only. A `main` local contém o commit desta execução (dois commits à frente de `origin/main` em `e67ae49`); o envio ao GitHub aguarda ordem do CEO.
 - **10 entradas do CMS publicadas:** os rascunhos de `index`, `sobre`, `contato`, `privacidade`, `servicos`, `servico-advisory`, `servico-pessoas` e das três páginas de detalhe foram publicados no banco local em 10/12/2026, com autorização do CEO e backup prévio; consulta de 10/12 confirma 0 rascunhos restantes.
 - **Resíduo de teste do CRM removido:** em 10/12/2026, o contato, a oportunidade e o envio fictícios foram apagados; o banco local tem 0 contatos, 0 oportunidades e 0 envios.
 
 ### Feito, aguardando aprovação ou publicação
 - **107 apontamentos textuais:** 33 correções foram aplicadas e publicadas no CMS em 10/12/2026; a triagem ainda registra decisões editoriais, confirmações factuais/jurídicas e conflitos com o padrão em aberto. A triagem segue com o Edmundo (texto, metodologia e negócio) e com a Graciete (fatos, credenciais e depoimentos).
 - **Páginas PG 01–PG 06:** implementadas e navegáveis na prévia local, mas nenhuma pode ser marcada como concluída enquanto o texto e/ou as fotos não forem aprovados.
-- **Editor inline:** funciona para texto simples e dois pontos de imagem na Home; falta a experiência completa descrita abaixo.
+- **Editor inline:** carrega nas oito rotas CMS; marcas explícitas cobrem 17 campos da Home e o relatório apresenta atalho para o painel quando rich text não é editável inline. Falta validar a interface autenticada e seus estados visuais.
 
 ### Pendente por responsável
 
@@ -63,6 +63,17 @@ Contagem por linha `[ ]` do checklist; a mesma tarefa pode aparecer em mais de u
 - [ ] Validar fluxo visual com o usuário em `http://localhost:4321/`, desktop e mobile, e rodar `bun run build` e `bunx velocity-cms check` após correções — Falta o Will.
 
 **Arquivos centrais do protótipo:** `public/velocity-inline-editor.js`, `public/velocity-inline-launcher.js`, `src/editor/toolbar-app.js`, `src/pages/index.astro`, `src/components/home/S1Hero.astro`, `src/components/home/S10CtaBanner.astro`, `src/layouts/Layout.astro`, `cms/model.mjs`. O CSS/ponte do Velocity deve ser revisado antes de ampliar.
+
+### Atualização desta execução — 10/12/2026
+
+- [x] Carregar o editor inline e o ID da entrada pelo `Layout` em todas as oito rotas CMS; adicionar `data-inline-section` aos wrappers conectados.
+- [x] Marcar 17 campos da Home: texto, rich text, URL, imagem, alt pareado da chamada final e lista de benefícios.
+- [x] Expor “Abrir no painel” quando a conversão de rich text é bloqueada.
+- [x] Testar concorrência na API local com duas sessões independentes: a gravação inicial foi aceita, a revisão antiga recebeu 409; o conteúdo original foi restaurado e conferido. Backup prévio: `cms/backups/2026-12-10T18-21-16-008Z`.
+- [x] Verificar a Home em 1440×900 e 390×844: 10 seções, 17 marcas, sem `data-inline-values` e sem overflow horizontal.
+- [x] `bun run build`: Complete. `bunx velocity-cms check`: 0 erros, 1 aviso preexistente sobre tag de cache `cms`.
+- [ ] Validar a barra, toolbar, foco, acessibilidade e link ao painel na interface autenticada; o navegador da execução estava sem sessão CMS. O teste 409 foi feito com clientes API, não duas abas visuais.
+- [ ] Revisão/publicação/merge por campo, presença por campo, crop/focal point e alt na biblioteca de mídia aguardam suporte na API beta.34.
 
 **Atenção ao retomar:** seguir `AGENTS.md` e `.agents/cms.md`; preservar o banco e seus backups existentes (`cms/backups/`, incluindo `2026-12-10T14-21-10-688Z`); verificar os servidores locais que já podem estar rodando antes de iniciar outros. Não fazer deploy nem republicar o GitHub Pages; a política é trabalhar na `main` (main-only), sem criar branches.
 
@@ -522,7 +533,7 @@ Contagem por linha `[ ]` do checklist; a mesma tarefa pode aparecer em mais de u
 
 ### 5.2 — Deploy / Publicação
 
-> **Estado do Git em 10/12/2026:** a `main` local tem o commit único `aeff72b`; o remoto ainda está em `e67ae49`. O envio ao GitHub não foi feito e aguarda ordem do CEO. A branch `codex/velocity-cms-local` foi apagada (política main-only).
+> **Estado do Git em 10/12/2026:** a `main` local contém o commit desta execução e está dois commits à frente de `origin/main` (`e67ae49`). O envio ao GitHub não foi feito e aguarda ordem do CEO. A branch `codex/velocity-cms-local` foi apagada (política main-only).
 
 - [ ] Confirmar hospedagem e domínio definitivos — Externo (decisão do Edmundo com a cliente/fornecedor); não bloqueia a validação local
 - [ ] Configurar DNS, SSL/HTTPS e ambiente de produção — Falta o Will: configurar depois da definição da hospedagem

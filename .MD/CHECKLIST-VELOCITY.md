@@ -1,6 +1,6 @@
 # Checklist — migração local Velocity CMS
 
-Política atual: **main-only**. O trabalho foi consolidado no commit único `aeff72b` na `main` e a branch `codex/velocity-cms-local` foi apagada em 10/12/2026. Não há push: `origin/main` continua em `e67ae49` até ordem do CEO, e o GitHub Pages segue despublicado (não republicar). Nesta passagem, somente este checklist foi editado; nenhum código, banco, mídia ou outro `.md` foi alterado, e não houve commit, deploy ou publicação.
+Política atual: **main-only**; não criar branches. Não há push, deploy ou publicação externa; o GitHub Pages segue despublicado. Em 10/12/2026, o editor inline recebeu marcas nos campos da Home, ativação nas oito rotas CMS, atalho ao `/admin` para rich text bloqueado e teste local de conflito com restauração do conteúdo.
 
 **Atualização final (10/12/2026, main-only):** o banco local tem 17 entradas ativas (8 páginas e 9 registros de apoio), todas publicadas; 0 têm rascunho pendente e 0 têm `publish_problem` (os 10 rascunhos foram publicados no banco local em 10/12, com backup prévio). `home-hero.subtitle` é `richtext` na definição salva do tipo `pages` em `content_types.definition`; o publish da Home foi antes testado numa cópia do banco (r75→r76) e o subtítulo foi aceito como documento richtext, sem `publish_problem`. O endereço canônico é dinâmico em `src/lib/siteOrigin.ts`; `PUBLIC_SITE_URL` é opcional. Passkey: ciclo validado em 09/12 e, em 10/12, 1 usuário e 0 credenciais em `auth_passkey`. Design System em 390 px mede 390/390 (e 360/360), sem overflow; o formulário de Contato foi testado com a rede interceptada. `bunx velocity-cms check`: 0 erros e 1 aviso (rota sem tag `cms` no cache); o build de produção foi reexecutado em 10/12 e terminou com “Complete!”. Resíduo de teste do CRM: removido em 10/12 (0 contatos, 0 oportunidades, 0 envios). Retrato anterior, hoje superado: 10 rascunhos não publicados e 1 contato “test”, 1 oportunidade e 1 envio de 10/12 12:33Z no banco.
 
@@ -12,7 +12,7 @@ Política atual: **main-only**. O trabalho foi consolidado no commit único `aef
 - Base, administração, conteúdo, CRM e qualidade: os itens `[x]` abaixo mantêm a evidência original.
 - Publicação dos 10 rascunhos no banco local e 33 correções de texto publicadas; 0 rascunhos e 0 `publish_problem` restantes.
 - Resíduo de teste do CRM removido: 0 contatos, 0 oportunidades e 0 envios no banco local.
-- Git main-only: commit único `aeff72b` na `main`, branch `codex/velocity-cms-local` apagada e sem push.
+- Git main-only: commit desta execução na `main`, branch `codex/velocity-cms-local` apagada e sem push; `origin/main` permanece em `e67ae49`.
 - Passkey: cadastro, logout, login e remoção em 09/12; `auth_passkey` com 0 linhas e 1 usuário em 10/12.
 - Endereço canônico dinâmico: `src/lib/siteOrigin.ts` usa `PUBLIC_SITE_URL` quando definida e, sem ela, a origem da própria requisição; não há domínio fixo bloqueando a hospedagem.
 - Subtítulo da Home: `home-hero.subtitle` é `richtext` na definição salva; publish testado em cópia do banco (r75→r76), sem `publish_problem`.
@@ -26,7 +26,7 @@ Política atual: **main-only**. O trabalho foi consolidado no commit único `aef
 - Edmundo/Graciete seguem revisando os textos; ajustes posteriores usam as revisões do CMS.
 
 ### Pendente
-- Concluir o editor inline da Home (ver `.MD/CHECKLIST.md`, “Retomada do editor inline”).
+- Concluir a validação visual autenticada da barra/toolbar e acessibilidade; o conflito foi verificado com dois clientes de API locais, não duas abas visuais autenticadas.
 - Concluir a revisão ID a ID dos 107 apontamentos e confirmar as pendências comerciais e jurídicas (14 decisões editoriais e 20 confirmações factuais da triagem).
 - Repetir o teste de rede interceptada no formulário da Home; o teste de 10/12 cobriu o Contato.
 - Produzir o relatório final completo da migração.
@@ -99,7 +99,12 @@ Política atual: **main-only**. O trabalho foi consolidado no commit único `aef
 - [x] Integrar componentes existentes ao editor e validar edição e publicação.
 - [x] Validar adicionar, remover e reordenar seções e criar páginas.
 - [x] Extrair os blocos de Contato e testar adição e reordenação em página fictícia.
-- [ ] Concluir o editor inline da Home: comparar com as implementações de referência, cobrir toolbar rich text, imagens/biblioteca de mídia, desfazer/refazer e validar o fluxo visual em desktop e mobile. Estado detalhado em `.MD/CHECKLIST.md`, seção “Retomada do editor inline (10/12/2026)”.
+- [x] Marcar a Home (17 campos) e os wrappers das páginas conectadas; carregar o ID da entrada e o editor inline no layout nas oito rotas CMS.
+- [x] Ligar o `photoAlt` da chamada final à imagem com `data-inline-alt`; o hero não possui campo `photoAlt` no modelo e conserva o alt existente.
+- [x] Oferecer “Abrir no painel” para rich text bloqueado pelo conversor inline.
+- [x] Testar conflito na entrada local `index`: uma gravação foi aceita, a segunda com revisão antiga recebeu 409; conteúdo original restaurado e conferido, sem rascunho divergente nem publicação.
+- [ ] Validar barra, toolbar, foco, atalho ao painel e acessibilidade com sessão CMS real em desktop e celular. O navegador desta execução não tinha sessão autenticada.
+- [ ] Ampliar biblioteca de mídia, crop/focal point e alt na biblioteca; revisão/publicação/merge e presença por campo não existem no beta.34.
 
 ## Formulários e CRM
 - [x] Criar formulários nativos e conectar formulários existentes.
@@ -131,7 +136,7 @@ Política atual: **main-only**. O trabalho foi consolidado no commit único `aef
 ## Decisões externas (10/12/2026)
 - [ ] Revisar o contraste dos textos dourados sobre fundo claro; a paleta está aprovada e o aviso do Lighthouse foi mantido.
 - [ ] Contratar auditoria externa de segurança do CMS beta; não há auditoria independente.
-- [ ] Definir hospedagem e domínio definitivo e publicar em produção; o endereço canônico dinâmico não bloqueia mais esta decisão. O GitHub Pages segue despublicado (não republicar) e `origin/main` está em `e67ae49`, sem o commit `aeff72b`.
+- [ ] Definir hospedagem e domínio definitivo e publicar em produção; o endereço canônico dinâmico não bloqueia mais esta decisão. O GitHub Pages segue despublicado (não republicar) e `origin/main` está em `e67ae49`, sem o commit local desta execução.
 
 ## Qualidade e entrega
 - [x] Corrigir cinco campos sem nome acessível na home e verificar rótulos, `alt` e um H1 nas oito rotas principais.
@@ -162,4 +167,4 @@ Política atual: **main-only**. O trabalho foi consolidado no commit único `aef
 - Produzir o relatório final completo da migração — **Will**.
 - Decidir sobre o contraste dos textos dourados (paleta aprovada; aviso do Lighthouse mantido) — **externo** (decisão do CEO/design).
 - Contratar auditoria externa de segurança do CMS beta — **externo**.
-- Definir hospedagem e domínio definitivos, publicar em produção e enviar o commit `aeff72b` a `origin/main` quando o CEO autorizar (hoje `origin/main` está em `e67ae49`) — **externo** (ordem do CEO).
+- Definir hospedagem e domínio definitivos, publicar em produção e enviar o commit local desta execução a `origin/main` quando o CEO autorizar (hoje `origin/main` está em `e67ae49`) — **externo** (ordem do CEO).

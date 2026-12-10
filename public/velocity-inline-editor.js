@@ -1570,6 +1570,15 @@
         : node('ul', { class: 'velocity-inline-coverage-list' }, items.map((item) => node('li', {}, [
             node('code', { text: item.path || item.sectionId }),
             item.note ? node('span', { text: ` — ${item.note}` }) : null,
+            item.status === 'blocked' && entryId()
+              ? node('a', {
+                  class: 'velocity-inline-action',
+                  href: `/admin/content/pages/${encodeURIComponent(entryId())}`,
+                  target: '_blank',
+                  rel: 'noopener noreferrer',
+                  text: 'Abrir no painel',
+                })
+              : null,
           ]))),
     ]);
     openDialog({

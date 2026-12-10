@@ -7,12 +7,14 @@ interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  entryId?: string;
 }
 
 const {
   title = 'PowerRH — Advisory de Negócios e DHO | Graciete Corrêa',
   description = 'Consultoria e advisory em cultura, liderança e governança com Graciete Corrêa, executiva com +30 anos de experiência.',
   noindex = false,
+  entryId,
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -59,6 +61,12 @@ const pageDescription = head.description ?? description;
     <link href={`${base}/fonts/fonts.css`} rel="stylesheet" />
   </head>
   <body>
+    {entryId && <div id="velocity-inline-entry" data-entry-id={entryId} hidden></div>}
+    {entryId && <script src="/velocity-inline-editor.js" is:inline defer></script>}
+    {entryId && !import.meta.env.DEV && <script src="/velocity-inline-launcher.js" is:inline defer></script>}
+    <script>
+      window.velocityLoadRichTextSchema = () => import('@velocity-astro/cms-core').then((module) => module.richTextSchema);
+    </script>
     <style is:global>
       .velocity-inline-launcher { position: fixed; left: 0; bottom: 0; z-index: 10000; padding: 16px; }
       .velocity-inline-launcher a { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 14px; background: #01243E; color: white; text-decoration: none; box-shadow: 0 4px 14px #0003; opacity: 0; transform: translateX(-8px); transition: opacity .2s, transform .2s; }
