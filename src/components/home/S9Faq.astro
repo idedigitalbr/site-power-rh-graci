@@ -29,16 +29,17 @@ const faq = {
   <Container size="wide">
     <div class="faq-layout-final">
       <div>
-        <span class="hero-eyebrow-final" style="margin-bottom: 4px;">{faq.eyebrow}</span>
-        <h2 class="faq-title-final">{faq.title}</h2>
-        <p class="faq-desc-final">{faq.desc}</p>
+        <span class="hero-eyebrow-final" style="margin-bottom: 4px;" data-inline-field="eyebrow">{faq.eyebrow}</span>
+        <h2 class="faq-title-final" data-inline-field="title">{faq.title}</h2>
+        <p class="faq-desc-final" data-inline-field="desc">{faq.desc}</p>
         <Button
           href={faq.ctaHref}
+          data-inline-field="ctaUrl"
           variant="gold"
           class="text-xs py-2 px-5"
           whatsapp={true}
         >
-          {faq.ctaText}
+          <span data-inline-field="ctaText">{faq.ctaText}</span>
         </Button>
       </div>
 
@@ -51,11 +52,11 @@ const faq = {
               aria-expanded={item.isOpenDefault ? 'true' : 'false'}
               aria-controls={`faq-answer-${idx}${suffix}`}
             >
-              <span>{item.question}</span>
+              <span data-inline-field={`question${idx + 1}`}>{item.question}</span>
               <span class="faq-chevron-icon" aria-hidden="true">▼</span>
             </button>
             <div class="faq-answer-body" id={`faq-answer-${idx}${suffix}`}>
-              {item.answer}
+              <span data-inline-field={`answer${idx + 1}`}>{item.answer}</span>
             </div>
           </div>
         ))}

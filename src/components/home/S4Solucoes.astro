@@ -4,6 +4,7 @@ import Container from '../ui/Container.astro';
 import { siteContent } from '../../data/siteContent';
 import { instanceSuffix } from '../../lib/sectionInstances';
 import { uploadedImage } from '@velocity-astro/cms-astro';
+import { fieldMark } from '../../lib/cmsMarks';
 
 const original = siteContent.solucoes;
 const suffix = instanceSuffix(typeof Astro.props.instanceId === 'string' ? Astro.props.instanceId : undefined);
@@ -51,12 +52,12 @@ const governanca = solucoes.items[2];
     <div class="solucoes-header">
       <div class="solucoes-eyebrow-wrap">
         <span class="eyebrow-line" aria-hidden="true"></span>
-        <span class="eyebrow-text">{solucoes.eyebrow}</span>
+        <span class="eyebrow-text" data-inline-field="eyebrow">{solucoes.eyebrow}</span>
         <span class="eyebrow-line" aria-hidden="true"></span>
       </div>
       <h2 class="solucoes-main-title">
-        {value('headingFirst', 'Três pilares integrados para')}<br />
-        {value('headingSecond', 'fortalecer a gestão e os resultados.')}
+        <span data-inline-field="headingFirst">{value('headingFirst', 'Três pilares integrados para')}</span><br />
+        <span data-inline-field="headingSecond">{value('headingSecond', 'fortalecer a gestão e os resultados.')}</span>
       </h2>
     </div>
 
@@ -70,6 +71,9 @@ const governanca = solucoes.items[2];
           <img
             src={imageSrc('solutionImage1', cultura.image)}
             alt={cultura.alt}
+            data-inline-field="solutionImage1"
+            data-inline-alt="solutionAlt1"
+            {...fieldMark('solutionImage1')}
             class="bento-photo-img"
             loading="lazy"
           />
@@ -78,6 +82,7 @@ const governanca = solucoes.items[2];
         <!-- Card Navy: Advisory de Negócios e Cultura -->
         <a
           href={link(cultura.url)}
+          data-inline-field="solutionUrl1"
           class="solucao-card-navy"
         >
           <div class="card-navy-header">
@@ -91,7 +96,7 @@ const governanca = solucoes.items[2];
               </svg>
             </div>
             <h3 class="card-navy-title">
-              {cultura.title}
+              <span data-inline-field="solutionTitle1">{cultura.title}</span>
             </h3>
           </div>
 
@@ -104,7 +109,7 @@ const governanca = solucoes.items[2];
                   <polyline points="12 6 12 12 14 14"></polyline>
                 </svg>
               </div>
-              <span class="subitem-title">{cultura.subitems[0]}</span>
+              <span class="subitem-title" data-inline-field="solutionSub1x1">{cultura.subitems[0]}</span>
             </div>
 
             <div class="subitem-row">
@@ -116,7 +121,7 @@ const governanca = solucoes.items[2];
                   <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
                 </svg>
               </div>
-              <span class="subitem-title">{cultura.subitems[1]}</span>
+              <span class="subitem-title" data-inline-field="solutionSub1x2">{cultura.subitems[1]}</span>
             </div>
 
             <div class="subitem-row">
@@ -125,7 +130,7 @@ const governanca = solucoes.items[2];
                   <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
                 </svg>
               </div>
-              <span class="subitem-title">{cultura.subitems[2]}</span>
+              <span class="subitem-title" data-inline-field="solutionSub1x3">{cultura.subitems[2]}</span>
             </div>
           </div>
 
@@ -149,6 +154,7 @@ const governanca = solucoes.items[2];
           <!-- Card Light: Pessoas, Liderança e Performance com Curva Orgânica Quente no Canto -->
           <a
             href={link(lideranca.url)}
+            data-inline-field="solutionUrl2"
             class="solucao-card-light"
           >
             <!-- Curva Orgânica Fluida em Tom Areia/Creme Quente -->
@@ -168,7 +174,7 @@ const governanca = solucoes.items[2];
                 </svg>
               </div>
               <h3 class="card-light-title">
-                {lideranca.title}
+                <span data-inline-field="solutionTitle2">{lideranca.title}</span>
               </h3>
             </div>
 
@@ -183,7 +189,7 @@ const governanca = solucoes.items[2];
                     <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
                   </svg>
                 </div>
-              <span class="subitem-title">{lideranca.subitems[0]}</span>
+              <span class="subitem-title" data-inline-field="solutionSub2x1">{lideranca.subitems[0]}</span>
               </div>
 
               <div class="subitem-row">
@@ -193,7 +199,7 @@ const governanca = solucoes.items[2];
                     <circle cx="12" cy="7" r="4"></circle>
                   </svg>
                 </div>
-              <span class="subitem-title">{lideranca.subitems[1]}</span>
+              <span class="subitem-title" data-inline-field="solutionSub2x2">{lideranca.subitems[1]}</span>
               </div>
 
               <div class="subitem-row">
@@ -204,7 +210,7 @@ const governanca = solucoes.items[2];
                     <line x1="6" y1="20" x2="6" y2="14"></line>
                   </svg>
                 </div>
-              <span class="subitem-title">{lideranca.subitems[2]}</span>
+              <span class="subitem-title" data-inline-field="solutionSub2x3">{lideranca.subitems[2]}</span>
               </div>
             </div>
 
@@ -222,11 +228,14 @@ const governanca = solucoes.items[2];
           <!-- Foto Retrato do Líder / Facilitador -->
           <div class="solucao-media-card photo-portrait">
             <img
-            src={imageSrc('solutionImage2', lideranca.image)}
-            alt={lideranca.alt}
-            class="bento-photo-img"
-            loading="lazy"
-          />
+              src={imageSrc('solutionImage2', lideranca.image)}
+              alt={lideranca.alt}
+              data-inline-field="solutionImage2"
+              data-inline-alt="solutionAlt2"
+              {...fieldMark('solutionImage2')}
+              class="bento-photo-img"
+              loading="lazy"
+            />
           </div>
         </div>
 
@@ -234,8 +243,17 @@ const governanca = solucoes.items[2];
         <a
           href={link(governanca.url)}
           class="solucao-card-navy solucao-card-processos"
-          style={`--card-bg-img: url('${imageSrc('solutionImage3', governanca.image)}');`}
+          data-inline-field="solutionUrl3"
         >
+          <img
+            src={imageSrc('solutionImage3', governanca.image)}
+            alt={governanca.alt}
+            data-inline-field="solutionImage3"
+            data-inline-alt="solutionAlt3"
+            {...fieldMark('solutionImage3')}
+            class="solucao-card-processos-image"
+            loading="lazy"
+          />
           <div class="card-navy-header">
             <!-- Ícone Gold: Relógio / Estrutura e Governança -->
             <div class="card-icon-gold">
@@ -247,7 +265,7 @@ const governanca = solucoes.items[2];
               </svg>
             </div>
             <h3 class="card-navy-title">
-              {governanca.title}
+              <span data-inline-field="solutionTitle3">{governanca.title}</span>
             </h3>
           </div>
 
@@ -262,7 +280,7 @@ const governanca = solucoes.items[2];
                   <path d="M6.5 10v3h11v-3M12 13v1"></path>
                 </svg>
               </div>
-              <span class="subitem-title">{governanca.subitems[0]}</span>
+              <span class="subitem-title" data-inline-field="solutionSub3x1">{governanca.subitems[0]}</span>
             </div>
 
             <div class="subitem-row">
@@ -271,7 +289,7 @@ const governanca = solucoes.items[2];
                   <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
                 </svg>
               </div>
-              <span class="subitem-title">{governanca.subitems[1]}</span>
+              <span class="subitem-title" data-inline-field="solutionSub3x2">{governanca.subitems[1]}</span>
             </div>
 
             <div class="subitem-row">
@@ -281,7 +299,7 @@ const governanca = solucoes.items[2];
                   <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
                 </svg>
               </div>
-              <span class="subitem-title">{governanca.subitems[2]}</span>
+              <span class="subitem-title" data-inline-field="solutionSub3x3">{governanca.subitems[2]}</span>
             </div>
 
             <div class="subitem-row">
@@ -292,7 +310,7 @@ const governanca = solucoes.items[2];
                   <path d="M6 20v-4"></path>
                 </svg>
               </div>
-              <span class="subitem-title">{governanca.subitems[3]}</span>
+              <span class="subitem-title" data-inline-field="solutionSub3x4">{governanca.subitems[3]}</span>
             </div>
           </div>
 
@@ -542,6 +560,8 @@ const governanca = solucoes.items[2];
   }
 
   .card-navy-header {
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -650,14 +670,32 @@ const governanca = solucoes.items[2];
   /* Card Processos e Estrutura Organizacional: Estilo Navy com Textura Sutil */
   .solucao-card-processos {
     position: relative;
+    isolation: isolate;
     background-color: #072238;
-    background-image: linear-gradient(145deg, rgba(9, 38, 62, 0.94) 0%, rgba(5, 26, 44, 0.97) 100%), var(--card-bg-img);
-    background-size: cover;
-    background-position: center 30%;
   }
 
-  .solucao-card-processos:hover {
-    background-image: linear-gradient(145deg, rgba(9, 38, 62, 0.88) 0%, rgba(5, 26, 44, 0.93) 100%), var(--card-bg-img);
+  .solucao-card-processos::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(145deg, rgba(9, 38, 62, 0.94) 0%, rgba(5, 26, 44, 0.97) 100%);
+    pointer-events: none;
+  }
+
+  .solucao-card-processos:hover::before {
+    background: linear-gradient(145deg, rgba(9, 38, 62, 0.88) 0%, rgba(5, 26, 44, 0.93) 100%);
+  }
+
+  .solucao-card-processos-image {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    border-radius: inherit;
   }
 
   /* Subitens com Ícones Circulares (Idêntico ao Padrão de Imagem 3 / S6Sobre) */

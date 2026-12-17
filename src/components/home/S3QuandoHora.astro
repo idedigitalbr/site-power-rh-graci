@@ -26,10 +26,11 @@ const quandoHora = {
       eyebrow={quandoHora.eyebrow}
       title={quandoHora.title}
       center={true}
+      inlineFields={{ eyebrow: 'eyebrow', title: 'title' }}
     />
 
     <div class="quando-hora-grid-final">
-      {quandoHora.items.map((card) => (
+      {quandoHora.items.map((card, index) => (
         <div class="quando-hora-card-final">
           <div class="quando-hora-icon-wrap">
             {card.iconType === 'structure' && (
@@ -59,7 +60,7 @@ const quandoHora = {
               </svg>
             )}
           </div>
-          <p class="quando-hora-text-final">
+          <p class="quando-hora-text-final" data-inline-field={`card${index + 1}`}>
             {card.text}
           </p>
         </div>

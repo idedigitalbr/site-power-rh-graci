@@ -6,6 +6,7 @@ import OrganicTransition from '../ui/OrganicTransition.astro';
 import { siteContent } from '../../data/siteContent';
 import { instanceSuffix } from '../../lib/sectionInstances';
 import { uploadedImage } from '@velocity-astro/cms-astro';
+import { fieldMark } from '../../lib/cmsMarks';
 
 const suffix = instanceSuffix(typeof Astro.props.instanceId === 'string' ? Astro.props.instanceId : undefined);
 const original = siteContent.diferenciais;
@@ -26,11 +27,11 @@ const uploaded = typeof Astro.props.photo === 'string' ? uploadedImage(Astro.pro
     <div class="diferenciais-grid-final">
       <!-- Lado Esquerdo: 4 Diferenciais Estratégicos -->
       <div>
-        <span class="diferenciais-eyebrow">{diferenciais.eyebrow}</span>
-        <h2 class="diferenciais-title-final">{diferenciais.title}</h2>
+        <span class="diferenciais-eyebrow" data-inline-field="eyebrow">{diferenciais.eyebrow}</span>
+        <h2 class="diferenciais-title-final" data-inline-field="title">{diferenciais.title}</h2>
 
         <div class="diferenciais-cards-grid">
-          {diferenciais.items.map((item) => (
+          {diferenciais.items.map((item, index) => (
             <div class="diferencial-card-single">
               <div class="diferencial-icon-final">
                 {item.iconType === 'star' && (
@@ -70,8 +71,8 @@ const uploaded = typeof Astro.props.photo === 'string' ? uploadedImage(Astro.pro
                   </svg>
                 )}
               </div>
-              <h3 class="diferencial-name-final">{item.name || item.title}</h3>
-              <p class="diferencial-desc-final">{item.desc}</p>
+              <h3 class="diferencial-name-final" data-inline-field={`itemName${index + 1}`}>{item.name || item.title}</h3>
+              <p class="diferencial-desc-final" data-inline-field={`itemDesc${index + 1}`}>{item.desc}</p>
             </div>
           ))}
         </div>
@@ -84,6 +85,8 @@ const uploaded = typeof Astro.props.photo === 'string' ? uploadedImage(Astro.pro
             <img
               src={uploaded?.url ?? `${base}/${diferenciais.destaque.image}`}
               alt={diferenciais.destaque.title}
+              data-inline-field="photo"
+              {...fieldMark('photo')}
               class="destaque-card-img"
               loading="lazy"
             />
@@ -100,8 +103,8 @@ const uploaded = typeof Astro.props.photo === 'string' ? uploadedImage(Astro.pro
               </div>
               <span class="destaque-badge-tag">LIDERANÇA COM PROPÓSITO</span>
             </div>
-            <h4 class="destaque-card-title">{diferenciais.destaque.title}</h4>
-            <p class="destaque-card-desc">{diferenciais.destaque.desc}</p>
+            <h4 class="destaque-card-title" data-inline-field="highlightTitle">{diferenciais.destaque.title}</h4>
+            <p class="destaque-card-desc" data-inline-field="highlightDesc">{diferenciais.destaque.desc}</p>
           </div>
         </div>
       </div>

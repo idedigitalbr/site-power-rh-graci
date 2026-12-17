@@ -5,7 +5,8 @@ import Button from '../ui/Button.astro';
 import GoldenArcs from '../ui/GoldenArcs.astro';
 import { siteContent } from '../../data/siteContent';
 import { instanceSuffix } from '../../lib/sectionInstances';
-import { fieldMark, isEditorPreview, uploadedImage } from '@velocity-astro/cms-astro';
+import { isEditorPreview, uploadedImage } from '@velocity-astro/cms-astro';
+import { fieldMark } from '../../lib/cmsMarks';
 
 const hero = { ...siteContent.hero, ...Astro.props };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -63,7 +64,7 @@ const subtitleHtml = typeof hero.subtitle === 'object' && hero.subtitle !== null
         {subtitleHtml !== null ? <div class="hero-subtitle-final" data-inline-field="subtitle" set:html={subtitleHtml} /> : <p class="hero-subtitle-final" data-inline-field="subtitle">{hero.subtitle}</p>}
 
         <div>
-          <Button href={ctaHref} variant="hero-pill" whatsapp={true} data-inline-field="ctaUrl" {...fieldMark('ctaUrl')}>
+          <Button href={ctaHref} variant="hero-pill" whatsapp={true} data-inline-field="ctaUrl" {...(editing ? fieldMark('ctaUrl') : {})}>
             <span data-inline-field="ctaText">{hero.ctaText}</span>
           </Button>
         </div>

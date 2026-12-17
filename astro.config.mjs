@@ -3,6 +3,8 @@ import tailwindcss from '@tailwindcss/vite';
 import node from '@astrojs/node';
 import velocityCms from '@velocity-astro/cms-astro';
 
+const cmsCacheRule = { maxAge: 86400, tags: ['cms'] };
+
 // https://astro.build/config
 export default defineConfig({
   // Sem domínio fixo: as páginas usam a origem da requisição (src/lib/siteOrigin.ts).
@@ -20,6 +22,20 @@ export default defineConfig({
   // O publish do CMS limpa o cache das páginas; sem um provedor, o Astro recusa
   // a chamada e a publicação falha com CacheNotEnabled.
   cache: { provider: { entrypoint: 'astro/cache/memory' } },
+  // The shared layout reads CMS settings on every public page. Match those
+  // routes explicitly as well as pages created through the CMS catch-all.
+  routeRules: {
+    '/': cmsCacheRule,
+    '/sobre': cmsCacheRule,
+    '/contato': cmsCacheRule,
+    '/privacidade': cmsCacheRule,
+    '/servicos': cmsCacheRule,
+    '/servicos/advisory-negocios-cultura': cmsCacheRule,
+    '/servicos/pessoas-lideranca-performance': cmsCacheRule,
+    '/servicos/processos-estrutura-organizacional': cmsCacheRule,
+    '/design-system': cmsCacheRule,
+    '/[...path]': cmsCacheRule,
+  },
   integrations: [velocityCms({ entryPages: ['pages'] }), {
     name: 'powerrh-editor-toolbar',
     hooks: {

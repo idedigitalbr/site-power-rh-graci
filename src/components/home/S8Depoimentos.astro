@@ -37,6 +37,7 @@ const getInitials = (author: string) =>
       eyebrow={singleCard ? value('singleEyebrow', 'RECOMENDAÇÃO EM DESTAQUE') : depoimentos.eyebrow}
       title={depoimentos.title}
       center={true}
+      inlineFields={!singleCard ? { eyebrow: 'eyebrow', title: 'title' } : undefined}
     />
 
     {singleCard ? (
@@ -119,19 +120,19 @@ const getInitials = (author: string) =>
       </div>
     ) : (
       <div class="depoimentos-grid-final">
-        {depoimentos.items.map((card) => (
+        {depoimentos.items.map((card, index) => (
           <div class="depoimento-card-final">
             <div>
               <div class="depoimento-quote-mark">“</div>
-              <p class="depoimento-text-final">{card.quote}</p>
+              <p class="depoimento-text-final" data-inline-field={`quote${index + 1}`}>{card.quote}</p>
             </div>
             <div class="depoimento-author-row">
               <span class="depoimento-avatar-initials" aria-hidden="true">
                 {getInitials(card.author)}
               </span>
               <div>
-                <div class="depoimento-author-name">{card.author}</div>
-                <div class="depoimento-author-role">{card.role}</div>
+                <div class="depoimento-author-name" data-inline-field={`author${index + 1}`}>{card.author}</div>
+                <div class="depoimento-author-role" data-inline-field={`role${index + 1}`}>{card.role}</div>
               </div>
             </div>
           </div>

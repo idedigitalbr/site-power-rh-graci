@@ -33,6 +33,10 @@
   const RICH_TAG_MARKS = { STRONG: 'bold', B: 'bold', EM: 'italic', I: 'italic', U: 'underline', S: 'strike', STRIKE: 'strike', DEL: 'strike', SUP: 'superscript', SUB: 'subscript', CODE: 'code' };
   const RICH_BLOCK_TAGS = new Set(['P', 'H2', 'H3', 'H4', 'BLOCKQUOTE', 'UL', 'OL', 'DIV']);
   const ALLOWED_CMS_CLASSES = new Set(['cms-align-center', 'cms-align-right']);
+  // Campos mantidos apenas para compatibilidade com dados legados. Eles não
+  // correspondem ao layout atual e sua aposentadoria oficial no esquema requer
+  // schema:write; o editor não apaga nem esconde esses dados silenciosamente.
+  const RETIRED_INLINE_FIELDS = new Set(['home-solucoes.solutionSub1x4', 'home-solucoes.solutionSub2x4']);
 
   const clone = (value) => (value === undefined ? undefined : JSON.parse(JSON.stringify(value)));
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -161,8 +165,11 @@
   const state = {
     active: false,
     starting: false,
+    preview: false,
+    viewport: 'desktop',
     entry: null,
     bodyField: null,
+    pageType: null,
     blocks: new Map(),
     media: [],
     upload: null,
@@ -203,10 +210,13 @@
   // ---------------------------------------------------------------------------
 
   function node(tag, attributes = {}, children = []) {
-    const element = document.createElement(tag);
+    const element = tag === 'svg' || tag === 'path'
+      ? document.createElementNS('http://www.w3.org/2000/svg', tag)
+      : document.createElement(tag);
     for (const [key, value] of Object.entries(attributes)) {
       if (value === undefined || value === null || value === false) continue;
-      if (key === 'class') element.className = value;
+      if (key === 'class' && element.namespaceURI === 'http://www.w3.org/2000/svg') element.setAttribute('class', value);
+      else if (key === 'class') element.className = value;
       else if (key === 'text') element.textContent = value;
       else if (key === 'html') element.innerHTML = value;
       else if (key.startsWith('on') && typeof value === 'function') element.addEventListener(key.slice(2), value);
@@ -569,6 +579,57 @@
     return Array.isArray(list) ? list.find((item) => item?.id === sectionId) : undefined;
   }
 
+  // The Velocity API intentionally returns entry data in its stored form,
+  // keyed by permanent field and block IDs. Components and the inline marks
+  // use stable model keys. Translate at the API boundary in both directions.
+  function mapStoredFields(fields, data, direction, blocks = []) {
+    if (!isObject(data)) return data;
+    const result = {};
+    for (const [storedKey, value] of Object.entries(data)) {
+      const field = fields.find((item) => item?.id === storedKey || item?.key === storedKey);
+      const outputKey = field ? (direction === 'public' ? field.key : field.id) : storedKey;
+      result[outputKey] = field ? mapStoredValue(field, value, direction, blocks) : value;
+    }
+    return result;
+  }
+
+  function mapStoredValue(field, value, direction, blocks) {
+    if (value === null || value === undefined) return value;
+    if (field.type === 'group') {
+      return mapStoredFields(field.options?.fields ?? [], value, direction, blocks);
+    }
+    if (field.type === 'list') {
+      const item = field.options?.of;
+      if (item?.type === 'group' && Array.isArray(value)) {
+        const fields = item.options?.fields ?? [];
+        return value.map((row) => mapStoredFields(fields, row, direction, blocks));
+      }
+      return value;
+    }
+    if (field.type === 'blocks' && Array.isArray(value)) {
+      return value.map((section) => {
+        const block = blocks.find((item) => item?.id === section?.block || item?.key === section?.block);
+        if (!block) return section;
+        return {
+          ...section,
+          block: direction === 'public' ? block.key : block.id,
+          data: mapStoredFields(block.fields ?? [], section.data, direction, blocks),
+        };
+      });
+    }
+    return value;
+  }
+
+  function mapEntry(entry, direction) {
+    if (!entry || !state.pageType) return entry;
+    const mapData = (data) => mapStoredFields(state.pageType.fields ?? [], data, direction, state.blocksList ?? []);
+    return {
+      ...entry,
+      data: mapData(entry.data),
+      ...(entry.published ? { published: { ...entry.published, data: mapData(entry.published.data) } } : {}),
+    };
+  }
+
   function sectionData(sectionId) {
     return sectionBlock(sectionId)?.data ?? {};
   }
@@ -708,31 +769,51 @@
   // ---------------------------------------------------------------------------
 
   function actionButton(label, action, extra = {}) {
-    return node('button', {
+    const paths = {
+      undo: ['M3 7v6h6', 'M5 13a8 8 0 1 0 2-5L3 13'],
+      redo: ['M21 7v6h-6', 'M19 13a8 8 0 1 1-2-5L21 13'],
+      preview: ['M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z', 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z'],
+      save: ['M5 3h12l4 4v14H3V3h2Z', 'M7 3v6h10V3', 'M7 21v-8h10v8'],
+      publish: ['M12 16V3', 'm7 8 5-5 5 5', 'M4 14v6h16v-6'],
+      coverage: ['M4 5h16', 'M4 12h16', 'M4 19h16', 'M8 5h.01', 'M8 12h.01', 'M8 19h.01'],
+      exit: ['M10 17l5-5-5-5', 'M15 12H3', 'M21 3v18'],
+      desktop: ['M3 4h18v13H3z', 'M8 21h8', 'M12 17v4'],
+      tablet: ['M6 3h12v18H6z', 'M11 18h2'],
+      mobile: ['M8 2h8v20H8z', 'M11 18h2'],
+    };
+    const button = node('button', {
       type: 'button',
-      class: `velocity-inline-action${extra.primary ? ' is-primary' : ''}`,
-      text: label,
+      class: `velocity-inline-action${extra.primary ? ' is-primary' : ''}${extra.icon ? ' has-icon' : ''}`,
       title: extra.title,
       'aria-label': extra.title ?? label,
       onclick: action,
-    });
+    }, [
+      extra.icon ? node('svg', { class: 'velocity-inline-icon', viewBox: '0 0 24 24', width: 16, height: 16, fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true', focusable: 'false' }, paths[extra.icon].map((d) => node('path', { d }))) : null,
+      node('span', { class: 'velocity-inline-action-label', text: label }),
+    ]);
+    return button;
   }
 
   function buildBar() {
     const status = node('span', { class: 'velocity-inline-status', role: 'status', 'aria-live': 'polite' });
     const presence = node('span', { class: 'velocity-inline-presence', 'aria-live': 'polite' });
     const buttons = {};
-    buttons.undo = actionButton('Desfazer', () => undo(), { title: 'Desfazer (Ctrl+Z)' });
-    buttons.redo = actionButton('Refazer', () => redo(), { title: 'Refazer (Ctrl+Shift+Z)' });
-    buttons.save = actionButton('Salvar rascunho', () => { save(); }, { primary: true });
-    buttons.publish = actionButton('Publicar', () => { publish(); });
-    buttons.coverage = actionButton('Cobertura', () => openCoverage());
-    buttons.exit = actionButton('Sair', () => exitEditor());
+    buttons.undo = actionButton('Desfazer', () => undo(), { title: 'Desfazer (Ctrl+Z)', icon: 'undo' });
+    buttons.redo = actionButton('Refazer', () => redo(), { title: 'Refazer (Ctrl+Shift+Z)', icon: 'redo' });
+    buttons.save = actionButton('Salvar rascunho', () => { save(); }, { primary: true, icon: 'save' });
+    buttons.publish = actionButton('Publicar', () => { publish(); }, { icon: 'publish' });
+    buttons.desktop = actionButton('Desktop', () => setViewport('desktop'), { title: 'Visualizar em desktop', icon: 'desktop' });
+    buttons.tablet = actionButton('Tablet', () => setViewport('tablet'), { title: 'Simular tablet', icon: 'tablet' });
+    buttons.mobile = actionButton('Celular', () => setViewport('mobile'), { title: 'Simular celular', icon: 'mobile' });
+    buttons.preview = actionButton('Prévia', () => setPreview(!state.preview), { title: 'Alternar prévia do conteúdo atual', icon: 'preview' });
+    buttons.coverage = actionButton('Cobertura', () => openCoverage(), { icon: 'coverage' });
+    buttons.exit = actionButton('Sair', () => exitEditor(), { icon: 'exit' });
     const bar = node('div', { class: 'velocity-inline-bar', role: 'toolbar', 'aria-label': 'Editor da página' }, [
-      node('span', { class: 'velocity-inline-brand', text: 'Editar página' }),
+      node('span', { class: 'velocity-inline-brand', text: 'PowerRH · Editar página' }),
       status,
       presence,
-      node('span', { class: 'velocity-inline-bar-actions' }, [buttons.undo, buttons.redo, buttons.save, buttons.publish, buttons.coverage, buttons.exit]),
+      node('span', { class: 'velocity-inline-view-actions', role: 'group', 'aria-label': 'Tamanho da prévia' }, [buttons.desktop, buttons.tablet, buttons.mobile]),
+      node('span', { class: 'velocity-inline-bar-actions' }, [buttons.undo, buttons.redo, buttons.preview, buttons.save, buttons.publish, buttons.coverage, buttons.exit]),
     ]);
     document.body.append(bar);
     state.bar = bar;
@@ -740,6 +821,31 @@
     state.presenceEl = presence;
     state.buttons = buttons;
     updateBar();
+  }
+
+  function setViewport(viewport) {
+    if (!['desktop', 'tablet', 'mobile'].includes(viewport)) return;
+    state.viewport = viewport;
+    document.body.classList.remove('velocity-inline-viewport-tablet', 'velocity-inline-viewport-mobile');
+    if (viewport !== 'desktop') document.body.classList.add(`velocity-inline-viewport-${viewport}`);
+    for (const key of ['desktop', 'tablet', 'mobile']) {
+      state.buttons[key]?.setAttribute('aria-pressed', String(key === viewport));
+    }
+    setStatus(`Prévia ${viewport === 'mobile' ? 'mobile' : viewport} · o conteúdo ainda não foi publicado`);
+  }
+
+  function setPreview(enabled) {
+    state.preview = Boolean(enabled);
+    document.body.classList.toggle('velocity-inline-preview-mode', state.preview);
+    for (const control of state.controls) {
+      if (control.kind === 'text' || control.kind === 'richtext') {
+        control.element.contentEditable = state.preview ? 'false' : (control.kind === 'richtext' ? 'true' : (PLAIN_TEXT_ONLY ? 'plaintext-only' : 'true'));
+      }
+    }
+    if (state.preview) hideRichToolbar();
+    state.buttons.preview?.setAttribute('aria-pressed', String(state.preview));
+    state.buttons.preview.querySelector('.velocity-inline-action-label').textContent = state.preview ? 'Voltar a editar' : 'Prévia';
+    setStatus(state.preview ? 'Prévia do conteúdo atual · ainda não publicado' : 'Edição ativa');
   }
 
   function updateBar() {
@@ -866,10 +972,14 @@
     element.setAttribute('tabindex', '0');
     element.setAttribute('role', 'button');
     element.setAttribute('aria-label', `Editar imagem: ${fieldLabel(field)}`);
-    const open = () => openImageDialog(control);
+    const open = (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      openImageDialog(control);
+    };
     element.addEventListener('click', open);
     element.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open(); }
+      if (event.key === 'Enter' || event.key === ' ') open(event);
     });
     state.controls.push(control);
     report(sectionId, path, 'marked');
@@ -950,6 +1060,57 @@
     report(sectionId, path, 'marked');
   }
 
+  function connectOptionLabels(sectionId, element, paths) {
+    const valid = paths.map((path) => ({ path, field: fieldAt(state.blocks.get(sectionBlock(sectionId)?.block), path) }))
+      .filter(({ path, field }) => {
+        if (field?.type === 'text') return true;
+        report(sectionId, path, 'missing', 'Opção não corresponde a um campo de texto do modelo.');
+        return false;
+      });
+    if (valid.length === 0) return;
+    const control = { kind: 'optionLabels', sectionId, element, paths: valid.map(({ path }) => path) };
+    const open = (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      openOptionLabelsDialog(control, valid);
+    };
+    element.classList.add('velocity-inline-select');
+    element.addEventListener('click', open);
+    element.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') open(event);
+    });
+    state.controls.push(control);
+    for (const { path } of valid) report(sectionId, path, 'marked');
+  }
+
+  function openOptionLabelsDialog(control, fields) {
+    const rows = fields.map(({ path, field }, index) => {
+      const { wrapper, control: input } = dialogInput({
+        id: `velocity-inline-option-${index}`,
+        label: fieldLabel(field),
+        value: readPath(sectionData(control.sectionId), path) ?? '',
+      });
+      return { path, input, wrapper };
+    });
+    openDialog({
+      title: 'Opções do formulário',
+      description: 'Edite os rótulos sem alterar a estrutura do formulário.',
+      body: node('div', { class: 'velocity-inline-option-fields' }, rows.map((row) => row.wrapper)),
+      actions: [
+        { label: 'Cancelar', tone: 'secondary' },
+        {
+          label: 'Aplicar opções',
+          tone: 'primary',
+          onClick: () => {
+            for (const row of rows) applyChange(control.sectionId, row.path, row.input.value);
+            renderControl(control, { force: true });
+            return false;
+          },
+        },
+      ],
+    });
+  }
+
   function renderControl(control, options = {}) {
     const value = readPath(sectionData(control.sectionId), control.path);
     const focused = control.element === document.activeElement;
@@ -982,6 +1143,14 @@
       if (control.element.tagName === 'A') control.element.href = typeof shown === 'string' ? shown : control.initialHref;
     } else if (control.kind === 'select') {
       renderSelectValue(control);
+    } else if (control.kind === 'optionLabels') {
+      for (const path of control.paths) {
+        const option = [...control.element.options].find((item) => item.dataset.inlineOptionField === path);
+        const value = readPath(sectionData(control.sectionId), path);
+        if (!option || typeof value !== 'string') continue;
+        option.textContent = value;
+        if (option.dataset.inlineOptionRole !== 'placeholder') option.value = value;
+      }
     }
   }
 
@@ -998,6 +1167,11 @@
       const block = sectionBlock(sectionId);
       const definition = state.blocks.get(block?.block);
       if (!block || !definition) { report(sectionId, '', 'missing', 'Seção sem modelo correspondente.'); continue; }
+      for (const select of section.querySelectorAll('[data-inline-options]')) {
+        const paths = select.dataset.inlineOptions.split(',').map((path) => path.trim()).filter(Boolean);
+        connectOptionLabels(sectionId, select, paths);
+        for (const path of paths) covered.add(path.split('.')[0]);
+      }
       for (const marked of section.querySelectorAll('[data-inline-field]')) {
         const path = marked.dataset.inlineField;
         if (!path) continue;
@@ -1035,6 +1209,10 @@
   }
 
   function fallbackField(section, sectionId, definition, field) {
+    if (RETIRED_INLINE_FIELDS.has(`${definition.key}.${field.key}`)) {
+      report(sectionId, field.key, 'retired', 'Campo legado sem elemento no layout atual. Dados preservados; aposentadoria oficial do esquema ainda pendente.');
+      return;
+    }
     const value = readPath(sectionData(sectionId), field.key);
     if (field.type === 'text' && typeof value === 'string' && value.trim()) {
       const match = matchDomText(section, value);
@@ -1178,7 +1356,7 @@
           onClick: () => {
             applyChange(control.sectionId, control.path, '', { control });
             if (control.altPath) applyChange(control.sectionId, control.altPath, '', {});
-            return true;
+            return false;
           },
         },
         { label: 'Cancelar', tone: 'secondary' },
@@ -1191,7 +1369,7 @@
             if (chosen) {
               message.textContent = 'Enviando…';
               const uploaded = await api(`/images?name=${encodeURIComponent(chosen.name)}`, { method: 'POST', headers: { 'content-type': chosen.type }, body: chosen });
-              if (!uploaded.ok) { message.textContent = apiMessage(uploaded.body, uploaded.status); return false; }
+              if (!uploaded.ok) { message.textContent = apiMessage(uploaded.body, uploaded.status); return true; }
               name = uploaded.body.name;
               state.media.push(uploaded.body);
               control.element.src = uploaded.body.url;
@@ -1201,7 +1379,8 @@
               applyChange(control.sectionId, control.altPath, alt.control.value, {});
               control.element.alt = alt.control.value;
             }
-            return true;
+            message.textContent = 'Imagem atualizada.';
+            return false;
           },
         },
       ],
@@ -1362,16 +1541,16 @@
     try {
       const result = await api(`/entries/${encodeURIComponent(state.entry.id)}`, jsonRequest('PATCH', {
         slug: state.entry.slug,
-        data: state.working,
+        data: mapStoredFields(state.pageType.fields ?? [], state.working, 'stored', state.blocksList ?? []),
         expectedRevision: state.entry.revision,
       }));
       if (result.status === 409) {
         const fresh = await api(`/entries/${encodeURIComponent(state.entry.id)}`);
-        openConflict(fresh.ok ? fresh.body : null, result.body);
+        openConflict(fresh.ok ? mapEntry(fresh.body, 'public') : null, result.body);
         return false;
       }
       if (!result.ok) throw new Error(apiMessage(result.body, result.status));
-      state.entry = result.body;
+      state.entry = mapEntry(result.body, 'public');
       state.base = clone(state.entry.data);
       state.working = clone(state.entry.data);
       state.dirty = false;
@@ -1505,11 +1684,11 @@
             const result = await api(`/entries/${encodeURIComponent(state.entry.id)}/publish`, jsonRequest('POST', { expectedRevision: state.entry.revision }));
             if (result.status === 409) {
               const fresh = await api(`/entries/${encodeURIComponent(state.entry.id)}`);
-              openConflict(fresh.ok ? fresh.body : null, result.body);
+              openConflict(fresh.ok ? mapEntry(fresh.body, 'public') : null, result.body);
               return true;
             }
             if (!result.ok) { notify(apiMessage(result.body, result.status), 'error'); return false; }
-            state.entry = result.body;
+            state.entry = mapEntry(result.body, 'public');
             state.base = clone(state.entry.data);
             state.working = clone(state.entry.data);
             state.dirty = false;
@@ -1560,7 +1739,7 @@
   // ---------------------------------------------------------------------------
 
   function openCoverage() {
-    const groups = { marked: [], fallback: [], missing: [], blocked: [] };
+    const groups = { marked: [], fallback: [], missing: [], blocked: [], retired: [] };
     for (const item of state.report) (groups[item.status] ?? groups.missing).push(item);
     const group = (title, items, note) => node('section', { class: 'velocity-inline-coverage-group' }, [
       node('h3', { text: `${title} (${items.length})` }),
@@ -1588,6 +1767,7 @@
         group('Conectados por texto (sem marca)', groups.fallback, 'Funcionam, mas dependem de o texto exibido ser único na seção.'),
         group('Bloqueados (abrir no painel)', groups.blocked, 'O conteúdo tem formatação que a edição inline não sabe preservar.'),
         group('Não mapeados', groups.missing, 'Sem marca no HTML ou sem campo correspondente no modelo.'),
+        group('Aposentados no modelo ativo', groups.retired, 'Campos legados não renderizados pelo layout atual. A informação permanece no esquema do CMS até a aposentadoria oficial.'),
       ]),
       actions: [{ label: 'Fechar', tone: 'primary' }],
     });
@@ -1655,9 +1835,11 @@
       const pages = types.body?.items?.find((item) => item.key === 'pages');
       const bodyField = pages?.fields?.find((item) => item.key === 'body');
       if (!bodyField || bodyField.type !== 'blocks') throw new Error('O modelo das seções não foi encontrado.');
-      state.entry = loaded.body;
+      state.pageType = pages;
+      state.blocksList = bodyField.options?.blocks ?? [];
+      state.entry = mapEntry(loaded.body, 'public');
       state.bodyField = bodyField;
-      state.blocks = new Map((bodyField.options?.blocks ?? []).map((block) => [block.key, block]));
+      state.blocks = new Map(state.blocksList.map((block) => [block.key, block]));
       state.media = media.ok ? media.body?.items ?? [] : [];
       state.upload = media.ok ? media.body?.upload ?? null : null;
       // O schema oficial do CMS valida o texto formatado antes de salvar. Se o

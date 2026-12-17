@@ -23,8 +23,8 @@ const processo = { ...siteContent.processo,
   <Container size="wide">
     <div class="processo-header-layout-final">
       <div>
-        <span class="hero-eyebrow-final" style="margin-bottom: 4px;">{processo.eyebrow}</span>
-        <h2 class="processo-title-final">{processo.title}</h2>
+        <span class="hero-eyebrow-final" style="margin-bottom: 4px;" data-inline-field="eyebrow">{processo.eyebrow}</span>
+        <h2 class="processo-title-final" data-inline-field="title">{processo.title}</h2>
       </div>
 
       <div class="processo-steps-track">
@@ -32,8 +32,8 @@ const processo = { ...siteContent.processo,
           <div class="step-card-final">
             <div class="step-circle-badge-final">{step.step}</div>
             {idx < processo.steps.length - 1 && <div class="step-arrow-tail"></div>}
-            <h3 class="step-title-final">{step.title}</h3>
-            <p class="step-desc-final">{step.desc}</p>
+            <h3 class="step-title-final" data-inline-field={`stepTitle${idx + 1}`}>{step.title}</h3>
+            <p class="step-desc-final" data-inline-field={`stepDesc${idx + 1}`}>{step.desc}</p>
           </div>
         ))}
       </div>

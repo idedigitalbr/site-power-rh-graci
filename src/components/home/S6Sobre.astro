@@ -6,6 +6,7 @@ import Button from '../ui/Button.astro';
 import { siteContent } from '../../data/siteContent';
 import { instanceSuffix } from '../../lib/sectionInstances';
 import { uploadedImage } from '@velocity-astro/cms-astro';
+import { fieldMark } from '../../lib/cmsMarks';
 
 const suffix = instanceSuffix(typeof Astro.props.instanceId === 'string' ? Astro.props.instanceId : undefined);
 const original = siteContent.sobre;
@@ -29,6 +30,8 @@ const uploaded = typeof Astro.props.photo === 'string' ? uploadedImage(Astro.pro
           <img
             src={uploaded?.url ?? `${base}/${sobre.image}`}
             alt={`${sobre.name} — ${sobre.title}`}
+            data-inline-field="photo"
+            {...fieldMark('photo')}
             class="sobre-photo-final"
             loading="lazy"
           />
@@ -38,17 +41,17 @@ const uploaded = typeof Astro.props.photo === 'string' ? uploadedImage(Astro.pro
 
       <!-- Conteúdo Biográfico & Rótulos -->
       <div class="sobre-details-col">
-        <span class="hero-eyebrow-final" style="margin-bottom: 4px;">{sobre.eyebrow}</span>
-        <h2 class="sobre-name-final">{sobre.name}</h2>
-        <span class="sobre-subtitle-gold">{sobre.title}</span>
+        <span class="hero-eyebrow-final" style="margin-bottom: 4px;" data-inline-field="eyebrow">{sobre.eyebrow}</span>
+        <h2 class="sobre-name-final" data-inline-field="name">{sobre.name}</h2>
+        <span class="sobre-subtitle-gold" data-inline-field="title">{sobre.title}</span>
 
         <p class="sobre-bio-text">
-          {sobre.bio}
+          <span data-inline-field="bio">{sobre.bio}</span>
         </p>
 
         <!-- 4 Credenciais com Ícones Dourados Circulares -->
         <div class="sobre-credentials-list">
-          {sobre.credentials.map((cred) => (
+          {sobre.credentials.map((cred, index) => (
             <div class="credential-item-final">
               <div class="credential-icon-circle">
                 {cred.iconType === 'cert' && (
@@ -78,14 +81,14 @@ const uploaded = typeof Astro.props.photo === 'string' ? uploadedImage(Astro.pro
                   </svg>
                 )}
               </div>
-              <span class="credential-text-final">{cred.text}</span>
+              <span class="credential-text-final" data-inline-field={`credential${index + 1}`}>{cred.text}</span>
             </div>
           ))}
         </div>
 
         <div class="sobre-cta-wrap">
-          <Button href={ctaUrl} variant="gold">
-            {sobre.ctaText}
+          <Button href={ctaUrl} variant="gold" data-inline-field="ctaUrl">
+            <span data-inline-field="ctaText">{sobre.ctaText}</span>
           </Button>
         </div>
       </div>

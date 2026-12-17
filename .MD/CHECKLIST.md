@@ -6,9 +6,50 @@
 **Tecnologia:** Astro 7 + Tailwind CSS 4  
 **Repositório:** https://github.com/idedigitalbr/site-power-rh-graci  
 **Prévia atual:** http://localhost:4321/ (ambiente local com Velocity CMS). O GitHub Pages foi despublicado em 09/12/2026 e não deve ser republicado.  
-**Status:** Validação local avançada em 10/12/2026 — site, CMS/CRM, formulários, SEO e passkey validados; 10 rascunhos publicados no banco local (0 restantes) e 33 correções de texto aplicadas. O editor inline agora cobre as oito rotas CMS e seus campos marcados; resta validar a interface autenticada com uma sessão CMS. A revisão de conteúdo continua com Edmundo e Graciete; hospedagem/domínio, auditoria de segurança e contraste permanecem externos.
+**Status anterior (10/12/2026):** Validação local avançada — site, CMS/CRM, formulários, SEO e passkey validados; 10 rascunhos publicados no banco local (0 restantes) e 33 correções de texto aplicadas. Os registros mais recentes deste checklist atualizam o estado do editor e dos testes.
 **Atualização:** 10/12/2026 — editor inline ampliado, conflito 409 testado na API local e conteúdo restaurado com backup prévio (`cms/backups/2026-12-10T18-21-16-008Z`). Alterações locais commitadas na `main`; sem push. Consulte `.MD/CHECKLIST-VELOCITY.md`, `.MD/AUDITORIA-TRIAGEM.md`, `.MD/RESPOSTAS-TEXTO.md` e `.MD/EDITOR-INLINE-PLANO.md`.
 **Referências:** Minuta original da Graciete, estudo estratégico do Edmundo e auditoria técnica do repositório.
+
+## PAINEL ATUAL PARA CONCLUSÃO — 17/12/2026
+
+Resumo executivo com base na pasta local e nas validações registradas até 15/12. Este é o estado de homologação local; não confirma publicação nem aprovação final da cliente. O detalhamento e o histórico abaixo continuam valendo quando não forem substituídos por uma atualização mais recente.
+
+### Pronto e verificado localmente
+
+- [x] Nove rotas públicas renderizadas no clone; Home, Design System e editor conferidos em tamanhos desktop, tablet e móvel, sem overflow horizontal nas medidas registradas.
+- [x] Velocity CMS/CRM e os dois formulários integrados e validados localmente com dados fictícios; sem teste de recebimento em produção.
+- [x] Editor da Home com 10 seções e 129 campos explicitamente marcados. Campos de texto/links globais e os sete URLs da Home passaram por ciclos de teste no clone e foram restaurados.
+- [x] Cabeçalho e rodapé ligados ao CMS; textos e links testados no clone. Campos legados sem uso foram aposentados pelo Velocity no esquema isolado.
+- [x] Build, `velocity-cms check` e `git diff --check` passaram na última validação registrada em 15/12. A checagem estrutural básica das nove rotas também passou; não equivale a auditoria WCAG completa.
+- [x] Testes de conteúdo ficaram no clone isolado. O banco/mídias de origem não foram usados; não houve push nem deploy.
+
+### Falta antes da homologação final
+
+- [ ] **Edmundo:** concluir a triagem dos 107 apontamentos de texto, aprovar a copy final e validar promessas, números, credenciais, metodologia, depoimentos e canais. Há 33 correções registradas como aplicadas; aprovação final do conteúdo ainda não consta.
+- [ ] **Graciete:** enviar/aprovar fotos reais e depoimentos/vídeo; confirmar fatos pessoais, credenciais e números. As imagens provisórias de IA ainda precisam ser substituídas ou aprovadas.
+- [ ] **Edmundo + Graciete:** revisar as páginas e aprovar por escrito a versão final para publicação.
+- [ ] **Edmundo/cliente/fornecedor:** definir hospedagem e domínio definitivos. O GitHub Pages está despublicado e não deve ser reativado automaticamente.
+- [ ] **Responsável pelo lançamento:** decidir e providenciar a auditoria externa de segurança do Velocity CMS beta antes de usar dados reais, conforme pendência registrada no projeto.
+
+### Falta para publicar e entregar
+
+- [ ] **Will:** aplicar somente as aprovações recebidas e revisar as alterações locais pendentes antes de fechar uma versão de entrega.
+- [ ] **Will:** configurar produção no host escolhido; revisar domínio, DNS/HTTPS, rotas, SEO, sitemap, robots e compartilhamento social.
+- [ ] **Will:** rodar build final e testes de tablet/outros navegadores; completar cenários de rede dos formulários. Após publicação autorizada, confirmar recebimento real dos formulários e percorrer as rotas públicas.
+- [ ] **Edmundo + Will:** organizar backup, acessos e instruções de atualização; acompanhar lançamento e formalizar a entrega.
+
+### Pendências técnicas que podem ficar para depois do lançamento
+
+- [ ] Resolver os três avisos moderados registrados em `css-what@7.0.0` quando houver atualização compatível na cadeia de dependências.
+- [ ] Fazer auditoria formal de segurança, Lighthouse/Core Web Vitals e avaliação completa de acessibilidade. Os resultados anteriores são parciais e não substituem essas auditorias.
+- [ ] Completar ciclo de imagem do logo/favicon global; o controle atual não deixa claro como limpar uma imagem já publicada.
+- [ ] Se ainda for requisito, avançar paridade opcional do editor: histórico/restauração de revisões, crop/reposicionamento, reordenação de seções, fundos e cobertura completa das páginas internas. O EndControl não foi executado em ambiente isolado.
+
+### Frente paralela — flyer do congresso
+
+- [ ] Graciete define a foto; Edmundo escolhe os serviços e cota a impressão; Will monta o flyer e vincula o QR Code ao formulário depois que existir uma URL pública.
+
+**Estado do Git local:** a branch aberta é `main` e há alterações locais não commitadas em vários arquivos. Revisar esse conjunto antes de preparar a entrega. A URL do repositório está indicada acima; este painel descreve a cópia local e não afirma que o remoto esteja atualizado.
 
 ## SITUAÇÃO EM 10/12/2026
 
@@ -604,3 +645,62 @@ Contagem por linha `[ ]` do checklist; a mesma tarefa pode aparecer em mais de u
 - [ ] Concluir os testes de formulários com rede interceptada (sucesso, erro, carregamento e lentidão), sem enviar dados reais — Falta o Will: a falha de rede já foi testada no formulário de Contato em 10/12; faltam os demais cenários.
 
 > Itens repetidos da primeira passagem foram consolidados nesta seção; o histórico permanece no relatório de auditoria e no `.MD/CHECKLIST-VELOCITY.md`.
+
+## Cobertura de campos do editor inline da Home — 15/12/2026
+
+- [x] Revisar os 10 modelos/seções existentes e associar os campos aplicáveis por `data-inline-field`; a cobertura ativa mostra 129 campos marcados, zero associações por texto e zero bloqueados.
+- [x] Remover do modelo ativo `solutionSub1x4` e `solutionSub2x4`, campos legados sem elemento correspondente na Home. A primeira e a segunda solução renderizam três itens; a terceira renderiza quatro.
+- [x] Preservar os diálogos especializados de imagem e opções de seleção; validar a edição de texto/rich text em lote, alteração de alt/imagem e rótulos das opções no clone autenticado, com salvamento, publicação, recarga e restauração.
+- [x] Conferir identificadores HTML e marcações repetidas: nenhuma duplicidade observada na Home durante a validação.
+- [x] Validar build de produção (`bun run build`) e `bunx velocity-cms check --json` sem achados; responsividade conferida em desktop e 375 px sem overflow horizontal.
+- [x] Os campos `solutionSub1x4` e `solutionSub2x4` foram aposentados oficialmente no esquema isolado pelo Velocity. A leitura de `cms.schema.list` confirma `deletedAt` nos dois registros; os dados foram preservados e nenhuma exclusão direta foi feita.
+- [x] Concluir o ciclo individual de salvamento/publicação dos sete campos URL da Home, com recarga, verificação do valor na entrada/revisão publicada e restauração do original no clone.
+- [x] Testes feitos apenas no clone isolado `cms/backups/2026-12-15T00-23-25-310Z/runtime-validation`; banco e mídias de origem preservados e clone restaurado ao snapshot anterior. Sem push ou deploy.
+
+## Evolução do editor inline PowerRH — 15/12/2026
+
+- [x] Corrigir geração dos ícones SVG da barra: classes SVG passam por atributo SVG, evitando exceção ao abrir a interface.
+- [x] Carregar CSS e JavaScript do editor somente após sessão administrativa válida e ação de iniciar; conferir que recursos do editor não carregam na navegação pública anônima (verificação anterior desta fase).
+- [x] Validar no clone autenticado a abertura do editor, edição direta de texto, toolbar contextual de rich text, modo prévia sem publicação e retorno à edição. Campos permaneceram sem alteração neste ensaio visual.
+- [x] Validar a barra e a página em desktop, tablet e viewport móvel; sem overflow horizontal medido. Capturas pós-correção salvas em browser-screenshots (desktop, tablet e mobile/rich text).
+- [x] Concluir testes individuais dos sete campos de URL da Home pela interface: alteração fictícia, salvar, publicar, recarregar, verificar destino na página e valor sincronizado na entrada/revisão publicada do CMS; restaurar e publicar valores originais. Testes apenas no clone isolado.
+- [x] bun run build, bunx velocity-cms check --json (sem achados) e git diff --check aprovados após o ajuste final.
+- [x] Confirmar aposentadoria suportada dos dois campos legados no esquema do clone (campo `deletedAt` presente), com preservação dos dados e sem escrita direta no banco.
+- [ ] A entrega desta fase não implementa toda a paridade com EndControl: sem histórico/restauração de revisões na barra, crop/reposicionamento, reordenação de seções, cobertura completa das páginas internas, edição de fundo, nem ciclo de imagem global concluído. Cabeçalho e rodapé já têm marcações estáveis e seus campos de texto/link foram testados no clone. Não foram adicionados controles que aparentem suportar funções ainda inexistentes.
+- [ ] O projeto de referência EndControl foi analisado pelo código local, sem execução autenticada; não havia banco de teste isolado confirmado para iniciar essa aplicação. A captura de baseline antes da alteração não foi registrada. Esta documentação não equivale a auditoria formal de segurança, acessibilidade ou Core Web Vitals.
+- [x] Preservados o banco/mídias originais, os arquivos já modificados e a arquitetura do Velocity. Sem push ou deploy.
+
+## Continuação autônoma — cobertura global e verificação — 15/12/2026
+
+- [x] Remover do modelo ativo os três campos de `site-footer` que o componente não renderiza (`aboutLabel`, `solutionsLabel`, `contactLabel`) e aposentá-los pelo método documentado `cms.schema.removeField` no clone. O painel confirma os sete campos ativos e lista os três aposentados com seus dados preservados.
+- [x] Adicionar marcações estáveis do Velocity ao cabeçalho e rodapé globais; a prévia administrativa renderizada confirma `site-navigation` e `site-footer` com os valores de campos presentes no modelo.
+- [x] Conferir duplicidade de IDs no DOM da Home em prévia autenticada: zero IDs repetidos. Marcas `data-cms-field` repetidas correspondem a cópias responsivas desktop/mobile e a chaves reutilizadas dentro de seções distintas; não são IDs duplicados. Campos da mesma seção mantêm o escopo do `data-cms-section`.
+- [x] Criar snapshot de segurança do clone e mídias em `cms/backups/2026-12-15T1645-autonomy-before/`; não usar o banco nem as mídias de origem nos testes.
+- [x] Build de produção repetido após as alterações: `bun run build` aprovado. `git diff --check` sem erros (avisos existentes de conversão LF/CRLF).
+- [x] Comprovar na interface global alteração, salvar rascunho, publicar, recarregar e sincronizar com o painel para o rótulo Home e URL do CTA, copyright, demais textos/alt do cabeçalho, rótulo de privacidade e links sociais do rodapé; restaurar e publicar todos os valores originais.
+- [x] Confirmar que os formulários de cabeçalho e rodapé oferecem `Save draft` e `Publish changes`; ambos foram usados nos ciclos de teste desta continuação.
+- [ ] Não executar o app EndControl porque o único arquivo de ambiente encontrado pode apontar ao banco externo/produção; não há clone isolado confirmado. Nenhum valor de ambiente foi lido.
+- [ ] Auditoria formal de segurança, Lighthouse/Core Web Vitals e acessibilidade completa permanecem fora da validação feita nesta continuação.
+
+## Correção de renderização e teste global no clone — 15/12/2026
+
+- [x] Corrigir falha de renderização pública causada pelos helpers do Velocity devolverem um objeto vazio congelado, que o Astro tentava alterar ao adicionar classes CSS escopadas. `src/lib/cmsMarks.ts` só chama as marcações em preview administrativo e devolve objeto novo no site público.
+- [x] Rebuild e navegação autenticada/pública confirmam a Home carregando sem erro; os marcadores `site-navigation` e `site-footer` continuam presentes no preview da administração.
+- [x] Testar rótulo da navegação e URL do CTA com valores temporários no CMS; salvar rascunho, publicar, recarregar a Home e confirmar atualização no DOM. Restaurar e republicar os valores originais. No CTA, desktop e celular mostraram o link temporário do clone durante o teste e o WhatsApp original após restauração.
+- [x] Testar copyright do rodapé pela interface, publicar, recarregar e confirmar na rota pública; restaurar/publicar o texto original.
+- [x] Abrir nove rotas públicas no clone (Home, Sobre, Contato, Privacidade, hub e três páginas de solução, Design System): todas renderizaram e nenhuma teve overflow horizontal no viewport desktop de 1440 px. Home também conferida em viewport móvel de 375 px sem overflow.
+- [x] `bun run build`, `bunx velocity-cms check --json` (`findings: []`, `skipped: []`) e `git diff --check` aprovados após a correção.
+- [x] Testes e alterações de conteúdo ficaram no clone isolado; os valores fictícios foram restaurados e publicados. Sem alteração no banco original, sem push e sem deploy.
+- [x] Repetir `bun run build` e `bunx velocity-cms check --json` com a configuração apontada ao clone: build aprovado, `findings: []`, `skipped: []`; `git diff --check` sem erros.
+- [ ] `bun audit` continua apontando três advisories moderados em `css-what@7.0.0`, dependência transitiva `Astro > SVGO > css-select`. A versão em uso exige `css-what ^7`; não apliquei override incompatível nem forcei atualização major. A correção depende de atualização compatível na cadeia.
+- [ ] Auditoria formal da aplicação, Lighthouse/Core Web Vitals e avaliação completa de acessibilidade ainda não executados; não há evidência suficiente para marcá-los como concluídos.
+
+## Cobertura adicional de campos globais — 15/12/2026
+
+- [x] No clone, testar os campos textuais restantes do cabeçalho (Sobre, Soluções, Contato, CTA desktop/mobile, alt do logo, título do menu e texto “ver todas”): alteração fictícia, salvar rascunho, publicar, recarregar a Home e confirmar; restaurar e publicar os valores originais.
+- [x] No clone, testar alt do logo do rodapé, rótulo de privacidade e URLs de Instagram, LinkedIn e WhatsApp: alterar, salvar rascunho, publicar, recarregar a Home e confirmar valores/links no DOM; restaurar e publicar originais.
+- [x] Recarregar a Home após a restauração e confirmar os rótulos originais, links de navegação, CTA de WhatsApp, copyright, privacidade e três links sociais originais.
+- [x] A seleção do favicon no campo de logo do rodapé foi desfeita com Undo antes de salvar/publicar; o campo voltou a “No image chosen”. Não foi alterada mídia nem publicada imagem temporária.
+- [x] Após o Undo, o editor manteve temporariamente o rótulo `Unpublished changes`; confirmei no histórico que os valores originais eram a versão publicada e republiquei a entrada restaurada no clone. O editor voltou a `Published`, sem rascunho pendente.
+- [ ] Permanecem sem ciclo individual os controles de imagem do cabeçalho/rodapé; o editor não oferece uma ação clara para limpar um valor publicado depois de selecionar imagem. A mídia da Home foi validada nas fases anteriores.
+- [x] Checagem estrutural rápida das nove rotas: sem overflow desktop, imagens sem `alt` ou controles/links sem nome acessível; todas as nove agora têm um `<main>` e um H1. O Design System recebeu apenas correção semântica: wrapper `<main>` e demonstração visual de H1 convertida para `<div>` sem mudar estilos. Em viewport móvel de 375 px, Design System sem overflow. Esta checagem não substitui axe/WCAG ou navegação assistiva.

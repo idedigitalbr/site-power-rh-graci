@@ -67,7 +67,7 @@ const cmsForm = await siteForm(Astro, 'diagnostico-home', { about: { type: 'page
       <!-- COLUNA 1: GRID 2x2 DE CARDS DE MÉTRICAS                       -->
       <!-- ============================================================ -->
       <div class="s2-metrics-grid">
-        {metrics.map((item) => (
+        {metrics.map((item, index) => (
           <div class="s2-metric-card">
             <div class="s2-metric-icon">
               {item.iconType === 'chart' && (
@@ -100,8 +100,8 @@ const cmsForm = await siteForm(Astro, 'diagnostico-home', { about: { type: 'page
                 </svg>
               )}
             </div>
-            <div class="s2-metric-number">{item.number}</div>
-            <div class="s2-metric-label">{item.label}</div>
+            <div class="s2-metric-number" data-inline-field={`metricNumber${index + 1}`}>{item.number}</div>
+            <div class="s2-metric-label" data-inline-field={`metricLabel${index + 1}`}>{item.label}</div>
           </div>
         ))}
       </div>
@@ -110,14 +110,14 @@ const cmsForm = await siteForm(Astro, 'diagnostico-home', { about: { type: 'page
       <!-- COLUNA 2: HEADLINE & COPY ESTRATÉGICO                         -->
       <!-- ============================================================ -->
       <div class="s2-copy-column">
-        <span class="s2-eyebrow">{s2Consultoria.eyebrow}</span>
+        <span class="s2-eyebrow" data-inline-field="eyebrow">{s2Consultoria.eyebrow}</span>
         <h2 class="s2-headline">
-          {s2Consultoria.headlinePrefix}<br />
-          {s2Consultoria.headlineMiddle}<br />
-          <span class="s2-headline-highlight">{s2Consultoria.headlineHighlight}</span>
+          <span data-inline-field="headlinePrefix">{s2Consultoria.headlinePrefix}</span><br />
+          <span data-inline-field="headlineMiddle">{s2Consultoria.headlineMiddle}</span><br />
+          <span class="s2-headline-highlight" data-inline-field="headlineHighlight">{s2Consultoria.headlineHighlight}</span>
         </h2>
         <p class="s2-description">
-          {s2Consultoria.description}
+          <span data-inline-field="description">{s2Consultoria.description}</span>
         </p>
       </div>
 
@@ -127,8 +127,8 @@ const cmsForm = await siteForm(Astro, 'diagnostico-home', { about: { type: 'page
       <div class="s2-form-column">
         <div class="s2-form-card">
           <div class="s2-form-header">
-            <h3 class="s2-form-title">{s2Consultoria.form.title}</h3>
-            <p class="s2-form-desc">{s2Consultoria.form.desc}</p>
+            <h3 class="s2-form-title" data-inline-field="formTitle">{s2Consultoria.form.title}</h3>
+            <p class="s2-form-desc" data-inline-field="formDesc">{s2Consultoria.form.desc}</p>
           </div>
 
           <form
@@ -195,16 +195,16 @@ const cmsForm = await siteForm(Astro, 'diagnostico-home', { about: { type: 'page
                 <svg class="s2-field-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
                 </svg>
-                <select id={`s2-ajuda${suffix}`} name="ajuda" aria-label="Qual é o maior desafio atual da sua empresa?" class="s2-select" required>
-                  <option value="" disabled selected>{helpPlaceholder}</option>
-                  {helpOptions.map((option) => <option value={option}>{option}</option>)}
+                <select id={`s2-ajuda${suffix}`} name="ajuda" aria-label="Qual é o maior desafio atual da sua empresa?" class="s2-select" data-inline-options="helpPlaceholder,helpOption1,helpOption2,helpOption3,helpOption4,helpOption5,helpOption6" required>
+                  <option value="" disabled selected data-inline-option-field="helpPlaceholder" data-inline-option-role="placeholder">{helpPlaceholder}</option>
+                  {helpOptions.map((option, index) => <option value={option} data-inline-option-field={`helpOption${index + 1}`}>{option}</option>)}
                 </select>
               </div>
             </div>
 
             <!-- Botão Enviar Formulário -->
             <button type="submit" class="s2-btn-submit">
-              {s2Consultoria.form.buttonText}
+              <span data-inline-field="buttonText">{s2Consultoria.form.buttonText}</span>
             </button>
 
             <p id={`home-form-feedback${suffix}`} class="s2-form-feedback" role="status" aria-live="polite" hidden></p>
@@ -216,7 +216,7 @@ const cmsForm = await siteForm(Astro, 'diagnostico-home', { about: { type: 'page
                 <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
               </svg>
               <span>
-                {s2Consultoria.form.securityText}
+                <span data-inline-field="securityText">{s2Consultoria.form.securityText}</span>
                 <a href={`${base}/privacidade`} class="s2-privacy-link">Política de Privacidade</a>.
               </span>
             </div>
