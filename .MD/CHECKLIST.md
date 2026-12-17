@@ -21,7 +21,7 @@ Resumo executivo com base na pasta local e nas validações registradas até 15/
 - [x] Editor da Home com 10 seções e 129 campos explicitamente marcados. Campos de texto/links globais e os sete URLs da Home passaram por ciclos de teste no clone e foram restaurados.
 - [x] Cabeçalho e rodapé ligados ao CMS; textos e links testados no clone. Campos legados sem uso foram aposentados pelo Velocity no esquema isolado.
 - [x] Build, `velocity-cms check` e `git diff --check` passaram na última validação registrada em 15/12. A checagem estrutural básica das nove rotas também passou; não equivale a auditoria WCAG completa.
-- [x] Testes de conteúdo ficaram no clone isolado. O banco/mídias de origem não foram usados; não houve push nem deploy.
+- [x] Testes de conteúdo ficaram no clone isolado. O banco/mídias de origem não foram usados; o código foi sincronizado com `origin/main` em 17/12, sem publicação do site.
 
 ### Falta antes da homologação final
 
@@ -49,7 +49,7 @@ Resumo executivo com base na pasta local e nas validações registradas até 15/
 
 - [ ] Graciete define a foto; Edmundo escolhe os serviços e cota a impressão; Will monta o flyer e vincula o QR Code ao formulário depois que existir uma URL pública.
 
-**Estado do Git local:** a branch aberta é `main` e há alterações locais não commitadas em vários arquivos. Revisar esse conjunto antes de preparar a entrega. A URL do repositório está indicada acima; este painel descreve a cópia local e não afirma que o remoto esteja atualizado.
+**Estado do Git:** `main` está sincronizada com `origin/main` em 17/12/2026 após revisão, build e `git diff --check`. O site não foi publicado; aprovação final de conteúdo e decisão de hospedagem continuam pendentes.
 
 ## SITUAÇÃO EM 10/12/2026
 
