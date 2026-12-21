@@ -129,26 +129,10 @@ const { scenarios } = Astro.props;
     overflow: hidden;
   }
 
-  .dor-card-item::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, #C88A3B, transparent);
-    opacity: 0;
-    transition: opacity 0.3s ease;
-  }
-
   .dor-card-item:hover {
     transform: translateY(-4px);
     box-shadow: 0 16px 36px rgba(1, 36, 62, 0.08);
     border-color: rgba(200, 138, 59, 0.35);
-  }
-
-  .dor-card-item:hover::before {
-    opacity: 1;
   }
 
   .dor-card-header {

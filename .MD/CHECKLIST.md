@@ -704,3 +704,9 @@ Contagem por linha `[ ]` do checklist; a mesma tarefa pode aparecer em mais de u
 - [x] Após o Undo, o editor manteve temporariamente o rótulo `Unpublished changes`; confirmei no histórico que os valores originais eram a versão publicada e republiquei a entrada restaurada no clone. O editor voltou a `Published`, sem rascunho pendente.
 - [ ] Permanecem sem ciclo individual os controles de imagem do cabeçalho/rodapé; o editor não oferece uma ação clara para limpar um valor publicado depois de selecionar imagem. A mídia da Home foi validada nas fases anteriores.
 - [x] Checagem estrutural rápida das nove rotas: sem overflow desktop, imagens sem `alt` ou controles/links sem nome acessível; todas as nove agora têm um `<main>` e um H1. O Design System recebeu apenas correção semântica: wrapper `<main>` e demonstração visual de H1 convertida para `<div>` sem mudar estilos. Em viewport móvel de 375 px, Design System sem overflow. Esta checagem não substitui axe/WCAG ou navegação assistiva.
+
+## Revisão visual Impeccable (crítica e ajustes) — 21/12/2026
+
+- [x] Auditoria Impeccable (detector) em src: 4 ocorrências de barra lateral colorida em caixas arredondadas (ServicoDiferencial, ServicoDores, ServicoEditorialStory, SobreSplitStory). Substituídas por borda completa em tom dourado suave ou efeito de hover sem faixa lateral. Cores da paleta aprovada mantidas.
+- [x] un run build aprovado após os ajustes.
+- [ ] Pendente: o texto justificado em vários blocos (ex.: global.css, SobreProposta, ServicoFaq) pode gerar espaçamentos irregulares. Não alterado nesta rodada por ser decisão visual do site inteiro; a equipe deve decidir.
