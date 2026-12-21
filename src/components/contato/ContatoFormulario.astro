@@ -371,14 +371,19 @@ const cmsForm = await siteForm(Astro, 'diagnostico-contato', { about: { type: 'p
           return;
         }
         {
+          const controller = new AbortController();
+          const timeoutId = setTimeout(() => controller.abort(), 15000);
           try {
             const resp = await fetch(endpoint, {
               method: 'POST',
               headers: { Accept: 'application/json' },
               body: data,
+              signal: controller.signal,
             });
+            clearTimeout(timeoutId);
             if (!resp.ok) throw new Error('Falha no envio');
           } catch {
+            clearTimeout(timeoutId);
             submitBtn.disabled = false;
             submitBtn.removeAttribute('aria-busy');
             submitBtn.textContent = defaultBtnText;
