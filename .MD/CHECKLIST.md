@@ -95,7 +95,7 @@ Contagem por linha `[ ]` do checklist; a mesma tarefa pode aparecer em mais de u
 - [ ] Corrigir a edição de texto: há campos não editáveis, correspondência por texto pode falhar em conteúdo duplicado/fragmentado e falta toolbar rich text (título, seleção, cor, tamanho, negrito/itálico etc.) — Falta o Will.
 - [ ] Ampliar para imagens da Home e biblioteca de mídia; acrescentar substituição, remoção, enquadramento/alt e edição contextual de ícones, botões, backgrounds, seções, slides e listas — Falta o Will.
 - [ ] Adicionar desfazer/refazer, conflito de revisão, acessibilidade e cobrir salvamento/preview/publicação sem publicar acidentalmente o rascunho inteiro preexistente — Falta o Will.
-- [ ] Verificar dados expostos nos atributos `data-inline-values` do HTML público; limitar ao conteúdo necessário ou usar outra forma segura de carregar dados — Falta o Will.
+- [x] Verificar dados expostos nos atributos `data-inline-values` do HTML público; limitar ao conteúdo necessário ou usar outra forma segura de carregar dados — Verificado em 21/12: o HTML gerado (`dist`) não contém `data-inline-values`; o termo aparece apenas em documentos de planejamento..
 - [x] Inconsistência de esquema do subtítulo da Home resolvida: `cms/model.mjs` declara `hero.subtitle` como richtext, o rascunho usa objeto richtext, a Home renderiza o parágrafo e o publish foi testado em cópia do banco (10/12/2026).
 - [ ] Validar fluxo visual com o usuário em `http://localhost:4321/`, desktop e mobile, e rodar `bun run build` e `bunx velocity-cms check` após correções — Falta o Will.
 
@@ -573,7 +573,7 @@ Contagem por linha `[ ]` do checklist; a mesma tarefa pode aparecer em mais de u
 
 - [ ] Configurar DNS, SSL/HTTPS e ambiente de produção — Falta o Will: configurar depois da definição da hospedagem
 - [ ] Ajustar base path/rotas somente se a hospedagem usar subpasta — Falta o Will: com domínio próprio na raiz `/`, a origem dinâmica já cobre canônicas, OG, sitemap e robots
-- [ ] Revisar arquivos e links que não devem ficar públicos (ex.: Design System) — Falta o Will: decidir se `/design-system` fica acessível em produção (hoje com `noindex`)
+- [ ] Revisar arquivos e links que não devem ficar públicos (ex.: Design System) — Falta o Will: decidir se `/design-system` fica acessível em produção (hoje com `noindex`). Decisão em 21/12: manter `noindex` e não publicar `/design-system` por enquanto
 - [ ] Executar build final de produção — Falta o Will: executar
 - [ ] Realizar deploy da versão homologada — Falta o Will: fazer o deploy
 - [ ] Testar todas as rotas públicas (8) no ambiente publicado — Falta o Will: testar
