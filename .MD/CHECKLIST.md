@@ -5,7 +5,7 @@
 **Projeto:** Website institucional e páginas de soluções  
 **Tecnologia:** Astro 7 + Tailwind CSS 4  
 **Repositório:** https://github.com/idedigitalbr/site-power-rh-graci  
-**Prévia atual:** http://localhost:4321/ (ambiente local com Velocity CMS). O GitHub Pages foi despublicado em 09/12/2026 e não deve ser republicado.  
+**Prévia atual:** http://localhost:4321/ (ambiente local com Velocity CMS).  
 **Status anterior (10/12/2026):** Validação local avançada — site, CMS/CRM, formulários, SEO e passkey validados; 10 rascunhos publicados no banco local (0 restantes) e 33 correções de texto aplicadas. Os registros mais recentes deste checklist atualizam o estado do editor e dos testes.
 **Atualização:** 10/12/2026 — editor inline ampliado, conflito 409 testado na API local e conteúdo restaurado com backup prévio (`cms/backups/2026-12-10T18-21-16-008Z`). Alterações locais commitadas na `main`; sem push. Consulte `.MD/CHECKLIST-VELOCITY.md`, `.MD/AUDITORIA-TRIAGEM.md`, `.MD/RESPOSTAS-TEXTO.md` e `.MD/EDITOR-INLINE-PLANO.md`.
 **Referências:** Minuta original da Graciete, estudo estratégico do Edmundo e auditoria técnica do repositório.
@@ -75,7 +75,7 @@ Esta seção separa o que já foi verificado do que depende de aprovação ou de
 | Edmundo (texto, metodologia, negócio) | 18 | concluir a triagem dos 107 IDs, copy final, metodologia, números, depoimentos e canais |
 | Graciete (foto, vídeo, material pessoal e fatos) | 9 | fotos reais, vídeo/depoimentos, validação de credenciais e números ⏳ |
 | Edmundo + Graciete | 22 | aprovações conjuntas de textos, posicionamento, FAQ, páginas e homologação |
-| Externo | 4 | hospedagem/domínio (2 itens, etapas 01 e 05), auditoria de segurança do CMS beta e contraste da paleta aprovada |
+| Externo | 2 | auditoria de segurança do CMS beta e contraste da paleta aprovada |
 
 Contagem por linha `[ ]` do checklist; a mesma tarefa pode aparecer em mais de uma etapa, por isso o total supera o número de tarefas únicas. Itens compartilhados aparecem na linha “Edmundo + Graciete”.
 
@@ -186,7 +186,6 @@ Contagem por linha `[ ]` do checklist; a mesma tarefa pode aparecer em mais de u
 - [x] Configuração da base de rotas públicas
 - [x] Configuração de prévia no GitHub Pages (histórico: prévia publicada em 27/11/2026 e despublicada em 09/12/2026; não republicar)
 - [x] Criação de rotina de build/deploy da prévia (histórico: `deploy.yml` removido; o CI atual só valida o build com Bun, sem publicar)
-- [ ] Confirmar ambiente de produção, hospedagem e responsáveis pela publicação — Externo (decisão do Edmundo com a cliente/fornecedor): o domínio não bloqueia a validação local, pois a origem canônica é dinâmica (`src/lib/siteOrigin.ts`) e `PUBLIC_SITE_URL` é opcional
 - [x] Definir o serviço/fluxo de recebimento dos formulários de diagnóstico — endpoint nativo do Velocity CMS configurado e validado localmente; falta confirmar em produção depois do deploy
 
 **Entrega da Etapa 01:** escopo e arquitetura de seis páginas definidos, Design System alinhado e projeto tecnicamente preparado; a aprovação dos materiais-base continua com o Edmundo e a Graciete.
@@ -572,7 +571,6 @@ Contagem por linha `[ ]` do checklist; a mesma tarefa pode aparecer em mais de u
 
 > **Estado do Git em 10/12/2026:** a `main` local contém o commit desta execução e está dois commits à frente de `origin/main` (`e67ae49`). O envio ao GitHub não foi feito e aguarda ordem do CEO. A branch `codex/velocity-cms-local` foi apagada (política main-only).
 
-- [ ] Confirmar hospedagem e domínio definitivos — Externo (decisão do Edmundo com a cliente/fornecedor); não bloqueia a validação local
 - [ ] Configurar DNS, SSL/HTTPS e ambiente de produção — Falta o Will: configurar depois da definição da hospedagem
 - [ ] Ajustar base path/rotas somente se a hospedagem usar subpasta — Falta o Will: com domínio próprio na raiz `/`, a origem dinâmica já cobre canônicas, OG, sitemap e robots
 - [ ] Revisar arquivos e links que não devem ficar públicos (ex.: Design System) — Falta o Will: decidir se `/design-system` fica acessível em produção (hoje com `noindex`)
