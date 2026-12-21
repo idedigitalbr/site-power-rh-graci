@@ -574,7 +574,7 @@ Contagem por linha `[ ]` do checklist; a mesma tarefa pode aparecer em mais de u
 - [ ] Configurar DNS, SSL/HTTPS e ambiente de produção — Falta o Will: configurar depois da definição da hospedagem
 - [ ] Ajustar base path/rotas somente se a hospedagem usar subpasta — Falta o Will: com domínio próprio na raiz `/`, a origem dinâmica já cobre canônicas, OG, sitemap e robots
 - [ ] Revisar arquivos e links que não devem ficar públicos (ex.: Design System) — Falta o Will: decidir se `/design-system` fica acessível em produção (hoje com `noindex`). Decisão em 21/12: manter `noindex` e não publicar `/design-system` por enquanto
-- [ ] Executar build final de produção — Falta o Will: executar
+- [x] Executar build final de produção — Executado em 21/12: `bun run build` passou e `velocity-cms check` retornou sem problemas
 - [ ] Realizar deploy da versão homologada — Falta o Will: fazer o deploy
 - [ ] Testar todas as rotas públicas (8) no ambiente publicado — Falta o Will: testar
 - [ ] Confirmar recebimento real dos formulários em produção — Falta o Will: confirmar (depende do deploy, não do domínio)
