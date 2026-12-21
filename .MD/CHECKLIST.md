@@ -25,10 +25,6 @@ Resumo executivo com base na pasta local e nas validações registradas até 15/
 
 ### Falta antes da homologação final
 
-- [ ] **Edmundo:** concluir a triagem dos 107 apontamentos de texto, aprovar a copy final e validar promessas, números, credenciais, metodologia, depoimentos e canais. Há 33 correções registradas como aplicadas; aprovação final do conteúdo ainda não consta.
-- [ ] **Graciete:** enviar/aprovar fotos reais e depoimentos/vídeo; confirmar fatos pessoais, credenciais e números. As imagens provisórias de IA ainda precisam ser substituídas ou aprovadas.
-- [ ] **Edmundo + Graciete:** revisar as páginas e aprovar por escrito a versão final para publicação.
-- [ ] **Edmundo/cliente/fornecedor:** definir hospedagem e domínio definitivos. O GitHub Pages está despublicado e não deve ser reativado automaticamente.
 - [ ] **Responsável pelo lançamento:** decidir e providenciar a auditoria externa de segurança do Velocity CMS beta antes de usar dados reais, conforme pendência registrada no projeto.
 
 ### Falta para publicar e entregar
@@ -605,15 +601,13 @@ Contagem por linha `[ ]` do checklist; a mesma tarefa pode aparecer em mais de u
 ## PENDÊNCIAS EXTERNAS (NÃO DEPENDEM DO CÓDIGO)
 
 - [ ] Contratar auditoria externa de segurança do Velocity CMS (beta) antes de publicar dados reais — Externo.
-- [ ] Revisar o contraste dos textos dourados sobre fundo claro mantendo a paleta aprovada (aviso do Lighthouse: acessibilidade 96) — Externo, com decisão do Edmundo e da Graciete.
+- [ ] Decidir se o texto dourado sobre fundo claro é legível o bastante. A paleta já está aprovada, então a equipe deve confirmar se o dourado atual é aceitável ou escolher um tom mais escuro (o Lighthouse marcou acessibilidade 96).
 
 ---
 
 ## FORA DO SITE — FLYER DO CONGRESSO (pedido da reunião de 19/11)
 
 - [ ] Definir a foto final do flyer — Falta a Graciete: enviar/definir a foto dela ⏳
-- [ ] Definir os serviços-chave que entram no flyer — Falta o Edmundo: definir os serviços-chave
-- [ ] Cotar a impressão do flyer — Falta o Edmundo: cotar com a Fabíola
 - [ ] Montar o flyer com QR Code pro formulário de captura de leads — Falta o Will: montar o flyer e vincular o QR à URL pública do formulário depois do deploy
 
 ---
