@@ -498,7 +498,7 @@ Contagem por linha `[ ]` do checklist; a mesma tarefa pode aparecer em mais de u
 - [x] Ajustar botões (`.btn-secondary`), hover, focus, loading e estados de interação
 - [x] Refinar animações e transições, respeitando preferência de movimento reduzido (`prefers-reduced-motion`)
 - [x] Revisar acessibilidade dos componentes, menus, formulários e FAQ (`aria-controls`, `role="group"`, `aria-current`)
-- [ ] Validar responsividade completa em tablet e múltiplos navegadores — Falta o Will: a revisão em 390 × 844 foi feita nas 9 rotas e o overflow do Design System foi corrigido em 390/360; falta tablet e outros navegadores
+- [ ] Validar responsividade completa em tablet e múltiplos navegadores — Falta o Will: a revisão em 390 × 844 foi feita nas 9 rotas e o overflow do Design System foi corrigido em 390/360; falta tablet e outros navegadores. Verificado em 21/12 com viewport 375 × 812: nenhuma das 8 rotas públicas (e `/design-system`) tem overflow horizontal
 - [ ] Otimizar dimensões, formatos e carregamento de fotografias reais — Falta a Graciete: enviar as fotografias reais ⏳
 - [ ] Confirmar que nenhuma imagem provisória/artificial seja apresentada como fotografia real — Falta a Graciete: enviar as fotos reais pra troca ⏳
 
