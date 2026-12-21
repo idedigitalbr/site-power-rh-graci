@@ -314,7 +314,7 @@
 }
 
 .hero-eyebrow-final {
-  color: #C48D47;
+  color: #9A621D;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -665,7 +665,7 @@
   display: block;
   font-size: 11.5px;
   font-weight: 800;
-  color: #C48D47;
+  color: #9A621D;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   margin-bottom: 14px;
@@ -872,7 +872,7 @@
   align-items: center;
   justify-content: center;
   gap: 16px;
-  color: var(--final-gold);
+  color: var(--final-gold-dark);
   font-size: 12px;
   font-weight: 800;
   text-transform: uppercase;
@@ -1406,7 +1406,7 @@
 }
 
 .sobre-subtitle-gold {
-  color: var(--final-gold);
+  color: var(--final-gold-dark);
   font-size: 11.5px;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -1619,7 +1619,7 @@
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.1em;
-  color: var(--final-gold);
+  color: var(--final-gold-dark);
   text-transform: uppercase;
 }
 
