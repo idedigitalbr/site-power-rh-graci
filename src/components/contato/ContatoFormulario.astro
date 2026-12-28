@@ -14,8 +14,6 @@ const channels = {
   whatsappUrl: value('whatsappUrl', 'https://wa.me/5591992992091?text=Ol%C3%A1%2C%20gostaria%20de+agendar+uma+reuni%C3%A3o+de+diagn%C3%B3stico+com+a+PowerRH.'),
   emailLabel: value('emailLabel', 'E-mail'),
   emailValue: value('emailValue', footer.contact.email),
-  addressLabel: value('addressLabel', 'Sede'),
-  addressValue: value('addressValue', footer.contact.address),
   linkedinUrl: value('linkedinUrl', footer.socialLinks.find((s) => s.name === 'LinkedIn')?.href ?? 'https://linkedin.com'),
   instagramUrl: value('instagramUrl', footer.socialLinks.find((s) => s.name === 'Instagram')?.href ?? 'https://instagram.com'),
 };
@@ -200,18 +198,6 @@ const ed = editor(Astro.props.ed);
                   </div>
                 </a>
 
-                <div class="direct-item is-static">
-                  <span class="direct-icon" aria-hidden="true">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                      <circle cx="12" cy="10" r="3"></circle>
-                    </svg>
-                  </span>
-                  <div>
-                    <span class="direct-label" {...ed('addressLabel')}>{channels.addressLabel}</span>
-                    <strong class="direct-value" {...ed('addressValue')}>{channels.addressValue}</strong>
-                  </div>
-                </div>
               </div>
 
               <div class="direct-socials">

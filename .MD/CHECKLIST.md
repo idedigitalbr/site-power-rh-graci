@@ -11,6 +11,8 @@
 **Referências:** Minuta original da Graciete, estudo estratégico do Edmundo e auditoria técnica do repositório.
 **Atualização 28/12/2026:** site migrado para EmDash (branch `claude/project-thread-uu8v55`), rodando em http://localhost:4321/. Reaplicadas no código e no seed as correções de texto de 10/12 que não estavam no site novo (IDs 23, 27, 33, 43, 44, 53, 57, 68, 70, 78, 79, 82, 84, 87 e 90). Falta: decisões C/D de Edmundo/Graciete, incluindo revisar o texto de Privacidade sobre onde os dados são armazenados; 13 avisos do `npm audit` sem correção compatível.
 
+**Revisão 28/12/2026:** corrigidos o card “Processos e Estrutura” da Home (a foto cobria o fundo azul e o texto ficava ilegível) e o link “Login” do rodapé (apontava para `/admin`, que não existe no EmDash). A pedido da cliente, o endereço saiu da página de Contato. “Consultora” virou “Advisor” na assinatura do Sobre, e foi corrigido o “noLinkedIn”.
+
 ## PAINEL ATUAL PARA CONCLUSÃO — 17/12/2026
 
 Resumo executivo com base na pasta local e nas validações registradas até 15/12. Este é o estado de homologação local; não confirma publicação nem aprovação final da cliente. O detalhamento e o histórico abaixo continuam valendo quando não forem substituídos por uma atualização mais recente.

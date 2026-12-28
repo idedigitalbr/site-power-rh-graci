@@ -524,7 +524,6 @@ export const siteContent = {
       { label: 'Processos e Estrutura Organizacional', href: '/servicos/processos-estrutura-organizacional' },
     ],
     contact: {
-      address: 'Travessa Mauriti, 1822 • Belém — PA',
       phone: '(91) 99299-2091',
       email: 'contato@powerrh.com.br',
     },
@@ -558,7 +557,7 @@ export const siteContent = {
         'A PowerRH é a consolidação de todo esse aprendizado corporativo colocado a serviço de empresários que buscam estruturar suas empresas para o próximo ciclo de crescimento, sucessão familiar sólida e perenidade.',
       ],
       founderName: 'Graciete Corrêa',
-      founderRole: 'Fundadora & Consultora Estratégica Principal',
+      founderRole: 'Fundadora da PowerRH · Advisor de Negócios',
       floatingBadge: '+30 anos de experiência executiva em gestão de pessoas',
       quote: 'Empresas não são feitas apenas de processos e números. São feitas de gente com sonhos, dores e potenciais. Quando você cuida com estratégia de quem faz acontecer, o resultado é uma consequência inevitável.',
       image: 'assets/imagens-diversas/fotos_graci_ia/02_SOBRE_GRACIETE/55_retrato_autoridade.webp',
