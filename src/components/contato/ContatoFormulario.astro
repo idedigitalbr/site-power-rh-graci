@@ -20,9 +20,9 @@ const channels = {
   instagramUrl: value('instagramUrl', footer.socialLinks.find((s) => s.name === 'Instagram')?.href ?? 'https://instagram.com'),
 };
 const labels = {
-  name: value('labelName', 'Nome do Proprietário / Diretor'),
+  name: value('labelName', 'Nome completo do responsável'),
   email: value('labelEmail', 'E-mail Corporativo'),
-  phone: value('labelPhone', 'Telefone / WhatsApp Direto'),
+  phone: value('labelPhone', 'Telefone ou WhatsApp'),
   company: value('labelCompany', 'Nome da Empresa'),
   collaborators: value('labelCollaborators', 'Número de Colaboradores'),
   challenge: value('labelChallenge', 'Maior desafio atual da empresa'),
@@ -158,7 +158,7 @@ const ed = editor(Astro.props.ed);
               <span class="contato-eyebrow-light">COMPROMISSO DE CONFIDENCIALIDADE</span>
               <h3 class="sigilo-title" {...ed('privacyTitle')}>{formData.privacyTitle ?? 'Sigilo e discrição executiva desde o primeiro contato.'}</h3>
               <p class="sigilo-text" {...ed('privacyDescription')}>
-                {formData.privacyDescription ?? 'Todas as informações compartilhadas sobre estrutura societária, liderança, sucessão e momento do negócio são tratadas com ética, reserva e respeito absoluto pela Advisor Graciete Corrêa.'}
+                {formData.privacyDescription ?? 'Todas as informações compartilhadas sobre estrutura societária, liderança, sucessão e momento do negócio são tratadas pela PowerRH com ética, discrição e confidencialidade.'}
               </p>
               <a href={`${base}/privacidade`} class="sigilo-privacy-link">
                 Ler a Política de Privacidade →

@@ -12,7 +12,7 @@ const href = (value: string) => /^https?:\/\//i.test(value) ? value : `${base}${
 
 const sections = [
   ['1. Compromisso de sigilo e confidencialidade', 'Por atuarmos com Advisory de Negócios, governança, sucessão familiar e desenvolvimento humano, a confidencialidade é um princípio inegociável da PowerRH. Nenhuma informação estratégica, societária ou pessoal compartilhada em diagnósticos ou reuniões é divulgada a terceiros.'],
-  ['2. Quais dados coletamos nos formulários', 'Nos formulários de solicitação de diagnóstico ou reunião estratégica, coletamos apenas os dados necessários para identificar o solicitante e contextualizar o atendimento: nome do proprietário ou diretor, e-mail corporativo, telefone/WhatsApp, nome da empresa, porte (faixa de colaboradores) e desafio principal informado.'],
+  ['2. Quais dados coletamos nos formulários', 'Nos formulários de solicitação de diagnóstico ou reunião estratégica, coletamos apenas os dados necessários para identificar o solicitante e contextualizar o atendimento: nome completo do responsável, e-mail corporativo, telefone/WhatsApp, nome da empresa, número de colaboradores (faixa informada) e desafio principal informado.'],
   ['3. Finalidade do tratamento', 'As informações fornecidas são utilizadas exclusivamente para responder à sua solicitação, preparar o diagnóstico inicial e dar andamento ao atendimento solicitado junto à Advisor Graciete Corrêa e à equipe PowerRH. Não vendemos, alugamos ou cedemos dados para listas comerciais de terceiros.'],
   ['4. Armazenamento e segurança', 'Os dados encaminhados por meio dos formulários são direcionados aos canais oficiais de atendimento da PowerRH e mantidos apenas pelo período necessário ao relacionamento comercial ou ao cumprimento de obrigações legais.'],
   ['5. Direitos do titular dos dados', 'Você pode solicitar, a qualquer momento, a confirmação, atualização, correção ou exclusão dos seus dados pessoais, bem como esclarecer dúvidas sobre esta Política de Privacidade.'],
@@ -31,7 +31,7 @@ const ed = editor(Astro.props.ed);
       <span class="privacidade-eyebrow" {...ed('eyebrow')}>{value('eyebrow', 'PRIVACIDADE E CONFIDENCIALIDADE')}</span>
       <h1 class="privacidade-title" {...ed('title')}>{value('title', 'Política de Privacidade')}</h1>
       <p class="privacidade-lead" {...ed('lead')}>
-        {value('lead', 'A PowerRH trata com seriedade, ética e discrição todas as informações compartilhadas em nossos canais digitais, em conformidade com a Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018).')}
+        {value('lead', 'A PowerRH trata com seriedade, ética e discrição todas as informações compartilhadas em seus canais digitais, em conformidade com a Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018).')}
       </p>
     </Container>
   </section>
@@ -53,7 +53,7 @@ const ed = editor(Astro.props.ed);
             <span {...ed('ctaText')}>{value('ctaText', 'IR PARA CONTATO E DIAGNÓSTICO →')}</span>
           </Button>
           <Button href={href(value('backUrl', '/'))} variant="secondary">
-            <span {...ed('backText')}>{value('backText', 'Voltar para a Home')}</span>
+            <span {...ed('backText')}>{value('backText', 'Voltar à página inicial')}</span>
           </Button>
         </div>
       </article>

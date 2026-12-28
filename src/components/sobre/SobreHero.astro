@@ -16,7 +16,7 @@ const badges = [
   ['+30 ANOS', 'DE EXPERIÊNCIA'],
   ['ADVISORY', 'E DHO'],
   ['VISÃO', 'SISTÊMICA'],
-  ['ATUAÇÃO', 'EM TODO BRASIL'],
+  ['ATUAÇÃO', 'EM TODO O BRASIL'],
 ].map(([line1, line2], index) => ({ line1: value(`badge${index + 1}Line1`, line1), line2: value(`badge${index + 1}Line2`, line2) }));
 const uploaded = typeof Astro.props.photo === 'string' ? uploadedImage(Astro.props.photo) : undefined;
 const ctaValue = value('ctaUrl', '#sobre-historia');

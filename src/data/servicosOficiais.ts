@@ -23,7 +23,7 @@ export const solucoesOficiais = [
       ],
       [
         "Sucessão familiar em preparação",
-        "Sócios, família e gestão executiva precisam esclarecer papéis e preparar os sucessores."
+        "Sócios, familiares e gestores precisam esclarecer seus papéis e preparar os sucessores."
       ]
     ],
     "modules": [
@@ -50,7 +50,7 @@ export const solucoesOficiais = [
       [
         "Cultura organizacional",
         "VALORES E COMPORTAMENTOS",
-        "Diagnóstico e fortalecimento da cultura, com tradução dos valores em comportamentos esperados e práticas de liderança. Em empresas familiares, preserva o legado e ajuda a rever hábitos que precisam evoluir.",
+        "Diagnóstico e fortalecimento da cultura, traduzindo valores em comportamentos esperados e práticas de liderança. Nas empresas familiares, esse trabalho contribui para preservar o legado e transformar hábitos que precisam evoluir.",
         [
           "Diagnóstico da cultura organizacional",
           "Valores traduzidos em comportamentos esperados",
@@ -185,7 +185,7 @@ export const solucoesOficiais = [
     "title": "Processos e Estrutura Organizacional",
     "short": "Processos e Estrutura",
     "category": "PROCESSOS · CARGOS · RH ESTRATÉGICO",
-    "desc": "Organizamos cargos, responsabilidades e fluxos de trabalho e implantamos rotinas de acompanhamento que dão consistência à execução e clareza para que pessoas, equipes e líderes melhorem suas entregas.",
+    "desc": "Organizamos cargos, responsabilidades e fluxos de trabalho. Implantamos rotinas de acompanhamento que fortalecem a execução e ajudam equipes e lideranças a melhorar suas entregas.",
     "hero": [
       "Estrutura e processos claros",
       "fortalecem a execução",
@@ -240,7 +240,7 @@ export const solucoesOficiais = [
       [
         "RH estratégico e sistemas de gestão de pessoas",
         "POLÍTICAS E INDICADORES",
-        "Estruturação de políticas, indicadores e práticas de RH alinhados às prioridades do negócio, incluindo o desenho do ciclo de avaliação de desempenho, com critérios, instrumentos e responsabilidades de aplicação.",
+        "Estruturação de políticas, indicadores e práticas de RH alinhados às prioridades do negócio. O trabalho inclui o desenho do ciclo de avaliação de desempenho, seus critérios, instrumentos e responsabilidades.",
         [
           "Políticas, indicadores e práticas de RH",
           "Desenho do ciclo de avaliação de desempenho",
@@ -341,7 +341,7 @@ export const servicosHubOficial = {
       "number": "03",
       "title": "Processos e Estrutura Organizacional",
       "category": "PROCESSOS · CARGOS · RH ESTRATÉGICO",
-      "desc": "Organizamos cargos, responsabilidades e fluxos de trabalho e implantamos rotinas de acompanhamento que dão consistência à execução e clareza para que pessoas, equipes e líderes melhorem suas entregas.",
+      "desc": "Organizamos cargos, responsabilidades e fluxos de trabalho. Implantamos rotinas de acompanhamento que fortalecem a execução e ajudam equipes e lideranças a melhorar suas entregas.",
       "image": "assets/imagens-diversas/fotos_graci_ia/03_SOLUCAO_CULTURA_E_ESTRUTURA/24_design_organizacional.webp",
       "highlights": [
         "Design organizacional",
@@ -442,7 +442,7 @@ export const servicosDetalhadosOficiais = {
         {
           "id": 3,
           "title": "Sucessão familiar em preparação",
-          "desc": "Sócios, família e gestão executiva precisam esclarecer papéis e preparar os sucessores.",
+          "desc": "Sócios, familiares e gestores precisam esclarecer seus papéis e preparar os sucessores.",
           "iconType": "growth"
         }
       ]
@@ -478,7 +478,7 @@ export const servicosDetalhadosOficiais = {
           "number": "03",
           "title": "Cultura organizacional",
           "subtitle": "VALORES E COMPORTAMENTOS",
-          "desc": "Diagnóstico e fortalecimento da cultura, com tradução dos valores em comportamentos esperados e práticas de liderança. Em empresas familiares, preserva o legado e ajuda a rever hábitos que precisam evoluir.",
+          "desc": "Diagnóstico e fortalecimento da cultura, traduzindo valores em comportamentos esperados e práticas de liderança. Nas empresas familiares, esse trabalho contribui para preservar o legado e transformar hábitos que precisam evoluir.",
           "deliverables": [
             "Diagnóstico da cultura organizacional",
             "Valores traduzidos em comportamentos esperados",
@@ -800,13 +800,13 @@ export const servicosDetalhadosOficiais = {
     "eyebrow": "SOLUÇÃO 03 · PROCESSOS · CARGOS · RH ESTRATÉGICO",
     "meta": {
       "title": "Processos e Estrutura Organizacional | PowerRH",
-      "description": "Organizamos cargos, responsabilidades e fluxos de trabalho e implantamos rotinas de acompanhamento que dão consistência à execução e clareza para que pessoas, equipes e líderes melhorem suas entregas."
+      "description": "Organizamos cargos, responsabilidades e fluxos de trabalho. Implantamos rotinas de acompanhamento que fortalecem a execução e ajudam equipes e lideranças a melhorar suas entregas."
     },
     "hero": {
       "titlePrefix": "Estrutura e processos claros",
       "titleHighlight": "fortalecem a execução",
       "titleSuffix": "e a autonomia das equipes.",
-      "lead": "Organizamos cargos, responsabilidades e fluxos de trabalho e implantamos rotinas de acompanhamento que dão consistência à execução e clareza para que pessoas, equipes e líderes melhorem suas entregas.",
+      "lead": "Organizamos cargos, responsabilidades e fluxos de trabalho. Implantamos rotinas de acompanhamento que fortalecem a execução e ajudam equipes e lideranças a melhorar suas entregas.",
       "badge": "Processos e Estrutura Organizacional",
       "image": "assets/imagens-diversas/fotos_graci_ia/03_SOLUCAO_CULTURA_E_ESTRUTURA/24_design_organizacional.webp",
       "floatingBadge": "Advisory e Desenvolvimento Humano e Organizacional",
@@ -886,7 +886,7 @@ export const servicosDetalhadosOficiais = {
           "number": "04",
           "title": "RH estratégico e sistemas de gestão de pessoas",
           "subtitle": "POLÍTICAS E INDICADORES",
-          "desc": "Estruturação de políticas, indicadores e práticas de RH alinhados às prioridades do negócio, incluindo o desenho do ciclo de avaliação de desempenho, com critérios, instrumentos e responsabilidades de aplicação.",
+          "desc": "Estruturação de políticas, indicadores e práticas de RH alinhados às prioridades do negócio. O trabalho inclui o desenho do ciclo de avaliação de desempenho, seus critérios, instrumentos e responsabilidades.",
           "deliverables": [
             "Políticas, indicadores e práticas de RH",
             "Desenho do ciclo de avaliação de desempenho",

@@ -514,7 +514,7 @@ export const siteContent = {
     navLinks: [
       { label: 'Início', href: '#inicio' },
       { label: 'Sobre a Fundadora', href: '#sobre' },
-      { label: 'Nossas Soluções', href: '#solucoes' },
+      { label: 'Soluções', href: '#solucoes' },
       { label: 'Diferenciais', href: '#diferenciais' },
       { label: 'Dúvidas Frequentes', href: '#faq' },
     ],
@@ -553,7 +553,7 @@ export const siteContent = {
       title: 'Mais de três décadas transformando organizações de dentro para fora.',
       lead: 'Nossa fundadora Graciete Corrêa construiu sua história onde a liderança é testada de verdade: na indústria, no varejo, na gestão de crises e em complexas operações societárias.',
       paragraphs: [
-        'Ao longo de +30 anos de experiência executiva, Graciete liderou áreas de Recursos Humanos e Desenvolvimento Organizacional em grandes companhias, gerindo diretamente mais de 2.000 profissionais e conduzindo projetos de alta complexidade estrutural.',
+        'Ao longo de mais de 30 anos de experiência executiva, Graciete liderou áreas de Recursos Humanos e Desenvolvimento Organizacional em grandes companhias, gerindo diretamente mais de 2.000 profissionais e conduzindo projetos de alta complexidade estrutural.',
         'Sua trajetória inclui a condução de 2 operações de Fusões e Aquisições (M&A), integrando culturas e processos de forma harmoniosa, e a conquista de 2 certificações GPTW (Great Place to Work) em operações sob sua liderança direta.',
         'A PowerRH é a consolidação de todo esse aprendizado corporativo colocado a serviço de empresários que buscam estruturar suas empresas para o próximo ciclo de crescimento, sucessão familiar sólida e perenidade.',
       ],
@@ -640,7 +640,7 @@ export const siteContent = {
           highlights: [
             'Pragmatismo — decisões objetivas e soluções aplicáveis à realidade do negócio',
             'Resultados — foco em entregas mensuráveis e evolução sustentável',
-            'Senioridade — +30 anos de vivência executiva à mesa das decisões',
+            'Senioridade — mais de 30 anos de vivência executiva à mesa das decisões',
             'Confidencialidade — ética, discrição e sigilo absoluto em cada projeto',
             'Humanismo — pessoas no centro de cada transformação organizacional',
             'Perenidade — preparação de lideranças e sucessores para preservar o legado',
