@@ -13,6 +13,9 @@ const forms = [
   { key: 'diagnostico-home', label: label('Diagnóstico — página inicial'), fields: [...common, field('ajuda', 'text', 'Desafio', true)], contact: { name: 'nome', email: 'email', phone: 'telefone' }, startsDeal: true },
   { key: 'diagnostico-contato', label: label('Diagnóstico — contato'), fields: [...common, field('colaboradores', 'text', 'Número de colaboradores', true), field('desafio', 'text', 'Desafio', true), field('consentimento', 'boolean', 'Consentimento', true)], contact: { name: 'nome', email: 'email', phone: 'telefone' }, startsDeal: true },
 ];
+// A leitura pública devolve o texto formatado em outro formato, que o CMS não aceita de volta.
+// Estas seções só são regravadas numa Home recém-criada, então o subtítulo original é reaplicado.
+const asSeedSection = ({ block, data }) => ({ block, data: block === 'home-hero' ? { ...data, subtitle: siteContent.hero.subtitle } : data });
 const connection = await sharedConnection({});
 try {
   const { cms } = connection;
@@ -79,7 +82,7 @@ try {
       const scenario = siteContent.quandoHora;
       const data = { eyebrow: scenario.eyebrow, title: scenario.title };
       scenario.items.forEach((item, index) => { data[`card${index + 1}`] = item.text; });
-      const sections = body.map(({ block, data }) => ({ block, data }));
+      const sections = body.map(asSeedSection);
       const updated = await cms.content.update(actor, home.id, { expectedRevision: home.revision, data: toStoredData(pages.fields, { ...publicHome.data, body: [...sections, { block: 'home-cenarios', data }] }, randomUUID) });
       await cms.content.publish(actor, updated.id);
       addedSections = true;
@@ -95,7 +98,7 @@ try {
       const faq = siteContent.faq;
       const data = { eyebrow: faq.eyebrow, title: faq.title, desc: faq.desc, ctaText: faq.ctaText };
       faq.items.forEach((item, index) => { data[`question${index + 1}`] = item.question; data[`answer${index + 1}`] = item.answer; });
-      const sections = body.map(({ block, data }) => ({ block, data }));
+      const sections = body.map(asSeedSection);
       const updated = await cms.content.update(actor, homeForFaq.id, { expectedRevision: homeForFaq.revision, data: toStoredData(pages.fields, { ...publicHome.data, body: [...sections, { block: 'home-faq', data }] }, randomUUID) });
       await cms.content.publish(actor, updated.id);
       addedSections = true;
@@ -111,7 +114,7 @@ try {
       const content = siteContent.s2Consultoria;
       const data = { eyebrow: content.eyebrow, headlinePrefix: content.headlinePrefix, headlineMiddle: content.headlineMiddle, headlineHighlight: content.headlineHighlight, description: content.description, formTitle: content.form.title, formDesc: content.form.desc, buttonText: content.form.buttonText, securityText: content.form.securityText };
       siteContent.metrics.forEach((item, index) => { data[`metricNumber${index + 1}`] = item.number; data[`metricLabel${index + 1}`] = item.label; });
-      const sections = body.map(({ block, data }) => ({ block, data }));
+      const sections = body.map(asSeedSection);
       const updated = await cms.content.update(actor, homeForDiagnosis.id, { expectedRevision: homeForDiagnosis.revision, data: toStoredData(pages.fields, { ...publicHome.data, body: [...sections, { block: 'home-diagnostico', data }] }, randomUUID) });
       await cms.content.publish(actor, updated.id);
       addedSections = true;
@@ -127,7 +130,7 @@ try {
       const process = siteContent.processo;
       const data = { eyebrow: process.eyebrow, title: process.title };
       process.steps.forEach((step, index) => { data[`stepTitle${index + 1}`] = step.title; data[`stepDesc${index + 1}`] = step.desc; });
-      const sections = body.map(({ block, data }) => ({ block, data }));
+      const sections = body.map(asSeedSection);
       const updated = await cms.content.update(actor, homeForProcess.id, { expectedRevision: homeForProcess.revision, data: toStoredData(pages.fields, { ...publicHome.data, body: [...sections, { block: 'home-processo', data }] }, randomUUID) });
       await cms.content.publish(actor, updated.id);
       addedSections = true;
@@ -173,7 +176,7 @@ try {
     const body = Array.isArray(values.body) ? values.body : [];
     if (body.some((section) => section.block === block)) continue;
     if (!current.published || hasUnpublishedChanges(current)) throw new Error('A página inicial tem alterações pendentes; revise-as antes de adicionar seções.');
-    const sections = body.map(({ block, data }) => ({ block, data }));
+    const sections = body.map(asSeedSection);
     const updated = await cms.content.update(actor, current.id, { expectedRevision: current.revision, data: toStoredData(pages.fields, { ...values, body: [...sections, { block, data: makeData() }] }, randomUUID) });
     await cms.content.publish(actor, updated.id);
     addedSections = true;

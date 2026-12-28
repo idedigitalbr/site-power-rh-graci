@@ -10,6 +10,11 @@
 **Atualização:** 10/12/2026 — editor inline ampliado, conflito 409 testado na API local e conteúdo restaurado com backup prévio (`cms/backups/2026-12-10T18-21-16-008Z`). Alterações locais commitadas na `main`; sem push. Consulte `.MD/CHECKLIST-VELOCITY.md`, `.MD/AUDITORIA-TRIAGEM.md`, `.MD/RESPOSTAS-TEXTO.md` e `.MD/EDITOR-INLINE-PLANO.md`.
 **Referências:** Minuta original da Graciete, estudo estratégico do Edmundo e auditoria técnica do repositório.
 
+## ATUALIZAÇÃO — 28/12/2026
+
+- [x] Corrigida a falha do seed em banco vazio (a Home ficava incompleta por causa do subtítulo em texto formatado). Testado: seed do zero, segunda execução, `velocity-cms check` sem problemas, 8 rotas em 200 e sem overflow horizontal no Chromium em 1440, 820 e 390 px.
+- [ ] Publicação: falta definir a hospedagem e levar o banco e as mídias atuais (as correções publicadas no CMS em 10/12 não estão no seed).
+
 ## PAINEL ATUAL PARA CONCLUSÃO — 17/12/2026
 
 Resumo executivo com base na pasta local e nas validações registradas até 15/12. Este é o estado de homologação local; não confirma publicação nem aprovação final da cliente. O detalhamento e o histórico abaixo continuam valendo quando não forem substituídos por uma atualização mais recente.
