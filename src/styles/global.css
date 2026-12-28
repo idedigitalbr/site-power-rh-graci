@@ -69,3 +69,8 @@ main p,
   hyphens: auto;
   -webkit-hyphens: auto;
 }
+
+/* Reunião de 19/11: a biografia da fundadora é justificada (no celular fica à esquerda). */
+@media (min-width: 768px) {
+  .sobre-bio-text { text-align: justify; }
+}

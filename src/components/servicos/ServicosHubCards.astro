@@ -70,7 +70,7 @@ const ed = editor(Astro.props.ed);
 
           <!-- Conteúdo Enxuto & Sofisticado -->
           <div class="hub-card-info-box">
-            <span class="hub-card-category" {...ed(`cardCategory${index + 1}`)}>{card.number} · {card.category}</span>
+            <span class="hub-card-category" {...ed(`cardCategory${index + 1}`)}>{card.category}</span>
             <h3 class="hub-card-title" {...ed(`cardTitle${index + 1}`)}>{card.title}</h3>
             <p class="hub-card-desc" {...ed(`cardDesc${index + 1}`)}>{card.desc}</p>
 

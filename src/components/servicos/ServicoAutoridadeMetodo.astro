@@ -33,7 +33,7 @@ const ed = editor(Astro.props.ed);
       </p>
     </div>
 
-    <!-- 4 Indicadores de Autoridade Executiva -->
+    <!-- 3 Indicadores de Autoridade Executiva -->
     <div class="autoridade-kpis-grid">
       <div class="kpi-box-item">
         <span class="kpi-number" {...ed('metricNumber1')}>{value('metricNumber1', '+30')}</span>
@@ -46,10 +46,6 @@ const ed = editor(Astro.props.ed);
       <div class="kpi-box-item">
         <span class="kpi-number" {...ed('metricNumber3')}>{value('metricNumber3', '2')}</span>
         <span class="kpi-label" {...ed('metricLabel3')}>{value('metricLabel3', 'Certificações GPTW conquistadas sob sua liderança')}</span>
-      </div>
-      <div class="kpi-box-item">
-        <span class="kpi-number" {...ed('metricNumber4')}>{value('metricNumber4', '100%')}</span>
-        <span class="kpi-label" {...ed('metricLabel4')}>{value('metricLabel4', 'Compromisso ético de sigilo e confidencialidade (NDA)')}</span>
       </div>
     </div>
 
@@ -130,7 +126,7 @@ const ed = editor(Astro.props.ed);
     position: relative;
     z-index: 2;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 24px;
     margin-bottom: 50px;
   }

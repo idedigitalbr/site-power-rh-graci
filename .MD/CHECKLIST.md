@@ -13,6 +13,8 @@
 
 **Revisão 28/12/2026:** corrigidos o card “Processos e Estrutura” da Home (a foto cobria o fundo azul e o texto ficava ilegível) e o link “Login” do rodapé (apontava para `/admin`, que não existe no EmDash). A pedido da cliente, o endereço saiu da página de Contato. “Consultora” virou “Advisor” na assinatura do Sobre, e foi corrigido o “noLinkedIn”.
 
+**Ajustes da reunião de 19/11 (28/12/2026):** nova chamada “apoio de uma advisor estratégica”; “Mais de 30 anos transformando organizações”; categoria “Advisory de Negócios”; ícones no lugar de 01/02/03; frase do LinkedIn e “100% NDA” retirados; aviso dos formulários corrigido. Conferida a gravação: “Ver mais” na apresentação do Sobre, biografia da fundadora justificada, cards da Home sem o ícone principal e selo “Atuação em todo o Brasil” retirado. O formulário continua.
+
 ## PAINEL ATUAL PARA CONCLUSÃO — 17/12/2026
 
 Resumo executivo com base na pasta local e nas validações registradas até 15/12. Este é o estado de homologação local; não confirma publicação nem aprovação final da cliente. O detalhamento e o histórico abaixo continuam valendo quando não forem substituídos por uma atualização mais recente.

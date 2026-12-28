@@ -2,7 +2,7 @@
 export const solucoesOficiais = [
   {
     "slug": "advisory-negocios-cultura",
-    "title": "Advisory de Negócios e Cultura",
+    "title": "Advisory de Negócios",
     "short": "Advisory e Cultura",
     "category": "ESTRATÉGIA · CULTURA · SUCESSÃO",
     "desc": "Apoiamos empresários, sócios e executivos na análise de desafios, na definição de prioridades e nas decisões sobre gestão e pessoas que orientam o crescimento e a continuidade do negócio.",
@@ -284,7 +284,7 @@ export const solucoesOficiais = [
 export const servicosHubOficial = {
   "meta": {
     "title": "Soluções PowerRH | Advisory de Negócios e DHO",
-    "description": "Conheça os três pilares da PowerRH: Advisory de Negócios e Cultura, Pessoas, Liderança e Performance, Processos e Estrutura Organizacional."
+    "description": "Conheça os três pilares da PowerRH: Advisory de Negócios, Pessoas, Liderança e Performance, Processos e Estrutura Organizacional."
   },
   "hero": {
     "eyebrow": "NOSSAS SOLUÇÕES",
@@ -294,7 +294,7 @@ export const servicosHubOficial = {
     "lead": "Advisory de Negócios e Consultoria em DHO com pensamento sistêmico, ligando estratégia, pessoas, cultura, processos e estrutura.",
     "floatingBadge": "3 pilares integrados",
     "pills": [
-      "Advisory de Negócios e Cultura",
+      "Advisory de Negócios",
       "Pessoas, Liderança e Performance",
       "Processos e Estrutura Organizacional"
     ],
@@ -311,7 +311,7 @@ export const servicosHubOficial = {
     {
       "slug": "advisory-negocios-cultura",
       "number": "01",
-      "title": "Advisory de Negócios e Cultura",
+      "title": "Advisory de Negócios",
       "category": "ESTRATÉGIA · CULTURA · SUCESSÃO",
       "desc": "Apoiamos empresários, sócios e executivos na análise de desafios, na definição de prioridades e nas decisões sobre gestão e pessoas que orientam o crescimento e a continuidade do negócio.",
       "image": "assets/imagens-diversas/fotos_graci_ia/05_SOLUCAO_GOVERNANCA_E_SUCESSAO/19_advisory_empresaria.webp",
@@ -399,11 +399,11 @@ export const servicosHubOficial = {
 export const servicosDetalhadosOficiais = {
   "advisory-negocios-cultura": {
     "slug": "advisory-negocios-cultura",
-    "shortTitle": "Advisory de Negócios e Cultura",
+    "shortTitle": "Advisory de Negócios",
     "category": "ESTRATÉGIA · CULTURA · SUCESSÃO",
     "eyebrow": "SOLUÇÃO 01 · ESTRATÉGIA · CULTURA · SUCESSÃO",
     "meta": {
-      "title": "Advisory de Negócios e Cultura | PowerRH",
+      "title": "Advisory de Negócios | PowerRH",
       "description": "Apoiamos empresários, sócios e executivos na análise de desafios, na definição de prioridades e nas decisões sobre gestão e pessoas que orientam o crescimento e a continuidade do negócio."
     },
     "hero": {
@@ -411,7 +411,7 @@ export const servicosDetalhadosOficiais = {
       "titleHighlight": "visão sistêmica",
       "titleSuffix": "do negócio e de suas pessoas.",
       "lead": "Apoiamos empresários, sócios e executivos na análise de desafios, na definição de prioridades e nas decisões sobre gestão e pessoas que orientam o crescimento e a continuidade do negócio.",
-      "badge": "Advisory de Negócios e Cultura",
+      "badge": "Advisory de Negócios",
       "image": "assets/imagens-diversas/fotos_graci_ia/05_SOLUCAO_GOVERNANCA_E_SUCESSAO/19_advisory_empresaria.webp",
       "floatingBadge": "Advisory e Desenvolvimento Humano e Organizacional",
       "pills": [
@@ -565,7 +565,7 @@ export const servicosDetalhadosOficiais = {
     },
     "faq": {
       "eyebrow": "DÚVIDAS FREQUENTES",
-      "title": "Perguntas sobre Advisory de Negócios e Cultura",
+      "title": "Perguntas sobre Advisory de Negócios",
       "items": [
         {
           "question": "Advisory de Negócios é apenas consultoria de RH?",

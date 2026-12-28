@@ -305,9 +305,9 @@ export const siteContent = {
 
   s2Consultoria: {
     eyebrow: 'CONSULTORIA ESTRATÉGICA EM PESSOAS',
-    headlinePrefix: 'Resultados que',
-    headlineMiddle: 'constroem',
-    headlineHighlight: 'legados.',
+    headlinePrefix: 'Mais de 30 anos',
+    headlineMiddle: 'transformando',
+    headlineHighlight: 'organizações.',
     description: 'A PowerRH atua com Advisory de Negócios e Consultoria em DHO. Apoiamos empresários, sócios e executivos a definir prioridades, desenvolver lideranças e estruturar a gestão com uma visão sistêmica do negócio.',
     form: {
       title: 'Fale com a nossa especialista',
@@ -319,7 +319,7 @@ export const siteContent = {
 
   quandoHora: {
     eyebrow: 'CENÁRIOS DE TRANSIÇÃO',
-    title: 'Quando é a hora certa de contar com serviços de advisory estratégico?',
+    title: 'Quando é a hora de contar com o apoio de uma advisor estratégica?',
     items: [
       {
         id: 1,
@@ -448,7 +448,7 @@ export const siteContent = {
         author: 'Walter Garcia',
         role: 'CFO · Recomendação profissional no LinkedIn',
         serviceSlug: 'advisory-negocios-cultura',
-        serviceTag: 'Advisory de Negócios e Cultura',
+        serviceTag: 'Advisory de Negócios',
       },
       {
         quote: 'Voltaria a tê-la em meu time sem qualquer tipo de hesitação.',
@@ -519,7 +519,7 @@ export const siteContent = {
       { label: 'Dúvidas Frequentes', href: '#faq' },
     ],
     solutionLinks: [
-      { label: 'Advisory de Negócios e Cultura', href: '/servicos/advisory-negocios-cultura' },
+      { label: 'Advisory de Negócios', href: '/servicos/advisory-negocios-cultura' },
       { label: 'Pessoas, Liderança e Performance', href: '/servicos/pessoas-lideranca-performance' },
       { label: 'Processos e Estrutura Organizacional', href: '/servicos/processos-estrutura-organizacional' },
     ],

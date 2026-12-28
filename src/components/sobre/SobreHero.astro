@@ -16,7 +16,6 @@ const badges = [
   ['+30 ANOS', 'DE EXPERIÊNCIA'],
   ['ADVISORY', 'E DHO'],
   ['VISÃO', 'SISTÊMICA'],
-  ['ATUAÇÃO', 'EM TODO O BRASIL'],
 ].map(([line1, line2], index) => ({ line1: value(`badge${index + 1}Line1`, line1), line2: value(`badge${index + 1}Line2`, line2) }));
 const uploaded = typeof Astro.props.photo === 'string' ? uploadedImage(Astro.props.photo) : undefined;
 const ctaValue = value('ctaUrl', '#sobre-historia');
@@ -114,17 +113,6 @@ const ed = editor(Astro.props.ed);
             </div>
           </div>
 
-          <div class="hero-mini-badge-item">
-            <div class="mini-badge-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C48D47" stroke-width="2">
-                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-              </svg>
-            </div>
-            <div class="mini-badge-text">
-              <span {...ed('badge4Line1')}>{badges[3].line1}</span>
-              <span {...ed('badge4Line2')}>{badges[3].line2}</span>
-            </div>
-          </div>
         </div>
       </div>
 

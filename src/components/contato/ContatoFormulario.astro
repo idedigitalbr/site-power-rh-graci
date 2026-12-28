@@ -404,7 +404,7 @@ const ed = editor(Astro.props.ed);
         feedback.setAttribute('role', 'status');
         feedback.innerHTML = '';
 
-        const textNode = document.createTextNode('Solicitação validada e preparada com os dados da sua empresa. ');
+        const textNode = document.createTextNode('Recebemos sua solicitação. Se quiser adiantar a conversa: ');
         const waLink = document.createElement('a');
         waLink.href = waUrl;
         waLink.target = '_blank';

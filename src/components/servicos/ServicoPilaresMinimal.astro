@@ -2,6 +2,7 @@
 import { editor } from '../../lib/cms';
 // ServicoPilaresMinimal.astro — Os 3 pilares estratégicos de atuação da frente
 import Container from '../ui/Container.astro';
+import ServiceIcon from './ServiceIcon.astro';
 import SectionHeader from '../ui/SectionHeader.astro';
 import type { ServiceDetail } from '../../data/siteContent';
 import { instanceSuffix } from '../../lib/sectionInstances';
@@ -34,7 +35,7 @@ const ed = editor(Astro.props.ed);
       {displayModules.map((item, index) => (
         <article class="pilar-minimal-card">
           <div class="pilar-card-top">
-            <span class="pilar-card-num">0{index + 1}</span>
+            <span class="pilar-card-num"><ServiceIcon service={service.slug} index={index} /></span>
             <span class="pilar-card-tag" {...ed(`subtitle${index + 1}`)}>{item.subtitle}</span>
           </div>
 

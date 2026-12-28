@@ -17,9 +17,13 @@ const ed = editor(Astro.props.ed);
         <p {...ed('tagline')}>{proposta.tagline}</p>
       </div>
       <div class="proposta-textos">
-        {proposta.paragraphs.map((paragraph, i) => (
-          <p class={i === 0 ? 'proposta-lead' : ''} {...ed(`paragraph${i + 1}`)}>{paragraph}</p>
-        ))}
+        <p class="proposta-lead" {...ed('paragraph1')}>{proposta.paragraphs[0]}</p>
+        <details class="proposta-mais">
+          <summary>Ver mais</summary>
+          {proposta.paragraphs.slice(1).map((paragraph, i) => (
+            <p {...ed(`paragraph${i + 2}`)}>{paragraph}</p>
+          ))}
+        </details>
       </div>
     </div>
   </Container>
@@ -37,4 +41,7 @@ const ed = editor(Astro.props.ed);
   .proposta-textos p:last-child { margin-bottom:0; }
   .proposta-textos .proposta-lead { font-size:clamp(17px,1.45vw,20px); color:#092238; font-weight:500; line-height:1.75; text-align: left; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; }
   @media(max-width:800px) { .proposta-layout { grid-template-columns:1fr; gap:30px; } .proposta-intro { position:static; } .proposta-textos { padding-left:20px; } }
+  .proposta-mais summary { cursor:pointer; color:#9A621D; font-weight:700; margin-bottom:22px; }
+  .proposta-mais[open] summary { font-size:0; }
+  .proposta-mais[open] summary::after { content:'Ver menos'; font-size:16px; }
 </style>
