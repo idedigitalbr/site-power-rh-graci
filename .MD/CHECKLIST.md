@@ -9,6 +9,7 @@
 **Status anterior (10/12/2026):** Validação local avançada — site, CMS/CRM, formulários, SEO e passkey validados; 10 rascunhos publicados no banco local (0 restantes) e 33 correções de texto aplicadas. Os registros mais recentes deste checklist atualizam o estado do editor e dos testes.
 **Atualização:** 10/12/2026 — editor inline ampliado, conflito 409 testado na API local e conteúdo restaurado com backup prévio (`cms/backups/2026-12-10T18-21-16-008Z`). Alterações locais commitadas na `main`; sem push. Consulte `.MD/CHECKLIST-VELOCITY.md`, `.MD/AUDITORIA-TRIAGEM.md`, `.MD/RESPOSTAS-TEXTO.md` e `.MD/EDITOR-INLINE-PLANO.md`.
 **Referências:** Minuta original da Graciete, estudo estratégico do Edmundo e auditoria técnica do repositório.
+**Atualização 28/12/2026:** site migrado para EmDash (branch `claude/project-thread-uu8v55`), rodando em http://localhost:4321/. Reaplicadas no código e no seed as correções de texto de 10/12 que não estavam no site novo (IDs 23, 27, 33, 43, 44, 53, 57, 68, 70, 78, 79, 82, 84, 87 e 90). Falta: decisões C/D de Edmundo/Graciete, incluindo revisar o texto de Privacidade sobre onde os dados são armazenados; 13 avisos do `npm audit` sem correção compatível.
 
 ## PAINEL ATUAL PARA CONCLUSÃO — 17/12/2026
 
