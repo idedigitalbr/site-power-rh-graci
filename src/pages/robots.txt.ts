@@ -1,7 +1,6 @@
 import type { APIRoute } from 'astro';
 import { siteOrigin } from '../lib/siteOrigin';
 
-export const prerender = false;
 
 export const GET: APIRoute = ({ url }) => {
   const origin = siteOrigin(url);

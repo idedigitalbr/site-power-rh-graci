@@ -1,12 +1,12 @@
 ---
+import { editor } from '../../lib/cms';
 // S6Sobre.astro — Seção Sobre a Fundadora (Graciete Corrêa), biografia e credenciais
 import Container from '../ui/Container.astro';
 import GoldenArcs from '../ui/GoldenArcs.astro';
 import Button from '../ui/Button.astro';
 import { siteContent } from '../../data/siteContent';
 import { instanceSuffix } from '../../lib/sectionInstances';
-import { uploadedImage } from '@velocity-astro/cms-astro';
-import { fieldMark } from '../../lib/cmsMarks';
+import { uploadedImage } from '../../lib/cms';
 
 const suffix = instanceSuffix(typeof Astro.props.instanceId === 'string' ? Astro.props.instanceId : undefined);
 const original = siteContent.sobre;
@@ -16,6 +16,7 @@ const ctaUrl = typeof Astro.props.ctaUrl === 'string' && (Astro.props.ctaUrl as 
   ? (/^https?:\/\//i.test(Astro.props.ctaUrl as string) ? Astro.props.ctaUrl as string : `${base}${(Astro.props.ctaUrl as string).startsWith('/') ? '' : '/'}${Astro.props.ctaUrl}`)
   : `${base}${sobre.ctaHref}`;
 const uploaded = typeof Astro.props.photo === 'string' ? uploadedImage(Astro.props.photo) : undefined;
+const ed = editor(Astro.props.ed);
 ---
 
 <section class="section-sobre-final" id={`sobre${suffix}`}>
@@ -30,8 +31,7 @@ const uploaded = typeof Astro.props.photo === 'string' ? uploadedImage(Astro.pro
           <img
             src={uploaded?.url ?? `${base}/${sobre.image}`}
             alt={`${sobre.name} — ${sobre.title}`}
-            data-inline-field="photo"
-            {...fieldMark('photo')}
+            {...ed('photo')}
             class="sobre-photo-final"
             loading="lazy"
           />
@@ -41,12 +41,12 @@ const uploaded = typeof Astro.props.photo === 'string' ? uploadedImage(Astro.pro
 
       <!-- Conteúdo Biográfico & Rótulos -->
       <div class="sobre-details-col">
-        <span class="hero-eyebrow-final" style="margin-bottom: 4px;" data-inline-field="eyebrow">{sobre.eyebrow}</span>
-        <h2 class="sobre-name-final" data-inline-field="name">{sobre.name}</h2>
-        <span class="sobre-subtitle-gold" data-inline-field="title">{sobre.title}</span>
+        <span class="hero-eyebrow-final" style="margin-bottom: 4px;" {...ed('eyebrow')}>{sobre.eyebrow}</span>
+        <h2 class="sobre-name-final" {...ed('name')}>{sobre.name}</h2>
+        <span class="sobre-subtitle-gold" {...ed('title')}>{sobre.title}</span>
 
         <p class="sobre-bio-text">
-          <span data-inline-field="bio">{sobre.bio}</span>
+          <span {...ed('bio')}>{sobre.bio}</span>
         </p>
 
         <!-- 4 Credenciais com Ícones Dourados Circulares -->
@@ -81,14 +81,14 @@ const uploaded = typeof Astro.props.photo === 'string' ? uploadedImage(Astro.pro
                   </svg>
                 )}
               </div>
-              <span class="credential-text-final" data-inline-field={`credential${index + 1}`}>{cred.text}</span>
+              <span class="credential-text-final" {...ed(`credential${index + 1}`)}>{cred.text}</span>
             </div>
           ))}
         </div>
 
         <div class="sobre-cta-wrap">
-          <Button href={ctaUrl} variant="gold" data-inline-field="ctaUrl">
-            <span data-inline-field="ctaText">{sobre.ctaText}</span>
+          <Button href={ctaUrl} variant="gold">
+            <span {...ed('ctaText')}>{sobre.ctaText}</span>
           </Button>
         </div>
       </div>

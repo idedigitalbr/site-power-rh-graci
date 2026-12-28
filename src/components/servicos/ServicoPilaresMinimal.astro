@@ -1,4 +1,5 @@
 ---
+import { editor } from '../../lib/cms';
 // ServicoPilaresMinimal.astro — Os 3 pilares estratégicos de atuação da frente
 import Container from '../ui/Container.astro';
 import SectionHeader from '../ui/SectionHeader.astro';
@@ -15,6 +16,7 @@ const suffix = instanceSuffix(Astro.props.instanceId);
 const { modules } = service;
 // Seleciona os 3 principais módulos para manter o layout limpo e sem poluição
 const displayModules = modules.items;
+const ed = editor(Astro.props.ed);
 ---
 
 <section class="section-pilares-minimal" id={`pilares-atuacao${suffix}`}>
@@ -23,6 +25,8 @@ const displayModules = modules.items;
       eyebrow={modules.eyebrow}
       title={modules.title}
       subtitle={modules.subtitle}
+      ed={ed}
+      inlineFields={{ eyebrow: 'eyebrow', title: 'title', subtitle: 'subtitle' }}
       center={true}
     />
 
@@ -31,18 +35,18 @@ const displayModules = modules.items;
         <article class="pilar-minimal-card">
           <div class="pilar-card-top">
             <span class="pilar-card-num">0{index + 1}</span>
-            <span class="pilar-card-tag">{item.subtitle}</span>
+            <span class="pilar-card-tag" {...ed(`subtitle${index + 1}`)}>{item.subtitle}</span>
           </div>
 
-          <h3 class="pilar-card-title">{item.title}</h3>
-          <p class="pilar-card-desc">{item.desc}</p>
+          <h3 class="pilar-card-title" {...ed(`title${index + 1}`)}>{item.title}</h3>
+          <p class="pilar-card-desc" {...ed(`desc${index + 1}`)}>{item.desc}</p>
 
           <div class="pilar-card-bottom">
             <ul class="pilar-deliv-chips">
-              {item.deliverables.map((deliv) => (
+              {item.deliverables.map((deliv, d) => (
                 <li class="pilar-chip-item">
                   <span class="chip-check">✓</span>
-                  <span>{deliv}</span>
+                  <span {...ed(`delivery${index + 1}x${d + 1}`)}>{deliv}</span>
                 </li>
               ))}
             </ul>

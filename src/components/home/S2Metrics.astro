@@ -1,7 +1,7 @@
 ---
+import { editor } from '../../lib/cms';
 // S2Metrics.astro — Seção S2: Métricas de autoridade + Copy estratégico + Formulário de diagnóstico
 import Container from '../ui/Container.astro';
-import { siteForm } from '@velocity-astro/cms-astro';
 import { siteContent } from '../../data/siteContent';
 import { instanceSuffix } from '../../lib/sectionInstances';
 
@@ -26,7 +26,7 @@ const s2Consultoria = { ...original,
   form: { ...original.form, title: Astro.props.formTitle ?? original.form.title, desc: Astro.props.formDesc ?? original.form.desc, buttonText: Astro.props.buttonText ?? original.form.buttonText, securityText: Astro.props.securityText ?? original.form.securityText },
 };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const cmsForm = await siteForm(Astro, 'diagnostico-home', { about: { type: 'pages', slug: 'index' } });
+const ed = editor(Astro.props.ed);
 ---
 
 <section class="section-s2-consultoria" id={`formulario-diagnostico${suffix}`}>
@@ -100,8 +100,8 @@ const cmsForm = await siteForm(Astro, 'diagnostico-home', { about: { type: 'page
                 </svg>
               )}
             </div>
-            <div class="s2-metric-number" data-inline-field={`metricNumber${index + 1}`}>{item.number}</div>
-            <div class="s2-metric-label" data-inline-field={`metricLabel${index + 1}`}>{item.label}</div>
+            <div class="s2-metric-number" {...ed(`metricNumber${index + 1}`)}>{item.number}</div>
+            <div class="s2-metric-label" {...ed(`metricLabel${index + 1}`)}>{item.label}</div>
           </div>
         ))}
       </div>
@@ -110,14 +110,14 @@ const cmsForm = await siteForm(Astro, 'diagnostico-home', { about: { type: 'page
       <!-- COLUNA 2: HEADLINE & COPY ESTRATÉGICO                         -->
       <!-- ============================================================ -->
       <div class="s2-copy-column">
-        <span class="s2-eyebrow" data-inline-field="eyebrow">{s2Consultoria.eyebrow}</span>
+        <span class="s2-eyebrow" {...ed('eyebrow')}>{s2Consultoria.eyebrow}</span>
         <h2 class="s2-headline">
-          <span data-inline-field="headlinePrefix">{s2Consultoria.headlinePrefix}</span><br />
-          <span data-inline-field="headlineMiddle">{s2Consultoria.headlineMiddle}</span><br />
-          <span class="s2-headline-highlight" data-inline-field="headlineHighlight">{s2Consultoria.headlineHighlight}</span>
+          <span {...ed('headlinePrefix')}>{s2Consultoria.headlinePrefix}</span><br />
+          <span {...ed('headlineMiddle')}>{s2Consultoria.headlineMiddle}</span><br />
+          <span class="s2-headline-highlight" {...ed('headlineHighlight')}>{s2Consultoria.headlineHighlight}</span>
         </h2>
         <p class="s2-description">
-          <span data-inline-field="description">{s2Consultoria.description}</span>
+          <span {...ed('description')}>{s2Consultoria.description}</span>
         </p>
       </div>
 
@@ -127,8 +127,8 @@ const cmsForm = await siteForm(Astro, 'diagnostico-home', { about: { type: 'page
       <div class="s2-form-column">
         <div class="s2-form-card">
           <div class="s2-form-header">
-            <h3 class="s2-form-title" data-inline-field="formTitle">{s2Consultoria.form.title}</h3>
-            <p class="s2-form-desc" data-inline-field="formDesc">{s2Consultoria.form.desc}</p>
+            <h3 class="s2-form-title" {...ed('formTitle')}>{s2Consultoria.form.title}</h3>
+            <p class="s2-form-desc" {...ed('formDesc')}>{s2Consultoria.form.desc}</p>
           </div>
 
           <form
@@ -136,11 +136,9 @@ const cmsForm = await siteForm(Astro, 'diagnostico-home', { about: { type: 'page
             action="#"
             method="POST"
             class="s2-form-fields"
-            data-endpoint={cmsForm?.action ?? ""}
+            data-endpoint="/_emdash/api/plugins/powerrh-contatos/enviar"
             novalidate
           >
-            {cmsForm && Object.entries(cmsForm.hidden).map(([name, value]) => <input type="hidden" name={name} value={value} />)}
-            {cmsForm && <input type="text" name={cmsForm.trap} tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px" />}
             <!-- Honeypot anti-spam -->
             <div class="s2-honeypot-field" aria-hidden="true">
               <label for={`s2-website${suffix}`}>Não preencha este campo</label>
@@ -204,7 +202,7 @@ const cmsForm = await siteForm(Astro, 'diagnostico-home', { about: { type: 'page
 
             <!-- Botão Enviar Formulário -->
             <button type="submit" class="s2-btn-submit">
-              <span data-inline-field="buttonText">{s2Consultoria.form.buttonText}</span>
+              <span {...ed('buttonText')}>{s2Consultoria.form.buttonText}</span>
             </button>
 
             <p id={`home-form-feedback${suffix}`} class="s2-form-feedback" role="status" aria-live="polite" hidden></p>
@@ -216,7 +214,7 @@ const cmsForm = await siteForm(Astro, 'diagnostico-home', { about: { type: 'page
                 <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
               </svg>
               <span>
-                <span data-inline-field="securityText">{s2Consultoria.form.securityText}</span>
+                <span {...ed('securityText')}>{s2Consultoria.form.securityText}</span>
                 <a href={`${base}/privacidade`} class="s2-privacy-link">Política de Privacidade</a>.
               </span>
             </div>
@@ -352,8 +350,8 @@ const cmsForm = await siteForm(Astro, 'diagnostico-home', { about: { type: 'page
           try {
             const resp = await fetch(endpoint, {
               method: 'POST',
-              headers: { Accept: 'application/json' },
-              body: data,
+              headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+              body: JSON.stringify({ ...Object.fromEntries(data), origem: 'Página inicial' }),
               signal: controller.signal,
             });
             clearTimeout(timeoutId);

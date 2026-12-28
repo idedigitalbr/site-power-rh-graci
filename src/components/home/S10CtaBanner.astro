@@ -1,12 +1,12 @@
 ---
+import { editor } from '../../lib/cms';
 // S10CtaBanner.astro — Banner CTA Final orientado a dados com foto panorâmica e checklist
 import Container from '../ui/Container.astro';
 import Button from '../ui/Button.astro';
 import GoldenArcs from '../ui/GoldenArcs.astro';
 import { siteContent } from '../../data/siteContent';
 import { instanceSuffix } from '../../lib/sectionInstances';
-import { isEditorPreview, uploadedImage } from '@velocity-astro/cms-astro';
-import { fieldMark } from '../../lib/cmsMarks';
+import { uploadedImage } from '../../lib/cms';
 
 const suffix = instanceSuffix(typeof Astro.props.instanceId === 'string' ? Astro.props.instanceId : undefined);
 const original = siteContent.ctaBanner;
@@ -20,7 +20,7 @@ const ctaHref = ctaBanner.ctaHref.startsWith('http')
   ? ctaBanner.ctaHref
   : `${base}${ctaBanner.ctaHref}`;
 const isWhatsappCta = ctaHref.includes('wa.me') || ctaHref.includes('whatsapp');
-const editing = isEditorPreview();
+const ed = editor(Astro.props.ed);
 ---
 
 <section class="section-cta-final-banner" id={`cta-final${suffix}`}>
@@ -33,18 +33,15 @@ const editing = isEditorPreview();
             src={uploaded?.url ?? `${base}/${ctaBanner.image}`}
             alt={value('photoAlt', 'Graciete Corrêa em reunião executiva estratégica com líderes empresariais')}
             loading="lazy"
-            data-inline-field="photo"
-            data-inline-alt="photoAlt"
-            data-inline-image-field="photo"
-            {...fieldMark('photo')}
+            {...ed('photo')}
           />
           <div class="cta-banner-photo-gradient"></div>
         </div>
 
         <!-- Coluna 2: Título e Descrição Comercial -->
         <div class="cta-banner-content-col">
-          <h2 class="cta-banner-heading"><span data-inline-field="headingFirst">{headingFirst}</span><br />o <span class="highlight-gold" data-inline-field="headingHighlight">{headingHighlight}</span></h2>
-          <p class="cta-banner-sub" data-inline-field="desc">
+          <h2 class="cta-banner-heading"><span {...ed('headingFirst')}>{headingFirst}</span><br />o <span class="highlight-gold" {...ed('headingHighlight')}>{headingHighlight}</span></h2>
+          <p class="cta-banner-sub" {...ed('desc')}>
             {ctaBanner.desc}
           </p>
         </div>
@@ -55,7 +52,7 @@ const editing = isEditorPreview();
             {ctaBanner.checklist.map((item, index) => (
               <li class="cta-check-item-final">
                 <span class="cta-check-gold-icon">✓</span>
-                <span data-inline-field={`check${index + 1}`}>{item}</span>
+                <span {...ed(`check${index + 1}`)}>{item}</span>
               </li>
             ))}
           </ul>
@@ -66,10 +63,8 @@ const editing = isEditorPreview();
               variant="gold"
               class="w-full text-center flex items-center justify-center py-3.5 px-6.5"
               whatsapp={isWhatsappCta}
-              data-inline-field="ctaUrl"
-              {...(editing ? fieldMark('ctaUrl') : {})}
             >
-              <span data-inline-field="ctaText">{ctaBanner.ctaText}</span>
+              <span {...ed('ctaText')}>{ctaBanner.ctaText}</span>
             </Button>
           </div>
         </div>

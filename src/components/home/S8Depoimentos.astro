@@ -1,4 +1,5 @@
 ---
+import { editor } from '../../lib/cms';
 // S8Depoimentos.astro — Seção Depoimentos (Grade, Carrossel na Sobre e Destaque por Serviço)
 import Container from '../ui/Container.astro';
 import SectionHeader from '../ui/SectionHeader.astro';
@@ -29,11 +30,13 @@ const getInitials = (author: string) =>
     .slice(0, 2)
     .map((name) => name.charAt(0))
     .join('');
+const ed = editor(Astro.props.ed);
 ---
 
 <section class="section-depoimentos-final" id={`depoimentos${suffix}`}>
   <Container size="wide">
     <SectionHeader
+      ed={ed}
       eyebrow={singleCard ? value('singleEyebrow', 'RECOMENDAÇÃO EM DESTAQUE') : depoimentos.eyebrow}
       title={depoimentos.title}
       center={true}
@@ -124,15 +127,15 @@ const getInitials = (author: string) =>
           <div class="depoimento-card-final">
             <div>
               <div class="depoimento-quote-mark">“</div>
-              <p class="depoimento-text-final" data-inline-field={`quote${index + 1}`}>{card.quote}</p>
+              <p class="depoimento-text-final" {...ed(`quote${index + 1}`)}>{card.quote}</p>
             </div>
             <div class="depoimento-author-row">
               <span class="depoimento-avatar-initials" aria-hidden="true">
                 {getInitials(card.author)}
               </span>
               <div>
-                <div class="depoimento-author-name" data-inline-field={`author${index + 1}`}>{card.author}</div>
-                <div class="depoimento-author-role" data-inline-field={`role${index + 1}`}>{card.role}</div>
+                <div class="depoimento-author-name" {...ed(`author${index + 1}`)}>{card.author}</div>
+                <div class="depoimento-author-role" {...ed(`role${index + 1}`)}>{card.role}</div>
               </div>
             </div>
           </div>

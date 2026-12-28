@@ -1,18 +1,19 @@
 ---
+import { editor } from '../../lib/cms';
 // S7Diferenciais.astro — Seção Diferenciais orientada a dados com card de destaque
 import Container from '../ui/Container.astro';
 import GoldenArcs from '../ui/GoldenArcs.astro';
 import OrganicTransition from '../ui/OrganicTransition.astro';
 import { siteContent } from '../../data/siteContent';
 import { instanceSuffix } from '../../lib/sectionInstances';
-import { uploadedImage } from '@velocity-astro/cms-astro';
-import { fieldMark } from '../../lib/cmsMarks';
+import { uploadedImage } from '../../lib/cms';
 
 const suffix = instanceSuffix(typeof Astro.props.instanceId === 'string' ? Astro.props.instanceId : undefined);
 const original = siteContent.diferenciais;
 const diferenciais = { ...original, eyebrow: Astro.props.eyebrow ?? original.eyebrow, title: Astro.props.title ?? original.title, items: original.items.map((item, index) => ({ ...item, name: Astro.props[`itemName${index + 1}`] ?? item.name, desc: Astro.props[`itemDesc${index + 1}`] ?? item.desc })), destaque: { ...original.destaque, title: Astro.props.highlightTitle ?? original.destaque.title, desc: Astro.props.highlightDesc ?? original.destaque.desc } };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const uploaded = typeof Astro.props.photo === 'string' ? uploadedImage(Astro.props.photo) : undefined;
+const ed = editor(Astro.props.ed);
 ---
 
 <section class="section-diferenciais-final" id={`diferenciais${suffix}`}>
@@ -27,8 +28,8 @@ const uploaded = typeof Astro.props.photo === 'string' ? uploadedImage(Astro.pro
     <div class="diferenciais-grid-final">
       <!-- Lado Esquerdo: 4 Diferenciais Estratégicos -->
       <div>
-        <span class="diferenciais-eyebrow" data-inline-field="eyebrow">{diferenciais.eyebrow}</span>
-        <h2 class="diferenciais-title-final" data-inline-field="title">{diferenciais.title}</h2>
+        <span class="diferenciais-eyebrow" {...ed('eyebrow')}>{diferenciais.eyebrow}</span>
+        <h2 class="diferenciais-title-final" {...ed('title')}>{diferenciais.title}</h2>
 
         <div class="diferenciais-cards-grid">
           {diferenciais.items.map((item, index) => (
@@ -71,8 +72,8 @@ const uploaded = typeof Astro.props.photo === 'string' ? uploadedImage(Astro.pro
                   </svg>
                 )}
               </div>
-              <h3 class="diferencial-name-final" data-inline-field={`itemName${index + 1}`}>{item.name || item.title}</h3>
-              <p class="diferencial-desc-final" data-inline-field={`itemDesc${index + 1}`}>{item.desc}</p>
+              <h3 class="diferencial-name-final" {...ed(`itemName${index + 1}`)}>{item.name || item.title}</h3>
+              <p class="diferencial-desc-final" {...ed(`itemDesc${index + 1}`)}>{item.desc}</p>
             </div>
           ))}
         </div>
@@ -85,8 +86,7 @@ const uploaded = typeof Astro.props.photo === 'string' ? uploadedImage(Astro.pro
             <img
               src={uploaded?.url ?? `${base}/${diferenciais.destaque.image}`}
               alt={diferenciais.destaque.title}
-              data-inline-field="photo"
-              {...fieldMark('photo')}
+              {...ed('photo')}
               class="destaque-card-img"
               loading="lazy"
             />
@@ -103,8 +103,8 @@ const uploaded = typeof Astro.props.photo === 'string' ? uploadedImage(Astro.pro
               </div>
               <span class="destaque-badge-tag">LIDERANÇA COM PROPÓSITO</span>
             </div>
-            <h4 class="destaque-card-title" data-inline-field="highlightTitle">{diferenciais.destaque.title}</h4>
-            <p class="destaque-card-desc" data-inline-field="highlightDesc">{diferenciais.destaque.desc}</p>
+            <h4 class="destaque-card-title" {...ed('highlightTitle')}>{diferenciais.destaque.title}</h4>
+            <p class="destaque-card-desc" {...ed('highlightDesc')}>{diferenciais.destaque.desc}</p>
           </div>
         </div>
       </div>

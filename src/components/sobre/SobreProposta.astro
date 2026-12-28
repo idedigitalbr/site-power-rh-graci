@@ -1,22 +1,24 @@
 ---
+import { editor } from '../../lib/cms';
 import Container from '../ui/Container.astro';
 import { sobrePropostaOficial } from '../../data/servicosOficiais';
 import { instanceSuffix } from '../../lib/sectionInstances';
 const suffix = instanceSuffix(typeof Astro.props.instanceId === 'string' ? Astro.props.instanceId : undefined);
 const proposta = { ...sobrePropostaOficial, eyebrow: Astro.props.eyebrow ?? sobrePropostaOficial.eyebrow, title: Astro.props.title ?? sobrePropostaOficial.title, tagline: Astro.props.tagline ?? 'Advisory de Negócios e Consultoria em Desenvolvimento Humano e Organizacional (DHO).', paragraphs: sobrePropostaOficial.paragraphs.map((value, index) => Astro.props[`paragraph${index + 1}`] ?? value) };
+const ed = editor(Astro.props.ed);
 ---
 <section id={`sobre-powerrh${suffix}`} class="sobre-proposta">
   <Container size="wide">
     <div class="proposta-layout">
       <div class="proposta-intro">
-        <span class="proposta-eyebrow">{proposta.eyebrow}</span>
-        <h2>{proposta.title}</h2>
+        <span class="proposta-eyebrow" {...ed('eyebrow')}>{proposta.eyebrow}</span>
+        <h2 {...ed('title')}>{proposta.title}</h2>
         <div class="proposta-mark" aria-hidden="true"></div>
-        <p>{proposta.tagline}</p>
+        <p {...ed('tagline')}>{proposta.tagline}</p>
       </div>
       <div class="proposta-textos">
         {proposta.paragraphs.map((paragraph, i) => (
-          <p class={i === 0 ? 'proposta-lead' : ''}>{paragraph}</p>
+          <p class={i === 0 ? 'proposta-lead' : ''} {...ed(`paragraph${i + 1}`)}>{paragraph}</p>
         ))}
       </div>
     </div>

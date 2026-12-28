@@ -1,10 +1,11 @@
 ---
+import { editor } from '../../lib/cms';
 // SobreGaleriaAtuacao.astro — S4 SEÇÃO COM GALERIA DE FOTOS (Identidade Visual 100% Unificada com a Home da PowerRH)
 import Container from '../ui/Container.astro';
 import GoldenArcs from '../ui/GoldenArcs.astro';
 import OrganicTransition from '../ui/OrganicTransition.astro';
 import { solucoesOficiais } from '../../data/servicosOficiais';
-import { uploadedImage } from '@velocity-astro/cms-astro';
+import { uploadedImage } from '../../lib/cms';
 import { instanceSuffix } from '../../lib/sectionInstances';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -21,6 +22,7 @@ const fotosGaleria = {
   apoio1: 'assets/imagens-diversas/fotos_graci_ia/04_SOLUCAO_LIDERANCA_E_DESENVOLVIMENTO/10_conversa_executiva_terraco.webp',
   apoio2: 'assets/imagens-diversas/fotos_graci_ia/07_CTA_FINAL_E_CONTATO/59_reuniao_fechamento.webp',
 };
+const ed = editor(Astro.props.ed);
 ---
 
 <section class="section-diferenciais-final sobre-galeria-section" id={`atuacao${suffix}`}>
@@ -36,6 +38,7 @@ const fotosGaleria = {
         <div class="galeria-photo-card card-wide">
           <img
             src={imageSrc('photo1', fotosGaleria.destaque)}
+              {...ed('photo1')}
             alt={value('photoAlt1', 'Graciete Corrêa conduzindo alinhamento estratégico com lideranças')}
             class="galeria-img"
             loading="lazy"
@@ -47,6 +50,7 @@ const fotosGaleria = {
           <div class="galeria-photo-card card-sub">
             <img
               src={imageSrc('photo2', fotosGaleria.apoio1)}
+              {...ed('photo2')}
               alt={value('photoAlt2', 'Mentoria executiva e aconselhamento de liderança')}
               class="galeria-img"
               loading="lazy"
@@ -55,6 +59,7 @@ const fotosGaleria = {
           <div class="galeria-photo-card card-sub">
             <img
               src={imageSrc('photo3', fotosGaleria.apoio2)}
+              {...ed('photo3')}
               alt={value('photoAlt3', 'Reunião executiva de governança e fechamento de projetos')}
               class="galeria-img"
               loading="lazy"
@@ -65,8 +70,8 @@ const fotosGaleria = {
 
       <!-- Os três pilares oficiais de atuação da PowerRH -->
       <div>
-        <span class="diferenciais-eyebrow">{value('eyebrow', 'NOSSA ATUAÇÃO')}</span>
-        <h2 class="diferenciais-title-final">{value('title', 'Três pilares. Uma visão integrada do negócio.')}</h2>
+        <span class="diferenciais-eyebrow" {...ed('eyebrow')}>{value('eyebrow', 'NOSSA ATUAÇÃO')}</span>
+        <h2 class="diferenciais-title-final" {...ed('title')}>{value('title', 'Três pilares. Uma visão integrada do negócio.')}</h2>
         <div class="diferenciais-cards-grid">
           {solucoesOficiais.map((servico, index) => (
             <a class="diferencial-card-single pilar-link-card" href={`${base}/servicos/${servico.slug}`}>

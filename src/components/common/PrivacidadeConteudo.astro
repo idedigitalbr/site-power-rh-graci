@@ -1,4 +1,5 @@
 ---
+import { editor } from '../../lib/cms';
 // PrivacidadeConteudo.astro — Política de Privacidade editável pelo CMS
 import Container from '../ui/Container.astro';
 import Button from '../ui/Button.astro';
@@ -18,16 +19,18 @@ const sections = [
   ['6. Canal oficial para solicitações', `Para exercer seus direitos ou tratar de assuntos relacionados à privacidade e confidencialidade, entre em contato pelo e-mail <strong>${footer.contact.email}</strong> ou pelo WhatsApp <strong>${footer.contact.phone}</strong>.`],
 ].map(([title, text], index) => ({
   title: value(`sectionTitle${index + 1}`, title),
-  text: value(`sectionText${index + 1}`, text),
+  html: text,
+  text: value(`sectionText${index + 1}`, ''),
 }));
+const ed = editor(Astro.props.ed);
 ---
 
 <main class="privacidade-main">
   <section class="privacidade-hero">
     <Container size="wide">
-      <span class="privacidade-eyebrow">{value('eyebrow', 'PRIVACIDADE E CONFIDENCIALIDADE')}</span>
-      <h1 class="privacidade-title">{value('title', 'Política de Privacidade')}</h1>
-      <p class="privacidade-lead">
+      <span class="privacidade-eyebrow" {...ed('eyebrow')}>{value('eyebrow', 'PRIVACIDADE E CONFIDENCIALIDADE')}</span>
+      <h1 class="privacidade-title" {...ed('title')}>{value('title', 'Política de Privacidade')}</h1>
+      <p class="privacidade-lead" {...ed('lead')}>
         {value('lead', 'A PowerRH trata com seriedade, ética e discrição todas as informações compartilhadas em nossos canais digitais, em conformidade com a Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018).')}
       </p>
     </Container>
@@ -36,19 +39,21 @@ const sections = [
   <section class="privacidade-content-section">
     <Container size="wide">
       <article class="privacidade-card">
-        {sections.map((section) => (
+        {sections.map((section, i) => (
           <>
-            <h2>{section.title}</h2>
-            <p set:html={section.text} />
+            <h2 {...ed(`sectionTitle${i + 1}`)}>{section.title}</h2>
+            {section.text
+              ? <p {...ed(`sectionText${i + 1}`)}>{section.text}</p>
+              : <p set:html={section.html} />}
           </>
         ))}
 
         <div class="privacidade-actions">
           <Button href={href(value('ctaUrl', '/contato'))} variant="gold">
-            {value('ctaText', 'IR PARA CONTATO E DIAGNÓSTICO →')}
+            <span {...ed('ctaText')}>{value('ctaText', 'IR PARA CONTATO E DIAGNÓSTICO →')}</span>
           </Button>
           <Button href={href(value('backUrl', '/'))} variant="secondary">
-            {value('backText', 'Voltar para a Home')}
+            <span {...ed('backText')}>{value('backText', 'Voltar para a Home')}</span>
           </Button>
         </div>
       </article>

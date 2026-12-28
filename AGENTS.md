@@ -1,6 +1,6 @@
 # Site PowerRH — instruções pra qualquer IA que abrir este projeto
 
-Site institucional da PowerRH (Graciete Corrêa), em Astro, publicado em https://idedigitalbr.github.io/site-power-rh-graci/
+Site institucional da PowerRH (Graciete Corrêa), em Astro
 
 ## Onde fica cada documento
 - `README.md` (raiz): o que é o projeto e como rodar
@@ -18,4 +18,4 @@ Site institucional da PowerRH (Graciete Corrêa), em Astro, publicado em https:/
 - Will (Willzada): programador, executa o site
 - Graciete: cliente, só entra no que só ela pode fazer (foto dela, vídeo dela, material pessoal dela)
 
-- This site uses Velocity CMS. Before changing content types, pages, sections, forms, menus or how the site is deployed, read `.agents/cms.md` and use the `cms-*` skills.
+- O CMS é o EmDash rodando em Cloudflare (Workers, D1 e R2). Regra: o que não roda na Cloudflare não se usa no localhost (nada de Bun, adaptador Node ou SQLite solto). Use npm. Campos ficam em `seed/seed.json`, a ligação com os componentes em `src/lib/cms.ts`.

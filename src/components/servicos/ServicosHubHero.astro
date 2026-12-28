@@ -1,11 +1,12 @@
 ---
+import { editor } from '../../lib/cms';
 // ServicosHubHero.astro — Hero panorâmico oficial para o Hub de Soluções
 import Container from '../ui/Container.astro';
 import Button from '../ui/Button.astro';
 import GoldenArcs from '../ui/GoldenArcs.astro';
 import type { ServicosHubData } from '../../data/siteContent';
 import { siteContent } from '../../data/siteContent';
-import { uploadedImage } from '@velocity-astro/cms-astro';
+import { uploadedImage } from '../../lib/cms';
 import { instanceSuffix } from '../../lib/sectionInstances';
 
 interface Props {
@@ -31,6 +32,7 @@ const data = {
 };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const uploaded = typeof Astro.props.photo === 'string' ? uploadedImage(Astro.props.photo) : undefined;
+const ed = editor(Astro.props.ed);
 ---
 
 <section class="hero-final-section hub-hero-custom" id={`inicio-solucoes${suffix}`}>
@@ -40,6 +42,7 @@ const uploaded = typeof Astro.props.photo === 'string' ? uploadedImage(Astro.pro
       src={uploaded?.url ?? `${base}/assets/imagens-diversas/fotos_graci_ia/01_HOME_HERO_TOPO/topo-hero (4).webp`}
       alt={value('photoAlt', 'PowerRH — Portfólio de Soluções e Advisory Executivo')}
       class="hero-bg-media-img is-active"
+      {...ed('photo')}
       loading="eager"
       fetchpriority="high"
       decoding="async"
@@ -53,29 +56,29 @@ const uploaded = typeof Astro.props.photo === 'string' ? uploadedImage(Astro.pro
     <div class="hero-panoramic-layout">
       <!-- Coluna Principal com Texto em Alto Contraste -->
       <div class="hero-copy-box">
-        <span class="hero-eyebrow-final">{data.eyebrow}</span>
+        <span class="hero-eyebrow-final" {...ed('eyebrow')}>{data.eyebrow}</span>
 
         <h1 class="hero-title-final">
-          {data.titlePrefix}<br />
-          <span class="highlight-gold">{data.titleHighlight}</span><br />
-          {data.titleSuffix}
+          <span {...ed('titlePrefix')}>{data.titlePrefix}</span><br />
+          <span class="highlight-gold" {...ed('titleHighlight')}>{data.titleHighlight}</span><br />
+          <span {...ed('titleSuffix')}>{data.titleSuffix}</span>
         </h1>
 
-        <p class="hero-subtitle-final">
+        <p class="hero-subtitle-final" {...ed('lead')}>
           {data.lead}
         </p>
 
         <div class="hero-cta-group">
           <Button href={data.ctaHref} variant="hero-pill" whatsapp={true}>
-            {data.ctaText}
+            <span {...ed('ctaText')}>{data.ctaText}</span>
           </Button>
           <Button href="#grade-solucoes" variant="secondary">
-            {data.exploreText}
+            <span {...ed('exploreText')}>{data.exploreText}</span>
           </Button>
         </div>
 
         <div class="hero-mini-badges-row">
-          {data.pills.map((pill) => (
+          {data.pills.map((pill, i) => (
             <div class="hero-mini-badge-item">
               <div class="mini-badge-icon">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C48D47" stroke-width="2">
@@ -83,7 +86,7 @@ const uploaded = typeof Astro.props.photo === 'string' ? uploadedImage(Astro.pro
                 </svg>
               </div>
               <div class="mini-badge-text">
-                <span>{pill}</span>
+                <span {...ed(`pill${i + 1}`)}>{pill}</span>
               </div>
             </div>
           ))}

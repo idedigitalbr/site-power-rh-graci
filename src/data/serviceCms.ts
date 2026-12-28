@@ -1,14 +1,13 @@
 import type { ServiceDetail } from './siteContent';
-import { uploadedImage } from '@velocity-astro/cms-astro';
 
 export function applyServiceContent(service: ServiceDetail, values: Record<string, unknown> | undefined): ServiceDetail {
   const value = (key: string, fallback: string) => typeof values?.[key] === 'string' ? values[key] as string : fallback;
   return {
     ...service,
     eyebrow: value('eyebrow', service.eyebrow),
-    hero: { ...service.hero, titlePrefix: value('heroPrefix', service.hero.titlePrefix), titleHighlight: value('heroHighlight', service.hero.titleHighlight), titleSuffix: value('heroSuffix', service.hero.titleSuffix), lead: value('heroLead', service.hero.lead), ctaText: value('heroCta', service.hero.ctaText), image: typeof values?.heroPhoto === 'string' ? uploadedImage(values.heroPhoto)?.url ?? service.hero.image : service.hero.image },
+    hero: { ...service.hero, titlePrefix: value('heroPrefix', service.hero.titlePrefix), titleHighlight: value('heroHighlight', service.hero.titleHighlight), titleSuffix: value('heroSuffix', service.hero.titleSuffix), lead: value('heroLead', service.hero.lead), ctaText: value('heroCta', service.hero.ctaText), image: typeof values?.heroPhoto === 'string' ? values.heroPhoto : service.hero.image },
     scenarios: { ...service.scenarios, eyebrow: value('scenarioEyebrow', service.scenarios.eyebrow), title: value('scenarioTitle', service.scenarios.title), subtitle: value('scenarioSubtitle', service.scenarios.subtitle), items: service.scenarios.items.map((item, index) => ({ ...item, title: value(`scenarioTitle${index + 1}`, item.title), desc: value(`scenarioDesc${index + 1}`, item.desc) })) },
-    differential: { ...service.differential, quote: value('quote', service.differential.quote), image: typeof values?.storyPhoto === 'string' ? uploadedImage(values.storyPhoto)?.url ?? service.differential.image : service.differential.image },
+    differential: { ...service.differential, quote: value('quote', service.differential.quote), image: typeof values?.storyPhoto === 'string' ? values.storyPhoto : service.differential.image },
   };
 }
 

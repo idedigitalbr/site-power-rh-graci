@@ -1,12 +1,12 @@
 ---
+import { editor } from '../../lib/cms';
 // S1Hero.astro — Hero Section panorâmico de alta conversão e estética executiva
 import Container from '../ui/Container.astro';
 import Button from '../ui/Button.astro';
 import GoldenArcs from '../ui/GoldenArcs.astro';
 import { siteContent } from '../../data/siteContent';
 import { instanceSuffix } from '../../lib/sectionInstances';
-import { isEditorPreview, uploadedImage } from '@velocity-astro/cms-astro';
-import { fieldMark } from '../../lib/cmsMarks';
+import { uploadedImage } from '../../lib/cms';
 
 const hero = { ...siteContent.hero, ...Astro.props };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -14,6 +14,9 @@ const ctaHref = typeof Astro.props.ctaUrl === 'string' && (Astro.props.ctaUrl as
   ? (/^https?:\/\//i.test(Astro.props.ctaUrl as string) ? Astro.props.ctaUrl as string : `${base}${(Astro.props.ctaUrl as string).startsWith('/') ? '' : '/'}${Astro.props.ctaUrl}`)
   : hero.ctaHref;
 const suffix = instanceSuffix(typeof Astro.props.instanceId === 'string' ? Astro.props.instanceId : undefined);
+
+// Com alguém logado o slideshow para, para a imagem poder ser editada.
+const editing = !!Astro.locals.user;
 
 // Apenas as fotos oficiais da pasta 01_HOME_HERO_TOPO
 const heroImages = [
@@ -24,8 +27,8 @@ const heroImages = [
 ];
 const uploaded = typeof Astro.props.photo === 'string' ? uploadedImage(Astro.props.photo) : undefined;
 const imageUrls = uploaded ? [uploaded.url] : heroImages.map((name) => `${base}/assets/imagens-diversas/fotos_graci_ia/01_HOME_HERO_TOPO/${encodeURI(name)}`);
-const editing = isEditorPreview();
 const subtitleHtml = typeof hero.subtitle === 'object' && hero.subtitle !== null && 'html' in hero.subtitle ? String(hero.subtitle.html) : null;
+const ed = editor(Astro.props.ed);
 ---
 
 <section class="hero-final-section" id={`inicio${suffix}`}>
@@ -40,9 +43,7 @@ const subtitleHtml = typeof hero.subtitle === 'object' && hero.subtitle !== null
         fetchpriority={idx === 0 ? 'high' : 'auto'}
         decoding="async"
         data-slide-index={idx}
-        data-inline-image-field={idx === 0 ? 'photo' : undefined}
-        data-inline-field={idx === 0 ? 'photo' : undefined}
-        {...(idx === 0 ? fieldMark('photo') : {})}
+                        {...(idx === 0 ? ed('photo') : {})}
       />
     ))}
     <div class="hero-bg-media-gradient"></div>
@@ -55,17 +56,17 @@ const subtitleHtml = typeof hero.subtitle === 'object' && hero.subtitle !== null
     <div class="hero-panoramic-layout">
       <!-- Coluna Esquerda: Copywriting, Headline e Mini-Badges -->
       <div class="hero-copy-box">
-        <span class="hero-eyebrow-final" data-inline-field="eyebrow">{hero.eyebrow}</span>
+        <span class="hero-eyebrow-final" {...ed('eyebrow')}>{hero.eyebrow}</span>
         <h1 class="hero-title-final">
-          <span data-inline-field="headlinePrefix">{hero.headlinePrefix}</span><br />
-          quando <span class="highlight-gold" data-inline-field="headlineHighlight">{hero.headlineHighlight}</span><br />
-          <span data-inline-field="headlineSuffix">{hero.headlineSuffix}</span>
+          <span {...ed('headlinePrefix')}>{hero.headlinePrefix}</span><br />
+          quando <span class="highlight-gold" {...ed('headlineHighlight')}>{hero.headlineHighlight}</span><br />
+          <span {...ed('headlineSuffix')}>{hero.headlineSuffix}</span>
         </h1>
-        {subtitleHtml !== null ? <div class="hero-subtitle-final" data-inline-field="subtitle" set:html={subtitleHtml} /> : <p class="hero-subtitle-final" data-inline-field="subtitle">{hero.subtitle}</p>}
+        {subtitleHtml !== null ? <div class="hero-subtitle-final" {...ed('subtitle')} set:html={subtitleHtml} /> : <p class="hero-subtitle-final" {...ed('subtitle')}>{hero.subtitle}</p>}
 
         <div>
-          <Button href={ctaHref} variant="hero-pill" whatsapp={true} data-inline-field="ctaUrl" {...(editing ? fieldMark('ctaUrl') : {})}>
-            <span data-inline-field="ctaText">{hero.ctaText}</span>
+          <Button href={ctaHref} variant="hero-pill" whatsapp={true}>
+            <span {...ed('ctaText')}>{hero.ctaText}</span>
           </Button>
         </div>
 

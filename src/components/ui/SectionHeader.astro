@@ -1,10 +1,12 @@
 ---
+import { editor } from '../../lib/cms';
 interface Props {
   eyebrow?: string;
   title: string;
   subtitle?: string;
   center?: boolean;
   class?: string;
+  ed?: unknown;
   inlineFields?: { eyebrow?: string; title?: string; subtitle?: string };
 }
 
@@ -16,24 +18,25 @@ const {
   class: className = '',
   inlineFields,
 } = Astro.props;
+const ed = editor(Astro.props.ed);
 ---
 
 <div class={`section-header-block ${center ? 'text-center' : ''} ${className}`.trim()}>
   {eyebrow && (
     center ? (
       <div class="section-eyebrow-divider">
-        <span data-inline-field={inlineFields?.eyebrow}>{eyebrow}</span>
+        <span {...(inlineFields?.eyebrow ? ed(inlineFields.eyebrow) : {})}>{eyebrow}</span>
       </div>
     ) : (
       <span class="hero-eyebrow-final" style="margin-bottom: 4px; display: inline-block;">
-        <span data-inline-field={inlineFields?.eyebrow}>{eyebrow}</span>
+        <span {...(inlineFields?.eyebrow ? ed(inlineFields.eyebrow) : {})}>{eyebrow}</span>
       </span>
     )
   )}
   
-  <h2 class={center ? 'section-title-center-final' : 'processo-title-final'}><span data-inline-field={inlineFields?.title}>{title.split(/<br\s*\/?\s*>/i).map((line, index) => <>{index > 0 && <br />}{line}</>)}</span></h2>
+  <h2 class={center ? 'section-title-center-final' : 'processo-title-final'}><span {...(inlineFields?.title ? ed(inlineFields.title) : {})}>{title.split(/<br\s*\/?\s*>/i).map((line, index) => <>{index > 0 && <br />}{line}</>)}</span></h2>
 
   {subtitle && (
-    <p class="section-subtitle" style="max-width: 680px; margin: 12px auto 0;" data-inline-field={inlineFields?.subtitle}>{subtitle}</p>
+    <p class="section-subtitle" style="max-width: 680px; margin: 12px auto 0;" {...(inlineFields?.subtitle ? ed(inlineFields.subtitle) : {})}>{subtitle}</p>
   )}
 </div>

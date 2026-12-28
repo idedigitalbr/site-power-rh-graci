@@ -1,11 +1,12 @@
 ---
+import { editor } from '../../lib/cms';
 // ServicosHubCards.astro — Grid editorial dos três pilares estratégicos da PowerRH
 import Container from '../ui/Container.astro';
 import SectionHeader from '../ui/SectionHeader.astro';
 import Button from '../ui/Button.astro';
 import type { ServicosHubData } from '../../data/siteContent';
 import { siteContent } from '../../data/siteContent';
-import { uploadedImage } from '@velocity-astro/cms-astro';
+import { uploadedImage } from '../../lib/cms';
 import { instanceSuffix } from '../../lib/sectionInstances';
 
 interface Props {
@@ -39,6 +40,7 @@ const imageSrc = (key: string, fallback: string) => {
   const uploaded = typeof Astro.props[key] === 'string' ? uploadedImage(Astro.props[key] as string) : undefined;
   return uploaded?.url ?? `${base}/${fallback}`;
 };
+const ed = editor(Astro.props.ed);
 ---
 
 <section class="section-hub-cards" id={`grade-solucoes${suffix}`}>
@@ -47,6 +49,8 @@ const imageSrc = (key: string, fallback: string) => {
       eyebrow={introData.eyebrow}
       title={introData.title}
       subtitle={introData.subtitle}
+      ed={ed}
+      inlineFields={{ eyebrow: 'introEyebrow', title: 'introTitle', subtitle: 'introSubtitle' }}
       center={true}
     />
 
@@ -57,6 +61,7 @@ const imageSrc = (key: string, fallback: string) => {
           <div class="hub-card-photo-box">
             <img
               src={imageSrc(`cardImage${index + 1}`, card.image)}
+              {...ed(`cardImage${index + 1}`)}
               alt={card.title}
               class="hub-card-photo-img"
               loading="lazy"
@@ -65,20 +70,20 @@ const imageSrc = (key: string, fallback: string) => {
 
           <!-- Conteúdo Enxuto & Sofisticado -->
           <div class="hub-card-info-box">
-            <span class="hub-card-category">{card.number} · {card.category}</span>
-            <h3 class="hub-card-title">{card.title}</h3>
-            <p class="hub-card-desc">{card.desc}</p>
+            <span class="hub-card-category" {...ed(`cardCategory${index + 1}`)}>{card.number} · {card.category}</span>
+            <h3 class="hub-card-title" {...ed(`cardTitle${index + 1}`)}>{card.title}</h3>
+            <p class="hub-card-desc" {...ed(`cardDesc${index + 1}`)}>{card.desc}</p>
 
             <!-- Serviços Específicos do Pilar -->
             <div class="hub-card-tags-row">
-              {card.highlights.map((hl) => (
+              {card.highlights.map((hl, h) => (
                 <span class="hub-tag-chip">
                   <span class="hub-tag-icon" aria-hidden="true">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                       <polyline points="20 6 9 17 4 12"></polyline>
                     </svg>
                   </span>
-                  <span>{hl}</span>
+                  <span {...ed(`cardHighlight${index + 1}x${h + 1}`)}>{hl}</span>
                 </span>
               ))}
             </div>
@@ -89,7 +94,7 @@ const imageSrc = (key: string, fallback: string) => {
                 variant="gold"
                 class="w-full text-center flex items-center justify-center py-3.5"
               >
-                {card.ctaLabel}
+                <span {...ed(`cardCta${index + 1}`)}>{card.ctaLabel}</span>
               </Button>
             </div>
           </div>

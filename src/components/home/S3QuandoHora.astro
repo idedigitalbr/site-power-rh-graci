@@ -1,4 +1,5 @@
 ---
+import { editor } from '../../lib/cms';
 // S3QuandoHora.astro — Seção Quando é hora de contar com apoio estratégico orientada a dados
 import Container from '../ui/Container.astro';
 import SectionHeader from '../ui/SectionHeader.astro';
@@ -12,6 +13,7 @@ const quandoHora = {
   title: Astro.props.title ?? siteContent.quandoHora.title,
   items: siteContent.quandoHora.items.map((item, index) => ({ ...item, text: Astro.props[`card${index + 1}`] ?? item.text })),
 };
+const ed = editor(Astro.props.ed);
 ---
 
 <section class="section-quando-hora">
@@ -23,6 +25,7 @@ const quandoHora = {
 
   <Container size="wide">
     <SectionHeader
+      ed={ed}
       eyebrow={quandoHora.eyebrow}
       title={quandoHora.title}
       center={true}
@@ -60,7 +63,7 @@ const quandoHora = {
               </svg>
             )}
           </div>
-          <p class="quando-hora-text-final" data-inline-field={`card${index + 1}`}>
+          <p class="quando-hora-text-final" {...ed(`card${index + 1}`)}>
             {card.text}
           </p>
         </div>

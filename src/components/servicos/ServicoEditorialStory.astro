@@ -1,4 +1,5 @@
 ---
+import { editor } from '../../lib/cms';
 // ServicoEditorialStory.astro — Narrativa editorial profunda sobre a dor do decisor (Estilo SobreSplitStory)
 import Container from '../ui/Container.astro';
 import GoldenArcs from '../ui/GoldenArcs.astro';
@@ -13,6 +14,7 @@ interface Props {
 const { service } = Astro.props;
 const suffix = instanceSuffix(Astro.props.instanceId);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const ed = editor(Astro.props.ed);
 ---
 
 <section class="section-editorial-story" id={`frente-editorial${suffix}`}>
@@ -27,6 +29,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
             src={service.differential.image.startsWith('/') ? service.differential.image : `${base}/${service.differential.image}`}
             alt={`${service.shortTitle} — Graciete Corrêa`}
             class="editorial-photo-img"
+            {...ed('storyPhoto')}
             loading="lazy"
           />
         </div>
@@ -35,24 +38,24 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
       <!-- Coluna do Texto Editorial: Enxuto, Profundo e Provocativo -->
       <div class="editorial-copy-col">
-        <span class="hero-eyebrow-final">{service.scenarios.eyebrow}</span>
+        <span class="hero-eyebrow-final" {...ed('scenarioEyebrow')}>{service.scenarios.eyebrow}</span>
         
-        <h2 class="editorial-title-h2">
+        <h2 class="editorial-title-h2" {...ed('scenarioTitle')}>
           {service.scenarios.title}
         </h2>
 
-        <p class="editorial-lead-text">
+        <p class="editorial-lead-text" {...ed('scenarioSubtitle')}>
           {service.scenarios.subtitle}
         </p>
 
         <!-- Destaques das Dores Reais (Em formato sintético de leitura contínua, sem dezenas de caixas) -->
         <div class="editorial-insights-list">
-          {service.scenarios.items.slice(0, 3).map((item) => (
+          {service.scenarios.items.slice(0, 3).map((item, i) => (
             <div class="insight-row">
               <span class="insight-bullet">✦</span>
               <div class="insight-text-wrap">
-                <strong class="insight-heading">{item.title}:</strong>
-                <span class="insight-detail">{item.desc}</span>
+                <strong class="insight-heading"><span {...ed(`scenarioTitle${i + 1}`)}>{item.title}</span>:</strong>
+                <span class="insight-detail" {...ed(`scenarioDesc${i + 1}`)}>{item.desc}</span>
               </div>
             </div>
           ))}
@@ -61,7 +64,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <!-- Bloco de Citação / Manifesto da Solução -->
         <blockquote class="editorial-quote-box">
           <div class="quote-sign" aria-hidden="true">“</div>
-          <p class="quote-body">{service.differential.quote}</p>
+          <p class="quote-body" {...ed('quote')}>{service.differential.quote}</p>
           <footer class="quote-author-footer">
             <img
               src={service.differential.image.startsWith('/') ? service.differential.image : `${base}/${service.differential.image}`}

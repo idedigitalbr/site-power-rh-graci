@@ -1,7 +1,7 @@
 ---
+import { editor } from '../../lib/cms';
 import Container from '../ui/Container.astro';
 import { siteContent } from '../../data/siteContent';
-import { siteForm } from '@velocity-astro/cms-astro';
 import { instanceSuffix } from '../../lib/sectionInstances';
 import '../../styles/contact.css';
 const formData = Astro.props;
@@ -39,7 +39,7 @@ const challengeOptions = [
   'Outro desafio estratégico',
 ].map((option, index) => value(`challengeOption${index + 1}`, option));
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const cmsForm = await siteForm(Astro, 'diagnostico-contato', { about: { type: 'pages', slug: 'contato' } });
+const ed = editor(Astro.props.ed);
 ---
 <section class="contato-main-section" id={`formulario-diagnostico${suffix}`}>
       <Container size="wide">
@@ -47,16 +47,14 @@ const cmsForm = await siteForm(Astro, 'diagnostico-contato', { about: { type: 'p
           <!-- Coluna Esquerda: Formulário do Briefing -->
           <div class="contato-form-card">
             <div class="contato-form-header">
-              <span class="contato-eyebrow">{formData.eyebrow ?? 'AGENDAMENTO EXECUTIVO'}</span>
-              <h2 class="contato-form-title">{formData.title ?? 'Solicite uma Reunião de Diagnóstico'}</h2>
-              <p class="contato-form-desc">
+              <span class="contato-eyebrow" {...ed('eyebrow')}>{formData.eyebrow ?? 'AGENDAMENTO EXECUTIVO'}</span>
+              <h2 class="contato-form-title" {...ed('title')}>{formData.title ?? 'Solicite uma Reunião de Diagnóstico'}</h2>
+              <p class="contato-form-desc" {...ed('description')}>
                 {formData.description ?? 'Preencha os dados abaixo para contextualizar o momento da sua empresa antes da nossa conversa inicial.'}
               </p>
             </div>
 
-            <form id={`contato-diagnostico-form${suffix}`} class="contato-form-fields" data-endpoint={cmsForm?.action ?? ""} novalidate>
-            {cmsForm && Object.entries(cmsForm.hidden).map(([name, value]) => <input type="hidden" name={name} value={value} />)}
-            {cmsForm && <input type="text" name={cmsForm.trap} tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px" />}
+            <form id={`contato-diagnostico-form${suffix}`} class="contato-form-fields" data-endpoint="/_emdash/api/plugins/powerrh-contatos/enviar" novalidate>
               <!-- Honeypot anti-spam -->
               <div class="contato-honeypot-field" aria-hidden="true">
                 <label for={`contato-website${suffix}`}>Não preencha este campo</label>
@@ -64,7 +62,7 @@ const cmsForm = await siteForm(Astro, 'diagnostico-contato', { about: { type: 'p
               </div>
               <div class="contato-fields-row">
                 <div class="contato-field-group">
-                  <label for={`contato-nome${suffix}`} class="contato-label">{labels.name}</label>
+                  <label for={`contato-nome${suffix}`} class="contato-label" {...ed('labelName')}>{labels.name}</label>
                   <input
                     type="text"
                     id={`contato-nome${suffix}`}
@@ -76,7 +74,7 @@ const cmsForm = await siteForm(Astro, 'diagnostico-contato', { about: { type: 'p
                 </div>
 
                 <div class="contato-field-group">
-                  <label for={`contato-email${suffix}`} class="contato-label">{labels.email}</label>
+                  <label for={`contato-email${suffix}`} class="contato-label" {...ed('labelEmail')}>{labels.email}</label>
                   <input
                     type="email"
                     id={`contato-email${suffix}`}
@@ -90,7 +88,7 @@ const cmsForm = await siteForm(Astro, 'diagnostico-contato', { about: { type: 'p
 
               <div class="contato-fields-row">
                 <div class="contato-field-group">
-                  <label for={`contato-telefone${suffix}`} class="contato-label">{labels.phone}</label>
+                  <label for={`contato-telefone${suffix}`} class="contato-label" {...ed('labelPhone')}>{labels.phone}</label>
                   <input
                     type="tel"
                     id={`contato-telefone${suffix}`}
@@ -102,7 +100,7 @@ const cmsForm = await siteForm(Astro, 'diagnostico-contato', { about: { type: 'p
                 </div>
 
                 <div class="contato-field-group">
-                  <label for={`contato-empresa${suffix}`} class="contato-label">{labels.company}</label>
+                  <label for={`contato-empresa${suffix}`} class="contato-label" {...ed('labelCompany')}>{labels.company}</label>
                   <input
                     type="text"
                     id={`contato-empresa${suffix}`}
@@ -116,7 +114,7 @@ const cmsForm = await siteForm(Astro, 'diagnostico-contato', { about: { type: 'p
 
               <div class="contato-fields-row">
                 <div class="contato-field-group">
-                  <label for={`contato-colaboradores${suffix}`} class="contato-label">{labels.collaborators}</label>
+                  <label for={`contato-colaboradores${suffix}`} class="contato-label" {...ed('labelCollaborators')}>{labels.collaborators}</label>
                   <select id={`contato-colaboradores${suffix}`} name="colaboradores" class="contato-select" required>
                     <option value="" disabled selected>{value('collaboratorsPlaceholder', 'Selecione a faixa de colaboradores')}</option>
                     {collaboratorOptions.map((option) => <option value={option}>{option}</option>)}
@@ -124,7 +122,7 @@ const cmsForm = await siteForm(Astro, 'diagnostico-contato', { about: { type: 'p
                 </div>
 
                 <div class="contato-field-group">
-                  <label for={`contato-desafio${suffix}`} class="contato-label">{labels.challenge}</label>
+                  <label for={`contato-desafio${suffix}`} class="contato-label" {...ed('labelChallenge')}>{labels.challenge}</label>
                   <select id={`contato-desafio${suffix}`} name="desafio" class="contato-select" required>
                     <option value="" disabled selected>{value('challengePlaceholder', 'Selecione o desafio principal')}</option>
                     {challengeOptions.map((option) => <option value={option}>{option}</option>)}
@@ -135,14 +133,14 @@ const cmsForm = await siteForm(Astro, 'diagnostico-contato', { about: { type: 'p
               <label class="contato-consent-row">
                 <input type="checkbox" name="consentimento" required class="contato-checkbox" />
                 <span>
-                  {labels.consent}{' '}
-                  <a href={`${base}/privacidade`} class="contato-inline-link">{labels.privacyLink}</a>{' '}
+                  <span {...ed('consentText')}>{labels.consent}</span>{' '}
+                  <a href={`${base}/privacidade`} class="contato-inline-link" {...ed('privacyLinkText')}>{labels.privacyLink}</a>{' '}
                   e o compromisso de confidencialidade da PowerRH.
                 </span>
               </label>
 
               <button type="submit" class="contato-submit-btn">
-                {formData.button ?? 'SOLICITAR REUNIÃO DE DIAGNÓSTICO →'}
+                <span {...ed('button')}>{formData.button ?? 'SOLICITAR REUNIÃO DE DIAGNÓSTICO →'}</span>
               </button>
 
               <div id={`contato-form-feedback${suffix}`} class="contato-feedback" role="status" aria-live="polite" hidden></div>
@@ -158,8 +156,8 @@ const cmsForm = await siteForm(Astro, 'diagnostico-contato', { about: { type: 'p
                 </svg>
               </div>
               <span class="contato-eyebrow-light">COMPROMISSO DE CONFIDENCIALIDADE</span>
-              <h3 class="sigilo-title">{formData.privacyTitle ?? 'Sigilo e discrição executiva desde o primeiro contato.'}</h3>
-              <p class="sigilo-text">
+              <h3 class="sigilo-title" {...ed('privacyTitle')}>{formData.privacyTitle ?? 'Sigilo e discrição executiva desde o primeiro contato.'}</h3>
+              <p class="sigilo-text" {...ed('privacyDescription')}>
                 {formData.privacyDescription ?? 'Todas as informações compartilhadas sobre estrutura societária, liderança, sucessão e momento do negócio são tratadas com ética, reserva e respeito absoluto pela Advisor Graciete Corrêa.'}
               </p>
               <a href={`${base}/privacidade`} class="sigilo-privacy-link">
@@ -169,7 +167,7 @@ const cmsForm = await siteForm(Astro, 'diagnostico-contato', { about: { type: 'p
 
             <div class="contato-direct-card">
               <span class="contato-eyebrow">ATENDIMENTO DIRETO</span>
-              <h3 class="direct-title">{formData.channelsTitle ?? 'Canais oficiais da PowerRH'}</h3>
+              <h3 class="direct-title" {...ed('channelsTitle')}>{formData.channelsTitle ?? 'Canais oficiais da PowerRH'}</h3>
 
               <div class="direct-list">
                 <a
@@ -184,8 +182,8 @@ const cmsForm = await siteForm(Astro, 'diagnostico-contato', { about: { type: 'p
                     </svg>
                   </span>
                   <div>
-                    <span class="direct-label">{channels.whatsappLabel}</span>
-                    <strong class="direct-value">{channels.whatsappValue}</strong>
+                    <span class="direct-label" {...ed('whatsappLabel')}>{channels.whatsappLabel}</span>
+                    <strong class="direct-value" {...ed('whatsappValue')}>{channels.whatsappValue}</strong>
                   </div>
                 </a>
 
@@ -197,8 +195,8 @@ const cmsForm = await siteForm(Astro, 'diagnostico-contato', { about: { type: 'p
                     </svg>
                   </span>
                   <div>
-                    <span class="direct-label">{channels.emailLabel}</span>
-                    <strong class="direct-value">{channels.emailValue}</strong>
+                    <span class="direct-label" {...ed('emailLabel')}>{channels.emailLabel}</span>
+                    <strong class="direct-value" {...ed('emailValue')}>{channels.emailValue}</strong>
                   </div>
                 </a>
 
@@ -210,8 +208,8 @@ const cmsForm = await siteForm(Astro, 'diagnostico-contato', { about: { type: 'p
                     </svg>
                   </span>
                   <div>
-                    <span class="direct-label">{channels.addressLabel}</span>
-                    <strong class="direct-value">{channels.addressValue}</strong>
+                    <span class="direct-label" {...ed('addressLabel')}>{channels.addressLabel}</span>
+                    <strong class="direct-value" {...ed('addressValue')}>{channels.addressValue}</strong>
                   </div>
                 </div>
               </div>
@@ -376,8 +374,8 @@ const cmsForm = await siteForm(Astro, 'diagnostico-contato', { about: { type: 'p
           try {
             const resp = await fetch(endpoint, {
               method: 'POST',
-              headers: { Accept: 'application/json' },
-              body: data,
+              headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+              body: JSON.stringify({ ...Object.fromEntries(data), origem: 'Contato' }),
               signal: controller.signal,
             });
             clearTimeout(timeoutId);

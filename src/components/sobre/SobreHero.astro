@@ -1,11 +1,12 @@
 ---
+import { editor } from '../../lib/cms';
 // SobreHero.astro — S1 TOPO HERO (Identidade Visual 100% Unificada com a Home da PowerRH)
 import Container from '../ui/Container.astro';
 import Button from '../ui/Button.astro';
 import GoldenArcs from '../ui/GoldenArcs.astro';
 import { siteContent } from '../../data/siteContent';
 import { instanceSuffix } from '../../lib/sectionInstances';
-import { uploadedImage } from '@velocity-astro/cms-astro';
+import { uploadedImage } from '../../lib/cms';
 
 const { sobrePage } = siteContent;
 const suffix = instanceSuffix(typeof Astro.props.instanceId === 'string' ? Astro.props.instanceId : undefined);
@@ -26,6 +27,7 @@ const heroBgImages = [
   '01_HOME_HERO_TOPO/topo-hero (2).webp',
   '01_HOME_HERO_TOPO/topo-hero (1).webp',
 ];
+const ed = editor(Astro.props.ed);
 ---
 
 <section class="hero-final-section sobre-hero-custom" id={`inicio-sobre${suffix}`}>
@@ -35,6 +37,7 @@ const heroBgImages = [
       src={uploaded?.url ?? `${base}/assets/imagens-diversas/fotos_graci_ia/${heroBgImages[0]}`}
       alt={value('photoAlt', 'PowerRH — Sobre Nós')}
       class="hero-bg-media-img is-active"
+      {...ed('photo')}
       loading="eager"
       fetchpriority="high"
       decoding="async"
@@ -49,24 +52,24 @@ const heroBgImages = [
     <div class="hero-panoramic-layout">
       <!-- Coluna Principal: Copywriting, Headline e Selos Oficiais da Home -->
       <div class="hero-copy-box">
-        <span class="hero-eyebrow-final">{value('eyebrow', 'SOBRE A POWERRH')}</span>
+        <span class="hero-eyebrow-final" {...ed('eyebrow')}>{value('eyebrow', 'SOBRE A POWERRH')}</span>
         
         <h1 class="hero-title-final">
-          {value('titleFirst', 'Uma gestão mais estratégica')}<br />
-          para <span class="highlight-gold">{value('titleHighlight', 'negócios preparados.')}</span>
+          <span {...ed('titleFirst')}>{value('titleFirst', 'Uma gestão mais estratégica')}</span><br />
+          para <span class="highlight-gold" {...ed('titleHighlight')}>{value('titleHighlight', 'negócios preparados.')}</span>
         </h1>
 
-        <p class="sobre-manifesto-motto">
+        <p class="sobre-manifesto-motto" {...ed('motto')}>
           {value('motto', 'Honrar o passado. Estruturar o futuro.')}
         </p>
 
-        <p class="hero-subtitle-final">
+        <p class="hero-subtitle-final" {...ed('lead')}>
           {Astro.props.lead ?? sobrePage.hero.lead}
         </p>
 
         <div class="hero-cta-group">
           <Button href={ctaUrl} variant="hero-pill">
-            {value('ctaText', 'Conheça nossa trajetória')}
+            <span {...ed('ctaText')}>{value('ctaText', 'Conheça nossa trajetória')}</span>
           </Button>
         </div>
 
@@ -82,8 +85,8 @@ const heroBgImages = [
               </svg>
             </div>
             <div class="mini-badge-text">
-              <span>{badges[0].line1}</span>
-              <span>{badges[0].line2}</span>
+              <span {...ed('badge1Line1')}>{badges[0].line1}</span>
+              <span {...ed('badge1Line2')}>{badges[0].line2}</span>
             </div>
           </div>
 
@@ -94,8 +97,8 @@ const heroBgImages = [
               </svg>
             </div>
             <div class="mini-badge-text">
-              <span>{badges[1].line1}</span>
-              <span>{badges[1].line2}</span>
+              <span {...ed('badge2Line1')}>{badges[1].line1}</span>
+              <span {...ed('badge2Line2')}>{badges[1].line2}</span>
             </div>
           </div>
 
@@ -106,8 +109,8 @@ const heroBgImages = [
               </svg>
             </div>
             <div class="mini-badge-text">
-              <span>{badges[2].line1}</span>
-              <span>{badges[2].line2}</span>
+              <span {...ed('badge3Line1')}>{badges[2].line1}</span>
+              <span {...ed('badge3Line2')}>{badges[2].line2}</span>
             </div>
           </div>
 
@@ -118,8 +121,8 @@ const heroBgImages = [
               </svg>
             </div>
             <div class="mini-badge-text">
-              <span>{badges[3].line1}</span>
-              <span>{badges[3].line2}</span>
+              <span {...ed('badge4Line1')}>{badges[3].line1}</span>
+              <span {...ed('badge4Line2')}>{badges[3].line2}</span>
             </div>
           </div>
         </div>

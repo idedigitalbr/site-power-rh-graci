@@ -1,4 +1,5 @@
 ---
+import { editor } from '../../lib/cms';
 // ServicoHero.astro — Hero panorâmico executivo oficial com contraste impecável
 import Container from '../ui/Container.astro';
 import Button from '../ui/Button.astro';
@@ -15,6 +16,7 @@ const { service } = Astro.props;
 const suffix = instanceSuffix(Astro.props.instanceId);
 const { hero } = service;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const ed = editor(Astro.props.ed);
 ---
 
 <section class="hero-final-section servico-hero-custom" id={`inicio-servico${suffix}`}>
@@ -24,6 +26,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       src={hero.image.startsWith('/') ? hero.image : `${base}/${hero.image}`}
       alt={`${service.shortTitle} — PowerRH Consultoria Estratégica`}
       class="hero-bg-media-img is-active"
+      {...ed('heroPhoto')}
       loading="eager"
       fetchpriority="high"
       decoding="async"
@@ -38,22 +41,22 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <div class="hero-panoramic-layout">
       <!-- Coluna Principal: Tipografia de Alto Contraste (Navy #0A1C2E e Ouro #C48D47) -->
       <div class="hero-copy-box">
-        <span class="hero-eyebrow-final">{service.eyebrow}</span>
+        <span class="hero-eyebrow-final" {...ed('eyebrow')}>{service.eyebrow}</span>
 
         <h1 class="hero-title-final">
-          {hero.titlePrefix}<br />
-          <span class="highlight-gold">{hero.titleHighlight}</span><br />
-          {hero.titleSuffix}
+          <span {...ed('heroPrefix')}>{hero.titlePrefix}</span><br />
+          <span class="highlight-gold" {...ed('heroHighlight')}>{hero.titleHighlight}</span><br />
+          <span {...ed('heroSuffix')}>{hero.titleSuffix}</span>
         </h1>
 
-        <p class="hero-subtitle-final">
+        <p class="hero-subtitle-final" {...ed('heroLead')}>
           {hero.lead}
         </p>
 
         <!-- CTA Principal Header -->
         <div class="hero-cta-group">
           <Button href={hero.ctaHref} variant="hero-pill" whatsapp={true}>
-            {hero.ctaText}
+            <span {...ed('heroCta')}>{hero.ctaText}</span>
           </Button>
           <Button href="#frente-editorial" variant="secondary">
             Conhecer atuação ↓

@@ -1,4 +1,5 @@
 ---
+import { editor } from '../../lib/cms';
 // S9Faq.astro — Seção FAQ orientada a dados com acordeão interativo
 import Container from '../ui/Container.astro';
 import Button from '../ui/Button.astro';
@@ -20,6 +21,7 @@ const faq = {
   ctaHref: ctaUrl,
   items: siteContent.faq.items.map((item, index) => ({ ...item, question: Astro.props[`question${index + 1}`] ?? item.question, answer: Astro.props[`answer${index + 1}`] ?? item.answer })),
 };
+const ed = editor(Astro.props.ed);
 ---
 
 <section class="section-faq-final" id={`faq${suffix}`}>
@@ -29,17 +31,16 @@ const faq = {
   <Container size="wide">
     <div class="faq-layout-final">
       <div>
-        <span class="hero-eyebrow-final" style="margin-bottom: 4px;" data-inline-field="eyebrow">{faq.eyebrow}</span>
-        <h2 class="faq-title-final" data-inline-field="title">{faq.title}</h2>
-        <p class="faq-desc-final" data-inline-field="desc">{faq.desc}</p>
+        <span class="hero-eyebrow-final" style="margin-bottom: 4px;" {...ed('eyebrow')}>{faq.eyebrow}</span>
+        <h2 class="faq-title-final" {...ed('title')}>{faq.title}</h2>
+        <p class="faq-desc-final" {...ed('desc')}>{faq.desc}</p>
         <Button
           href={faq.ctaHref}
-          data-inline-field="ctaUrl"
           variant="gold"
           class="text-xs py-2 px-5"
           whatsapp={true}
         >
-          <span data-inline-field="ctaText">{faq.ctaText}</span>
+          <span {...ed('ctaText')}>{faq.ctaText}</span>
         </Button>
       </div>
 
@@ -52,11 +53,11 @@ const faq = {
               aria-expanded={item.isOpenDefault ? 'true' : 'false'}
               aria-controls={`faq-answer-${idx}${suffix}`}
             >
-              <span data-inline-field={`question${idx + 1}`}>{item.question}</span>
+              <span {...ed(`question${idx + 1}`)}>{item.question}</span>
               <span class="faq-chevron-icon" aria-hidden="true">▼</span>
             </button>
             <div class="faq-answer-body" id={`faq-answer-${idx}${suffix}`}>
-              <span data-inline-field={`answer${idx + 1}`}>{item.answer}</span>
+              <span {...ed(`answer${idx + 1}`)}>{item.answer}</span>
             </div>
           </div>
         ))}

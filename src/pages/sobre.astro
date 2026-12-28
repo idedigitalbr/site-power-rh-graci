@@ -1,65 +1,31 @@
 ---
-export const prerender = false;
-// sobre.astro — Página Oficial "Sobre Nós" da PowerRH (Graciete Corrêa)
 import Layout from '../layouts/Layout.astro';
 import S0Header from '../components/common/S0Header.astro';
 import Footer from '../components/common/Footer.astro';
-
-// As 4 seções principais inspiradas na estrutura de referência LENSES
 import SobreHero from '../components/sobre/SobreHero.astro';
 import SobreProposta from '../components/sobre/SobreProposta.astro';
 import SobreSplitStory from '../components/sobre/SobreSplitStory.astro';
 import SobreFundamentos from '../components/sobre/SobreFundamentos.astro';
 import SobreGaleriaAtuacao from '../components/sobre/SobreGaleriaAtuacao.astro';
-
-// Seções reutilizadas da home com acabamento executivo de alto padrão
 import S8Depoimentos from '../components/home/S8Depoimentos.astro';
 import S10CtaBanner from '../components/home/S10CtaBanner.astro';
+import { section } from '../lib/cms';
 import { siteContent } from '../data/siteContent';
-import { entryPage } from '@velocity-astro/cms-astro';
-import { sectionMark } from '../lib/cmsMarks';
-import { blocks } from '../components/blocks';
-import { sectionInstances } from '../lib/sectionInstances';
-
-const { sobrePage } = siteContent;
-const cmsPage = await entryPage(Astro, { types: ['pages'] });
-const cmsSections = sectionInstances(Array.isArray(cmsPage?.entry.data.body) ? cmsPage.entry.data.body : []);
+const [sobreHero, sobreProposta, sobreHistoria, sobreFundamentos, sobreGaleria, homeDepoimentos, homeCta] = await Promise.all(
+  ['sobre-hero', 'sobre-proposta', 'sobre-historia', 'sobre-fundamentos', 'sobre-galeria', 'home-depoimentos', 'home-cta'].map((name) => section(Astro, name)),
+);
 ---
 
-<Layout
-  title={sobrePage.meta.title}
-  description={sobrePage.meta.description}
-  entryId={cmsPage?.entry.id}
->
+<Layout title={siteContent.sobrePage.meta.title} description={siteContent.sobrePage.meta.description}>
   <S0Header currentPage="sobre" />
-  
   <main>
-    {cmsPage ? cmsSections.map((section) => {
-      const Block = blocks[section.block];
-      return Block && <div data-inline-section={section.id} {...sectionMark(section.id, section.data)}><Block {...section.data} blockKey={section.block} instanceId={section.instanceId} {...(section.block === 'home-depoimentos' ? { variant: 'carousel' } : {})} /></div>;
-    }) : <>
-    <!-- S1: Topo Herozinho -->
-    <SobreHero />
-
-    <!-- Proposta oficial de atuação em Advisory de Negócios e DHO -->
-    <SobreProposta />
-
-    <!-- S2: Sobrezinha com Foto, Manifesto e Indicadores Consolidados -->
-    <SobreSplitStory />
-
-    <!-- S3: Nossa Missão, Visão e Valores (Cards Fundamentos) -->
-    <SobreFundamentos />
-
-    <!-- S4: Seção com Galeria de Fotos & Atuação em Campo -->
-    <SobreGaleriaAtuacao />
-
-    <!-- Prova Social Consolidada (Carrossel Interativo) -->
-    <S8Depoimentos variant="carousel" />
-
-    <!-- Banner Comercial Executivo de Conversão (Reaproveitamento da Home) -->
-    <S10CtaBanner />
-    </>}
+    <SobreHero {...sobreHero.values} ed={sobreHero.ed} />
+    <SobreProposta {...sobreProposta.values} ed={sobreProposta.ed} />
+    <SobreSplitStory {...sobreHistoria.values} ed={sobreHistoria.ed} />
+    <SobreFundamentos {...sobreFundamentos.values} ed={sobreFundamentos.ed} />
+    <SobreGaleriaAtuacao {...sobreGaleria.values} ed={sobreGaleria.ed} />
+    <S8Depoimentos {...homeDepoimentos.values} ed={homeDepoimentos.ed} variant="carousel" />
+    <S10CtaBanner {...homeCta.values} ed={homeCta.ed} />
   </main>
-
   <Footer />
 </Layout>

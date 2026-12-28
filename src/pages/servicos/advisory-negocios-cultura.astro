@@ -1,37 +1,5 @@
 ---
-export const prerender = false;
-import Layout from '../../layouts/Layout.astro';
-import S0Header from '../../components/common/S0Header.astro';
-import Footer from '../../components/common/Footer.astro';
-import ServicoHero from '../../components/servicos/ServicoHero.astro';
-import ServicosNavSelector from '../../components/servicos/ServicosNavSelector.astro';
-import ServicoEditorialStory from '../../components/servicos/ServicoEditorialStory.astro';
-import ServicoPilaresMinimal from '../../components/servicos/ServicoPilaresMinimal.astro';
-import ServicoAutoridadeMetodo from '../../components/servicos/ServicoAutoridadeMetodo.astro';
-import S8Depoimentos from '../../components/home/S8Depoimentos.astro';
-import S10CtaBanner from '../../components/home/S10CtaBanner.astro';
-import { siteContent } from '../../data/siteContent';
-import { single, entryPage } from '@velocity-astro/cms-astro';
-import { partMark, sectionMark } from '../../lib/cmsMarks';
-import { applyServiceContent } from '../../data/serviceCms';
-import { blocks } from '../../components/blocks';
-import { sectionInstances } from '../../lib/sectionInstances';
-
-const cmsContent = await single(Astro, 'servico-advisory');
-const service = applyServiceContent(siteContent.servicos['advisory-negocios-cultura'], cmsContent);
-const cmsPage = await entryPage(Astro, { types: ['pages'] });
-const sections = sectionInstances(Array.isArray(cmsPage?.entry.data.body) ? cmsPage.entry.data.body : []);
+import ServicoPage from '../../components/servicos/ServicoPage.astro';
 ---
 
-<Layout title={service.meta.title} description={service.meta.description} entryId={cmsPage?.entry.id}>
-  <S0Header currentPage="servicos" currentServiceSlug={service.slug} />
-  <main>
-    {cmsPage ? sections.map((section) => {
-      const Block = blocks[section.block];
-      return Block && <div data-inline-section={section.id} {...sectionMark(section.id, section.data)}><Block {...section.data} blockKey={section.block} instanceId={section.instanceId} /></div>;
-    }) : <>
-      <ServicoHero service={service} /><ServicosNavSelector currentSlug={service.slug} /><ServicoEditorialStory service={service} /><ServicoPilaresMinimal service={service} /><ServicoAutoridadeMetodo service={service} /><S8Depoimentos serviceSlug={service.slug} /><ServicosNavSelector currentSlug={service.slug} variant="bottom" /><S10CtaBanner />
-    </>}
-  </main>
-  <Footer />
-</Layout>
+<ServicoPage slug="advisory-negocios-cultura" />

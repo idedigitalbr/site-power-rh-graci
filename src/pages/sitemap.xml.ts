@@ -1,8 +1,6 @@
 import type { APIRoute } from 'astro';
-import { entryPageAddresses } from '@velocity-astro/cms-astro';
 import { siteOrigin } from '../lib/siteOrigin';
 
-export const prerender = false;
 
 const publicRoutes = [
   '/',
@@ -20,7 +18,7 @@ export const GET: APIRoute = async ({ url }) => {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   const lastmod = new Date().toISOString().split('T')[0];
 
-  const routes = [...new Set([...publicRoutes, ...await entryPageAddresses(['pages'])])];
+  const routes = publicRoutes;
   const urlsXml = routes
     .map((route) => {
       const loc = `${origin}${base}${route}`.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
