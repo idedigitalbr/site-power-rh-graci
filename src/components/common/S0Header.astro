@@ -6,7 +6,7 @@ import { solucoesOficiais } from '../../data/servicosOficiais';
 import { section, uploadedImage } from '../../lib/cms';
 
 interface Props {
-  currentPage?: 'home' | 'sobre' | 'servicos' | 'contato' | 'privacidade' | 'design-system';
+  currentPage?: 'home' | 'sobre' | 'servicos' | 'privacidade' | 'design-system';
   currentServiceSlug?: string;
 }
 const { currentPage = 'home', currentServiceSlug } = Astro.props;
@@ -20,7 +20,6 @@ const logoUrl = uploadedLogo?.url ?? `${base}/assets/imagens-diversas/logo-power
 const logoAlt = label('logoAlt', 'PowerRH — Pessoas que transformam negócios');
 const homeUrl = currentPage === 'home' ? '#inicio' : `${base}/`;
 const aboutUrl = currentPage === 'sobre' ? '#inicio-sobre' : `${base}/sobre`;
-const contactUrl = currentPage === 'contato' ? '#inicio-contato' : `${base}/contato`;
 ---
 
 <header class="site-header-final">
@@ -65,7 +64,6 @@ const contactUrl = currentPage === 'contato' ? '#inicio-contato' : `${base}/cont
             </div>
           </details>
         </li>
-        <li><a href={contactUrl} class={`nav-link-final ${currentPage === 'contato' ? 'active' : ''}`} aria-current={currentPage === 'contato' ? 'page' : undefined}><span {...ed('contact')}>{label('contact', 'Contato')}</span></a></li>
       </ul>
 
       <div class="desktop-cta">
@@ -104,7 +102,6 @@ const contactUrl = currentPage === 'contato' ? '#inicio-contato' : `${base}/cont
               </a>
             </div>
           </details>
-          <a href={contactUrl} class={currentPage === 'contato' ? 'is-active' : ''} aria-current={currentPage === 'contato' ? 'page' : undefined}><span {...ed('contact')}>{label('contact', 'Contato')}</span></a>
           <a class="mobile-contact" href={ctaUrl} target="_blank" rel="noopener noreferrer"><span {...ed('ctaMobile')}>{label('ctaMobile', 'Falar com a especialista')}</span></a>
         </div>
       </details>

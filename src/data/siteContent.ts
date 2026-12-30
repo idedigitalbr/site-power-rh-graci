@@ -251,7 +251,6 @@ export const siteContent = {
       { label: 'Home', href: '#inicio', active: true },
       { label: 'Sobre', href: '#sobre' },
       { label: 'Soluções', href: '#solucoes' },
-      { label: 'Contato', href: '/contato' },
     ],
     cta: {
       text: 'FALAR COM A ESPECIALISTA',
@@ -540,7 +539,7 @@ export const siteContent = {
       'Soluções sob medida para a sua realidade',
     ],
     ctaText: 'FALAR COM A ESPECIALISTA →',
-    ctaHref: '/contato',
+    ctaHref: 'https://wa.me/5591998081949',
   },
 
   footer: {

@@ -1,0 +1,125 @@
+---
+// O único formulário do site: usado na janela "Falar com a especialista" e na seção da Home.
+// Grava o contato em "Contatos" e continua a conversa no WhatsApp, em nova guia.
+interface Props {
+  prefixo: string;
+  botao?: string;
+  botaoAttrs?: Record<string, string>;
+}
+const { prefixo, botao = 'Falar com a especialista →', botaoAttrs = {} } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const interesses = [
+  'Atendimento geral',
+  'Advisory de Negócios',
+  'Pessoas, Liderança e Performance',
+  'Processos e Estrutura Organizacional',
+];
+const rota = Astro.url.pathname;
+const inicial = rota.includes('advisory') ? interesses[1] : rota.includes('pessoas') ? interesses[2] : rota.includes('processos') ? interesses[3] : interesses[0];
+---
+<div class="esp-box" data-numero="5591998081949">
+  <form class="esp-form" data-endpoint="/_emdash/api/plugins/powerrh-contatos/enviar" novalidate>
+    <div class="esp-honeypot" aria-hidden="true">
+      <label for={`${prefixo}-website`}>Não preencha este campo</label>
+      <input type="text" id={`${prefixo}-website`} name="website" tabindex="-1" autocomplete="off" />
+    </div>
+    <label class="esp-field">Nome *<input name="nome" autocomplete="name" required /></label>
+    <div class="esp-row">
+      <label class="esp-field">E-mail *<input name="email" type="email" autocomplete="email" required /></label>
+      <label class="esp-field">Telefone / WhatsApp *<input name="telefone" type="tel" autocomplete="tel" placeholder="(00) 00000-0000" required /></label>
+    </div>
+    <label class="esp-field">Empresa<input name="empresa" autocomplete="organization" /></label>
+    <label class="esp-field">Assunto de interesse
+      <select name="ajuda">{interesses.map((item) => <option selected={item === inicial}>{item}</option>)}</select>
+    </label>
+    <p class="esp-erro" role="alert" hidden></p>
+    <button type="submit" class="esp-submit"><span {...botaoAttrs}>{botao}</span></button>
+    <p class="esp-nota">Ao enviar, você concorda com a <a href={`${base}/privacidade`}>Política de Privacidade</a>.</p>
+  </form>
+  <div class="esp-ok" role="status" hidden>
+    <p>Recebemos seus dados.</p>
+    <a class="esp-submit" data-continuar target="_blank" rel="noopener noreferrer">Continuar no WhatsApp →</a>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.esp-box').forEach((caixa) => {
+    const form = caixa.querySelector('form')!;
+    const erro = caixa.querySelector<HTMLElement>('.esp-erro')!;
+    const ok = caixa.querySelector<HTMLElement>('.esp-ok')!;
+    const enviar = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const rotulo = enviar.querySelector('span')!;
+    const texto = rotulo.textContent;
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const dados = Object.fromEntries(new FormData(form)) as Record<string, string>;
+      const falhar = (mensagem: string) => {
+        erro.textContent = mensagem;
+        erro.hidden = false;
+      };
+      erro.hidden = true;
+      if (dados.nome.trim().length < 2) return falhar('Informe seu nome.');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(dados.email.trim())) return falhar('Informe um e-mail válido.');
+      if (dados.telefone.replace(/\D/g, '').length < 10) return falhar('Informe um telefone com DDD.');
+
+      const mensagem = [
+        'Olá, Graciete! Quero falar com a especialista.',
+        '',
+        `*Nome:* ${dados.nome.trim()}`,
+        `*E-mail:* ${dados.email.trim()}`,
+        `*Telefone/WhatsApp:* ${dados.telefone.trim()}`,
+        ...(dados.empresa.trim() ? [`*Empresa:* ${dados.empresa.trim()}`] : []),
+        `*Assunto:* ${dados.ajuda}`,
+      ].join('\n');
+      const destino = `https://wa.me/${caixa.dataset.numero}?text=${encodeURIComponent(mensagem)}`;
+
+      // A guia é aberta já no clique, senão o navegador a bloqueia depois do envio.
+      const guia = window.open('', '_blank');
+      if (guia) guia.opener = null;
+      enviar.disabled = true;
+      rotulo.textContent = 'Enviando...';
+      try {
+        const resposta = await fetch(form.dataset.endpoint!, {
+          method: 'POST',
+          headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...dados, origem: `Botão: ${location.pathname}` }),
+          signal: AbortSignal.timeout(15000),
+        });
+        if (!resposta.ok) throw new Error('falha');
+      } catch {
+        guia?.close();
+        falhar('Não foi possível salvar seus dados. Tente de novo em instantes.');
+        return;
+      } finally {
+        enviar.disabled = false;
+        rotulo.textContent = texto;
+      }
+      if (guia) guia.location.href = destino;
+      ok.querySelector<HTMLAnchorElement>('[data-continuar]')!.href = destino;
+      form.reset();
+      form.hidden = true;
+      ok.hidden = false;
+    });
+  });
+</script>
+
+<style>
+  .esp-form { display: grid; gap: 12px; }
+  .esp-form[hidden], .esp-ok[hidden] { display: none; }
+  .esp-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .esp-field { display: grid; gap: 4px; color: #fff; font-size: 13px; font-weight: 600; text-align: left; }
+  .esp-field input, .esp-field select {
+    width: 100%; padding: 10px 14px; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 12px;
+    background: #0f2234; color: #fff; font: inherit; font-weight: 400; font-size: 16px;
+  }
+  .esp-submit {
+    display: block; width: 100%; padding: 14px 20px; border: 0; border-radius: 999px;
+    background: linear-gradient(135deg, #d59a4a, #b37a31); color: #fff; font-weight: 700;
+    text-align: center; text-decoration: none; cursor: pointer;
+  }
+  .esp-submit:disabled { opacity: 0.7; cursor: wait; }
+  .esp-erro { margin: 0; color: #ffb4a8; font-size: 14px; }
+  .esp-nota { margin: 0; color: rgba(255, 255, 255, 0.6); font-size: 12px; text-align: center; }
+  .esp-nota a { color: #e2b777; }
+  .esp-honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+</style>

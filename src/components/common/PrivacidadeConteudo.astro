@@ -49,7 +49,7 @@ const ed = editor(Astro.props.ed);
         ))}
 
         <div class="privacidade-actions">
-          <Button href={href(value('ctaUrl', '/contato'))} variant="gold" data-especialista>
+          <Button href={value('ctaUrl', 'https://wa.me/5591998081949')} variant="gold" data-especialista>
             <span {...ed('ctaText')}>{value('ctaText', 'FALAR COM A ESPECIALISTA →')}</span>
           </Button>
           <Button href={href(value('backUrl', '/'))} variant="secondary">

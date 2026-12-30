@@ -9,7 +9,6 @@ const publicRoutes = [
   '/servicos/advisory-negocios-cultura/',
   '/servicos/pessoas-lideranca-performance/',
   '/servicos/processos-estrutura-organizacional/',
-  '/contato/',
   '/privacidade/',
 ];
 
