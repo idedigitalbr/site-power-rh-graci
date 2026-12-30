@@ -65,20 +65,6 @@ const ed = editor(Astro.props.ed);
         <blockquote class="editorial-quote-box">
           <div class="quote-sign" aria-hidden="true">“</div>
           <p class="quote-body" {...ed('quote')}>{service.differential.quote}</p>
-          <footer class="quote-author-footer">
-            <img
-              src={service.differential.image.startsWith('/') ? service.differential.image : `${base}/${service.differential.image}`}
-              alt={service.differential.founderName}
-              class="quote-author-avatar"
-              width="40"
-              height="40"
-              loading="lazy"
-            />
-            <div class="quote-author-meta">
-              <strong class="quote-author-name">{service.differential.founderName}</strong>
-              <span class="quote-author-role">{service.differential.founderRole}</span>
-            </div>
-          </footer>
         </blockquote>
       </div>
     </div>

@@ -56,6 +56,7 @@ export interface TestimonialItem {
   role: string;
   serviceSlug?: string;
   serviceTag?: string;
+  photo?: string;
 }
 
 export interface FaqItem {
@@ -288,17 +289,17 @@ export const siteContent = {
     },
     {
       number: '2.000+',
-      label: 'colaboradores sob gestão',
+      label: 'colaboradores em operação sob sua gestão de pessoas',
       iconType: 'people',
     },
     {
-      number: '2',
-      label: 'operações de fusões e aquisições (M&A) na trajetória',
+      number: '',
+      label: '',
       iconType: 'handshake',
     },
     {
-      number: '2',
-      label: 'certificações GPTW em operações lideradas',
+      number: '',
+      label: '',
       iconType: 'star',
     },
   ] as MetricItem[],
@@ -441,11 +442,12 @@ export const siteContent = {
 
   depoimentos: {
     eyebrow: 'RECOMENDAÇÕES PROFISSIONAIS',
-    title: 'O que dizem os profissionais que trabalharam com Graciete',
+    title: 'O que dizem profissionais sobre o trabalho de Graciete',
     items: [
       {
         quote: 'Especialista em implantação de governança corporativa e em processos de sucessão',
         author: 'Walter Garcia',
+        photo: 'assets/depoimentos/walter-garcia.webp',
         role: 'CFO · Recomendação profissional no LinkedIn',
         serviceSlug: 'advisory-negocios-cultura',
         serviceTag: 'Advisory de Negócios',
@@ -453,6 +455,7 @@ export const siteContent = {
       {
         quote: 'Voltaria a tê-la em meu time sem qualquer tipo de hesitação.',
         author: 'Robson Lodi',
+        photo: 'assets/depoimentos/robson-lodi.webp',
         role: 'Gestor de Remuneração e Benefícios · Recomendação no LinkedIn',
         serviceSlug: 'processos-estrutura-organizacional',
         serviceTag: 'Processos e Estrutura Organizacional',
@@ -460,9 +463,46 @@ export const siteContent = {
       {
         quote: 'Sempre se destacou pela sua visão estratégica transformada em execução com excelência.',
         author: 'Gilbert Asdrúbal Hernández Lourenço',
+        photo: 'assets/depoimentos/gilbert-hernandez.webp',
         role: 'Executivo comercial · Recomendação no LinkedIn',
         serviceSlug: 'pessoas-lideranca-performance',
         serviceTag: 'Pessoas, Liderança e Performance',
+      },
+      {
+        quote: 'Mantém sempre o olhar atento às necessidades do cliente mas igualmente se faz guardiã da estratégia do negócio.',
+        author: 'Rani Gressi Campos',
+        photo: 'assets/depoimentos/rani-gressi-campos.webp',
+        role: 'Diretora de Recursos Humanos (CHRO) · Recomendação no LinkedIn',
+      },
+      {
+        quote: 'Excelente profissional, muito competente, criativa e excepcional negociadora.',
+        author: 'Omar Juarez Fayet Sallas',
+        photo: 'assets/depoimentos/omar-sallas.webp',
+        role: 'Diretor executivo · Recomendação no LinkedIn',
+      },
+      {
+        quote: 'Ela foi uma supervisora que me ensinou tudo que eu sei sobre RH, e mais especificamente sobre DHO, Avaliação de Desempenho e Gestão de Cargos e Salários.',
+        author: 'Kauê Barros Serra',
+        photo: 'assets/depoimentos/kaue-serra.webp',
+        role: 'Psicólogo e profissional de RH · Recomendação no LinkedIn',
+      },
+      {
+        quote: 'Graciete é uma profissional excelente. Possui várias formações que a diferenciam no mercado. Grande profissional, ética e comprometida.',
+        author: 'Wagner Campos',
+        photo: 'assets/depoimentos/wagner-campos.webp',
+        role: 'Diretor comercial · Recomendação no LinkedIn',
+      },
+      {
+        quote: 'Graciete é um ser que vive em busca de aperfeiçoamento e quem está ao seu lado recebe toda a energia de conhecimento que ela faz questão de compartilhar.',
+        author: 'Lena Vasconcelos',
+        photo: 'assets/depoimentos/lena-vasconcelos.webp',
+        role: 'DHO e Recursos Humanos · Recomendação no LinkedIn',
+      },
+      {
+        quote: 'Capacidade de mudança e de transformação organizacional na área de gestão de pessoas. Foco em pessoas visando desenvolvimento e performance em resultados.',
+        author: 'Ari Girotto',
+        photo: 'assets/depoimentos/ari-girotto.webp',
+        role: 'Desenvolvimento de negócios · Recomendação no LinkedIn',
       },
     ] as TestimonialItem[],
   },
@@ -495,7 +535,7 @@ export const siteContent = {
     desc: 'A PowerRH conecta estratégia, pessoas e processos para desenvolver a gestão e fortalecer a continuidade do negócio.',
     image: 'assets/imagens-diversas/fotos_graci_ia/07_CTA_FINAL_E_CONTATO/59_reuniao_fechamento.webp',
     checklist: [
-      'Diagnóstico inicial sem compromisso',
+      'Atendimento confidencial',
       'Conversa direta com a especialista',
       'Soluções sob medida para a sua realidade',
     ],
@@ -553,19 +593,19 @@ export const siteContent = {
       lead: 'Nossa fundadora Graciete Corrêa construiu sua história onde a liderança é testada de verdade: na indústria, no varejo, na gestão de crises e em complexas operações societárias.',
       paragraphs: [
         'Graciete Corrêa é Advisor de Negócios, CEO da PowerRH Consultoria e Coaching Empresarial e estrategista em Desenvolvimento Humano, com mais de 30 anos de carreira executiva. Foi Diretora de RH da Extrafarma/Imifarma, com passagens por Souza Cruz, Compar, Amazônia/Telemig Celular e Hospital Porto Dias, e é Presidente do Conselho Deliberativo da ABRH-Pará.',
-        'Sua trajetória inclui a condução de 2 operações de Fusões e Aquisições (M&A), integrando culturas e processos de forma harmoniosa, e a conquista de 2 certificações GPTW (Great Place to Work) em operações sob sua liderança direta.',
         'Possui formação em Psicologia e Administração de Empresas, MBAs pela FGV, formação de Conselheira de Administração e diversas formações em desenvolvimento humano organizacional. Apoia empresas familiares no planejamento estratégico, na gestão de indicadores, na gestão estratégica de pessoas, no fortalecimento e na evolução da cultura, em programas de sucessão e no desenvolvimento de equipes e líderes de alta performance.',
+        '',
       ],
       founderName: 'Graciete Corrêa',
       founderRole: 'Advisor de Negócios · CEO da PowerRH',
       floatingBadge: '+30 anos de experiência executiva em gestão de pessoas',
-      quote: 'Empresas não são feitas apenas de processos e números. São feitas de gente com sonhos, dores e potenciais. Quando você cuida com estratégia de quem faz acontecer, o resultado é uma consequência inevitável.',
+      quote: '',
       image: 'assets/imagens-diversas/fotos_graci_ia/02_SOBRE_GRACIETE/55_retrato_autoridade.webp',
       credentials: [
         { text: 'Psicologia e Administração, MBAs pela FGV e Conselheira de Administração', iconType: 'cert' },
-        { text: 'Condução de 2 operações complexas de Fusões e Aquisições (M&A)', iconType: 'industry' },
+        { text: 'Diretora de RH da Extrafarma/Imifarma', iconType: 'industry' },
         { text: 'Presidente do Conselho Deliberativo da ABRH-Pará', iconType: 'mentor' },
-        { text: '2 certificações GPTW (Great Place to Work) em operações lideradas', iconType: 'star' },
+        { text: 'Apoio a empresas familiares em estratégia, pessoas e sucessão', iconType: 'star' },
       ] as CredentialItem[],
     },
     indicadores: [
@@ -576,17 +616,17 @@ export const siteContent = {
       },
       {
         number: '2.000+',
-        label: 'Colaboradores geridos e desenvolvidos diretamente',
+        label: 'Colaboradores em operação sob sua gestão de pessoas',
         iconType: 'people',
       },
       {
-        number: '2',
-        label: 'Grandes operações de M&A estruturadas e integradas',
+        number: '',
+        label: '',
         iconType: 'handshake',
       },
       {
-        number: '2',
-        label: 'Certificações GPTW em operações sob sua liderança',
+        number: '',
+        label: '',
         iconType: 'star',
       },
       {
@@ -604,7 +644,7 @@ export const siteContent = {
           id: 'proposito',
           badge: 'PROPÓSITO & MISSÃO',
           title: 'Missão',
-          desc: 'Despertar e estruturar o potencial humano nas empresas, alinhando cultura, liderança e processos para que os negócios prosperem com solidez, lucratividade e significado duradouro.',
+          desc: 'Potencializar o legado comportamental e os resultados de empresas familiares através da profissionalização da gestão, do desenvolvimento estratégico das lideranças e da preparação segura de herdeiros e sucessores, equilibrando a racionalidade do negócio com a preservação da harmonia familiar.',
           iconType: 'purpose',
           accordionLabel: 'Ver compromissos práticos',
           accordionLabelOpen: 'Ocultar compromissos',
@@ -618,12 +658,12 @@ export const siteContent = {
           id: 'visao',
           badge: 'ONDE QUEREMOS CHEGAR',
           title: 'Visão',
-          desc: 'Ser a consultoria estratégica de referência na profissionalização da gestão, governança e desenvolvimento de lideranças para empresas em expansão e grupos familiares no Brasil.',
+          desc: 'Ser a consultoria de referência em Desenvolvimento Humano e Organizacional (Cultura, Design Organizacional e Sucessão Estratégica), reconhecida pela senioridade na atuação, pelo pragmatismo nos resultados e pela discrição na blindagem do legado de nossos clientes.',
           iconType: 'vision',
           accordionLabel: 'Ver metas e diferenciais',
           accordionLabelOpen: 'Ocultar diferenciais',
           highlights: [
-            'Impacto comprovado na retenção e no engajamento',
+            'Impacto na retenção e no engajamento',
             'Referência em transições de sucessão geracional',
             'Reconhecimento pela entrega executiva de alto nível',
           ],

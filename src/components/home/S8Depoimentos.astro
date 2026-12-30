@@ -16,13 +16,21 @@ const { variant = 'grid', serviceSlug } = Astro.props;
 const suffix = instanceSuffix(typeof Astro.props.instanceId === 'string' ? Astro.props.instanceId : undefined);
 const original = siteContent.depoimentos;
 const value = (key: string, fallback: string) => typeof Astro.props[key] === 'string' ? Astro.props[key] as string : fallback;
-const depoimentos = { ...original, eyebrow: value('eyebrow', original.eyebrow), title: value('title', original.title), items: original.items.map((item, index) => ({ ...item, quote: value(`quote${index + 1}`, item.quote), author: value(`author${index + 1}`, item.author), role: value(`role${index + 1}`, item.role) })) };
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// A foto enviada no painel vale; sem ela, usa a do arquivo enquanto o autor for o mesmo.
+const photoOf = (author: string, uploaded?: unknown) => {
+  if (typeof uploaded === 'string' && uploaded) return uploaded;
+  const known = original.items.find((item) => item.author === author)?.photo;
+  return known ? `${base}/${known}` : undefined;
+};
+const depoimentos = { ...original, eyebrow: value('eyebrow', original.eyebrow), title: value('title', original.title), items: original.items.map((item, index) => ({ ...item, quote: value(`quote${index + 1}`, item.quote), author: value(`author${index + 1}`, item.author), role: value(`role${index + 1}`, item.role), photo: photoOf(value(`author${index + 1}`, item.author), Astro.props[`photo${index + 1}`]), slot: index + 1 })).filter((item) => item.quote) };
 
-const singleCard = serviceSlug
+const chosen = serviceSlug
   ? (typeof Astro.props.quote === 'string'
     ? { quote: Astro.props.quote, author: value('author', depoimentos.items[0].author), role: value('role', depoimentos.items[0].role), serviceTag: value('serviceTag', depoimentos.items[0].serviceTag ?? '') }
     : depoimentos.items.find((item) => item.serviceSlug === serviceSlug) || depoimentos.items[0])
   : null;
+const singleCard = chosen ? { ...chosen, photo: depoimentos.items.find((item) => item.author === chosen.author)?.photo ?? photoOf(chosen.author) } : null;
 
 const getInitials = (author: string) =>
   author
@@ -54,9 +62,11 @@ const ed = editor(Astro.props.ed);
             <p class="depoimento-text-final depoimento-text-featured">{singleCard.quote}</p>
           </div>
           <div class="depoimento-author-row">
-            <span class="depoimento-avatar-initials" aria-hidden="true">
-              {getInitials(singleCard.author)}
-            </span>
+            {singleCard.photo ? (
+              <img class="depoimento-avatar-photo" src={singleCard.photo} alt="" width="46" height="46" loading="lazy" />
+            ) : (
+              <span class="depoimento-avatar-initials" aria-hidden="true">{getInitials(singleCard.author)}</span>
+            )}
             <div>
               <div class="depoimento-author-name">{singleCard.author}</div>
               <div class="depoimento-author-role">{singleCard.role}</div>
@@ -79,9 +89,11 @@ const ed = editor(Astro.props.ed);
                     <p class="depoimento-text-final depoimento-text-featured">{card.quote}</p>
                   </div>
                   <div class="depoimento-author-row">
-                    <span class="depoimento-avatar-initials" aria-hidden="true">
-                      {getInitials(card.author)}
-                    </span>
+                    {card.photo ? (
+              <img class="depoimento-avatar-photo" src={card.photo} alt="" width="46" height="46" loading="lazy" />
+            ) : (
+              <span class="depoimento-avatar-initials" aria-hidden="true">{getInitials(card.author)}</span>
+            )}
                     <div>
                       <div class="depoimento-author-name">{card.author}</div>
                       <div class="depoimento-author-role">{card.role}</div>
@@ -123,19 +135,21 @@ const ed = editor(Astro.props.ed);
       </div>
     ) : (
       <div class="depoimentos-grid-final">
-        {depoimentos.items.map((card, index) => (
+        {depoimentos.items.slice(0, 3).map((card) => (
           <div class="depoimento-card-final">
             <div>
               <div class="depoimento-quote-mark">“</div>
-              <p class="depoimento-text-final" {...ed(`quote${index + 1}`)}>{card.quote}</p>
+              <p class="depoimento-text-final" {...ed(`quote${card.slot}`)}>{card.quote}</p>
             </div>
             <div class="depoimento-author-row">
-              <span class="depoimento-avatar-initials" aria-hidden="true">
-                {getInitials(card.author)}
-              </span>
+              {card.photo ? (
+              <img class="depoimento-avatar-photo" src={card.photo} alt="" width="46" height="46" loading="lazy" />
+            ) : (
+              <span class="depoimento-avatar-initials" aria-hidden="true">{getInitials(card.author)}</span>
+            )}
               <div>
-                <div class="depoimento-author-name" {...ed(`author${index + 1}`)}>{card.author}</div>
-                <div class="depoimento-author-role" {...ed(`role${index + 1}`)}>{card.role}</div>
+                <div class="depoimento-author-name" {...ed(`author${card.slot}`)}>{card.author}</div>
+                <div class="depoimento-author-role" {...ed(`role${card.slot}`)}>{card.role}</div>
               </div>
             </div>
           </div>
@@ -228,6 +242,14 @@ const ed = editor(Astro.props.ed);
 )}
 
 <style>
+  .depoimento-avatar-photo {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
   .depoimento-avatar-initials {
     width: 46px;
     height: 46px;

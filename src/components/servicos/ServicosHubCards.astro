@@ -202,11 +202,15 @@ const ed = editor(Astro.props.ed);
     color: #4A5568;
     line-height: 1.6;
     margin: 0 0 20px;
-    flex-grow: 1;
+    flex-grow: 0;
     text-align: left;
     text-justify: inter-word;
     hyphens: auto;
     -webkit-hyphens: auto;
+  }
+
+  @media (min-width: 992px) {
+    .hub-card-desc { min-height: 8.4em; }
   }
 
   .hub-card-tags-row {

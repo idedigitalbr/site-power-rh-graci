@@ -74,3 +74,28 @@ main p,
 @media (min-width: 768px) {
   .sobre-bio-text { text-align: justify; }
 }
+
+/* Títulos de abertura: no máximo três linhas no computador e quatro no celular. */
+.hero-final-section .hero-title-final,
+.contato-hero-section .hero-title-final { text-wrap: balance; }
+
+@media (min-width: 992px) {
+  .hero-final-section .hero-copy-box { max-width: 640px; }
+  .hero-final-section .hero-title-final { font-size: clamp(2.1rem, 2.85vw, 2.7rem); }
+}
+
+@media (max-width: 991px) {
+  .hero-final-section .hero-title-final,
+  .contato-hero-section .hero-title-final { font-size: clamp(1.6rem, 7.2vw, 2.4rem); }
+}
+
+@media (max-width: 767px) {
+  .hero-final-section .hero-title-final br,
+  .contato-hero-section .hero-title-final br { display: none; }
+}
+
+/* No celular, enquadra a Graciete nas fotos de abertura em que ela fica à direita. */
+@media (max-width: 767px) {
+  .sobre-hero-custom .hero-bg-media-img { object-position: 84% 0% !important; }
+  .hub-hero-custom .hero-bg-media-img { object-position: 82% 0% !important; }
+}

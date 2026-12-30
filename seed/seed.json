@@ -678,6 +678,141 @@
      "slug": "role3",
      "label": "Cargo 3",
      "type": "string"
+    },
+    {
+     "slug": "photo1",
+     "label": "Foto 1",
+     "type": "image"
+    },
+    {
+     "slug": "photo2",
+     "label": "Foto 2",
+     "type": "image"
+    },
+    {
+     "slug": "photo3",
+     "label": "Foto 3",
+     "type": "image"
+    },
+    {
+     "slug": "quote4",
+     "label": "Depoimento 4",
+     "type": "text"
+    },
+    {
+     "slug": "author4",
+     "label": "Autor 4",
+     "type": "string"
+    },
+    {
+     "slug": "role4",
+     "label": "Cargo 4",
+     "type": "string"
+    },
+    {
+     "slug": "photo4",
+     "label": "Foto 4",
+     "type": "image"
+    },
+    {
+     "slug": "quote5",
+     "label": "Depoimento 5",
+     "type": "text"
+    },
+    {
+     "slug": "author5",
+     "label": "Autor 5",
+     "type": "string"
+    },
+    {
+     "slug": "role5",
+     "label": "Cargo 5",
+     "type": "string"
+    },
+    {
+     "slug": "photo5",
+     "label": "Foto 5",
+     "type": "image"
+    },
+    {
+     "slug": "quote6",
+     "label": "Depoimento 6",
+     "type": "text"
+    },
+    {
+     "slug": "author6",
+     "label": "Autor 6",
+     "type": "string"
+    },
+    {
+     "slug": "role6",
+     "label": "Cargo 6",
+     "type": "string"
+    },
+    {
+     "slug": "photo6",
+     "label": "Foto 6",
+     "type": "image"
+    },
+    {
+     "slug": "quote7",
+     "label": "Depoimento 7",
+     "type": "text"
+    },
+    {
+     "slug": "author7",
+     "label": "Autor 7",
+     "type": "string"
+    },
+    {
+     "slug": "role7",
+     "label": "Cargo 7",
+     "type": "string"
+    },
+    {
+     "slug": "photo7",
+     "label": "Foto 7",
+     "type": "image"
+    },
+    {
+     "slug": "quote8",
+     "label": "Depoimento 8",
+     "type": "text"
+    },
+    {
+     "slug": "author8",
+     "label": "Autor 8",
+     "type": "string"
+    },
+    {
+     "slug": "role8",
+     "label": "Cargo 8",
+     "type": "string"
+    },
+    {
+     "slug": "photo8",
+     "label": "Foto 8",
+     "type": "image"
+    },
+    {
+     "slug": "quote9",
+     "label": "Depoimento 9",
+     "type": "text"
+    },
+    {
+     "slug": "author9",
+     "label": "Autor 9",
+     "type": "string"
+    },
+    {
+     "slug": "role9",
+     "label": "Cargo 9",
+     "type": "string"
+    },
+    {
+     "slug": "photo9",
+     "label": "Foto 9",
+     "type": "image"
     }
    ]
   },
@@ -3132,11 +3267,11 @@
      "metric_number1": "+30",
      "metric_label1": "anos de experiência executiva",
      "metric_number2": "2.000+",
-     "metric_label2": "colaboradores sob gestão",
-     "metric_number3": "2",
-     "metric_label3": "operações de fusões e aquisições (M&A) na trajetória",
-     "metric_number4": "2",
-     "metric_label4": "certificações GPTW em operações lideradas"
+     "metric_label2": "colaboradores em operação sob sua gestão de pessoas",
+     "metric_number3": "",
+     "metric_label3": "",
+     "metric_number4": "",
+     "metric_label4": ""
     }
    }
   ],
@@ -3205,7 +3340,7 @@
     "status": "published",
     "data": {
      "eyebrow": "RECOMENDAÇÕES PROFISSIONAIS",
-     "title": "O que dizem os profissionais que trabalharam com Graciete",
+     "title": "O que dizem profissionais sobre o trabalho de Graciete",
      "quote1": "Especialista em implantação de governança corporativa e em processos de sucessão",
      "author1": "Walter Garcia",
      "role1": "CFO · Recomendação profissional no LinkedIn",
@@ -3214,7 +3349,25 @@
      "role2": "Gestor de Remuneração e Benefícios · Recomendação no LinkedIn",
      "quote3": "Sempre se destacou pela sua visão estratégica transformada em execução com excelência.",
      "author3": "Gilbert Asdrúbal Hernández Lourenço",
-     "role3": "Executivo comercial · Recomendação no LinkedIn"
+     "role3": "Executivo comercial · Recomendação no LinkedIn",
+     "quote4": "Mantém sempre o olhar atento às necessidades do cliente mas igualmente se faz guardiã da estratégia do negócio.",
+     "author4": "Rani Gressi Campos",
+     "role4": "Diretora de Recursos Humanos (CHRO) · Recomendação no LinkedIn",
+     "quote5": "Excelente profissional, muito competente, criativa e excepcional negociadora.",
+     "author5": "Omar Juarez Fayet Sallas",
+     "role5": "Diretor executivo · Recomendação no LinkedIn",
+     "quote6": "Ela foi uma supervisora que me ensinou tudo que eu sei sobre RH, e mais especificamente sobre DHO, Avaliação de Desempenho e Gestão de Cargos e Salários.",
+     "author6": "Kauê Barros Serra",
+     "role6": "Psicólogo e profissional de RH · Recomendação no LinkedIn",
+     "quote7": "Graciete é uma profissional excelente. Possui várias formações que a diferenciam no mercado. Grande profissional, ética e comprometida.",
+     "author7": "Wagner Campos",
+     "role7": "Diretor comercial · Recomendação no LinkedIn",
+     "quote8": "Graciete é um ser que vive em busca de aperfeiçoamento e quem está ao seu lado recebe toda a energia de conhecimento que ela faz questão de compartilhar.",
+     "author8": "Lena Vasconcelos",
+     "role8": "DHO e Recursos Humanos · Recomendação no LinkedIn",
+     "quote9": "Capacidade de mudança e de transformação organizacional na área de gestão de pessoas. Foco em pessoas visando desenvolvimento e performance em resultados.",
+     "author9": "Ari Girotto",
+     "role9": "Desenvolvimento de negócios · Recomendação no LinkedIn"
     }
    }
   ],
@@ -3241,7 +3394,7 @@
     "data": {
      "desc": "A PowerRH conecta estratégia, pessoas e processos para desenvolver a gestão e fortalecer a continuidade do negócio.",
      "cta_text": "FALAR COM A ESPECIALISTA →",
-     "check1": "Diagnóstico inicial sem compromisso",
+     "check1": "Atendimento confidencial",
      "check2": "Conversa direta com a especialista",
      "check3": "Soluções sob medida para a sua realidade"
     }
@@ -3282,10 +3435,15 @@
      "founder_role": "Advisor de Negócios · CEO da PowerRH",
      "eyebrow": "TRAJETÓRIA & AUTORIDADE",
      "founder_name": "Graciete Corrêa",
-     "quote": "Empresas não são feitas apenas de processos e números. São feitas de gente com sonhos, dores e potenciais. Quando você cuida com estratégia de quem faz acontecer, o resultado é uma consequência inevitável.",
+     "quote": "",
      "paragraph1": "Graciete Corrêa é Advisor de Negócios, CEO da PowerRH Consultoria e Coaching Empresarial e estrategista em Desenvolvimento Humano, com mais de 30 anos de carreira executiva. Foi Diretora de RH da Extrafarma/Imifarma, com passagens por Souza Cruz, Compar, Amazônia/Telemig Celular e Hospital Porto Dias, e é Presidente do Conselho Deliberativo da ABRH-Pará.",
-     "paragraph2": "Sua trajetória inclui a condução de 2 operações de Fusões e Aquisições (M&A), integrando culturas e processos de forma harmoniosa, e a conquista de 2 certificações GPTW (Great Place to Work) em operações sob sua liderança direta.",
-     "paragraph3": "Possui formação em Psicologia e Administração de Empresas, MBAs pela FGV, formação de Conselheira de Administração e diversas formações em desenvolvimento humano organizacional. Apoia empresas familiares no planejamento estratégico, na gestão de indicadores, na gestão estratégica de pessoas, no fortalecimento e na evolução da cultura, em programas de sucessão e no desenvolvimento de equipes e líderes de alta performance."
+     "paragraph2": "Possui formação em Psicologia e Administração de Empresas, MBAs pela FGV, formação de Conselheira de Administração e diversas formações em desenvolvimento humano organizacional. Apoia empresas familiares no planejamento estratégico, na gestão de indicadores, na gestão estratégica de pessoas, no fortalecimento e na evolução da cultura, em programas de sucessão e no desenvolvimento de equipes e líderes de alta performance.",
+     "paragraph3": "",
+     "credential2": "Diretora de RH da Extrafarma/Imifarma",
+     "credential4": "Apoio a empresas familiares em estratégia, pessoas e sucessão",
+     "indicator_label2": "COLABORADORES EM OPERAÇÃO SOB SUA GESTÃO",
+     "indicator_number3": "",
+     "indicator_label3": ""
     }
    }
   ],
@@ -3298,9 +3456,9 @@
      "eyebrow": "O QUE NOS GUIA",
      "subtitle": "Princípios inegociáveis que norteiam cada diagnóstico, mentoria e projeto desenvolvido pela PowerRH.",
      "item_title1": "Missão",
-     "item_desc1": "Despertar e estruturar o potencial humano nas empresas, alinhando cultura, liderança e processos para que os negócios prosperem com solidez, lucratividade e significado duradouro.",
+     "item_desc1": "Potencializar o legado comportamental e os resultados de empresas familiares através da profissionalização da gestão, do desenvolvimento estratégico das lideranças e da preparação segura de herdeiros e sucessores, equilibrando a racionalidade do negócio com a preservação da harmonia familiar.",
      "item_title2": "Visão",
-     "item_desc2": "Ser a consultoria estratégica de referência na profissionalização da gestão, governança e desenvolvimento de lideranças para empresas em expansão e grupos familiares no Brasil.",
+     "item_desc2": "Ser a consultoria de referência em Desenvolvimento Humano e Organizacional (Cultura, Design Organizacional e Sucessão Estratégica), reconhecida pela senioridade na atuação, pelo pragmatismo nos resultados e pela discrição na blindagem do legado de nossos clientes.",
      "item_title3": "Valores",
      "item_desc3": "Princípios que definem como nos relacionamos com cada cliente, líder e colaborador:"
     }
@@ -3597,11 +3755,11 @@
      "metric_number1": "+30",
      "metric_label1": "Anos de experiência executiva em Gente e Gestão",
      "phase1": "Diagnóstico & Escuta",
-     "metric_number2": "2",
-     "metric_label2": "Grandes operações de M&A estruturadas e integradas",
+     "metric_number2": "2.000+",
+     "metric_label2": "Colaboradores em operação sob sua gestão de pessoas",
      "phase2": "Desenho Sob Medida",
-     "metric_number3": "2",
-     "metric_label3": "Certificações GPTW conquistadas sob sua liderança",
+     "metric_number3": "",
+     "metric_label3": "",
      "phase3": "Implantação Lado a Lado",
      "metric_number4": "100%",
      "metric_label4": "Compromisso ético de sigilo e confidencialidade (NDA)",

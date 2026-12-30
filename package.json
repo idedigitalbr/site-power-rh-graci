@@ -11,7 +11,8 @@
     "fotos-home": "node scripts/fotos-home.mjs",
     "trocar-whatsapp": "node scripts/trocar-whatsapp.mjs",
     "rotulos-cta": "node scripts/rotulos-cta.mjs",
-    "curriculo": "node scripts/curriculo.mjs"
+    "curriculo": "node scripts/curriculo.mjs",
+    "revisao-conteudo": "node scripts/revisao-conteudo.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "15.0.0",

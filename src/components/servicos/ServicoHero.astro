@@ -44,8 +44,8 @@ const ed = editor(Astro.props.ed);
         <span class="hero-eyebrow-final" {...ed('eyebrow')}>{service.eyebrow}</span>
 
         <h1 class="hero-title-final">
-          <span {...ed('heroPrefix')}>{hero.titlePrefix}</span><br />
-          <span class="highlight-gold" {...ed('heroHighlight')}>{hero.titleHighlight}</span><br />
+          <span {...ed('heroPrefix')}>{hero.titlePrefix}</span>{" "}<br />
+          <span class="highlight-gold" {...ed('heroHighlight')}>{hero.titleHighlight}</span>{" "}<br />
           <span {...ed('heroSuffix')}>{hero.titleSuffix}</span>
         </h1>
 

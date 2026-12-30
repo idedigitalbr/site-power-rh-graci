@@ -15,7 +15,7 @@ const helpOptions = [
   'Outro desafio estratégico',
 ].map((option, index) => typeof Astro.props[`helpOption${index + 1}`] === 'string' && (Astro.props[`helpOption${index + 1}`] as string).trim() ? Astro.props[`helpOption${index + 1}`] as string : option);
 const helpPlaceholder = typeof Astro.props.helpPlaceholder === 'string' ? Astro.props.helpPlaceholder as string : 'Qual é o maior desafio atual da sua empresa?';
-const metrics = siteContent.metrics.map((item, index) => ({ ...item, number: Astro.props[`metricNumber${index + 1}`] ?? item.number, label: Astro.props[`metricLabel${index + 1}`] ?? item.label }));
+const metrics = siteContent.metrics.map((item, index) => ({ ...item, number: Astro.props[`metricNumber${index + 1}`] ?? item.number, label: Astro.props[`metricLabel${index + 1}`] ?? item.label, slot: index + 1 })).filter((item) => item.number);
 const original = siteContent.s2Consultoria;
 const s2Consultoria = { ...original,
   eyebrow: Astro.props.eyebrow ?? original.eyebrow,
@@ -67,7 +67,7 @@ const ed = editor(Astro.props.ed);
       <!-- COLUNA 1: GRID 2x2 DE CARDS DE MÉTRICAS                       -->
       <!-- ============================================================ -->
       <div class="s2-metrics-grid">
-        {metrics.map((item, index) => (
+        {metrics.map((item) => (
           <div class="s2-metric-card">
             <div class="s2-metric-icon">
               {item.iconType === 'chart' && (
@@ -100,8 +100,8 @@ const ed = editor(Astro.props.ed);
                 </svg>
               )}
             </div>
-            <div class="s2-metric-number" {...ed(`metricNumber${index + 1}`)}>{item.number}</div>
-            <div class="s2-metric-label" {...ed(`metricLabel${index + 1}`)}>{item.label}</div>
+            <div class="s2-metric-number" {...ed(`metricNumber${item.slot}`)}>{item.number}</div>
+            <div class="s2-metric-label" {...ed(`metricLabel${item.slot}`)}>{item.label}</div>
           </div>
         ))}
       </div>

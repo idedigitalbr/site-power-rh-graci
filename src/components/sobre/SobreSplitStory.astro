@@ -14,9 +14,9 @@ const value = (key: string, fallback: string) => typeof Astro.props[key] === 'st
 const historia = { ...original, eyebrow: value('eyebrow', original.eyebrow), founderName: value('founderName', original.founderName), founderRole: value('founderRole', original.founderRole), subtitle: value('subtitle', '+30 ANOS DE EXPERIÊNCIA E TRANSFORMAÇÃO CORPORATIVA'), quote: value('quote', original.quote), paragraphs: original.paragraphs.map((paragraph, index) => value(`paragraph${index + 1}`, paragraph)), credentials: original.credentials.map((credential, index) => ({ ...credential, text: value(`credential${index + 1}`, credential.text) })) };
 const indicators = [
   ['+30', 'ANOS DE EXPERIÊNCIA EXECUTIVA'],
-  ['2.000+', 'COLABORADORES SOB GESTÃO'],
-  ['2', 'OPERAÇÕES DE M&A ESTRUTURADAS'],
-].map(([number, label], index) => ({ number: value(`indicatorNumber${index + 1}`, number), label: value(`indicatorLabel${index + 1}`, label) }));
+  ['2.000+', 'COLABORADORES EM OPERAÇÃO SOB SUA GESTÃO'],
+  ['', ''],
+].map(([number, label], index) => ({ number: value(`indicatorNumber${index + 1}`, number), label: value(`indicatorLabel${index + 1}`, label), slot: index + 1 })).filter((item) => item.number);
 const uploaded = typeof Astro.props.photo === 'string' ? uploadedImage(Astro.props.photo) : undefined;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const ed = editor(Astro.props.ed);
@@ -40,6 +40,7 @@ const ed = editor(Astro.props.ed);
           />
         </div>
 
+        {historia.quote && (
         <blockquote class="sobre-story-quote">
           <span class="sobre-quote-mark" aria-hidden="true">“</span>
           <p class="sobre-quote-text" {...ed('quote')}>{historia.quote}</p>
@@ -47,6 +48,7 @@ const ed = editor(Astro.props.ed);
             <strong>{historia.founderName}</strong> · {historia.founderRole}
           </footer>
         </blockquote>
+        )}
       </div>
 
       <!-- Coluna Direita: Conteúdo Biográfico, Credenciais & Indicadores Oficiais -->
@@ -59,11 +61,11 @@ const ed = editor(Astro.props.ed);
           {historia.paragraphs[0]}
         </p>
 
-        {historia.paragraphs.length > 1 && (
+        {historia.paragraphs.slice(1).some(Boolean) && (
           <div class="bio-expandable-wrap" data-bio-accordion>
             <div class="bio-expandable-panel" id={`sobre-bio-extra${suffix}`} role="region">
               <div class="bio-expandable-inner">
-                {historia.paragraphs.slice(1).map((paragraph, p) => (
+                {historia.paragraphs.slice(1).map((paragraph, p) => paragraph && (
                   <p class="sobre-bio-text sobre-bio-extra-p" {...ed(`paragraph${p + 2}`)}>
                     {paragraph}
                   </p>
@@ -125,10 +127,10 @@ const ed = editor(Astro.props.ed);
 
         <!-- Indicadores / KPIs Consolidados com a ID Visual de Métricas da Home -->
         <div class="sobre-metrics-bar">
-          {indicators.map((indicator, n) => (
+          {indicators.map((indicator) => (
             <div class="sobre-metric-box">
-              <span class="sobre-metric-num" {...ed(`indicatorNumber${n + 1}`)}>{indicator.number}</span>
-              <span class="sobre-metric-lbl" {...ed(`indicatorLabel${n + 1}`)}>{indicator.label}</span>
+              <span class="sobre-metric-num" {...ed(`indicatorNumber${indicator.slot}`)}>{indicator.number}</span>
+              <span class="sobre-metric-lbl" {...ed(`indicatorLabel${indicator.slot}`)}>{indicator.label}</span>
             </div>
           ))}
         </div>
@@ -275,7 +277,7 @@ const ed = editor(Astro.props.ed);
 
   .sobre-metrics-bar {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 16px;
     padding-top: 24px;
     border-top: 1px solid var(--final-border-subtle, #EDE7DD);

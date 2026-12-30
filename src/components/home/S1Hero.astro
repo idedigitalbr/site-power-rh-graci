@@ -63,8 +63,8 @@ const ed = editor(Astro.props.ed);
       <div class="hero-copy-box">
         <span class="hero-eyebrow-final" {...ed('eyebrow')}>{hero.eyebrow}</span>
         <h1 class="hero-title-final">
-          <span {...ed('headlinePrefix')}>{hero.headlinePrefix}</span><br />
-          quando <span class="highlight-gold" {...ed('headlineHighlight')}>{hero.headlineHighlight}</span><br />
+          <span {...ed('headlinePrefix')}>{hero.headlinePrefix}</span>{" "}<br />
+          quando <span class="highlight-gold" {...ed('headlineHighlight')}>{hero.headlineHighlight}</span>{" "}<br />
           <span {...ed('headlineSuffix')}>{hero.headlineSuffix}</span>
         </h1>
         {subtitleHtml !== null ? <div class="hero-subtitle-final" {...ed('subtitle')} set:html={subtitleHtml} /> : <p class="hero-subtitle-final" {...ed('subtitle')}>{hero.subtitle}</p>}

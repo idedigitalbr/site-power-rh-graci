@@ -10,7 +10,7 @@ Site institucional da PowerRH (Graciete Corrêa), em Astro
 
 ## Regras que não mudam
 - PALETA RESOLVIDA: não mudar as cores do site (decisão de 02/12/2026, as cores atuais estão aprovadas)
-- Padrão de termos: pessoa = Advisor, serviço = Advisory, CTA = "Advisor Estratégico"
+- Padrão de termos: pessoa = Advisor, serviço = Advisory, CTA = "Falar com a especialista"
 - Antes de mexer em qualquer página, ler o `.MD/CHECKLIST.md` e marcar nele o que foi feito
 
 ## Responsáveis

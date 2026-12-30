@@ -31,7 +31,7 @@ const ed = editor(Astro.props.ed);
         <div class="contato-hero-copy">
           <span class="hero-eyebrow-final" {...ed('eyebrow')}>{heroData.eyebrow ?? 'DIAGNÓSTICO ESTRATÉGICO'}</span>
           <h1 class="hero-title-final">
-            <span {...ed('titleFirst')}>{heroData.titleFirst ?? 'Vamos conversar sobre'}</span><br />
+            <span {...ed('titleFirst')}>{heroData.titleFirst ?? 'Vamos conversar sobre'}</span>{" "}<br />
             o <span class="highlight-gold" {...ed('titleHighlight')}>{heroData.titleHighlight ?? 'próximo ciclo da sua empresa.'}</span>
           </h1>
           <p class="hero-subtitle-final" {...ed('description')}>

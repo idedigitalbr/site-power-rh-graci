@@ -17,6 +17,12 @@ const suffix = instanceSuffix(Astro.props.instanceId);
 const content = Astro.props.content;
 const value = (key: string, fallback: string) => typeof content?.[key] === 'string' ? content[key] as string : fallback;
 const ed = editor(Astro.props.ed);
+// Indicador sem número não aparece.
+const kpis = [
+  ['+30', 'Anos de experiência executiva em Gente e Gestão'],
+  ['2.000+', 'Colaboradores em operação sob sua gestão de pessoas'],
+  ['', ''],
+].map(([number, label], index) => ({ number: value(`metricNumber${index + 1}`, number), label: value(`metricLabel${index + 1}`, label), slot: index + 1 })).filter((kpi) => kpi.number);
 ---
 
 <section class="section-autoridade-metodo" id={`metodo-atuacao${suffix}`}>
@@ -35,18 +41,12 @@ const ed = editor(Astro.props.ed);
 
     <!-- 3 Indicadores de Autoridade Executiva -->
     <div class="autoridade-kpis-grid">
-      <div class="kpi-box-item">
-        <span class="kpi-number" {...ed('metricNumber1')}>{value('metricNumber1', '+30')}</span>
-        <span class="kpi-label" {...ed('metricLabel1')}>{value('metricLabel1', 'Anos de experiência executiva em Gente e Gestão')}</span>
-      </div>
-      <div class="kpi-box-item">
-        <span class="kpi-number" {...ed('metricNumber2')}>{value('metricNumber2', '2')}</span>
-        <span class="kpi-label" {...ed('metricLabel2')}>{value('metricLabel2', 'Grandes operações de M&A estruturadas e integradas')}</span>
-      </div>
-      <div class="kpi-box-item">
-        <span class="kpi-number" {...ed('metricNumber3')}>{value('metricNumber3', '2')}</span>
-        <span class="kpi-label" {...ed('metricLabel3')}>{value('metricLabel3', 'Certificações GPTW conquistadas sob sua liderança')}</span>
-      </div>
+      {kpis.map((kpi) => (
+        <div class="kpi-box-item">
+          <span class="kpi-number" {...ed(`metricNumber${kpi.slot}`)}>{kpi.number}</span>
+          <span class="kpi-label" {...ed(`metricLabel${kpi.slot}`)}>{kpi.label}</span>
+        </div>
+      ))}
     </div>
 
     <!-- Metodologia em Barra Horizontal Minimalista -->
@@ -126,7 +126,8 @@ const ed = editor(Astro.props.ed);
     position: relative;
     z-index: 2;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 340px));
+    justify-content: center;
     gap: 24px;
     margin-bottom: 50px;
   }
