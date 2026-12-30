@@ -253,7 +253,7 @@ export const siteContent = {
       { label: 'Contato', href: '/contato' },
     ],
     cta: {
-      text: 'ENTRAR EM CONTATO',
+      text: 'FALAR COM A ESPECIALISTA',
       href: 'https://wa.me/5591998081949?text=Ol%C3%A1%2C+gostaria+de+conversar+com+a+PowerRH',
     },
   },
@@ -264,7 +264,7 @@ export const siteContent = {
     headlineHighlight: 'pessoas e estratégia',
     headlineSuffix: 'caminham juntas.',
     subtitle: 'Conectamos decisões sobre pessoas, cultura, processos e estrutura aos resultados do negócio, a partir do pensamento sistêmico.',
-    ctaText: 'ADVISOR ESTRATÉGICO',
+    ctaText: 'FALAR COM A ESPECIALISTA',
     ctaHref: 'https://wa.me/5591998081949?text=Ol%C3%A1%2C+gostaria+de+conversar+sobre+Advisor+Estrat%C3%A9gico+com+a+PowerRH',
     miniBadges: [
       { line1: 'VISÃO', line2: 'ESTRATÉGICA' },
@@ -273,9 +273,9 @@ export const siteContent = {
       { line1: 'PARCERIA', line2: 'DE LONGO PRAZO' },
     ],
     form: {
-      title: 'Fale com a nossa especialista',
+      title: 'Falar com a especialista',
       desc: 'Receba um diagnóstico inicial para a sua empresa.',
-      buttonText: 'SOLICITAR DIAGNÓSTICO →',
+      buttonText: 'FALAR COM A ESPECIALISTA →',
       securityText: 'Seus dados estão seguros conosco.',
     },
   },
@@ -310,9 +310,9 @@ export const siteContent = {
     headlineHighlight: 'organizações.',
     description: 'A PowerRH atua com Advisory de Negócios e Consultoria em DHO. Apoiamos empresários, sócios e executivos a definir prioridades, desenvolver lideranças e estruturar a gestão com uma visão sistêmica do negócio.',
     form: {
-      title: 'Fale com a nossa especialista',
+      title: 'Falar com a especialista',
       desc: 'Receba um diagnóstico inicial para a sua empresa.',
-      buttonText: 'SOLICITAR DIAGNÓSTICO →',
+      buttonText: 'FALAR COM A ESPECIALISTA →',
       securityText: 'Seus dados estão seguros conosco.',
     },
   },
@@ -471,7 +471,7 @@ export const siteContent = {
     eyebrow: 'DÚVIDAS FREQUENTES',
     title: 'Conheça melhor nossa forma de atuação',
     desc: 'Confira as respostas para as dúvidas mais comuns sobre o formato de trabalho da PowerRH.',
-    ctaText: 'ENTRAR EM CONTATO',
+    ctaText: 'FALAR COM A ESPECIALISTA',
     ctaHref: 'https://wa.me/5591998081949?text=Ol%C3%A1%2C+tenho+uma+d%C3%BAvida+sobre+a+PowerRH',
     items: [
       {
@@ -499,7 +499,7 @@ export const siteContent = {
       'Conversa direta com a especialista',
       'Soluções sob medida para a sua realidade',
     ],
-    ctaText: 'ADVISOR ESTRATÉGICO →',
+    ctaText: 'FALAR COM A ESPECIALISTA →',
     ctaHref: '/contato',
   },
 
@@ -685,7 +685,7 @@ export const siteContent = {
       title: 'Construa o futuro da sua empresa com apoio especializado.',
       desc: 'Agende uma conversa estratégica com Graciete Corrêa e descubra como transformar seus desafios de pessoas em vantagens competitivas sustentáveis.',
       image: 'assets/imagens-diversas/fotos_graci_ia/07_CTA_FINAL_E_CONTATO/05_sala_com_vista_porto.webp',
-      buttonText: 'SOLICITAR DIAGNÓSTICO →',
+      buttonText: 'FALAR COM A ESPECIALISTA →',
       whatsappText: 'FALAR NO WHATSAPP',
       whatsappHref: 'https://wa.me/5591998081949?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20sobre%20uma%20consultoria%20com%20a%20PowerRH',
     },

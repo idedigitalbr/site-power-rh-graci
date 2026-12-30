@@ -45,8 +45,8 @@ const ed = editor(Astro.props.ed);
           <!-- Coluna Esquerda: Formulário do Briefing -->
           <div class="contato-form-card">
             <div class="contato-form-header">
-              <span class="contato-eyebrow" {...ed('eyebrow')}>{formData.eyebrow ?? 'AGENDAMENTO EXECUTIVO'}</span>
-              <h2 class="contato-form-title" {...ed('title')}>{formData.title ?? 'Solicite uma Reunião de Diagnóstico'}</h2>
+              <span class="contato-eyebrow" {...ed('eyebrow')}>{formData.eyebrow ?? 'ATENDIMENTO ESTRATÉGICO'}</span>
+              <h2 class="contato-form-title" {...ed('title')}>{formData.title ?? 'Falar com a especialista'}</h2>
               <p class="contato-form-desc" {...ed('description')}>
                 {formData.description ?? 'Preencha os dados abaixo para contextualizar o momento da sua empresa antes da nossa conversa inicial.'}
               </p>
@@ -138,7 +138,7 @@ const ed = editor(Astro.props.ed);
               </label>
 
               <button type="submit" class="contato-submit-btn">
-                <span {...ed('button')}>{formData.button ?? 'SOLICITAR REUNIÃO DE DIAGNÓSTICO →'}</span>
+                <span {...ed('button')}>{formData.button ?? 'FALAR COM A ESPECIALISTA →'}</span>
               </button>
 
               <div id={`contato-form-feedback${suffix}`} class="contato-feedback" role="status" aria-live="polite" hidden></div>
@@ -163,7 +163,7 @@ const ed = editor(Astro.props.ed);
               </a>
             </div>
 
-            <div class="contato-direct-card">
+            <div class="contato-direct-card" data-contato-direto>
               <span class="contato-eyebrow">ATENDIMENTO DIRETO</span>
               <h3 class="direct-title" {...ed('channelsTitle')}>{formData.channelsTitle ?? 'Canais oficiais da PowerRH'}</h3>
 
@@ -245,7 +245,7 @@ const ed = editor(Astro.props.ed);
 
       const mountedAt = Date.now();
       let lastSubmitAt = 0;
-      const defaultBtnText = submitBtn.textContent?.trim() || 'SOLICITAR REUNIÃO DE DIAGNÓSTICO →';
+      const defaultBtnText = submitBtn.textContent?.trim() || 'FALAR COM A ESPECIALISTA →';
 
       const phoneInput = form.querySelector('input[name="telefone"]');
       phoneInput?.addEventListener('input', () => {
@@ -345,6 +345,9 @@ const ed = editor(Astro.props.ed);
         submitBtn.disabled = true;
         submitBtn.setAttribute('aria-busy', 'true');
         submitBtn.textContent = 'PREPARANDO SOLICITAÇÃO...';
+        // A guia do WhatsApp é aberta já no clique, senão o navegador a bloqueia depois do envio.
+        const guia = window.open('', '_blank');
+        if (guia) guia.opener = null;
 
         const endpoint = (form.dataset.endpoint || '').trim();
         if (!endpoint) {
@@ -368,6 +371,7 @@ const ed = editor(Astro.props.ed);
             if (!resp.ok) throw new Error('Falha no envio');
           } catch {
             clearTimeout(timeoutId);
+            guia?.close();
             submitBtn.disabled = false;
             submitBtn.removeAttribute('aria-busy');
             submitBtn.textContent = defaultBtnText;
@@ -392,7 +396,8 @@ const ed = editor(Astro.props.ed);
         const mailtoSubject = encodeURIComponent(`Reunião de Diagnóstico — ${empresa}`);
         const mailtoBody = encodeURIComponent(mensagem.replace(/\*/g, ''));
         const mailtoUrl = `mailto:contato@powerrh.com.br?subject=${mailtoSubject}&body=${mailtoBody}`;
-        const opened = window.open(waUrl, '_blank', 'noopener,noreferrer');
+        if (guia) guia.location.href = waUrl;
+        const opened = Boolean(guia);
 
         submitBtn.disabled = false;
         submitBtn.removeAttribute('aria-busy');

@@ -67,6 +67,7 @@ const ed = editor(Astro.props.ed);
               variant="gold"
               class="w-full text-center flex items-center justify-center py-3.5 px-6.5"
               whatsapp={isWhatsappCta}
+              data-especialista={ctaHref.endsWith('/contato') || undefined}
             >
               <span {...ed('ctaText')}>{ctaBanner.ctaText}</span>
             </Button>

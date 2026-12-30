@@ -298,7 +298,7 @@ export const servicosHubOficial = {
       "Pessoas, Liderança e Performance",
       "Processos e Estrutura Organizacional"
     ],
-    "ctaText": "FALAR COM A POWERRH",
+    "ctaText": "FALAR COM A ESPECIALISTA",
     "ctaHref": "https://wa.me/5591998081949?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20com%20a%20PowerRH%20sobre%20as%20solu%C3%A7%C3%B5es."
   },
   "intro": {
@@ -392,7 +392,7 @@ export const servicosHubOficial = {
       "Processos e responsabilidades claros"
     ],
     "image": "assets/imagens-diversas/fotos_graci_ia/07_CTA_FINAL_E_CONTATO/59_reuniao_fechamento.webp",
-    "ctaText": "ENTRAR EM CONTATO",
+    "ctaText": "FALAR COM A ESPECIALISTA",
     "ctaHref": "https://wa.me/5591998081949?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20com%20a%20PowerRH%20sobre%20um%20projeto%20de%20Advisory%20ou%20DHO."
   }
 };
@@ -419,7 +419,7 @@ export const servicosDetalhadosOficiais = {
         "Governança e sucessão familiar",
         "Cultura organizacional"
       ],
-      "ctaText": "CONVERSAR SOBRE ESTA SOLUÇÃO",
+      "ctaText": "FALAR COM A ESPECIALISTA",
       "ctaHref": "https://wa.me/5591998081949?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20com%20a%20PowerRH%20sobre%20Advisory%20de%20Neg%C3%B3cios."
     },
     "scenarios": {
@@ -591,7 +591,7 @@ export const servicosDetalhadosOficiais = {
         "Respeito às informações estratégicas compartilhadas"
       ],
       "image": "assets/imagens-diversas/fotos_graci_ia/07_CTA_FINAL_E_CONTATO/59_reuniao_fechamento.webp",
-      "ctaText": "ENTRAR EM CONTATO",
+      "ctaText": "FALAR COM A ESPECIALISTA",
       "ctaHref": "https://wa.me/5591998081949?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20com%20a%20PowerRH%20sobre%20Advisory%20de%20Neg%C3%B3cios."
     }
   },
@@ -617,7 +617,7 @@ export const servicosDetalhadosOficiais = {
         "Desenvolvimento de lideranças e líderes de líderes",
         "Performance"
       ],
-      "ctaText": "CONVERSAR SOBRE ESTA SOLUÇÃO",
+      "ctaText": "FALAR COM A ESPECIALISTA",
       "ctaHref": "https://wa.me/5591998081949?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20com%20a%20PowerRH%20sobre%20Pessoas%2C%20Lideran%C3%A7a%20e%20Performance."
     },
     "scenarios": {
@@ -789,7 +789,7 @@ export const servicosDetalhadosOficiais = {
         "Respeito às informações estratégicas compartilhadas"
       ],
       "image": "assets/imagens-diversas/fotos_graci_ia/07_CTA_FINAL_E_CONTATO/59_reuniao_fechamento.webp",
-      "ctaText": "ENTRAR EM CONTATO",
+      "ctaText": "FALAR COM A ESPECIALISTA",
       "ctaHref": "https://wa.me/5591998081949?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20com%20a%20PowerRH%20sobre%20Pessoas%2C%20Lideran%C3%A7a%20e%20Performance."
     }
   },
@@ -816,7 +816,7 @@ export const servicosDetalhadosOficiais = {
         "Plano de Cargos, Carreiras e Salários",
         "RH estratégico e sistemas de gestão de pessoas"
       ],
-      "ctaText": "CONVERSAR SOBRE ESTA SOLUÇÃO",
+      "ctaText": "FALAR COM A ESPECIALISTA",
       "ctaHref": "https://wa.me/5591998081949?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20com%20a%20PowerRH%20sobre%20Processos%20e%20Estrutura%20Organizacional."
     },
     "scenarios": {
@@ -999,7 +999,7 @@ export const servicosDetalhadosOficiais = {
         "Respeito às informações estratégicas compartilhadas"
       ],
       "image": "assets/imagens-diversas/fotos_graci_ia/07_CTA_FINAL_E_CONTATO/59_reuniao_fechamento.webp",
-      "ctaText": "ENTRAR EM CONTATO",
+      "ctaText": "FALAR COM A ESPECIALISTA",
       "ctaHref": "https://wa.me/5591998081949?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20com%20a%20PowerRH%20sobre%20Processos%20e%20Estrutura%20Organizacional."
     }
   }

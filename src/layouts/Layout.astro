@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import EspecialistaModal from '../components/common/EspecialistaModal.astro';
 import { siteOrigin } from '../lib/siteOrigin';
 
 interface Props {
@@ -58,6 +59,7 @@ const pageDescription = description;
   </head>
   <body>
     <slot />
+    <EspecialistaModal />
 
     <!-- Script de Interatividade Unificado (FAQ Accordion, Smooth Scroll) -->
     <script is:inline>

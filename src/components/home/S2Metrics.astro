@@ -246,7 +246,7 @@ const ed = editor(Astro.props.ed);
 
       const mountedAt = Date.now();
       let lastSubmitAt = 0;
-      const defaultBtnText = submitBtn.textContent?.trim() || 'SOLICITAR DIAGNÓSTICO →';
+      const defaultBtnText = submitBtn.textContent?.trim() || 'FALAR COM A ESPECIALISTA →';
 
       const phoneInput = form.querySelector('input[name="telefone"]');
       phoneInput?.addEventListener('input', () => {
@@ -335,6 +335,9 @@ const ed = editor(Astro.props.ed);
         submitBtn.disabled = true;
         submitBtn.setAttribute('aria-busy', 'true');
         submitBtn.textContent = 'PREPARANDO SOLICITAÇÃO...';
+        // A guia do WhatsApp é aberta já no clique, senão o navegador a bloqueia depois do envio.
+        const guia = window.open('', '_blank');
+        if (guia) guia.opener = null;
 
         const endpoint = (form.dataset.endpoint || '').trim();
         if (!endpoint) {
@@ -358,6 +361,7 @@ const ed = editor(Astro.props.ed);
             if (!resp.ok) throw new Error('Falha no envio');
           } catch {
             clearTimeout(timeoutId);
+            guia?.close();
             submitBtn.disabled = false;
             submitBtn.removeAttribute('aria-busy');
             submitBtn.textContent = defaultBtnText;
@@ -381,7 +385,8 @@ const ed = editor(Astro.props.ed);
         const mailtoSubject = encodeURIComponent(`Solicitação de Diagnóstico — ${empresa}`);
         const mailtoBody = encodeURIComponent(mensagem.replace(/\*/g, ''));
         const mailtoUrl = `mailto:contato@powerrh.com.br?subject=${mailtoSubject}&body=${mailtoBody}`;
-        const opened = window.open(waUrl, '_blank', 'noopener,noreferrer');
+        if (guia) guia.location.href = waUrl;
+        const opened = Boolean(guia);
 
         submitBtn.disabled = false;
         submitBtn.removeAttribute('aria-busy');

@@ -3076,7 +3076,7 @@
      "headline_highlight": "pessoas e estratégia",
      "headline_suffix": "caminham juntas.",
      "subtitle": "Conectamos decisões sobre pessoas, cultura, processos e estrutura aos resultados do negócio, a partir do pensamento sistêmico.",
-     "cta_text": "ADVISOR ESTRATÉGICO"
+     "cta_text": "FALAR COM A ESPECIALISTA"
     }
    }
   ],
@@ -3104,7 +3104,7 @@
      "eyebrow": "DÚVIDAS FREQUENTES",
      "title": "Conheça melhor nossa forma de atuação",
      "desc": "Confira as respostas para as dúvidas mais comuns sobre o formato de trabalho da PowerRH.",
-     "cta_text": "ENTRAR EM CONTATO",
+     "cta_text": "FALAR COM A ESPECIALISTA",
      "question1": "Quais tipos de empresas a PowerRH atende?",
      "answer1": "Apoiamos empresários, sócios e executivos, especialmente de empresas familiares e negócios liderados por seus proprietários que desejam profissionalizar a gestão, desenvolver lideranças, organizar processos e preparar sucessores.",
      "question2": "Como começa um projeto com a PowerRH?",
@@ -3125,9 +3125,9 @@
      "headline_middle": "transformando",
      "headline_highlight": "organizações.",
      "description": "A PowerRH atua com Advisory de Negócios e Consultoria em DHO. Apoiamos empresários, sócios e executivos a definir prioridades, desenvolver lideranças e estruturar a gestão com uma visão sistêmica do negócio.",
-     "form_title": "Fale com a nossa especialista",
+     "form_title": "Falar com a especialista",
      "form_desc": "Receba um diagnóstico inicial para a sua empresa.",
-     "button_text": "SOLICITAR DIAGNÓSTICO →",
+     "button_text": "FALAR COM A ESPECIALISTA →",
      "security_text": "Seus dados estão seguros conosco.",
      "metric_number1": "+30",
      "metric_label1": "anos de experiência executiva",
@@ -3240,7 +3240,7 @@
     "status": "published",
     "data": {
      "desc": "A PowerRH conecta estratégia, pessoas e processos para desenvolver a gestão e fortalecer a continuidade do negócio.",
-     "cta_text": "ADVISOR ESTRATÉGICO →",
+     "cta_text": "FALAR COM A ESPECIALISTA →",
      "check1": "Diagnóstico inicial sem compromisso",
      "check2": "Conversa direta com a especialista",
      "check3": "Soluções sob medida para a sua realidade"
@@ -3330,10 +3330,10 @@
     "slug": "principal",
     "status": "published",
     "data": {
-     "eyebrow": "AGENDAMENTO EXECUTIVO",
-     "title": "Solicite uma Reunião de Diagnóstico",
+     "eyebrow": "ATENDIMENTO ESTRATÉGICO",
+     "title": "Falar com a especialista",
      "description": "Preencha os dados abaixo para contextualizar o momento da sua empresa antes da nossa conversa inicial.",
-     "button": "SOLICITAR REUNIÃO DE DIAGNÓSTICO →",
+     "button": "FALAR COM A ESPECIALISTA →",
      "privacy_title": "Sigilo e discrição executiva desde o primeiro contato.",
      "privacy_description": "Todas as informações compartilhadas sobre estrutura societária, liderança, sucessão e momento do negócio são tratadas pela PowerRH com ética, discrição e confidencialidade.",
      "channels_title": "Canais oficiais da PowerRH"
@@ -3391,7 +3391,7 @@
      "hero_highlight": "visão sistêmica",
      "hero_suffix": "do negócio e de suas pessoas.",
      "hero_lead": "Apoiamos empresários, sócios e executivos na análise de desafios, na definição de prioridades e nas decisões sobre gestão e pessoas que orientam o crescimento e a continuidade do negócio.",
-     "hero_cta": "CONVERSAR SOBRE ESTA SOLUÇÃO",
+     "hero_cta": "FALAR COM A ESPECIALISTA",
      "scenario_eyebrow": "DESAFIOS QUE ENFRENTAMOS",
      "scenario_title": "Quando faz sentido investir em advisory e cultura?",
      "scenario_subtitle": "Avaliamos a realidade de cada organização antes de construir o escopo do trabalho.",
@@ -3416,7 +3416,7 @@
      "hero_highlight": "lideranças preparadas",
      "hero_suffix": "e equipes que evoluem.",
      "hero_lead": "Preparamos líderes e equipes para entregar os resultados esperados, com clareza sobre suas responsabilidades, feedback e desenvolvimento contínuo.",
-     "hero_cta": "CONVERSAR SOBRE ESTA SOLUÇÃO",
+     "hero_cta": "FALAR COM A ESPECIALISTA",
      "scenario_eyebrow": "DESAFIOS QUE ENFRENTAMOS",
      "scenario_title": "Quando faz sentido investir em liderança e performance?",
      "scenario_subtitle": "Avaliamos a realidade de cada organização antes de construir o escopo do trabalho.",
@@ -3441,7 +3441,7 @@
      "hero_highlight": "fortalecem a execução",
      "hero_suffix": "e a autonomia das equipes.",
      "hero_lead": "Organizamos cargos, responsabilidades e fluxos de trabalho. Implantamos rotinas de acompanhamento que fortalecem a execução e ajudam equipes e lideranças a melhorar suas entregas.",
-     "hero_cta": "CONVERSAR SOBRE ESTA SOLUÇÃO",
+     "hero_cta": "FALAR COM A ESPECIALISTA",
      "scenario_eyebrow": "DESAFIOS QUE ENFRENTAMOS",
      "scenario_title": "Quando faz sentido investir em processos e estrutura?",
      "scenario_subtitle": "Avaliamos a realidade de cada organização antes de construir o escopo do trabalho.",
@@ -3561,8 +3561,8 @@
      "about": "Sobre",
      "solutions": "Soluções",
      "contact": "Contato",
-     "cta_text": "ENTRAR EM CONTATO",
-     "cta_mobile": "Entrar em contato",
+     "cta_text": "FALAR COM A ESPECIALISTA",
+     "cta_mobile": "Falar com a especialista",
      "cta_url": "https://wa.me/5591998081949?text=Ol%C3%A1%2C+gostaria+de+conversar+com+a+PowerRH"
     }
    }

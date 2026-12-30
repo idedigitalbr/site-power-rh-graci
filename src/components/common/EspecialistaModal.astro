@@ -1,0 +1,164 @@
+---
+// Pré-formulário "Falar com a especialista": abre a partir dos botões de chamada,
+// grava o contato em "Contatos" e continua a conversa no WhatsApp, em nova guia.
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const numero = '5591998081949';
+const interesses = [
+  'Atendimento geral',
+  'Advisory de Negócios',
+  'Pessoas, Liderança e Performance',
+  'Processos e Estrutura Organizacional',
+];
+const rota = Astro.url.pathname;
+const inicial = rota.includes('advisory') ? interesses[1] : rota.includes('pessoas') ? interesses[2] : rota.includes('processos') ? interesses[3] : interesses[0];
+---
+<dialog id="especialista-modal" class="esp-modal" aria-labelledby="especialista-titulo" data-numero={numero}>
+  <button type="button" class="esp-close" aria-label="Fechar">×</button>
+  <span class="esp-eyebrow">PowerRH · Graciete Corrêa</span>
+  <h2 id="especialista-titulo" class="esp-title">Falar com a especialista</h2>
+  <p class="esp-desc">Deixe seus dados e continue a conversa pelo WhatsApp.</p>
+  <form class="esp-form" data-endpoint="/_emdash/api/plugins/powerrh-contatos/enviar" novalidate>
+    <div class="esp-honeypot" aria-hidden="true">
+      <label for="esp-website">Não preencha este campo</label>
+      <input type="text" id="esp-website" name="website" tabindex="-1" autocomplete="off" />
+    </div>
+    <label class="esp-field">Nome *<input name="nome" autocomplete="name" required /></label>
+    <div class="esp-row">
+      <label class="esp-field">E-mail *<input name="email" type="email" autocomplete="email" required /></label>
+      <label class="esp-field">Telefone / WhatsApp *<input name="telefone" type="tel" autocomplete="tel" placeholder="(00) 00000-0000" required /></label>
+    </div>
+    <label class="esp-field">Empresa<input name="empresa" autocomplete="organization" /></label>
+    <label class="esp-field">Assunto de interesse
+      <select name="ajuda">{interesses.map((item) => <option selected={item === inicial}>{item}</option>)}</select>
+    </label>
+    <p class="esp-erro" role="alert" hidden></p>
+    <button type="submit" class="esp-submit">Falar com a especialista →</button>
+    <p class="esp-nota">Ao enviar, você concorda com a <a href={`${base}/privacidade`}>Política de Privacidade</a>.</p>
+  </form>
+  <div class="esp-ok" role="status" hidden>
+    <p>Recebemos seus dados.</p>
+    <a class="esp-submit" data-continuar target="_blank" rel="noopener noreferrer">Continuar no WhatsApp →</a>
+  </div>
+</dialog>
+
+<script>
+  const modal = document.getElementById('especialista-modal') as HTMLDialogElement | null;
+  if (modal) {
+    const form = modal.querySelector('form')!;
+    const erro = modal.querySelector<HTMLElement>('.esp-erro')!;
+    const ok = modal.querySelector<HTMLElement>('.esp-ok')!;
+    const enviar = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const rotulo = enviar.textContent!;
+
+    // Botões que levavam direto ao WhatsApp abrem a janela. Canais de contato
+    // (rodapé, página de contato e retorno dos formulários) continuam diretos.
+    document.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const link = (event.target as Element).closest?.('a');
+      if (!link || link.closest('#especialista-modal, footer, [data-contato-direto], [role="status"]')) return;
+      if (!link.href.includes('wa.me') && !link.hasAttribute('data-especialista')) return;
+      event.preventDefault();
+      form.hidden = false;
+      ok.hidden = true;
+      erro.hidden = true;
+      modal.showModal();
+    });
+
+    modal.querySelector('.esp-close')!.addEventListener('click', () => modal.close());
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) modal.close();
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const dados = Object.fromEntries(new FormData(form)) as Record<string, string>;
+      const falhar = (mensagem: string) => {
+        erro.textContent = mensagem;
+        erro.hidden = false;
+      };
+      erro.hidden = true;
+      if (dados.nome.trim().length < 2) return falhar('Informe seu nome.');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(dados.email.trim())) return falhar('Informe um e-mail válido.');
+      if (dados.telefone.replace(/\D/g, '').length < 10) return falhar('Informe um telefone com DDD.');
+
+      const mensagem = [
+        'Olá, Graciete! Quero falar com a especialista.',
+        '',
+        `*Nome:* ${dados.nome.trim()}`,
+        `*E-mail:* ${dados.email.trim()}`,
+        `*Telefone/WhatsApp:* ${dados.telefone.trim()}`,
+        ...(dados.empresa.trim() ? [`*Empresa:* ${dados.empresa.trim()}`] : []),
+        `*Assunto:* ${dados.ajuda}`,
+      ].join('\n');
+      const destino = `https://wa.me/${modal.dataset.numero}?text=${encodeURIComponent(mensagem)}`;
+
+      // A guia é aberta já no clique, senão o navegador a bloqueia depois do envio.
+      const guia = window.open('', '_blank');
+      if (guia) guia.opener = null;
+      enviar.disabled = true;
+      enviar.textContent = 'Enviando...';
+      try {
+        const resposta = await fetch(form.dataset.endpoint!, {
+          method: 'POST',
+          headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...dados, origem: `Botão: ${location.pathname}` }),
+          signal: AbortSignal.timeout(15000),
+        });
+        if (!resposta.ok) throw new Error('falha');
+      } catch {
+        guia?.close();
+        falhar('Não foi possível salvar seus dados. Tente de novo em instantes.');
+        return;
+      } finally {
+        enviar.disabled = false;
+        enviar.textContent = rotulo;
+      }
+      if (guia) guia.location.href = destino;
+      ok.querySelector<HTMLAnchorElement>('[data-continuar]')!.href = destino;
+      form.reset();
+      form.hidden = true;
+      ok.hidden = false;
+    });
+  }
+</script>
+
+<style>
+  .esp-modal {
+    width: min(560px, calc(100vw - 24px));
+    max-height: calc(100dvh - 24px);
+    margin: auto;
+    padding: 32px 28px;
+    border: 1px solid rgba(200, 138, 59, 0.35);
+    border-radius: 22px;
+    background: #081624;
+    color: #fff;
+    overflow-y: auto;
+  }
+  .esp-modal::backdrop { background: rgba(4, 12, 20, 0.72); backdrop-filter: blur(3px); }
+  .esp-close {
+    position: absolute; top: 14px; right: 14px; width: 40px; height: 40px;
+    border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.08); color: #fff;
+    font-size: 24px; line-height: 1; cursor: pointer;
+  }
+  .esp-eyebrow { display: block; color: #e2b777; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+  .esp-title { margin: 6px 40px 6px 0; color: #fff; font-size: 26px; line-height: 1.2; }
+  .esp-desc { margin: 0 0 18px; color: rgba(255, 255, 255, 0.72); font-size: 14px; }
+  .esp-form { display: grid; gap: 12px; }
+  .esp-form[hidden], .esp-ok[hidden] { display: none; }
+  .esp-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .esp-field { display: grid; gap: 6px; font-size: 13px; font-weight: 600; }
+  .esp-field input, .esp-field select {
+    width: 100%; padding: 12px 14px; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 12px;
+    background: #0f2234; color: #fff; font: inherit; font-weight: 400; font-size: 16px;
+  }
+  .esp-submit {
+    display: block; width: 100%; padding: 15px 20px; border: 0; border-radius: 999px;
+    background: linear-gradient(135deg, #d59a4a, #b37a31); color: #fff; font-weight: 700;
+    text-align: center; text-decoration: none; cursor: pointer;
+  }
+  .esp-submit:disabled { opacity: 0.7; cursor: wait; }
+  .esp-erro { margin: 0; color: #ffb4a8; font-size: 14px; }
+  .esp-nota { margin: 0; color: rgba(255, 255, 255, 0.6); font-size: 12px; text-align: center; }
+  .esp-nota a { color: #e2b777; }
+  .esp-honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+</style>
