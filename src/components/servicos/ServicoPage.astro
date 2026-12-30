@@ -4,11 +4,9 @@ import Layout from '../../layouts/Layout.astro';
 import S0Header from '../common/S0Header.astro';
 import Footer from '../common/Footer.astro';
 import ServicoHero from './ServicoHero.astro';
-import ServicosNavSelector from './ServicosNavSelector.astro';
 import ServicoEditorialStory from './ServicoEditorialStory.astro';
 import ServicoPilaresMinimal from './ServicoPilaresMinimal.astro';
 import ServicoAutoridadeMetodo from './ServicoAutoridadeMetodo.astro';
-import S8Depoimentos from '../home/S8Depoimentos.astro';
 import S10CtaBanner from '../home/S10CtaBanner.astro';
 import { siteContent } from '../../data/siteContent';
 import { applyServiceContent, applyServiceModules } from '../../data/serviceCms';
@@ -25,8 +23,8 @@ interface Props {
 }
 
 const { slug } = Astro.props;
-const [servico, detalhes, metodo, depoimentos, cta] = await Promise.all(
-  [`servico-${keys[slug]}`, `detalhes-${keys[slug]}`, 'metodo-servicos', 'home-depoimentos', 'home-cta'].map((name) => section(Astro, name)),
+const [servico, detalhes, metodo, cta] = await Promise.all(
+  [`servico-${keys[slug]}`, `detalhes-${keys[slug]}`, 'metodo-servicos', 'home-cta'].map((name) => section(Astro, name)),
 );
 const service = applyServiceModules(applyServiceContent(siteContent.servicos[slug], servico.values), detalhes.values);
 ---
@@ -35,12 +33,9 @@ const service = applyServiceModules(applyServiceContent(siteContent.servicos[slu
   <S0Header currentPage="servicos" currentServiceSlug={service.slug} />
   <main>
     <ServicoHero service={service} ed={servico.ed} />
-    <ServicosNavSelector currentSlug={service.slug} />
     <ServicoEditorialStory service={service} ed={servico.ed} />
     <ServicoPilaresMinimal service={service} ed={detalhes.ed} />
     <ServicoAutoridadeMetodo service={service} content={metodo.values} ed={metodo.ed} />
-    <S8Depoimentos {...depoimentos.values} ed={depoimentos.ed} serviceSlug={service.slug} />
-    <ServicosNavSelector currentSlug={service.slug} variant="bottom" />
     <S10CtaBanner {...cta.values} ed={cta.ed} />
   </main>
   <Footer />
