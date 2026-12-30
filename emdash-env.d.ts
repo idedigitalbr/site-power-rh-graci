@@ -452,72 +452,6 @@ export interface SobreGaleria {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
-export interface ContatoHero {
-  id: string;
-  slug: string | null;
-  status: string;
-  eyebrow?: string;
-  title_first?: string;
-  title_highlight?: string;
-  description?: string;
-  photo?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
-  photo_alt?: string;
-  createdAt: Date;
-  updatedAt: Date;
-  publishedAt: Date | null;
-  byline?: BylineSummary | null;
-  bylines?: ContentBylineCredit[];
-  terms?: Record<string, TaxonomyTerm[]>;
-}
-
-export interface ContatoFormulario {
-  id: string;
-  slug: string | null;
-  status: string;
-  eyebrow?: string;
-  title?: string;
-  description?: string;
-  button?: string;
-  privacy_title?: string;
-  privacy_description?: string;
-  channels_title?: string;
-  label_name?: string;
-  label_email?: string;
-  label_phone?: string;
-  label_company?: string;
-  label_collaborators?: string;
-  label_challenge?: string;
-  collaborators_placeholder?: string;
-  challenge_placeholder?: string;
-  collaborator_option1?: string;
-  collaborator_option2?: string;
-  collaborator_option3?: string;
-  collaborator_option4?: string;
-  challenge_option1?: string;
-  challenge_option2?: string;
-  challenge_option3?: string;
-  challenge_option4?: string;
-  challenge_option5?: string;
-  challenge_option6?: string;
-  consent_text?: string;
-  privacy_link_text?: string;
-  whatsapp_label?: string;
-  whatsapp_value?: string;
-  whatsapp_url?: string;
-  email_label?: string;
-  email_value?: string;
-  address_label?: string;
-  address_value?: string;
-  linkedin_url?: string;
-  instagram_url?: string;
-  createdAt: Date;
-  updatedAt: Date;
-  publishedAt: Date | null;
-  byline?: BylineSummary | null;
-  bylines?: ContentBylineCredit[];
-  terms?: Record<string, TaxonomyTerm[]>;
-}
-
 export interface PrivacidadeConteudo {
   id: string;
   slug: string | null;
@@ -952,8 +886,6 @@ declare module "emdash" {
     sobre_historia: SobreHistoria;
     sobre_fundamentos: SobreFundamento;
     sobre_galeria: SobreGaleria;
-    contato_hero: ContatoHero;
-    contato_formulario: ContatoFormulario;
     privacidade_conteudo: PrivacidadeConteudo;
     servicos_hub_hero: ServicosHubHero;
     servicos_hub_cards: ServicosHubCard;
