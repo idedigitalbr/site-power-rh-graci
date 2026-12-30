@@ -135,6 +135,11 @@
      "slug": "photo",
      "label": "Imagem de abertura opcional",
      "type": "image"
+    },
+    {
+     "slug": "photo_mobile",
+     "label": "Imagem de abertura (celular)",
+     "type": "image"
     }
    ]
   },
@@ -497,6 +502,11 @@
      "type": "image"
     },
     {
+     "slug": "photo_mobile",
+     "label": "Foto da fundadora (celular)",
+     "type": "image"
+    },
+    {
      "slug": "credential1",
      "label": "Credencial 1",
      "type": "string"
@@ -553,6 +563,11 @@
     {
      "slug": "photo",
      "label": "Imagem do destaque",
+     "type": "image"
+    },
+    {
+     "slug": "photo_mobile",
+     "label": "Imagem do destaque (celular)",
      "type": "image"
     },
     {
@@ -709,6 +724,11 @@
      "type": "image"
     },
     {
+     "slug": "solution_image1_mobile",
+     "label": "Pilar 1 — imagem (celular)",
+     "type": "image"
+    },
+    {
      "slug": "solution_alt1",
      "label": "Pilar 1 — descrição da imagem",
      "type": "string"
@@ -744,6 +764,11 @@
      "type": "image"
     },
     {
+     "slug": "solution_image2_mobile",
+     "label": "Pilar 2 — imagem (celular)",
+     "type": "image"
+    },
+    {
      "slug": "solution_alt2",
      "label": "Pilar 2 — descrição da imagem",
      "type": "string"
@@ -776,6 +801,11 @@
     {
      "slug": "solution_image3",
      "label": "Pilar 3 — imagem",
+     "type": "image"
+    },
+    {
+     "slug": "solution_image3_mobile",
+     "label": "Pilar 3 — imagem (celular)",
      "type": "image"
     },
     {
@@ -845,6 +875,11 @@
     {
      "slug": "photo",
      "label": "Imagem da chamada",
+     "type": "image"
+    },
+    {
+     "slug": "photo_mobile",
+     "label": "Imagem da chamada (celular)",
      "type": "image"
     },
     {

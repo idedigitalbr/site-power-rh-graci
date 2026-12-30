@@ -2242,3 +2242,15 @@
   }
 }
 
+
+/* Fotos novas da Home: no tablet e no celular a foto do topo aparece inteira, abaixo do texto. */
+@media (max-width: 991px) {
+  .hero-final-section { flex-direction: column; padding-bottom: 0; }
+  .hero-final-section .hero-bg-media-layer { position: relative; order: 2; height: auto; aspect-ratio: 4 / 5; max-height: 640px; margin-top: 28px; }
+  .hero-final-section .hero-bg-media-img { object-position: 50% 30%; }
+  .hero-final-section .hero-bg-media-img.is-active { opacity: 1; }
+  .hero-final-section .hero-bg-media-gradient { opacity: 1; background: linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0) 12%); }
+}
+@media (max-width: 991px) {
+  .cta-banner-actions-col { padding: 0 30px 36px; }
+}

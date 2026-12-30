@@ -6,7 +6,6 @@ import Button from '../ui/Button.astro';
 import GoldenArcs from '../ui/GoldenArcs.astro';
 import { siteContent } from '../../data/siteContent';
 import { instanceSuffix } from '../../lib/sectionInstances';
-import { uploadedImage } from '../../lib/cms';
 import { getHomePhoto } from '../../lib/homePhotos';
 
 const suffix = instanceSuffix(typeof Astro.props.instanceId === 'string' ? Astro.props.instanceId : undefined);
@@ -16,8 +15,8 @@ const headingFirst = value('headingFirst', 'Vamos conversar sobre');
 const headingHighlight = value('headingHighlight', 'futuro da sua empresa?');
 const ctaBanner = { ...original, desc: value('desc', original.desc), ctaText: value('ctaText', original.ctaText), ctaHref: value('ctaUrl', original.ctaHref), checklist: original.checklist.map((item, index) => value(`check${index + 1}`, item)) };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const uploaded = typeof Astro.props.photo === 'string' ? uploadedImage(Astro.props.photo) : undefined;
-const homePhoto = getHomePhoto('cta', base, Astro.props.useHomePhotos === true, uploaded?.url);
+const home = Astro.props.useHomePhotos === true;
+const homePhoto = getHomePhoto('cta', base, home, Astro.props.photo, Astro.props.photoMobile);
 const ctaHref = ctaBanner.ctaHref.startsWith('http')
   ? ctaBanner.ctaHref
   : `${base}${ctaBanner.ctaHref}`;
@@ -32,12 +31,12 @@ const ed = editor(Astro.props.ed);
         <!-- Coluna 1: Foto da Reunião Estratégica com Executivos -->
         <div class="cta-banner-photo-col">
           <picture style="display: contents;">
-            {homePhoto && !Astro.locals.user && <source media={homePhoto.media} srcset={homePhoto.mobile} type="image/webp" />}
+            {homePhoto.mobile && <source media={homePhoto.media} srcset={homePhoto.mobile} />}
             <img
-              src={uploaded?.url ?? homePhoto?.desktop ?? `${base}/${ctaBanner.image}`}
-              alt={value('photoAlt', homePhoto?.alt ?? 'Graciete Corrêa em reunião executiva estratégica com líderes empresariais')}
+              src={homePhoto.desktop ?? `${base}/${ctaBanner.image}`}
+              alt={value('photoAlt', homePhoto.alt ?? 'Graciete Corrêa em reunião executiva estratégica com líderes empresariais')}
               loading="lazy"
-              {...ed('photo')}
+              {...(home ? ed('photo') : {})}
             />
           </picture>
           <div class="cta-banner-photo-gradient"></div>

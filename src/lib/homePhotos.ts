@@ -1,5 +1,8 @@
+import { uploadedImage } from './cms';
 // Fotografias ilustrativas da Home, produzidas a partir do ensaio da Graciete.
-// As variantes usam art direction; uma imagem enviada pelo CMS sempre prevalece.
+// Cada espaço tem uma foto para computador e outra para celular, trocáveis pelo editor
+// (campos "photo"/"photo_mobile" e "solution_imageN"/"solution_imageN_mobile").
+// Os arquivos daqui só aparecem enquanto o campo do editor estiver vazio.
 const photos = {
   "hero": {
     "desktop": "S01-Topo-Hero-desktop-1920x800.webp",
@@ -47,14 +50,18 @@ const photos = {
 
 export type HomePhotoKey = keyof typeof photos;
 
-export function getHomePhoto(key: HomePhotoKey, base: string, enabled: boolean, uploadedUrl?: string) {
-  if (!enabled || uploadedUrl) return undefined;
+const upload = (value: unknown) => (typeof value === 'string' ? uploadedImage(value)?.url : undefined);
+
+export function getHomePhoto(key: HomePhotoKey, base: string, enabled: boolean, desktopField?: unknown, mobileField?: unknown) {
+  if (!enabled) return { desktop: undefined, mobile: undefined, media: undefined, alt: undefined };
   const photo = photos[key];
   const folder = `${base}/assets/imagens-diversas/home-graciete-2026`;
+  const desktopUpload = upload(desktopField);
   return {
-    desktop: `${folder}/desktop/${photo.desktop}`,
-    mobile: `${folder}/mobile/${photo.mobile}`,
+    desktop: desktopUpload ?? `${folder}/desktop/${photo.desktop}`,
+    // Sem foto própria de celular, quem trocou a do computador vê a nova nos dois.
+    mobile: upload(mobileField) ?? (desktopUpload ? undefined : `${folder}/mobile/${photo.mobile}`),
     media: photo.media,
-    alt: photo.alt,
+    alt: desktopUpload ? undefined : photo.alt,
   };
 }

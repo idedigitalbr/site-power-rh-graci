@@ -17,7 +17,8 @@ const ctaUrl = typeof Astro.props.ctaUrl === 'string' && (Astro.props.ctaUrl as 
   ? (/^https?:\/\//i.test(Astro.props.ctaUrl as string) ? Astro.props.ctaUrl as string : `${base}${(Astro.props.ctaUrl as string).startsWith('/') ? '' : '/'}${Astro.props.ctaUrl}`)
   : `${base}${sobre.ctaHref}`;
 const uploaded = typeof Astro.props.photo === 'string' ? uploadedImage(Astro.props.photo) : undefined;
-const homePhoto = getHomePhoto('fundadora', base, Astro.props.useHomePhotos === true, uploaded?.url);
+const home = Astro.props.useHomePhotos === true;
+const homePhoto = getHomePhoto('fundadora', base, home, Astro.props.photo, Astro.props.photoMobile);
 const ed = editor(Astro.props.ed);
 ---
 
@@ -31,10 +32,10 @@ const ed = editor(Astro.props.ed);
       <div class="sobre-photo-container">
         <div class="sobre-img-box">
           <picture style="display: contents;">
-            {homePhoto && !Astro.locals.user && <source media={homePhoto.media} srcset={homePhoto.mobile} type="image/webp" />}
+            {homePhoto.mobile && <source media={homePhoto.media} srcset={homePhoto.mobile} />}
             <img
-              src={uploaded?.url ?? homePhoto?.desktop ?? `${base}/${sobre.image}`}
-              alt={homePhoto?.alt ?? `${sobre.name} — ${sobre.title}`}
+              src={homePhoto.desktop ?? uploaded?.url ?? `${base}/${sobre.image}`}
+              alt={homePhoto.alt ?? `${sobre.name} — ${sobre.title}`}
               {...ed('photo')}
               class="sobre-photo-final"
               loading="lazy"

@@ -20,7 +20,7 @@
 - [x] Integrar na Home as sete composições ilustrativas elaboradas a partir do novo ensaio da Graciete (14 WebP: desktop e mobile); preservar paleta, estrutura e campos de imagem EmDash, dando prioridade às mídias enviadas pelo editor.
 - [x] Substituir apenas as imagens-padrão da Home, com variantes responsivas via `picture/source`; manter outras páginas e arquivos antigos intactos.
 - [ ] Homologar visualmente desktop/mobile, confirmar semelhança facial com a Graciete e aprovar as cenas ilustrativas antes de publicar. São composições editoriais editadas por IA, não registros documentais de reuniões; não equivale à aprovação das fotos das páginas internas.
-- [ ] Executar build/CI e validação no ambiente local com EmDash; sem alteração de banco ou deploy nesta branch.
+- [x] 30/12: build e conferência no EmDash em desktop, tablet e celular. Cada espaço ganhou campo “(celular)” no editor; `npm run fotos-home` envia as fotos para a biblioteca e preenche campos vazios. No celular a foto do topo passou a aparecer abaixo do texto; o card Processos deixa a foto visível sob o azul.
 
 ## PAINEL ATUAL PARA CONCLUSÃO — 17/12/2026
 

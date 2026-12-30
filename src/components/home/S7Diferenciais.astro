@@ -14,7 +14,8 @@ const original = siteContent.diferenciais;
 const diferenciais = { ...original, eyebrow: Astro.props.eyebrow ?? original.eyebrow, title: Astro.props.title ?? original.title, items: original.items.map((item, index) => ({ ...item, name: Astro.props[`itemName${index + 1}`] ?? item.name, desc: Astro.props[`itemDesc${index + 1}`] ?? item.desc })), destaque: { ...original.destaque, title: Astro.props.highlightTitle ?? original.destaque.title, desc: Astro.props.highlightDesc ?? original.destaque.desc } };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const uploaded = typeof Astro.props.photo === 'string' ? uploadedImage(Astro.props.photo) : undefined;
-const homePhoto = getHomePhoto('diferenciais', base, Astro.props.useHomePhotos === true, uploaded?.url);
+const home = Astro.props.useHomePhotos === true;
+const homePhoto = getHomePhoto('diferenciais', base, home, Astro.props.photo, Astro.props.photoMobile);
 const ed = editor(Astro.props.ed);
 ---
 
@@ -86,10 +87,10 @@ const ed = editor(Astro.props.ed);
         <div class="diferenciais-destaque-card">
           <div class="destaque-card-image-box">
             <picture style="display: contents;">
-              {homePhoto && !Astro.locals.user && <source media={homePhoto.media} srcset={homePhoto.mobile} type="image/webp" />}
+              {homePhoto.mobile && <source media={homePhoto.media} srcset={homePhoto.mobile} />}
               <img
-                src={uploaded?.url ?? homePhoto?.desktop ?? `${base}/${diferenciais.destaque.image}`}
-                alt={homePhoto?.alt ?? diferenciais.destaque.title}
+                src={homePhoto.desktop ?? uploaded?.url ?? `${base}/${diferenciais.destaque.image}`}
+                alt={homePhoto.alt ?? diferenciais.destaque.title}
                 {...ed('photo')}
                 class="destaque-card-img"
                 loading="lazy"

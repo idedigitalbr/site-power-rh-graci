@@ -27,8 +27,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const link = (value: string) => /^https?:\/\//i.test(value) ? value : `${base}${value.startsWith('/') ? '' : '/'}${value}`;
 const imageDetails = (key: string, homeKey: HomePhotoKey, fallback: string) => {
   const uploaded = typeof Astro.props[key] === 'string' ? uploadedImage(Astro.props[key] as string) : undefined;
-  const responsive = getHomePhoto(homeKey, base, Astro.props.useHomePhotos === true, uploaded?.url);
-  return { src: uploaded?.url ?? responsive?.desktop ?? `${base}/${fallback}`, responsive };
+  const responsive = getHomePhoto(homeKey, base, Astro.props.useHomePhotos === true, Astro.props[key], Astro.props[`${key}Mobile`]);
+  return { src: responsive.desktop ?? uploaded?.url ?? `${base}/${fallback}`, responsive };
 };
 
 const cultura = solucoes.items[0];
@@ -75,10 +75,10 @@ const ed = editor(Astro.props.ed);
         <!-- Foto Ampla da Reunião Executiva -->
         <div class="solucao-media-card photo-wide">
           <picture style="display: contents;">
-            {photo1.responsive && !Astro.locals.user && <source media={photo1.responsive.media} srcset={photo1.responsive.mobile} type="image/webp" />}
+            {photo1.responsive.mobile && <source media={photo1.responsive.media} srcset={photo1.responsive.mobile} />}
             <img
               src={photo1.src}
-              alt={value('solutionAlt1', photo1.responsive?.alt ?? cultura.alt)}
+              alt={value('solutionAlt1', photo1.responsive.alt ?? cultura.alt)}
               {...ed('solutionImage1')}
               class="bento-photo-img"
               loading="lazy"
@@ -218,10 +218,10 @@ const ed = editor(Astro.props.ed);
           <!-- Foto Retrato do Líder / Facilitador -->
           <div class="solucao-media-card photo-portrait">
             <picture style="display: contents;">
-              {photo2.responsive && !Astro.locals.user && <source media={photo2.responsive.media} srcset={photo2.responsive.mobile} type="image/webp" />}
+              {photo2.responsive.mobile && <source media={photo2.responsive.media} srcset={photo2.responsive.mobile} />}
               <img
                 src={photo2.src}
-                alt={value('solutionAlt2', photo2.responsive?.alt ?? lideranca.alt)}
+                alt={value('solutionAlt2', photo2.responsive.alt ?? lideranca.alt)}
                 {...ed('solutionImage2')}
                 class="bento-photo-img"
                 loading="lazy"
@@ -236,10 +236,10 @@ const ed = editor(Astro.props.ed);
           class="solucao-card-navy solucao-card-processos"
         >
           <picture style="display: contents;">
-            {photo3.responsive && !Astro.locals.user && <source media={photo3.responsive.media} srcset={photo3.responsive.mobile} type="image/webp" />}
+            {photo3.responsive.mobile && <source media={photo3.responsive.media} srcset={photo3.responsive.mobile} />}
             <img
               src={photo3.src}
-              alt={value('solutionAlt3', photo3.responsive?.alt ?? governanca.alt)}
+              alt={value('solutionAlt3', photo3.responsive.alt ?? governanca.alt)}
               {...ed('solutionImage3')}
               class="solucao-card-processos-image"
               loading="lazy"
@@ -654,6 +654,7 @@ const ed = editor(Astro.props.ed);
   .solucao-card-processos {
     position: relative;
     isolation: isolate;
+    overflow: hidden;
     background-color: #072238;
   }
 
@@ -663,12 +664,12 @@ const ed = editor(Astro.props.ed);
     position: absolute;
     inset: 0;
     z-index: 0;
-    background: linear-gradient(145deg, rgba(9, 38, 62, 0.94) 0%, rgba(5, 26, 44, 0.97) 100%);
+    background: linear-gradient(145deg, rgba(9, 38, 62, 0.86) 0%, rgba(5, 26, 44, 0.84) 100%);
     pointer-events: none;
   }
 
   .solucao-card-processos:hover::before {
-    background: linear-gradient(145deg, rgba(9, 38, 62, 0.88) 0%, rgba(5, 26, 44, 0.93) 100%);
+    background: linear-gradient(145deg, rgba(9, 38, 62, 0.8) 0%, rgba(5, 26, 44, 0.8) 100%);
   }
 
   .solucao-card-processos-image {

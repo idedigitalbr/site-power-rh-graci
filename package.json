@@ -7,7 +7,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "deploy": "astro build && cf deploy --prebuilt",
-    "astro": "astro"
+    "astro": "astro",
+    "fotos-home": "node scripts/fotos-home.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "15.0.0",

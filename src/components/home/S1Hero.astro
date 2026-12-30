@@ -27,8 +27,8 @@ const heroImages = [
   'topo-hero (4).webp',
 ];
 const uploaded = typeof Astro.props.photo === 'string' ? uploadedImage(Astro.props.photo) : undefined;
-const homePhoto = getHomePhoto('hero', base, Astro.props.useHomePhotos === true, uploaded?.url);
-const imageUrls = uploaded ? [uploaded.url] : homePhoto ? [homePhoto.desktop] : heroImages.map((name) => `${base}/assets/imagens-diversas/fotos_graci_ia/01_HOME_HERO_TOPO/${encodeURI(name)}`);
+const homePhoto = getHomePhoto('hero', base, Astro.props.useHomePhotos === true, Astro.props.photo, Astro.props.photoMobile);
+const imageUrls = homePhoto.desktop ? [homePhoto.desktop] : uploaded ? [uploaded.url] : heroImages.map((name) => `${base}/assets/imagens-diversas/fotos_graci_ia/01_HOME_HERO_TOPO/${encodeURI(name)}`);
 const subtitleHtml = typeof hero.subtitle === 'object' && hero.subtitle !== null && 'html' in hero.subtitle ? String(hero.subtitle.html) : null;
 const ed = editor(Astro.props.ed);
 ---
@@ -38,10 +38,10 @@ const ed = editor(Astro.props.ed);
   <div class="hero-bg-media-layer" id={`heroMediaLayer${suffix}`} aria-hidden="true">
     {imageUrls.map((imageUrl, idx) => (
       <picture style="display: contents;">
-        {homePhoto && !editing && <source media={homePhoto.media} srcset={homePhoto.mobile} type="image/webp" />}
+        {homePhoto.mobile && <source media={homePhoto.media} srcset={homePhoto.mobile} />}
         <img
           src={imageUrl}
-          alt={homePhoto?.alt ?? "Graciete Corrêa — Consultoria Estratégica em Pessoas"}
+          alt={homePhoto.alt ?? "Graciete Corrêa — Consultoria Estratégica em Pessoas"}
           class={`hero-bg-media-img ${idx === 0 ? 'is-active' : ''}`}
           loading={idx === 0 ? 'eager' : 'lazy'}
           fetchpriority={idx === 0 ? 'high' : 'auto'}

@@ -17,6 +17,10 @@ npm run dev
 
 O banco e as imagens locais ficam em `.cloudflare/` (fora do Git). Apagar essa pasta zera o conteúdo.
 
+## Fotos da Home
+
+Cada foto tem um campo para computador e outro “(celular)”, no editor. Num site novo, ou já configurado, `npm run fotos-home` (com o site rodando) envia as fotos atuais para a biblioteca e preenche os campos vazios.
+
 ## Onde fica cada coisa
 
 - `seed/seed.json`: campos editáveis e conteúdo inicial (um grupo por página).
