@@ -35,6 +35,18 @@ Cada foto tem um campo para computador e outro “(celular)”, no editor. Num s
 - A ordem das seções e a criação de páginas novas são feitas no código.
 - Os documentos em `.MD/` que citam Velocity são histórico.
 
-## Publicar na Cloudflare
+## Publicar na Cloudflare (pelo GitHub)
 
-Ainda não foi feito. Use o plano Workers pago.
+Cada push na `main` gera um novo deploy depois que o repositório estiver conectado.
+
+1. No painel da Cloudflare, ative o **R2** (pede um cartão, mesmo no uso gratuito) e crie o bucket `powerrh-media`.
+2. Crie o banco **D1** `powerrh` e coloque o ID dele em `cloudflare.config.ts` (`bindings.d1({ name: "powerrh", id: "..." })`).
+3. Em **Workers & Pages > Create application**, importe este repositório com:
+   - nome do projeto: `powerrh`
+   - build command: `npm run build`
+   - deploy command: `npx cf deploy --prebuilt`
+4. Assim que o primeiro deploy terminar, abra `/_emdash/admin` no endereço publicado e crie o administrador. Enquanto isso não for feito, qualquer pessoa com o endereço pode criar.
+
+O endereço publicado é público. O banco da Cloudflare começa vazio: o assistente carrega o conteúdo de `seed/seed.json`; edições feitas só no localhost não vão junto.
+
+Plano gratuito: 10 ms de CPU por requisição. Se o site ou o assistente mostrar "Error 1102", é preciso o Workers Paid (US$ 5 por mês).

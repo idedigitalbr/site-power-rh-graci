@@ -6,7 +6,7 @@ export default defineConfig({
 		compatibilityDate: "2026-02-24",
 		compatibilityFlags: ["nodejs_compat"],
 		entrypoint: "./src/worker.ts",
-		// Em produção use o plano Workers Paid: o limite de CPU do gratuito não basta.
+		// Plano gratuito: limite de 10 ms de CPU por requisição. Se aparecer "Error 1102", use o Workers Paid.
 		triggers: [
 			triggers.scheduled({
 				schedule: "* * * * *",
