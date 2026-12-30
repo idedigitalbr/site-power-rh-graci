@@ -8,7 +8,8 @@
     "preview": "astro preview",
     "deploy": "astro build && cf deploy --prebuilt",
     "astro": "astro",
-    "fotos-home": "node scripts/fotos-home.mjs"
+    "fotos-home": "node scripts/fotos-home.mjs",
+    "trocar-whatsapp": "node scripts/trocar-whatsapp.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "15.0.0",

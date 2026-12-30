@@ -11,7 +11,7 @@ const value = (key: string, fallback: string) => typeof formData[key] === 'strin
 const channels = {
   whatsappLabel: value('whatsappLabel', 'WhatsApp'),
   whatsappValue: value('whatsappValue', footer.contact.phone),
-  whatsappUrl: value('whatsappUrl', 'https://wa.me/5591992992091?text=Ol%C3%A1%2C%20gostaria%20de+agendar+uma+reuni%C3%A3o+de+diagn%C3%B3stico+com+a+PowerRH.'),
+  whatsappUrl: value('whatsappUrl', 'https://wa.me/5591998081949?text=Ol%C3%A1%2C%20gostaria%20de+agendar+uma+reuni%C3%A3o+de+diagn%C3%B3stico+com+a+PowerRH.'),
   emailLabel: value('emailLabel', 'E-mail'),
   emailValue: value('emailValue', footer.contact.email),
   linkedinUrl: value('linkedinUrl', footer.socialLinks.find((s) => s.name === 'LinkedIn')?.href ?? 'https://linkedin.com'),
@@ -388,7 +388,7 @@ const ed = editor(Astro.props.ed);
           `*Maior desafio atual:* ${desafio}`,
         ].join('\n');
 
-        const waUrl = `https://wa.me/5591992992091?text=${encodeURIComponent(mensagem)}`;
+        const waUrl = `https://wa.me/5591998081949?text=${encodeURIComponent(mensagem)}`;
         const mailtoSubject = encodeURIComponent(`Reunião de Diagnóstico — ${empresa}`);
         const mailtoBody = encodeURIComponent(mensagem.replace(/\*/g, ''));
         const mailtoUrl = `mailto:contato@powerrh.com.br?subject=${mailtoSubject}&body=${mailtoBody}`;

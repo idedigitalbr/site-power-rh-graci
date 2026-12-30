@@ -254,7 +254,7 @@ export const siteContent = {
     ],
     cta: {
       text: 'ENTRAR EM CONTATO',
-      href: 'https://wa.me/5591992992091?text=Ol%C3%A1%2C+gostaria+de+conversar+com+a+PowerRH',
+      href: 'https://wa.me/5591998081949?text=Ol%C3%A1%2C+gostaria+de+conversar+com+a+PowerRH',
     },
   },
 
@@ -265,7 +265,7 @@ export const siteContent = {
     headlineSuffix: 'caminham juntas.',
     subtitle: 'Conectamos decisões sobre pessoas, cultura, processos e estrutura aos resultados do negócio, a partir do pensamento sistêmico.',
     ctaText: 'ADVISOR ESTRATÉGICO',
-    ctaHref: 'https://wa.me/5591992992091?text=Ol%C3%A1%2C+gostaria+de+conversar+sobre+Advisor+Estrat%C3%A9gico+com+a+PowerRH',
+    ctaHref: 'https://wa.me/5591998081949?text=Ol%C3%A1%2C+gostaria+de+conversar+sobre+Advisor+Estrat%C3%A9gico+com+a+PowerRH',
     miniBadges: [
       { line1: 'VISÃO', line2: 'ESTRATÉGICA' },
       { line1: 'FOCO EM', line2: 'RESULTADOS' },
@@ -472,7 +472,7 @@ export const siteContent = {
     title: 'Conheça melhor nossa forma de atuação',
     desc: 'Confira as respostas para as dúvidas mais comuns sobre o formato de trabalho da PowerRH.',
     ctaText: 'ENTRAR EM CONTATO',
-    ctaHref: 'https://wa.me/5591992992091?text=Ol%C3%A1%2C+tenho+uma+d%C3%BAvida+sobre+a+PowerRH',
+    ctaHref: 'https://wa.me/5591998081949?text=Ol%C3%A1%2C+tenho+uma+d%C3%BAvida+sobre+a+PowerRH',
     items: [
       {
         question: 'Quais tipos de empresas a PowerRH atende?',
@@ -509,7 +509,7 @@ export const siteContent = {
     socialLinks: [
       { name: 'Instagram', href: 'https://www.instagram.com/gracietecoach/' },
       { name: 'LinkedIn', href: 'https://www.linkedin.com/in/gracietecorreacoach/' },
-      { name: 'WhatsApp', href: 'https://wa.me/5591992992091' },
+      { name: 'WhatsApp', href: 'https://wa.me/5591998081949' },
     ],
     navLinks: [
       { label: 'Início', href: '#inicio' },
@@ -524,7 +524,7 @@ export const siteContent = {
       { label: 'Processos e Estrutura Organizacional', href: '/servicos/processos-estrutura-organizacional' },
     ],
     contact: {
-      phone: '(91) 99299-2091',
+      phone: '(91) 99808-1949',
       email: 'contato@powerrh.com.br',
     },
     copyright: '© 2026 PowerRH. Todos os direitos reservados.',
@@ -687,7 +687,7 @@ export const siteContent = {
       image: 'assets/imagens-diversas/fotos_graci_ia/07_CTA_FINAL_E_CONTATO/05_sala_com_vista_porto.webp',
       buttonText: 'SOLICITAR DIAGNÓSTICO →',
       whatsappText: 'FALAR NO WHATSAPP',
-      whatsappHref: 'https://wa.me/5591992992091?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20sobre%20uma%20consultoria%20com%20a%20PowerRH',
+      whatsappHref: 'https://wa.me/5591998081949?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20sobre%20uma%20consultoria%20com%20a%20PowerRH',
     },
   },
 

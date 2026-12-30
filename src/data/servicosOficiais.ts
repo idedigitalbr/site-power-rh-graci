@@ -299,7 +299,7 @@ export const servicosHubOficial = {
       "Processos e Estrutura Organizacional"
     ],
     "ctaText": "FALAR COM A POWERRH",
-    "ctaHref": "https://wa.me/5591992992091?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20com%20a%20PowerRH%20sobre%20as%20solu%C3%A7%C3%B5es."
+    "ctaHref": "https://wa.me/5591998081949?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20com%20a%20PowerRH%20sobre%20as%20solu%C3%A7%C3%B5es."
   },
   "intro": {
     "eyebrow": "PORTFÓLIO DE SOLUÇÕES",
@@ -393,7 +393,7 @@ export const servicosHubOficial = {
     ],
     "image": "assets/imagens-diversas/fotos_graci_ia/07_CTA_FINAL_E_CONTATO/59_reuniao_fechamento.webp",
     "ctaText": "ENTRAR EM CONTATO",
-    "ctaHref": "https://wa.me/5591992992091?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20com%20a%20PowerRH%20sobre%20um%20projeto%20de%20Advisory%20ou%20DHO."
+    "ctaHref": "https://wa.me/5591998081949?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20com%20a%20PowerRH%20sobre%20um%20projeto%20de%20Advisory%20ou%20DHO."
   }
 };
 export const servicosDetalhadosOficiais = {
@@ -420,7 +420,7 @@ export const servicosDetalhadosOficiais = {
         "Cultura organizacional"
       ],
       "ctaText": "CONVERSAR SOBRE ESTA SOLUÇÃO",
-      "ctaHref": "https://wa.me/5591992992091?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20com%20a%20PowerRH%20sobre%20Advisory%20de%20Neg%C3%B3cios%20e%20Cultura."
+      "ctaHref": "https://wa.me/5591998081949?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20com%20a%20PowerRH%20sobre%20Advisory%20de%20Neg%C3%B3cios."
     },
     "scenarios": {
       "eyebrow": "DESAFIOS QUE ENFRENTAMOS",
@@ -592,7 +592,7 @@ export const servicosDetalhadosOficiais = {
       ],
       "image": "assets/imagens-diversas/fotos_graci_ia/07_CTA_FINAL_E_CONTATO/59_reuniao_fechamento.webp",
       "ctaText": "ENTRAR EM CONTATO",
-      "ctaHref": "https://wa.me/5591992992091?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20com%20a%20PowerRH%20sobre%20Advisory%20de%20Neg%C3%B3cios%20e%20Cultura."
+      "ctaHref": "https://wa.me/5591998081949?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20com%20a%20PowerRH%20sobre%20Advisory%20de%20Neg%C3%B3cios."
     }
   },
   "pessoas-lideranca-performance": {
@@ -618,7 +618,7 @@ export const servicosDetalhadosOficiais = {
         "Performance"
       ],
       "ctaText": "CONVERSAR SOBRE ESTA SOLUÇÃO",
-      "ctaHref": "https://wa.me/5591992992091?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20com%20a%20PowerRH%20sobre%20Pessoas%2C%20Lideran%C3%A7a%20e%20Performance."
+      "ctaHref": "https://wa.me/5591998081949?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20com%20a%20PowerRH%20sobre%20Pessoas%2C%20Lideran%C3%A7a%20e%20Performance."
     },
     "scenarios": {
       "eyebrow": "DESAFIOS QUE ENFRENTAMOS",
@@ -790,7 +790,7 @@ export const servicosDetalhadosOficiais = {
       ],
       "image": "assets/imagens-diversas/fotos_graci_ia/07_CTA_FINAL_E_CONTATO/59_reuniao_fechamento.webp",
       "ctaText": "ENTRAR EM CONTATO",
-      "ctaHref": "https://wa.me/5591992992091?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20com%20a%20PowerRH%20sobre%20Pessoas%2C%20Lideran%C3%A7a%20e%20Performance."
+      "ctaHref": "https://wa.me/5591998081949?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20com%20a%20PowerRH%20sobre%20Pessoas%2C%20Lideran%C3%A7a%20e%20Performance."
     }
   },
   "processos-estrutura-organizacional": {
@@ -817,7 +817,7 @@ export const servicosDetalhadosOficiais = {
         "RH estratégico e sistemas de gestão de pessoas"
       ],
       "ctaText": "CONVERSAR SOBRE ESTA SOLUÇÃO",
-      "ctaHref": "https://wa.me/5591992992091?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20com%20a%20PowerRH%20sobre%20Processos%20e%20Estrutura%20Organizacional."
+      "ctaHref": "https://wa.me/5591998081949?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20com%20a%20PowerRH%20sobre%20Processos%20e%20Estrutura%20Organizacional."
     },
     "scenarios": {
       "eyebrow": "DESAFIOS QUE ENFRENTAMOS",
@@ -1000,7 +1000,7 @@ export const servicosDetalhadosOficiais = {
       ],
       "image": "assets/imagens-diversas/fotos_graci_ia/07_CTA_FINAL_E_CONTATO/59_reuniao_fechamento.webp",
       "ctaText": "ENTRAR EM CONTATO",
-      "ctaHref": "https://wa.me/5591992992091?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20com%20a%20PowerRH%20sobre%20Processos%20e%20Estrutura%20Organizacional."
+      "ctaHref": "https://wa.me/5591998081949?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20com%20a%20PowerRH%20sobre%20Processos%20e%20Estrutura%20Organizacional."
     }
   }
 };
