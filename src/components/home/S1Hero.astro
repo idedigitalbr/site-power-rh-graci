@@ -7,6 +7,7 @@ import GoldenArcs from '../ui/GoldenArcs.astro';
 import { siteContent } from '../../data/siteContent';
 import { instanceSuffix } from '../../lib/sectionInstances';
 import { uploadedImage } from '../../lib/cms';
+import { getHomePhoto } from '../../lib/homePhotos';
 
 const hero = { ...siteContent.hero, ...Astro.props };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -26,25 +27,29 @@ const heroImages = [
   'topo-hero (4).webp',
 ];
 const uploaded = typeof Astro.props.photo === 'string' ? uploadedImage(Astro.props.photo) : undefined;
-const imageUrls = uploaded ? [uploaded.url] : heroImages.map((name) => `${base}/assets/imagens-diversas/fotos_graci_ia/01_HOME_HERO_TOPO/${encodeURI(name)}`);
+const homePhoto = getHomePhoto('hero', base, Astro.props.useHomePhotos === true, uploaded?.url);
+const imageUrls = uploaded ? [uploaded.url] : homePhoto ? [homePhoto.desktop] : heroImages.map((name) => `${base}/assets/imagens-diversas/fotos_graci_ia/01_HOME_HERO_TOPO/${encodeURI(name)}`);
 const subtitleHtml = typeof hero.subtitle === 'object' && hero.subtitle !== null && 'html' in hero.subtitle ? String(hero.subtitle.html) : null;
 const ed = editor(Astro.props.ed);
 ---
 
 <section class="hero-final-section" id={`inicio${suffix}`}>
-  <!-- Camada de Imagem Panorâmica em Slideshow Suave (Sem setas, troca direta e leve a cada 20s) -->
+  <!-- Uma foto responsiva na Home; slideshow legado apenas nos outros usos. -->
   <div class="hero-bg-media-layer" id={`heroMediaLayer${suffix}`} aria-hidden="true">
     {imageUrls.map((imageUrl, idx) => (
-      <img
-        src={imageUrl}
-        alt="Graciete Corrêa — Consultoria Estratégica em Pessoas"
-        class={`hero-bg-media-img ${idx === 0 ? 'is-active' : ''}`}
-        loading={idx === 0 ? 'eager' : 'lazy'}
-        fetchpriority={idx === 0 ? 'high' : 'auto'}
-        decoding="async"
-        data-slide-index={idx}
-                        {...(idx === 0 ? ed('photo') : {})}
-      />
+      <picture style="display: contents;">
+        {homePhoto && !editing && <source media={homePhoto.media} srcset={homePhoto.mobile} type="image/webp" />}
+        <img
+          src={imageUrl}
+          alt={homePhoto?.alt ?? "Graciete Corrêa — Consultoria Estratégica em Pessoas"}
+          class={`hero-bg-media-img ${idx === 0 ? 'is-active' : ''}`}
+          loading={idx === 0 ? 'eager' : 'lazy'}
+          fetchpriority={idx === 0 ? 'high' : 'auto'}
+          decoding="async"
+          data-slide-index={idx}
+                          {...(idx === 0 ? ed('photo') : {})}
+        />
+      </picture>
     ))}
     <div class="hero-bg-media-gradient"></div>
   </div>

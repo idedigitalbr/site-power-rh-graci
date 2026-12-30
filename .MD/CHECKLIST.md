@@ -15,6 +15,13 @@
 
 **Ajustes da reunião de 19/11 (28/12/2026):** nova chamada “apoio de uma advisor estratégica”; “Mais de 30 anos transformando organizações”; categoria “Advisory de Negócios”; ícones no lugar de 01/02/03; frase do LinkedIn e “100% NDA” retirados; aviso dos formulários corrigido. Conferida a gravação: “Ver mais” na apresentação do Sobre, biografia da fundadora justificada, cards da Home sem o ícone principal e selo “Atuação em todo o Brasil” retirado. O formulário continua.
 
+## Atualização — 30/12/2026: imagens responsivas da Home
+
+- [x] Integrar na Home as sete composições ilustrativas elaboradas a partir do novo ensaio da Graciete (14 WebP: desktop e mobile); preservar paleta, estrutura e campos de imagem EmDash, dando prioridade às mídias enviadas pelo editor.
+- [x] Substituir apenas as imagens-padrão da Home, com variantes responsivas via `picture/source`; manter outras páginas e arquivos antigos intactos.
+- [ ] Homologar visualmente desktop/mobile, confirmar semelhança facial com a Graciete e aprovar as cenas ilustrativas antes de publicar. São composições editoriais editadas por IA, não registros documentais de reuniões; não equivale à aprovação das fotos das páginas internas.
+- [ ] Executar build/CI e validação no ambiente local com EmDash; sem alteração de banco ou deploy nesta branch.
+
 ## PAINEL ATUAL PARA CONCLUSÃO — 17/12/2026
 
 Resumo executivo com base na pasta local e nas validações registradas até 15/12. Este é o estado de homologação local; não confirma publicação nem aprovação final da cliente. O detalhamento e o histórico abaixo continuam valendo quando não forem substituídos por uma atualização mais recente.

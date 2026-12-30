@@ -7,6 +7,7 @@ import Button from '../ui/Button.astro';
 import { siteContent } from '../../data/siteContent';
 import { instanceSuffix } from '../../lib/sectionInstances';
 import { uploadedImage } from '../../lib/cms';
+import { getHomePhoto } from '../../lib/homePhotos';
 
 const suffix = instanceSuffix(typeof Astro.props.instanceId === 'string' ? Astro.props.instanceId : undefined);
 const original = siteContent.sobre;
@@ -16,6 +17,7 @@ const ctaUrl = typeof Astro.props.ctaUrl === 'string' && (Astro.props.ctaUrl as 
   ? (/^https?:\/\//i.test(Astro.props.ctaUrl as string) ? Astro.props.ctaUrl as string : `${base}${(Astro.props.ctaUrl as string).startsWith('/') ? '' : '/'}${Astro.props.ctaUrl}`)
   : `${base}${sobre.ctaHref}`;
 const uploaded = typeof Astro.props.photo === 'string' ? uploadedImage(Astro.props.photo) : undefined;
+const homePhoto = getHomePhoto('fundadora', base, Astro.props.useHomePhotos === true, uploaded?.url);
 const ed = editor(Astro.props.ed);
 ---
 
@@ -28,13 +30,16 @@ const ed = editor(Astro.props.ed);
       <!-- Foto Oficial em Poltrona de Autoridade -->
       <div class="sobre-photo-container">
         <div class="sobre-img-box">
-          <img
-            src={uploaded?.url ?? `${base}/${sobre.image}`}
-            alt={`${sobre.name} — ${sobre.title}`}
-            {...ed('photo')}
-            class="sobre-photo-final"
-            loading="lazy"
-          />
+          <picture style="display: contents;">
+            {homePhoto && !Astro.locals.user && <source media={homePhoto.media} srcset={homePhoto.mobile} type="image/webp" />}
+            <img
+              src={uploaded?.url ?? homePhoto?.desktop ?? `${base}/${sobre.image}`}
+              alt={homePhoto?.alt ?? `${sobre.name} — ${sobre.title}`}
+              {...ed('photo')}
+              class="sobre-photo-final"
+              loading="lazy"
+            />
+          </picture>
         </div>
 
       </div>

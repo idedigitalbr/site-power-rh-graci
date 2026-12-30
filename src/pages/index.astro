@@ -22,16 +22,16 @@ const [homeHero, homeDiagnostico, homeCenarios, homeSolucoes, homeProcesso, home
 <Layout title={siteContent.meta.title} description={siteContent.meta.description}>
   <S0Header />
   <main>
-    <S1Hero {...homeHero.values} ed={homeHero.ed} />
+    <S1Hero {...homeHero.values} ed={homeHero.ed} useHomePhotos={true} />
     <S2Metrics {...homeDiagnostico.values} ed={homeDiagnostico.ed} />
     <S3QuandoHora {...homeCenarios.values} ed={homeCenarios.ed} />
-    <S4Solucoes {...homeSolucoes.values} ed={homeSolucoes.ed} />
+    <S4Solucoes {...homeSolucoes.values} ed={homeSolucoes.ed} useHomePhotos={true} />
     <S5Processo {...homeProcesso.values} ed={homeProcesso.ed} />
-    <S6Sobre {...homeFundadora.values} ed={homeFundadora.ed} />
-    <S7Diferenciais {...homeDiferenciais.values} ed={homeDiferenciais.ed} />
+    <S6Sobre {...homeFundadora.values} ed={homeFundadora.ed} useHomePhotos={true} />
+    <S7Diferenciais {...homeDiferenciais.values} ed={homeDiferenciais.ed} useHomePhotos={true} />
     <S8Depoimentos {...homeDepoimentos.values} ed={homeDepoimentos.ed} />
     <S9Faq {...homeFaq.values} ed={homeFaq.ed} />
-    <S10CtaBanner {...homeCta.values} ed={homeCta.ed} />
+    <S10CtaBanner {...homeCta.values} ed={homeCta.ed} useHomePhotos={true} />
   </main>
   <Footer />
 </Layout>

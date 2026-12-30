@@ -5,6 +5,7 @@ import Container from '../ui/Container.astro';
 import { siteContent } from '../../data/siteContent';
 import { instanceSuffix } from '../../lib/sectionInstances';
 import { uploadedImage } from '../../lib/cms';
+import { getHomePhoto, type HomePhotoKey } from '../../lib/homePhotos';
 
 const original = siteContent.solucoes;
 const suffix = instanceSuffix(typeof Astro.props.instanceId === 'string' ? Astro.props.instanceId : undefined);
@@ -24,14 +25,18 @@ const solucoes = { ...original,
 };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const link = (value: string) => /^https?:\/\//i.test(value) ? value : `${base}${value.startsWith('/') ? '' : '/'}${value}`;
-const imageSrc = (key: string, fallback: string) => {
+const imageDetails = (key: string, homeKey: HomePhotoKey, fallback: string) => {
   const uploaded = typeof Astro.props[key] === 'string' ? uploadedImage(Astro.props[key] as string) : undefined;
-  return uploaded?.url ?? `${base}/${fallback}`;
+  const responsive = getHomePhoto(homeKey, base, Astro.props.useHomePhotos === true, uploaded?.url);
+  return { src: uploaded?.url ?? responsive?.desktop ?? `${base}/${fallback}`, responsive };
 };
 
 const cultura = solucoes.items[0];
 const lideranca = solucoes.items[1];
 const governanca = solucoes.items[2];
+const photo1 = imageDetails('solutionImage1', 'advisory', cultura.image);
+const photo2 = imageDetails('solutionImage2', 'lideranca', lideranca.image);
+const photo3 = imageDetails('solutionImage3', 'processos', governanca.image);
 const ed = editor(Astro.props.ed);
 ---
 
@@ -69,13 +74,16 @@ const ed = editor(Astro.props.ed);
       <div class="solucoes-row-top">
         <!-- Foto Ampla da Reunião Executiva -->
         <div class="solucao-media-card photo-wide">
-          <img
-            src={imageSrc('solutionImage1', cultura.image)}
-            alt={cultura.alt}
-            {...ed('solutionImage1')}
-            class="bento-photo-img"
-            loading="lazy"
-          />
+          <picture style="display: contents;">
+            {photo1.responsive && !Astro.locals.user && <source media={photo1.responsive.media} srcset={photo1.responsive.mobile} type="image/webp" />}
+            <img
+              src={photo1.src}
+              alt={value('solutionAlt1', photo1.responsive?.alt ?? cultura.alt)}
+              {...ed('solutionImage1')}
+              class="bento-photo-img"
+              loading="lazy"
+            />
+          </picture>
         </div>
 
         <!-- Card Navy: Advisory de Negócios e Cultura -->
@@ -209,13 +217,16 @@ const ed = editor(Astro.props.ed);
 
           <!-- Foto Retrato do Líder / Facilitador -->
           <div class="solucao-media-card photo-portrait">
-            <img
-              src={imageSrc('solutionImage2', lideranca.image)}
-              alt={lideranca.alt}
-              {...ed('solutionImage2')}
-              class="bento-photo-img"
-              loading="lazy"
-            />
+            <picture style="display: contents;">
+              {photo2.responsive && !Astro.locals.user && <source media={photo2.responsive.media} srcset={photo2.responsive.mobile} type="image/webp" />}
+              <img
+                src={photo2.src}
+                alt={value('solutionAlt2', photo2.responsive?.alt ?? lideranca.alt)}
+                {...ed('solutionImage2')}
+                class="bento-photo-img"
+                loading="lazy"
+              />
+            </picture>
           </div>
         </div>
 
@@ -224,13 +235,16 @@ const ed = editor(Astro.props.ed);
           href={link(governanca.url)}
           class="solucao-card-navy solucao-card-processos"
         >
-          <img
-            src={imageSrc('solutionImage3', governanca.image)}
-            alt={governanca.alt}
-            {...ed('solutionImage3')}
-            class="solucao-card-processos-image"
-            loading="lazy"
-          />
+          <picture style="display: contents;">
+            {photo3.responsive && !Astro.locals.user && <source media={photo3.responsive.media} srcset={photo3.responsive.mobile} type="image/webp" />}
+            <img
+              src={photo3.src}
+              alt={value('solutionAlt3', photo3.responsive?.alt ?? governanca.alt)}
+              {...ed('solutionImage3')}
+              class="solucao-card-processos-image"
+              loading="lazy"
+            />
+          </picture>
           <div class="card-navy-header">
             <!-- Ícone Gold: Relógio / Estrutura e Governança -->
             <h3 class="card-navy-title">
