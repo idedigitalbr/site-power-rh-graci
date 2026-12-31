@@ -1,4 +1,5 @@
 import { EmDashWorker } from '@emdash-cms/cloudflare/worker';
+import { ehRotaDeInstalacao, instalacaoLiberada } from './lib/primeiroAcesso';
 
 export { EmDashRoom, EmDashRoomSite, PluginBridge } from '@emdash-cms/cloudflare/worker';
 
@@ -8,6 +9,9 @@ const MIDIA = '/_emdash/api/media/file/';
 export default class PowerRHWorker extends EmDashWorker {
 	override async fetch(request: Request): Promise<Response> {
 		const url = new URL(request.url);
+		if (ehRotaDeInstalacao(url) && !(await instalacaoLiberada(request, (this.env as { DB: D1Database }).DB))) {
+			return new Response('Instalação do painel fechada.', { status: 403 });
+		}
 		if (request.method !== 'GET' || !url.pathname.startsWith(MIDIA) || url.search || request.headers.has('Range')) {
 			return super.fetch(request);
 		}
