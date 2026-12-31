@@ -8,6 +8,10 @@ export default defineConfig({
 		compatibilityDate: "2026-02-24",
 		compatibilityFlags: ["nodejs_compat"],
 		entrypoint: "./src/worker.ts",
+		// Só o endereço oficial: sem workers.dev e sem URLs de prévia.
+		domains: ["powerrh.appide.site"],
+		workersDev: false,
+		previewUrls: false,
 		// Plano gratuito: limite de 10 ms de CPU por requisição. Se aparecer "Error 1102", use o Workers Paid.
 		triggers: [
 			triggers.scheduled({
