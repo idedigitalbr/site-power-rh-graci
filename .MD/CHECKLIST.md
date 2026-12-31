@@ -734,3 +734,9 @@ Contagem por linha `[ ]` do checklist; a mesma tarefa pode aparecer em mais de u
 - [x] Auditoria Impeccable (detector) em src: 4 ocorrências de barra lateral colorida em caixas arredondadas (ServicoDiferencial, ServicoDores, ServicoEditorialStory, SobreSplitStory). Substituídas por borda completa em tom dourado suave ou efeito de hover sem faixa lateral. Cores da paleta aprovada mantidas.
 - [x] un run build aprovado após os ajustes.
 - [ ] Pendente: o texto justificado em vários blocos (ex.: global.css, SobreProposta, ServicoFaq) pode gerar espaçamentos irregulares. Não alterado nesta rodada por ser decisão visual do site inteiro; a equipe deve decidir.
+## Página Sobre no design da Home — 31/12/2026
+
+- [x] Refeita no design system 3: fundadora com mosaico, números, a PowerRH, trajetória em linha do tempo, missão/visão/valores em cards, tríade e chamada final. Textos e fotos editáveis no painel.
+- [x] Galeria antiga removida; depoimentos seguem só na Home.
+- [x] Testada de 320 a 1920 px, sem rolagem lateral; build aprovado.
+- [ ] Site já configurado: copiar o banco e rodar `npm run nova-sobre` com o site ligado.
