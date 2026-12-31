@@ -1,6 +1,6 @@
 name: Validar site PowerRH
 
-# Só valida o build. A publicação na Cloudflare ainda não foi configurada.
+# Build no GitHub. Deploy Cloudflare habilitado explicitamente após configurar a conta e os recursos.
 on:
   push:
     branches: [main]
@@ -12,7 +12,7 @@ permissions:
 
 concurrency:
   group: powerrh-ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   build:
@@ -32,3 +32,28 @@ jobs:
 
       - name: Compilar
         run: npm run build
+
+      - name: Validar saída prebuilt da Cloudflare
+        run: npx --no-install cf deploy --prebuilt --dry-run
+
+      - name: Publicar build na Cloudflare
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.POWERRH_DEPLOY_ENABLED == 'true'
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          : "${CLOUDFLARE_ACCOUNT_ID:?Configure a conta Cloudflare aprovada}"
+          : "${CLOUDFLARE_API_TOKEN:?Configure o token Cloudflare aprovado}"
+          [[ "$CLOUDFLARE_ACCOUNT_ID" =~ ^[a-fA-F0-9]{32}$ ]]
+          # Não deixar a CLI provisionar banco ou bucket por engano.
+          API="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID"
+          curl --fail --silent --show-error \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "$API/d1/database?name=powerrh" \
+            | jq -e '.success == true and ([.result[] | select(.name == "powerrh")] | length == 1)' >/dev/null
+          curl --fail --silent --show-error \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "$API/r2/buckets/powerrh-media" \
+            | jq -e '.success == true and .result.name == "powerrh-media"' >/dev/null
+          npx --no-install cf deploy --prebuilt
