@@ -8,8 +8,10 @@ import { foto, link } from '../../lib/homeSecao';
 interface Props {
   currentPage?: 'home' | 'sobre' | 'servicos' | 'privacidade' | 'design-system';
   currentServiceSlug?: string;
+  /** Tema fixo da página; na Home quem muda é o carrossel. */
+  tema?: 'claro' | 'escuro';
 }
-const { currentPage = 'home', currentServiceSlug } = Astro.props;
+const { currentPage = 'home', currentServiceSlug, tema } = Astro.props;
 const { values, ed } = await section(Astro, 'site-navigation');
 const t = (campo: string, padrao: string) => values[campo] ?? padrao;
 const naHome = currentPage === 'home';
@@ -25,7 +27,7 @@ const itens = [
   <nav class="barra" aria-label="Navegação principal">
     <a href={itens[0].href} class="barra-logo" aria-label="PowerRH, página inicial">
       <img class="logo-claro" src={foto(values.logo, 'logo')} alt={logoAlt} width="218" height="49" decoding="async" {...ed('logo')} />
-      {naHome && <img class="logo-escuro" src={foto(values.logoLight, 'logo-claro')} alt="" width="218" height="49" decoding="async" {...ed('logoLight')} />}
+      {(naHome || tema === 'escuro') && <img class="logo-escuro" src={foto(values.logoLight, 'logo-claro')} alt="" width="218" height="49" decoding="async" {...ed('logoLight')} />}
     </a>
     <details class="barra-menu">
       <summary aria-label="Abrir menu de navegação"><Icone nome="menu" traco={2} /></summary>

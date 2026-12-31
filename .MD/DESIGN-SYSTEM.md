@@ -28,7 +28,10 @@
 As medidas são em `rem`. A partir de 1024 px o `rem` acompanha a largura da tela (16 px em 1536, 20 px em 1920), então a composição mantém a proporção da referência. Abaixo de 1024 px vale o layout de celular e tablet.
 
 ## Tema claro e escuro (Home)
-O carrossel do topo tem dois slides, e cada um muda a página inteira: `data-tema="claro"` ou `"escuro"` em `.nh`. As cores de cada tema são variáveis em `nova.css`. `/?tema=escuro` abre direto na versão escura. As páginas internas usam o tema claro.
+O carrossel do topo tem dois slides, e cada um muda a página inteira: `data-tema="claro"` ou `"escuro"` em `.nh`. As cores de cada tema são variáveis em `nova.css`. `/?tema=escuro` abre direto na versão escura. Sobre e Pessoas usam o tema claro; Advisory e Processos, o escuro.
+
+## Páginas de soluções
+Estilos em `src/styles/solucoes.css` (`.slc-*`), peças em `src/components/servicos/` e textos e fotos de reserva em `src/data/solucoesContent.ts`. As seções alternam fundo creme, marinho e dourado, e cada página tem uma composição própria.
 
 ## Movimento
 - `src/styles/movimento.css`: hover, clique, abrir e fechar, troca de página e profundidade. `src/scripts/movimento.ts`: entrada pela rolagem e contadores. `src/scripts/autoplay.ts`: relógio dos carrosséis.

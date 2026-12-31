@@ -14,7 +14,8 @@
     "curriculo": "node scripts/curriculo.mjs",
     "revisao-conteudo": "node scripts/revisao-conteudo.mjs",
     "nova-home": "node scripts/nova-home.mjs",
-    "nova-sobre": "node scripts/nova-sobre.mjs"
+    "nova-sobre": "node scripts/nova-sobre.mjs",
+    "nova-solucoes": "node scripts/nova-solucoes.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "15.0.0",

@@ -25,18 +25,18 @@ html.trocando .cabecalho .barra :is(a, summary) { transition: none; }
 .barra-logo img { transition: opacity .6s ease; }
 
 /* ---------- Cards: crescem, sobem e ganham sombra ---------- */
-html.nova body :is(.diag-numeros li, .sol-card, .dif-cards li, .dep-card, .fun-fotos img, .faq details, .fundamento-card-single, .sobre-metric-box, .sobre-story-quote, .galeria-photo-card, .diferencial-card-single, .pilar-minimal-card, .kpi-box-item, .editorial-quote-box, .editorial-insights-list) {
+html.nova body :is(.diag-numeros li, .sol-card, .dif-cards li, .dep-card, .fun-fotos img, .faq details, .fundamento-card-single, .sobre-metric-box, .sobre-story-quote, .galeria-photo-card, .diferencial-card-single, .pilar-minimal-card, .kpi-box-item, .editorial-quote-box, .editorial-insights-list, .slc-card, .slc-fluxo li) {
   transition: translate .4s var(--curva), scale .4s var(--curva), box-shadow .4s var(--curva), border-color .3s, background-color .3s;
 }
 @media (hover: hover) {
   html.nova body :is(.diag-numeros li, .sol-card, .dif-cards li, .dep-card, .fun-fotos img, .fundamento-card-single, .sobre-metric-box, .galeria-photo-card, .diferencial-card-single, .pilar-minimal-card, .kpi-box-item):hover {
     z-index: 2; translate: 0 calc(-.4rem * var(--mov)); scale: 1.025; border-color: rgb(192 138 62 / .5); box-shadow: 0 1.5rem 2.5rem -1.1rem rgb(7 27 40 / .34);
   }
-  html.nova body :is(.faq details, .sobre-story-quote, .editorial-quote-box, .editorial-insights-list):hover {
+  html.nova body :is(.faq details, .sobre-story-quote, .editorial-quote-box, .editorial-insights-list, .slc-card, .slc-fluxo li):hover {
     translate: 0 calc(-.15rem * var(--mov)); scale: 1.01; border-color: rgb(192 138 62 / .5); box-shadow: 0 1rem 1.8rem -1.1rem rgb(7 27 40 / .28);
   }
   /* Ícones acompanham o card. */
-  html.nova body :is(.dif-cards li, .sol-card li, .conversa li, .diag-numeros li):hover :is(i, strong svg) { scale: 1.12; rotate: calc(-6deg * var(--mov)); }
+  html.nova body :is(.dif-cards li, .sol-card li, .conversa li, .diag-numeros li, .slc-itens li):hover :is(i, strong svg) { scale: 1.12; rotate: calc(-6deg * var(--mov)); }
   html.nova body :is(.fundamento-card-single:hover .fundamento-icon-badge, .diferencial-card-single:hover .diferencial-icon-final, .pilar-minimal-card:hover .pilar-card-num, .credential-item-final:hover .credential-icon-circle) { scale: 1.1; rotate: calc(-5deg * var(--mov)); }
   .processo li:hover b { scale: 1.1; }
   .cen li:hover { translate: 0 calc(-.2rem * var(--mov)); scale: 1.04; border-color: #c9954f; }
@@ -45,7 +45,7 @@ html.nova body :is(.diag-numeros li, .sol-card, .dif-cards li, .dep-card, .fun-f
   .cen-foto--2:hover { transform: scale(1.05) rotate(-3deg); }
   .faixa li:hover span { translate: 0 -.12rem; }
 }
-.dif-cards i, .sol-card i, .conversa i, .diag-numeros strong svg, .processo b, .fundamento-icon-badge, .diferencial-icon-final, .pilar-card-num, .credential-icon-circle, .cen li::before { transition: scale .35s var(--curva), rotate .35s var(--curva); }
+.dif-cards i, .slc-itens i, .sol-card i, .conversa i, .diag-numeros strong svg, .processo b, .fundamento-icon-badge, .diferencial-icon-final, .pilar-card-num, .credential-icon-circle, .cen li::before { transition: scale .35s var(--curva), rotate .35s var(--curva); }
 .cen li { transition: translate .3s var(--curva), scale .3s var(--curva), border-color .3s; }
 .cen-foto { transition: transform .5s var(--curva); }
 .faixa li span { transition: translate .3s var(--curva); }

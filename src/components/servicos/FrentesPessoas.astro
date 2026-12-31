@@ -1,0 +1,51 @@
+---
+// Pessoas: engenharia de equipes com foto, lideranças com o público atendido e performance em etapas.
+import Cta from '../ui/Cta.astro';
+import Emblema from '../ui/Emblema.astro';
+import Icone from '../ui/Icone.astro';
+import Titulo from './Titulo.astro';
+import Frente from './Frente.astro';
+import FotoFrente from './FotoFrente.astro';
+import { homeContent } from '../../data/homeContent';
+import type { Textos } from '../../data/solucoesContent';
+
+interface Props { s: Textos; publico: Textos }
+const { s, publico: p } = Astro.props;
+const { t, ed } = s;
+---
+<section class="secao slc slc--claro" id="frentes">
+  <div class="recorta"><Emblema x={-7} y={32} raio={20} lado="esquerda" /></div>
+  <div class="caixa">
+    <Titulo s={s} chapeu="eyebrow" titulo="heading" apoio="subtitle" centro />
+    <div class="slc-cards">
+      <article class="slc-card slc-card--foto"><Frente s={s} n={1} /><FotoFrente s={s} n={1} foto="engenharia" /></article>
+      <article class="slc-card slc-card--ouro slc-card--dividido">
+        <Frente s={s} n={2}><Cta href={homeContent.cta.ctaUrl} menor data-especialista>{homeContent.cta.ctaText}</Cta></Frente>
+        <div>
+          <p class="chapeu"><span {...p.ed('audienceEyebrow')}>{p.t('audienceEyebrow')}</span></p>
+          <ul class="slc-itens">
+            {(['bussola', 'camadas', 'pessoas'] as const).map((icone, i) => (
+              <li>
+                <i><Icone nome={icone} /></i>
+                <div>
+                  <h4 {...p.ed(`audienceRole${i + 1}`)}>{p.t(`audienceRole${i + 1}`)}</h4>
+                  <p {...p.ed(`audienceDesc${i + 1}`)}>{p.t(`audienceDesc${i + 1}`)}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="secao slc slc--dourado slc-performance" id="performance">
+  <div class="caixa">
+    <p class="chapeu chapeu--centro"><span {...ed('subtitle3')}>{t('subtitle3')}</span></p>
+    <h3 class="titulo titulo--centro" {...ed('title3')}>{t('title3')}</h3>
+    <p class="lide lide--centro" {...ed('desc3')}>{t('desc3')}</p>
+    <ol class="slc-fluxo">
+      {[1, 2, 3].map((e) => <li><span {...ed(`delivery3x${e}`)}>{t(`delivery3x${e}`)}</span>{e < 3 && <Icone nome="direita" />}</li>)}
+    </ol>
+  </div>
+</section>

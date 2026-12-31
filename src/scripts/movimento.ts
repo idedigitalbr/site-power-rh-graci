@@ -17,6 +17,7 @@ const ENTRADAS: Record<string, string> = {
     .sobre-details-col > :not(.sobre-name-final, .sobre-credentials-list, .sobre-metrics-bar), .credential-item-final, .sobre-metric-box,
     .section-header-block > :not(h2), .fundamento-card-single, .diferenciais-eyebrow, .diferencial-card-single,
     .editorial-copy-col > :not(h2, .editorial-insights-list), .insight-row, .pilar-minimal-card,
+    .slc-card, .slc-frente > :not(.chapeu, .cta), .slc-itens li, .slc-passos li, .slc-fluxo li, .slc-org > span, .slc-graciete, .slc-metodo-texto > .slc-desc,
     .autoridade-header-center > :not(h2), .kpi-box-item, .metodo-strip-intro, .phase-col, .privacidade-card > *`,
   foto: '.moldura, .fun-fotos img, .fun-selo, .cen-foto, .sobre-img-box, .galeria-photo-card, .editorial-photo-box, .fim-card',
   emblema: '.recorta .emblema',

@@ -1,0 +1,21 @@
+{
+  "servico_advisory": {
+    "eyebrow": "SOLUÇÃO 01 · ESTRATÉGIA · CULTURA · SUCESSÃO",
+    "hero_highlight": "visão sistêmica",
+    "hero_suffix": "do negócio e de suas pessoas."
+  },
+  "detalhes_advisory": {},
+  "metodo_servicos": {},
+  "servico_pessoas": {
+    "eyebrow": "SOLUÇÃO 02 · PESSOAS · EQUIPES · RESULTADOS",
+    "hero_prefix": "Resultados sustentáveis pedem",
+    "hero_highlight": "lideranças preparadas"
+  },
+  "detalhes_pessoas": {},
+  "servico_processos": {
+    "eyebrow": "SOLUÇÃO 03 · PROCESSOS · CARGOS · RH ESTRATÉGICO",
+    "hero_highlight": "fortalecem a execução",
+    "hero_suffix": "e a autonomia das equipes."
+  },
+  "detalhes_processos": {}
+}

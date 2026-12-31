@@ -1,0 +1,8 @@
+---
+// Foto de uma frente (campo photo1 a photo4 do painel).
+import { fotoSolucao, fotos, type Textos } from '../../data/solucoesContent';
+interface Props { s: Textos; n: number; foto: keyof typeof fotos }
+const { s: { ed, values }, n, foto } = Astro.props;
+const { arquivo, w, h, alt } = fotos[foto];
+---
+<div class="moldura profunda slc-foto"><img src={fotoSolucao(values[`photo${n}`], arquivo)} width={w} height={h} alt={alt} loading="lazy" decoding="async" {...ed(`photo${n}`)} /></div>

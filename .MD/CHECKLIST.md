@@ -15,6 +15,16 @@
 
 **Ajustes da reunião de 19/11 (28/12/2026):** nova chamada “apoio de uma advisor estratégica”; “Mais de 30 anos transformando organizações”; categoria “Advisory de Negócios”; ícones no lugar de 01/02/03; frase do LinkedIn e “100% NDA” retirados; aviso dos formulários corrigido. Conferida a gravação: “Ver mais” na apresentação do Sobre, biografia da fundadora justificada, cards da Home sem o ícone principal e selo “Atuação em todo o Brasil” retirado. O formulário continua.
 
+## Atualização — 31/12/2026: três páginas de soluções novas
+
+- [x] Advisory, Pessoas e Processos refeitas a partir das referências do Will, cada uma com composição própria: topo, desafios, frentes de atuação, para quem é, como trabalhamos, dúvidas e chamada final.
+- [x] Sem formulário no fim da página. Os botões “Falar com a especialista” abrem o pré-formulário.
+- [x] Textos só do que já estava confirmado no projeto. Títulos e frases que existiam apenas nas imagens de referência ficaram de fora.
+- [x] Textos e fotos editáveis no EmDash; os componentes antigos dessas páginas foram removidos.
+- [x] Testadas de 320 a 1920 px, sem rolagem lateral nem erro no console; botões, menu, dúvidas e “menos movimento” conferidos; build aprovado.
+- [ ] Site publicado: copiar o banco e rodar `npm run nova-solucoes`, depois de `nova-home` e `nova-sobre`.
+- [ ] **Edmundo:** validar os títulos novos do topo das três páginas.
+
 ## Atualização — 31/12/2026: revisão de carrosséis, animações, tipografia e desempenho
 
 - [x] Os dois carrosséis do site (topo e recomendações, ambos na Home) trocam sozinhos, dão a volta sem salto, pausam durante a interação e retomam depois. Setas, indicadores, teclado, arraste, toque e botão de pausa testados um a um, inclusive ao navegar e voltar.
