@@ -17,6 +17,8 @@ export default defineConfig({
     react(), // exigido pelo painel do EmDash
     emdash({
       database: d1({ binding: 'DB', session: 'auto', coalesce: true }),
+      // Em produção o Worker só confere o banco; quem migra é o workflow (`emdash migrate`).
+      migrations: { runtime: 'check', dev: 'auto' },
       // R2 com trava de gasto (custo zero): ver src/storage/r2Guard.ts
       storage: { entrypoint: '/src/storage/r2Guard.ts', config: { binding: 'MEDIA' } },
       maxUploadSize: 10 * 1000 * 1000,
