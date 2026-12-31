@@ -5,7 +5,6 @@ import { siteOrigin } from '../lib/siteOrigin';
 const publicRoutes = [
   '/',
   '/sobre/',
-  '/servicos/',
   '/servicos/advisory-negocios-cultura/',
   '/servicos/pessoas-lideranca-performance/',
   '/servicos/processos-estrutura-organizacional/',

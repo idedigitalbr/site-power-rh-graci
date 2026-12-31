@@ -8,7 +8,7 @@ import { contatosPlugin } from './src/plugins/contatos.ts';
 
 // https://astro.build/config
 export default defineConfig({
-  redirects: { '/contato': '/' },
+  redirects: { '/contato': '/', '/servicos': '/' },
   // Sem domínio fixo: as páginas usam a origem da requisição (src/lib/siteOrigin.ts).
   site: process.env.PUBLIC_SITE_URL?.trim() || undefined,
   output: 'server',

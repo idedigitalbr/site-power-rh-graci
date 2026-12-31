@@ -483,73 +483,6 @@ export interface PrivacidadeConteudo {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
-export interface ServicosHubHero {
-  id: string;
-  slug: string | null;
-  status: string;
-  eyebrow?: string;
-  title_prefix?: string;
-  title_highlight?: string;
-  title_suffix?: string;
-  lead?: string;
-  cta_text?: string;
-  cta_url?: string;
-  explore_text?: string;
-  photo?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
-  photo_alt?: string;
-  pill1?: string;
-  pill2?: string;
-  pill3?: string;
-  createdAt: Date;
-  updatedAt: Date;
-  publishedAt: Date | null;
-  byline?: BylineSummary | null;
-  bylines?: ContentBylineCredit[];
-  terms?: Record<string, TaxonomyTerm[]>;
-}
-
-export interface ServicosHubCard {
-  id: string;
-  slug: string | null;
-  status: string;
-  intro_eyebrow?: string;
-  intro_title?: string;
-  intro_subtitle?: string;
-  card_title1?: string;
-  card_category1?: string;
-  card_desc1?: string;
-  card_image1?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
-  card_cta1?: string;
-  card_highlight1x1?: string;
-  card_highlight1x2?: string;
-  card_highlight1x3?: string;
-  card_highlight1x4?: string;
-  card_title2?: string;
-  card_category2?: string;
-  card_desc2?: string;
-  card_image2?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
-  card_cta2?: string;
-  card_highlight2x1?: string;
-  card_highlight2x2?: string;
-  card_highlight2x3?: string;
-  card_highlight2x4?: string;
-  card_title3?: string;
-  card_category3?: string;
-  card_desc3?: string;
-  card_image3?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
-  card_cta3?: string;
-  card_highlight3x1?: string;
-  card_highlight3x2?: string;
-  card_highlight3x3?: string;
-  card_highlight3x4?: string;
-  createdAt: Date;
-  updatedAt: Date;
-  publishedAt: Date | null;
-  byline?: BylineSummary | null;
-  bylines?: ContentBylineCredit[];
-  terms?: Record<string, TaxonomyTerm[]>;
-}
-
 export interface ServicoDepoimento {
   id: string;
   slug: string | null;
@@ -811,7 +744,6 @@ export interface SiteNavigation {
   logo?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   logo_alt?: string;
   solutions_kicker?: string;
-  all_solutions_text?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -887,8 +819,6 @@ declare module "emdash" {
     sobre_fundamentos: SobreFundamento;
     sobre_galeria: SobreGaleria;
     privacidade_conteudo: PrivacidadeConteudo;
-    servicos_hub_hero: ServicosHubHero;
-    servicos_hub_cards: ServicosHubCard;
     servico_depoimentos: ServicoDepoimento;
     servico_cta: ServicoCta;
     servico_advisory: ServicoAdvisory;

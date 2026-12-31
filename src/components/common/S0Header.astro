@@ -54,13 +54,6 @@ const aboutUrl = currentPage === 'sobre' ? '#inicio-sobre' : `${base}/sobre`;
                   </a>
                 );
               })}
-              <a
-                class={`all-solutions-link ${currentPage === 'servicos' && !currentServiceSlug ? 'is-active' : ''}`}
-                href={`${base}/servicos`}
-                aria-current={currentPage === 'servicos' && !currentServiceSlug ? 'page' : undefined}
-              >
-                <span {...ed('allSolutionsText')}>{label('allSolutionsText', 'Ver todas as soluções')}</span> <span aria-hidden="true">→</span>
-              </a>
             </div>
           </details>
         </li>
@@ -93,13 +86,6 @@ const aboutUrl = currentPage === 'sobre' ? '#inicio-sobre' : `${base}/sobre`;
                   </a>
                 );
               })}
-              <a
-                href={`${base}/servicos`}
-                class={currentPage === 'servicos' && !currentServiceSlug ? 'is-active' : ''}
-                aria-current={currentPage === 'servicos' && !currentServiceSlug ? 'page' : undefined}
-              >
-                <span {...ed('allSolutionsText')}>{label('allSolutionsText', 'Ver todas as soluções')}</span>
-              </a>
             </div>
           </details>
           <a class="mobile-contact" href={ctaUrl} target="_blank" rel="noopener noreferrer"><span {...ed('ctaMobile')}>{label('ctaMobile', 'Falar com a especialista')}</span></a>
@@ -180,8 +166,6 @@ const aboutUrl = currentPage === 'sobre' ? '#inicio-sobre' : `${base}/sobre`;
   .solution-link.is-active { font-weight:700; }
   .solution-number { color: #9A621D; font-size:11px; font-weight:800; }
   .solution-arrow { opacity:.65; }
-  .all-solutions-link { display:flex; justify-content:space-between; padding:12px 10px 5px; margin-top:8px; border-top:1px solid #EDE7DD; font-size:12px; font-weight:700; color:#9A621D; text-decoration:none; }
-  .all-solutions-link.is-active { text-decoration:underline; }
   .mobile-nav { display:none; position:relative; }
   .mobile-nav-trigger { display:flex; align-items:center; gap:8px; cursor:pointer; list-style:none; font-weight:700; color:#0A1F33; }
   .mobile-nav-trigger::-webkit-details-marker, .mobile-solutions summary::-webkit-details-marker { display:none; }
