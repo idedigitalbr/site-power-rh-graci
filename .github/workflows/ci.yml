@@ -62,6 +62,11 @@ jobs:
             -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
             "$API/r2/buckets/powerrh-media" \
             | jq -e '.success == true and .result.name == "powerrh-media"' >/dev/null
+          # Prepara o banco antes de publicar (no plano grátis o Worker não consegue fazer isso sozinho).
+          alvo=(--d1 "$POWERRH_D1_DATABASE_ID" --account-id "$CLOUDFLARE_ACCOUNT_ID")
+          relatorio=$(npx --no-install emdash migrate --check --json "${alvo[@]}") || [ $? -eq 2 ]
+          digital=$(jq -re '.target.fingerprint' <<<"$relatorio")
+          npx --no-install emdash migrate "${alvo[@]}" --expected-target-fingerprint "$digital"
           npx --no-install cf deploy --prebuilt --no-provision
           for i in $(seq 1 12); do
             code=$(curl --silent --show-error --connect-timeout 10 --max-time 20 -o /dev/null -w '%{http_code}' "$POWERRH_PUBLIC_URL" || true)
