@@ -21,6 +21,7 @@
 - [x] Sobre: logotipos da Extrafarma, da PowerRH, do Hospital Porto Dias e da ABRH-Pará na linha do tempo, tirados dos sites oficiais e trocáveis no painel. A pedido, ficam embaixo do período de cada item.
 - [x] "Para quem é" passou a ser a terceira seção das três páginas de soluções, sempre em cards. Em Pessoas, o público saiu do card de lideranças e ganhou seção própria.
 - [x] Advisory: card novo "Líderes seniores de RH".
+- [x] Menu: setas retiradas dos itens do submenu "Soluções", no computador e no celular, porque pareciam link externo.
 - [x] Conferido de 320 a 1920 px, sem rolagem lateral nem erro no console.
 - [ ] **Edmundo:** validar a frase do card novo ("Precisam conectar as práticas de RH às prioridades do negócio."), escrita a partir do texto já aprovado de Processos.
 - [ ] **Edmundo/Graciete:** confirmar com as empresas a autorização de uso dos logotipos.

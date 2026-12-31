@@ -71,9 +71,9 @@ html.nova body :is(.cta, .btn-hero-pill, .btn-gold, .btn-secondary, .barra-cta, 
   :is(.cta, .btn-hero-pill, .btn-gold, .barra-cta, .esp-submit):hover::after { opacity: 1; }
   html.nova body :is(.topo-controles button, .dep-controles > button, .rodape-redes a, .esp-close):hover { scale: 1.1; transform: none; }
   :is([data-ir='anterior'], [data-dep='-1']):hover svg { translate: -.15rem 0; }
-  :is([data-ir='proximo'], [data-dep='1']):hover svg, .barra-painel a:hover svg, .esp-submit:hover svg:last-child { translate: .15rem 0; }
+  :is([data-ir='proximo'], [data-dep='1']):hover svg, .esp-submit:hover svg:last-child { translate: .15rem 0; }
 }
-:is(.topo-controles, .dep-controles, .barra-painel, .esp-submit) svg { transition: translate .25s var(--curva); }
+:is(.topo-controles, .dep-controles, .esp-submit) svg { transition: translate .25s var(--curva); }
 html.nova body :is(.cta, .btn-hero-pill, .btn-gold, .btn-secondary, .barra-cta, .esp-submit, .bio-toggle-btn, .topo-controles button, .dep-controles > button, .rodape-redes a, .esp-close):active { translate: 0 0; scale: .96; transition-duration: .08s; }
 /* Toque: retorno imediato no lugar do hover. */
 @media (hover: none) {

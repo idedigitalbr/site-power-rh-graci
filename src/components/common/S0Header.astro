@@ -40,7 +40,7 @@ const itens = [
           <details class="barra-solucoes">
             <summary class="barra-link" aria-current={item.ativo ? 'true' : undefined}><span {...ed(item.campo)}>{item.texto}</span><Icone nome="abaixo" /></summary>
             <div class="barra-painel">
-              {solucoesOficiais.map((s) => <a href={link(`/servicos/${s.slug}`)} aria-current={currentServiceSlug === s.slug ? 'page' : undefined}>{s.title}<Icone nome="seta" /></a>)}
+              {solucoesOficiais.map((s) => <a href={link(`/servicos/${s.slug}`)} aria-current={currentServiceSlug === s.slug ? 'page' : undefined}>{s.title}</a>)}
             </div>
           </details>
         </li>
@@ -114,9 +114,8 @@ const itens = [
   .barra-solucoes[open] summary :global(svg) { rotate: 180deg; }
   .barra-painel { position: absolute; top: calc(100% + 1.2rem); left: 50%; width: 23rem; margin-left: -11.5rem; padding: .6rem; border: 1px solid var(--barra-linha); border-radius: 1rem; background: var(--barra-fundo); box-shadow: 0 1.2rem 2.6rem -1rem rgb(7 27 40 / .4); }
   .barra-painel::before { content: ''; position: absolute; inset: -1.4rem 0 auto; height: 1.4rem; }
-  .barra-painel a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .8rem .9rem; border-radius: .6rem; font-size: .97rem; line-height: 1.4; }
+  .barra-painel a { display: block; padding: .8rem .9rem; border-radius: .6rem; font-size: .97rem; line-height: 1.4; }
   .barra-painel a:hover, .barra-painel a[aria-current] { background: color-mix(in srgb, var(--topo-ouro) 13%, transparent); }
-  .barra-painel :global(svg) { flex: none; width: 1rem; color: var(--topo-ouro); }
   .barra-cta { display: inline-flex; align-items: center; justify-content: center; gap: .65rem; min-height: 2.9rem; padding: .4rem .9rem; border: 1px solid var(--barra-bt-linha); border-radius: .6rem; background: var(--barra-bt); color: #fff; font-size: .875rem; font-weight: 600; white-space: nowrap; }
   .barra-cta:hover { background: #17384c; }
   .barra-cta :global(svg) { width: 1.3rem; color: var(--ouro); }
