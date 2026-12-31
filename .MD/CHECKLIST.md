@@ -18,7 +18,7 @@
 ## Atualização — 31/12/2026: ajustes nas soluções, na fundadora e na trajetória
 
 - [x] Home: item "Gestão de Pessoas" no card Advisory de Negócios e botão "Saiba mais" (leva a /sobre) na seção da fundadora.
-- [x] Sobre: logotipos da Extrafarma, da PowerRH, do Hospital Porto Dias e da ABRH-Pará na linha do tempo, tirados dos sites oficiais e trocáveis no painel.
+- [x] Sobre: logotipos da Extrafarma, da PowerRH, do Hospital Porto Dias e da ABRH-Pará na linha do tempo, tirados dos sites oficiais e trocáveis no painel. A pedido, ficam embaixo do período de cada item.
 - [x] "Para quem é" passou a ser a terceira seção das três páginas de soluções, sempre em cards. Em Pessoas, o público saiu do card de lideranças e ganhou seção própria.
 - [x] Advisory: card novo "Líderes seniores de RH".
 - [x] Conferido de 320 a 1920 px, sem rolagem lateral nem erro no console.
