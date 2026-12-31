@@ -23,6 +23,7 @@
 - [x] Pesos e tamanhos da tipografia revistos; fontes que não eram usadas deixaram de ser carregadas.
 - [x] Cinco fotos pesadas recomprimidas (de cerca de 170 KB para menos de 100 KB cada).
 - [x] Testado de 320 a 1920 px no Chrome, com teclado, foco visível e formulário.
+- [x] Menu do topo (31/12): item “Dúvidas” removido; o cabeçalho some ao rolar para baixo e volta ao rolar para cima.
 - [ ] **Will:** conferir em um celular de verdade e no Safari; os testes foram no Chrome, com celular simulado.
 - [ ] **Will:** entrar no painel e editar um texto da Home; o modo de edição para as animações, mas falta conferir com login.
 
