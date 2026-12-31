@@ -55,11 +55,10 @@ const p = textos('processo', processo);
 
 <style>
   .dif { padding: 4.9rem 0 5.9rem; background: linear-gradient(90deg, var(--dif-a), var(--dif-b)); z-index: 2; }
-  .dif::before { content: ''; position: absolute; inset: 0; z-index: -2; background: radial-gradient(46rem 36rem at 28% 50%, var(--marinho-luz), transparent); opacity: var(--brilho-dif); transition: opacity .7s; }
+  .dif::before { content: ''; position: absolute; inset: 0; z-index: -2; background: radial-gradient(46rem 36rem at 28% 50%, var(--marinho-luz), transparent); opacity: var(--brilho-dif); }
   .dif > .caixa > .chapeu { color: var(--dif-ouro); }
   .dif > .caixa--ampla > .titulo { margin-top: 1rem; color: var(--dif-tinta); }
   .dif > .caixa--ampla > .titulo em { color: var(--dif-ouro); }
-  .dif :global(.emblema) { transition: opacity .7s; }
   .dif :global(.dif-emblema-claro) { color: rgb(224 160 70 / .16); }
   .dif :global(.dif-emblema-escuro) { color: rgb(235 197 141 / .09); opacity: 0; }
   :global(.nh[data-tema='escuro']) .dif :global(.dif-emblema-claro) { opacity: 0; }
@@ -68,14 +67,14 @@ const p = textos('processo', processo);
   .dif-cards li { min-height: 15.45rem; padding: 1.45rem 1.4rem 1.2rem; border: 1px solid rgb(145 95 40 / .1); border-radius: 1rem; background: var(--dif-card); }
   .dif-cards i { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--marinho); color: var(--ouro); }
   .dif-cards i :global(svg) { width: 1.35rem; }
-  .dif h3 { color: var(--tinta); font: 400 1.33rem/1.8rem var(--serifa); letter-spacing: -.025em; }
+  .dif h3 { color: var(--tinta); font: 600 1.28rem/1.8rem var(--serifa); letter-spacing: -.025em; }
   .dif-cards h3 { margin: .9rem 0 .75rem; }
   .dif-cards p, .processo li p { margin: 0; color: var(--texto); font-size: 1.053rem; line-height: 1.55rem; letter-spacing: .005em; text-align: left; hyphens: manual; }
   .dif-botao { display: flex; justify-content: center; }
   .dif-botao :global(.cta) { min-width: 18.3rem; }
   .processo { display: grid; grid-template-columns: 22rem minmax(0, 1fr); gap: 6.75rem; min-height: 30.6rem; margin-top: 4.85rem; padding: 0 3.6rem; border-radius: 1.7rem; background: var(--passos-fundo); }
   .processo-texto { padding-top: 4.5rem; }
-  .processo .titulo { margin-top: 1.6rem; font-size: 2.78rem !important; line-height: 3.28rem !important; }
+  .processo .titulo { margin-top: 1.6rem; font-size: 2.62rem !important; line-height: 3.28rem !important; }
   .processo .lide { max-width: 21.5rem; margin: 1.35rem 0 3.4rem .1rem; font-size: 1.12rem; line-height: 1.68rem; }
   .processo-texto :global(.cta) { min-width: 17.8rem; }
   .processo ol { margin: 0; padding: 3.5rem 0 2rem; list-style: none; }

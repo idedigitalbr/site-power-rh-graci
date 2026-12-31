@@ -35,7 +35,7 @@
   --color-card-warm: #FDEEDB;
   --color-border-warm: #EDE7DD;
 
-  --font-signature: 'Alex Brush', cursive;
+  --font-signature: 'Lora', Georgia, serif;
 
   /* Aliases de compatibilidade */
   --final-gold: var(--color-gold);
@@ -141,8 +141,8 @@
   /* ----------------------------------------------------------------------------
    * 3. TIPOGRAFIA & ESCALA VISUAL
    * ---------------------------------------------------------------------------- */
-  --font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --font-family-mono: 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace;
+  --font-family-base: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-family-mono: 'DM Sans', sans-serif;
 
   /* Tamanhos de Fonte */
   --font-size-xs: 0.75rem;    /* 12px */

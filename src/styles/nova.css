@@ -8,46 +8,17 @@
 @font-face { font-family: 'Lora'; font-weight: 400 700; font-style: italic; font-display: swap; src: url('/fonts/nova/lora-latin-wght-italic.woff2') format('woff2'); }
 @font-face { font-family: 'DM Sans'; font-weight: 100 1000; font-style: normal; font-display: swap; src: url('/fonts/nova/dm-sans-latin-wght-normal.woff2') format('woff2'); }
 
-/* Cores que mudam com o slide do topo: registradas para a troca ser gradual. */
-@property --topo-fundo { syntax: '<color>'; inherits: true; initial-value: #fffefa; }
-@property --topo-tinta { syntax: '<color>'; inherits: true; initial-value: #132b39; }
-@property --topo-ouro { syntax: '<color>'; inherits: true; initial-value: #915f28; }
-@property --topo-texto { syntax: '<color>'; inherits: true; initial-value: #485861; }
-@property --barra-fundo { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
-@property --barra-linha { syntax: '<color>'; inherits: true; initial-value: #e4e3da; }
-@property --barra-bt { syntax: '<color>'; inherits: true; initial-value: #071b28; }
-@property --barra-bt-linha { syntax: '<color>'; inherits: true; initial-value: #071b28; }
-@property --dif-seta { syntax: '<color>'; inherits: true; initial-value: #132b39; }
-@property --emblema { syntax: '<color>'; inherits: true; initial-value: rgb(224 172 94 / .26); }
-@property --bt-a { syntax: '<color>'; inherits: true; initial-value: #071b28; }
-@property --bt-b { syntax: '<color>'; inherits: true; initial-value: #28475b; }
-@property --bt-tinta { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
-@property --bt-circulo { syntax: '<color>'; inherits: true; initial-value: #405868; }
-@property --diag-a { syntax: '<color>'; inherits: true; initial-value: #f9eedd; }
-@property --diag-b { syntax: '<color>'; inherits: true; initial-value: #efdfc2; }
-@property --faixa1 { syntax: '<color>'; inherits: true; initial-value: #f0d6aa; }
-@property --faixa2 { syntax: '<color>'; inherits: true; initial-value: #102c3d; }
-@property --faixa2-tinta { syntax: '<color>'; inherits: true; initial-value: #ebc58d; }
-@property --sol-fundo { syntax: '<color>'; inherits: true; initial-value: #f9f5ed; }
-@property --proc-fundo { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
-@property --proc-tinta { syntax: '<color>'; inherits: true; initial-value: #132b39; }
-@property --cen-fundo { syntax: '<color>'; inherits: true; initial-value: #fffefa; }
-@property --dif-a { syntax: '<color>'; inherits: true; initial-value: #f8e6cb; }
-@property --dif-b { syntax: '<color>'; inherits: true; initial-value: #edd1a1; }
-@property --dif-meio { syntax: '<color>'; inherits: true; initial-value: #f1d8ad; }
-@property --dif-tinta { syntax: '<color>'; inherits: true; initial-value: #132b39; }
-@property --dif-ouro { syntax: '<color>'; inherits: true; initial-value: #915f28; }
-@property --dif-card { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
-@property --passos-fundo { syntax: '<color>'; inherits: true; initial-value: #fffcf6; }
-@property --fun-fundo { syntax: '<color>'; inherits: true; initial-value: #fffaf1; }
-@property --dep-a { syntax: '<color>'; inherits: true; initial-value: #071b28; }
-@property --dep-b { syntax: '<color>'; inherits: true; initial-value: #071b28; }
-@property --dep-tinta { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
-@property --dep-ouro { syntax: '<color>'; inherits: true; initial-value: #ebc58d; }
-@property --rod-a { syntax: '<color>'; inherits: true; initial-value: #efd5a9; }
-@property --rod-b { syntax: '<color>'; inherits: true; initial-value: #faeacd; }
-
+/* Cores que mudam com o slide do topo (versão clara). A troca gradual fica só
+ * nas peças do topo (S1Hero.astro e movimento.css): animar a página inteira pesa no celular. */
 :root {
+  --topo-fundo: #fffefa; --topo-tinta: #132b39; --topo-ouro: #915f28; --topo-texto: #485861; --barra-fundo: #ffffff;
+  --barra-linha: #e4e3da; --barra-bt: #071b28; --barra-bt-linha: #071b28; --dif-seta: #132b39; --bt-a: #071b28;
+  --bt-b: #28475b; --bt-tinta: #ffffff; --bt-circulo: #405868; --diag-a: #f9eedd; --diag-b: #efdfc2;
+  --faixa1: #f0d6aa; --faixa2: #102c3d; --faixa2-tinta: #ebc58d; --sol-fundo: #f9f5ed; --proc-fundo: #ffffff;
+  --proc-tinta: #132b39; --cen-fundo: #fffefa; --dif-a: #f8e6cb; --dif-b: #edd1a1; --dif-meio: #f1d8ad;
+  --dif-tinta: #132b39; --dif-ouro: #915f28; --dif-card: #ffffff; --passos-fundo: #fffcf6; --fun-fundo: #fffaf1;
+  --dep-a: #071b28; --dep-b: #071b28; --dep-tinta: #ffffff; --dep-ouro: #ebc58d; --rod-a: #efd5a9;
+  --rod-b: #faeacd;
   --serifa: 'Lora', Georgia, serif;
   --sem-serifa: 'DM Sans', -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-family-base: var(--sem-serifa);
@@ -68,14 +39,7 @@
 html.nova { font-size: clamp(87.5%, 1.04167vw, 150%); }
 @media (max-width: 1023px) { html.nova { font-size: 100%; } }
 
-.nh {
-  overflow-x: clip;
-  transition: --topo-fundo .7s, --topo-tinta .7s, --topo-ouro .7s, --topo-texto .7s, --barra-fundo .7s, --barra-linha .7s, --barra-bt .7s, --barra-bt-linha .7s, --dif-seta .7s, --emblema .7s,
-    --bt-a .7s, --bt-b .7s, --bt-tinta .7s, --bt-circulo .7s, --diag-a .7s, --diag-b .7s, --faixa1 .7s, --faixa2 .7s,
-    --faixa2-tinta .7s, --sol-fundo .7s, --proc-fundo .7s, --proc-tinta .7s, --cen-fundo .7s, --dif-a .7s, --dif-b .7s,
-    --dif-meio .7s, --dif-tinta .7s, --dif-ouro .7s, --dif-card .7s, --passos-fundo .7s, --fun-fundo .7s, --dep-a .7s,
-    --dep-b .7s, --dep-tinta .7s, --dep-ouro .7s, --rod-a .7s, --rod-b .7s;
-}
+.nh { overflow-x: clip; }
 .nh[data-tema='escuro'] {
   --topo-fundo: #041521; --topo-tinta: #ffffff; --topo-ouro: #ebc58d; --topo-texto: #e4eaee;
   --barra-fundo: #091e2b; --barra-linha: #2b414e; --barra-bt: #1a2d38; --barra-bt-linha: #66706f; --dif-seta: #ebc58d;
@@ -95,13 +59,14 @@ html.nova { font-size: clamp(87.5%, 1.04167vw, 150%); }
 .caixa--ampla { width: min(var(--largura-ampla), 100% - 3rem); }
 .secao { position: relative; isolation: isolate; color: var(--texto); }
 
-.chapeu { display: flex; align-items: center; gap: .9rem; color: var(--ouro-escuro); font: 700 .8125rem/1.2rem var(--sem-serifa); letter-spacing: .12em; text-transform: uppercase; }
+.chapeu { display: flex; align-items: center; gap: .9rem; color: var(--ouro-escuro); font: 600 .8125rem/1.2rem var(--sem-serifa); letter-spacing: .12em; text-transform: uppercase; }
 .chapeu::before, .chapeu--centro::after { content: ''; flex: none; width: 2rem; height: 1px; background: currentColor; }
 .chapeu--centro { justify-content: center; }
 .chapeu--centro::before, .chapeu--centro::after { width: 2.3rem; }
 
-.titulo { margin: 0; color: var(--tinta); font: 400 3.19rem/4.1rem var(--serifa) !important; letter-spacing: -.035em !important; text-wrap: balance; }
+.titulo { margin: 0; color: var(--tinta); font: 600 3.05rem/3.9rem var(--serifa) !important; letter-spacing: -.035em !important; text-wrap: balance; }
 .titulo em { color: var(--ouro-escuro); font-style: italic; }
+h1.titulo em { font-weight: 700; }
 .titulo--centro { text-align: center; }
 .lide { margin: 0; color: var(--texto); font-size: 1.2rem; line-height: 1.8rem; letter-spacing: .01em; text-align: left; hyphens: manual; }
 .lide--centro { text-align: center; text-wrap: balance; }
@@ -110,19 +75,21 @@ html.nova { font-size: clamp(87.5%, 1.04167vw, 150%); }
 .escuro .titulo em { color: var(--ouro); }
 .escuro .lide { color: #b8c7cf; }
 
-.cta { --bt-1: var(--marinho); --bt-2: #28475b; --bt-t: #fff; --bt-c: #405868; display: inline-flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 3.6rem; padding: .5rem .75rem .5rem 1.35rem; border-radius: .7rem; background: linear-gradient(100deg, var(--bt-1), var(--bt-2)); color: var(--bt-t); font: 700 1.0625rem/1.3 var(--sem-serifa); letter-spacing: .01em; text-decoration: none; transition: transform .25s, box-shadow .25s; }
+.cta { --bt-1: var(--marinho); --bt-2: #28475b; --bt-t: #fff; --bt-c: #405868; display: inline-flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 3.6rem; padding: .5rem .75rem .5rem 1.35rem; border-radius: .7rem; background: linear-gradient(100deg, var(--bt-1), var(--bt-2)); color: var(--bt-t); font: 600 1.0625rem/1.3 var(--sem-serifa); letter-spacing: .01em; text-decoration: none; }
 .cta--dourado { --bt-1: #e3b87a; --bt-2: #f6dfbb; --bt-t: var(--marinho); --bt-c: var(--marinho); }
 .cta--tema { --bt-1: var(--bt-a); --bt-2: var(--bt-b); --bt-t: var(--bt-tinta); --bt-c: var(--bt-circulo); }
 .cta--menor { min-height: 3.1rem; padding-block: .4rem; font-size: 1rem; }
 .cta-seta { flex: none; display: grid; place-items: center; width: 2.05rem; height: 2.05rem; border-radius: 50%; background: var(--bt-c); color: #fff; transition: transform .25s; }
 .cta-seta svg { width: 1.15rem; }
-.cta:hover { transform: translateY(-2px); box-shadow: 0 .8rem 1.6rem -.7rem rgb(7 27 40 / .5); }
 .cta:hover .cta-seta { transform: rotate(45deg); }
 
-.selo { position: absolute; width: 8.2rem; z-index: 3; }
+.selo { position: absolute; width: 8.2rem; aspect-ratio: 1; z-index: 3; }
+.selo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pausa svg:last-child, [data-parou] .pausa svg:first-child { display: none; }
+[data-parou] .pausa svg:last-child { display: block; }
 .emblema { position: absolute; z-index: -1; max-width: none; color: rgb(224 172 94 / .24); pointer-events: none; }
 .escuro .emblema { color: rgb(235 197 141 / .09); }
-.recorta { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.recorta { position: absolute; inset: 0; z-index: -1; overflow: clip; }
 
 .recorte { position: absolute; z-index: 4; left: 50%; bottom: 0; width: 7.5rem; height: 2.1rem; transform: translate(-50%, 100%); color: var(--r-fundo); }
 .recorte-onda { position: absolute; inset: 0 0 auto; width: 100%; overflow: visible; }
@@ -133,7 +100,7 @@ html.nova { font-size: clamp(87.5%, 1.04167vw, 150%); }
 .faixa { position: relative; background: var(--faixa1); color: var(--marinho); }
 .faixa--2 { background: var(--faixa2); color: var(--faixa2-tinta); }
 .faixa ul { display: grid; grid-template-columns: repeat(4, 21.53rem); justify-content: center; translate: -.6rem; margin: 0; padding: 0; list-style: none; }
-.faixa li { position: relative; display: grid; place-items: center; min-height: 3.7rem; font: 700 .875rem/1.2 var(--sem-serifa); letter-spacing: .13em; text-align: center; text-transform: uppercase; }
+.faixa li { position: relative; display: grid; place-items: center; min-height: 3.7rem; font: 600 .875rem/1.2 var(--sem-serifa); letter-spacing: .13em; text-align: center; text-transform: uppercase; }
 .faixa li + li::before { content: ''; position: absolute; left: -.2rem; width: .4rem; height: .4rem; border-radius: 50%; background: currentColor; }
 
 .nh :focus-visible, .cabecalho :focus-visible, .rodape :focus-visible { outline: 2px solid #c08a3e; outline-offset: 3px; box-shadow: none; border-radius: .4rem; }
@@ -149,20 +116,24 @@ html.nova { font-size: clamp(87.5%, 1.04167vw, 150%); }
   .lide { font-size: 1.0625rem; line-height: 1.65; }
   .selo { width: 6.2rem; }
   .faixa ul { translate: none; grid-template-columns: 1fr 1fr; padding: .9rem 1rem; }
-  .faixa li { min-height: 2rem; font-size: .72rem; letter-spacing: .08em; }
+  .faixa li { min-height: 2rem; font-size: .75rem; letter-spacing: .08em; }
   .faixa li::before { display: none; }
   .recorte { transform: translate(-50%, 100%) scale(.85); transform-origin: 50% 0; }
 }
 
 /* ---------- Páginas internas: mesma tipografia e botões ---------- */
-main:not(.nova-main) :is(h1, h2, h3):not(.titulo) { font-family: var(--serifa); font-weight: 500 !important; letter-spacing: -.025em !important; }
+main:not(.nova-main) :is(h1, h2, h3):not(.titulo) { font-family: var(--serifa); font-weight: 600 !important; letter-spacing: -.028em !important; }
 /* O cabeçalho flutua por cima do topo: o texto começa abaixo dele. */
-main .hero-final-section .hero-copy-box { padding-top: 1.5rem; }
+@media (min-width: 1024px) { main .hero-final-section { padding-top: 7.9rem !important; padding-bottom: 2.75rem !important; } }
 @media (max-width: 1023px) { main .hero-final-section { padding-top: 5.75rem !important; } main .hero-final-section .hero-copy-box { padding-top: 0; } }
+/* Escala das páginas internas: nada abaixo de 12px, números na serifa dos títulos. */
+:is(.kpi-number, .sobre-metric-num, .phase-num) { font-family: var(--serifa) !important; font-weight: 600 !important; letter-spacing: -.03em; }
+:is(.hero-eyebrow-final, .diferenciais-eyebrow, .section-eyebrow-divider, .proposta-eyebrow, .privacidade-eyebrow, .strip-eyebrow, .sobre-subtitle-gold) { font-size: .8125rem !important; font-weight: 600 !important; line-height: 1.45; letter-spacing: .12em !important; }
 .hero-title-final span { font-size: inherit !important; line-height: inherit !important; }
-main:not(.nova-main) .section-header-block.text-center .section-subtitle { text-align: center; text-wrap: balance; }
-main:not(.nova-main) :is(h1, h2) .highlight-gold { font-style: italic; color: var(--ouro-escuro); }
-.btn-gold, .btn-hero-pill, .btn-form-submit { border-radius: .7rem !important; background: linear-gradient(100deg, #e3b87a, #f6dfbb) !important; color: var(--marinho) !important; text-transform: none !important; letter-spacing: .01em !important; font-size: 1rem !important; }
-.btn-secondary, .btn-outline, .btn-navy { border-radius: .7rem !important; text-transform: none !important; }
+main:not(.nova-main) :is(h1, h2, h3) { text-wrap: balance; }
+main:not(.nova-main) .section-header-block > h2:has(+ .section-subtitle) { margin-bottom: .5rem; }
+main:not(.nova-main) :is(.section-header-block.text-center .section-subtitle, .autoridade-subtitle-lead) { text-align: center; text-wrap: balance; }
+main:not(.nova-main) :is(h1, h2) .highlight-gold { font-style: italic; font-weight: 700; color: var(--ouro-escuro); }
+.btn-gold, .btn-hero-pill, .btn-form-submit { border-radius: .7rem !important; background: linear-gradient(100deg, #e3b87a, #f6dfbb) !important; color: var(--marinho) !important; text-transform: none !important; letter-spacing: .01em !important; font-size: 1rem !important; font-weight: 600 !important; }
+.btn-secondary, .btn-outline, .btn-navy { border-radius: .7rem !important; text-transform: none !important; font-weight: 600 !important; }
 
-@media (prefers-reduced-motion: reduce) { .nh { transition: none; } }

@@ -36,7 +36,9 @@ const ed = editor(Astro.props.ed);
             alt={`${historia.founderName} — ${historia.founderRole}`}
             class="sobre-photo-final"
             {...ed('photo')}
+            width="1200" height="900"
             loading="lazy"
+            decoding="async"
           />
         </div>
 
@@ -193,7 +195,7 @@ const ed = editor(Astro.props.ed);
 
   .sobre-quote-mark {
     display: block;
-    font-family: Georgia, serif;
+    font-family: var(--serifa);
     font-size: 30px;
     line-height: 0.8;
     color: #C88A3B;
@@ -201,7 +203,7 @@ const ed = editor(Astro.props.ed);
   }
 
   .sobre-quote-text {
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.62;
     color: #334155;
     margin: 0 0 10px;
@@ -255,8 +257,8 @@ const ed = editor(Astro.props.ed);
     border: 1px solid rgba(200, 138, 59, 0.4);
     border-radius: 9999px;
     padding: 8px 16px;
-    font-size: 13px;
-    font-weight: 700;
+    font-size: 14px;
+    font-weight: 600;
     cursor: pointer;
     transition: all 0.2s ease;
   }
@@ -298,27 +300,24 @@ const ed = editor(Astro.props.ed);
     background: #FCFAF7;
     border: 1px solid rgba(200, 138, 59, 0.2);
     border-radius: 12px;
-    transition: all 250ms ease;
   }
 
   .sobre-metric-box:hover {
     background: #FFFFFF;
     border-color: rgba(200, 138, 59, 0.45);
-    box-shadow: 0 4px 14px rgba(200, 138, 59, 0.12);
-    transform: translateY(-2px);
   }
 
   .sobre-metric-num {
     font-size: 26px;
-    font-weight: 800;
+    font-weight: 600;
     color: var(--final-gold-dark, #9A621D);
     line-height: 1.1;
     letter-spacing: -0.02em;
   }
 
   .sobre-metric-lbl {
-    font-size: 10px;
-    font-weight: 800;
+    font-size: 12px;
+    font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: #64748B;

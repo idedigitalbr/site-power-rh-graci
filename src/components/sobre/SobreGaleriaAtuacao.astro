@@ -41,7 +41,9 @@ const ed = editor(Astro.props.ed);
               {...ed('photo1')}
             alt={value('photoAlt1', 'Graciete Corrêa conduzindo alinhamento estratégico com lideranças')}
             class="galeria-img"
+            width="900" height="540"
             loading="lazy"
+            decoding="async"
           />
         </div>
 
@@ -53,7 +55,9 @@ const ed = editor(Astro.props.ed);
               {...ed('photo2')}
               alt={value('photoAlt2', 'Mentoria executiva e aconselhamento de liderança')}
               class="galeria-img"
+              width="900" height="540"
               loading="lazy"
+              decoding="async"
             />
           </div>
           <div class="galeria-photo-card card-sub">
@@ -62,7 +66,9 @@ const ed = editor(Astro.props.ed);
               {...ed('photo3')}
               alt={value('photoAlt3', 'Reunião executiva de governança e fechamento de projetos')}
               class="galeria-img"
+              width="900" height="540"
               loading="lazy"
+              decoding="async"
             />
           </div>
         </div>
@@ -86,7 +92,7 @@ const ed = editor(Astro.props.ed);
               </div>
               <h3 class="diferencial-name-final">{servico.title}</h3>
               <p class="diferencial-desc-final">{servico.desc}</p>
-              <span class="link-saiba-mais">Conhecer solução →</span>
+              <span class="link-saiba-mais">Conhecer solução <span class="anda" aria-hidden="true">→</span></span>
             </a>
           ))}
         </div>
@@ -138,13 +144,6 @@ const ed = editor(Astro.props.ed);
     object-fit: cover;
     object-position: center 30%;
     display: block;
-    transition: transform 450ms cubic-bezier(0.16, 1, 0.3, 1), filter 350ms ease;
-    filter: brightness(0.92) contrast(1.05);
-  }
-
-  .galeria-photo-card:hover .galeria-img {
-    transform: scale(1.04);
-    filter: brightness(1) contrast(1.1);
   }
 
   .pilar-link-card {
@@ -152,11 +151,6 @@ const ed = editor(Astro.props.ed);
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1), border-color 300ms ease, background-color 300ms ease;
-  }
-  .pilar-link-card:hover {
-    transform: translateY(-4px);
-    border-color: #C88A3B;
   }
   .pilar-link-card .diferencial-icon-final {
     display: inline-flex;
@@ -173,8 +167,8 @@ const ed = editor(Astro.props.ed);
     display: block;
     margin-top: auto;
     padding-top: 10px;
-    font-size: 12px;
-    font-weight: 800;
+    font-size: 14px;
+    font-weight: 600;
     color: #C88A3B;
   }
   .pilar-link-card:last-child:nth-child(odd) {

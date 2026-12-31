@@ -1,5 +1,6 @@
 ---
-// S8 — Recomendações profissionais, em carrossel (só na Home).
+// S8 — Recomendações profissionais, em carrossel sem fim (só na Home). A rolagem é a do
+// navegador; cópias dos cards antes e depois permitem dar a volta sem salto.
 import Emblema from '../ui/Emblema.astro';
 import Icone from '../ui/Icone.astro';
 import { listarDepoimentos } from '../../lib/depoimentos';
@@ -17,7 +18,7 @@ const itens = listarDepoimentos(dados);
   <div class="caixa dep-caixa">
     <p class="chapeu chapeu--centro"><span {...ed('eyebrow')}>{t('eyebrow')}</span></p>
     <h2 class="titulo titulo--centro"><span {...ed('title')}>{t('title')}</span> <em {...ed('titleHighlight')}>{t('titleHighlight')}</em></h2>
-    <ul class="dep-trilho" tabindex="0" aria-label="Recomendações, role para o lado para ver todas">
+    <ul class="dep-trilho" tabindex="0" aria-label="Recomendações: use as setas para ver todas">
       {itens.map((item) => (
         <li class="dep-card">
           <div class="dep-pessoa">
@@ -33,44 +34,138 @@ const itens = listarDepoimentos(dados);
       <button type="button" data-dep="-1" aria-label="Recomendações anteriores"><Icone nome="esquerda" /></button>
       <div class="dep-pontos"></div>
       <button type="button" data-dep="1" aria-label="Próximas recomendações"><Icone nome="direita" /></button>
+      <button type="button" class="pausa" data-pausa aria-label="Pausar a troca automática"><Icone nome="pausa" /><Icone nome="tocar" /></button>
     </div>
   </div>
 </section>
 
 <script>
+  import { autoplay, editando, menosMovimento } from '../../scripts/autoplay';
+
   const secao = document.querySelector<HTMLElement>('.dep');
   const trilho = secao?.querySelector<HTMLElement>('.dep-trilho');
   if (secao && trilho) {
-    const pontos = secao.querySelector<HTMLElement>('.dep-pontos')!;
     const cards = [...trilho.children] as HTMLElement[];
-    const passo = () => cards[1].offsetLeft - cards[0].offsetLeft;
-    const paradas = () => Math.round((trilho.scrollWidth - trilho.clientWidth) / passo()) + 1;
-    const atual = () => Math.min(paradas() - 1, Math.round(trilho.scrollLeft / passo()));
-    const ir = (i: number) => { const n = paradas(); trilho.scrollTo({ left: ((i + n) % n) * passo(), behavior: 'smooth' }); };
-    const marcar = () => [...pontos.children].forEach((ponto, i) => (i === atual() ? ponto.setAttribute('aria-current', 'true') : ponto.removeAttribute('aria-current')));
-    const montar = () => {
-      const n = paradas();
-      if (pontos.children.length !== n) {
-        pontos.replaceChildren(...Array.from({ length: n }, (_, i) => {
-          const ponto = document.createElement('button');
-          ponto.type = 'button';
-          ponto.setAttribute('aria-label', `Ir para a posição ${i + 1} de ${n}`);
-          ponto.addEventListener('click', () => ir(i));
-          return ponto;
-        }));
-      }
-      marcar();
+    const total = cards.length;
+    // Editando pelo painel não há cópias, para cada texto aparecer uma vez só.
+    const sobra = editando ? 0 : total;
+    if (sobra) {
+      const copiar = () => cards.map((card) => {
+        const copia = card.cloneNode(true) as HTMLElement;
+        copia.setAttribute('aria-hidden', 'true');
+        [copia, ...copia.querySelectorAll('[data-emdash-ref]')].forEach((el) => el.removeAttribute('data-emdash-ref'));
+        return copia;
+      });
+      trilho.prepend(...copiar());
+      trilho.append(...copiar());
+    }
+
+    let passo = 1;
+    let alvo = sobra;
+    let atual = -1;
+    let dedo = false;
+    let descanso = 0;
+
+    const pontos = cards.map((_, i) => {
+      const ponto = document.createElement('button');
+      ponto.type = 'button';
+      ponto.setAttribute('aria-label', `Recomendação ${i + 1} de ${total}`);
+      ponto.addEventListener('click', () => {
+        const distancia = (i - (alvo % total) + total) % total;
+        ir(alvo + (sobra && distancia > total / 2 ? distancia - total : sobra ? distancia : i - alvo));
+      });
+      return ponto;
+    });
+    secao.querySelector('.dep-pontos')!.replaceChildren(...pontos);
+
+    const relogio = autoplay(secao, {
+      ms: 6000, avancar: () => ir(alvo + 1), ponto: () => pontos[Math.max(0, atual)],
+      mouse: '.dep-trilho, .dep-controles', foco: '.dep-trilho, .dep-controles',
+    });
+    const marcar = () => {
+      const novo = ((Math.round(trilho.scrollLeft / passo) % total) + total) % total;
+      if (novo === atual) return;
+      pontos[atual]?.removeAttribute('aria-current');
+      atual = novo;
+      pontos[atual].setAttribute('aria-current', 'true');
+      relogio.reiniciar();
     };
-    secao.querySelectorAll<HTMLElement>('[data-dep]').forEach((seta) => seta.addEventListener('click', () => ir(atual() + Number(seta.dataset.dep))));
-    trilho.addEventListener('scroll', marcar, { passive: true });
-    new ResizeObserver(montar).observe(trilho);
+    const ir = (posicao: number) => {
+      const ultima = trilho.children.length - Math.max(1, Math.round(trilho.clientWidth / passo));
+      alvo = sobra ? Math.max(0, Math.min(ultima, posicao)) : (posicao + ultima + 1) % (ultima + 1);
+      if (menosMovimento.matches) {
+        trilho.scrollTo({ left: alvo * passo, behavior: 'instant' });
+        trilho.animate([{ opacity: 0.15 }, { opacity: 1 }], { duration: 450 });
+      } else trilho.scrollTo({ left: alvo * passo, behavior: 'smooth' });
+      relogio.reiniciar();
+    };
+    // Parou de rolar sobre as cópias: volta para os cards originais, que são iguais.
+    const assentar = () => {
+      if (dedo || trilho.classList.contains('arrastando')) return;
+      trilho.classList.remove('solto');
+      const posicao = Math.round(trilho.scrollLeft / passo);
+      if (sobra && (posicao < total || posicao >= 2 * total)) {
+        trilho.scrollTo({ left: trilho.scrollLeft + (posicao < total ? total : -total) * passo, behavior: 'instant' });
+      }
+      alvo = Math.round(trilho.scrollLeft / passo);
+    };
+    trilho.addEventListener('scroll', () => {
+      marcar();
+      clearTimeout(descanso);
+      descanso = window.setTimeout(assentar, 130);
+    }, { passive: true });
+    new ResizeObserver(() => {
+      const caixas = [trilho.children[0], trilho.children[trilho.children.length - 1]].map((card) => card.getBoundingClientRect().left);
+      passo = (caixas[1] - caixas[0]) / (trilho.children.length - 1);
+      trilho.scrollTo({ left: alvo * passo, behavior: 'instant' });
+      marcar();
+    }).observe(trilho);
+
+    secao.querySelectorAll<HTMLElement>('[data-dep]').forEach((seta) => seta.addEventListener('click', () => ir(alvo + Number(seta.dataset.dep))));
+    trilho.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      ir(alvo + (e.key === 'ArrowRight' ? 1 : -1));
+    });
+    trilho.addEventListener('touchstart', () => { dedo = true; }, { passive: true });
+    for (const fim of ['touchend', 'touchcancel']) {
+      trilho.addEventListener(fim, () => { dedo = false; clearTimeout(descanso); descanso = window.setTimeout(assentar, 200); }, { passive: true });
+    }
+
+    // Arrastar com o mouse (no celular a rolagem com o dedo já é a do navegador).
+    trilho.addEventListener('dragstart', (e) => e.preventDefault());
+    trilho.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button) return;
+      const x = e.clientX;
+      const rolagem = trilho.scrollLeft;
+      const mover = (m: PointerEvent) => {
+        if (!trilho.classList.contains('arrastando')) {
+          if (Math.abs(m.clientX - x) < 5) return;
+          trilho.classList.add('arrastando', 'solto');
+          trilho.setPointerCapture(m.pointerId);
+        }
+        trilho.scrollLeft = rolagem - (m.clientX - x);
+      };
+      const soltar = (s: PointerEvent) => {
+        trilho.removeEventListener('pointermove', mover);
+        trilho.removeEventListener('pointerup', soltar);
+        trilho.removeEventListener('pointercancel', soltar);
+        if (!trilho.classList.contains('arrastando')) return;
+        trilho.classList.remove('arrastando');
+        const dx = s.clientX - x;
+        const posicao = trilho.scrollLeft / passo;
+        ir(dx < -40 ? Math.ceil(posicao) : dx > 40 ? Math.floor(posicao) : Math.round(posicao));
+      };
+      trilho.addEventListener('pointermove', mover);
+      trilho.addEventListener('pointerup', soltar);
+      trilho.addEventListener('pointercancel', soltar);
+    });
   }
 </script>
 
 <style>
   .dep { min-height: 39.95rem; padding: 5.95rem 0 6.7rem; background: linear-gradient(90deg, var(--dep-a), var(--dep-b)); }
-  .dep::before { content: ''; position: absolute; inset: 0; z-index: -2; background: radial-gradient(46rem 36rem at 28% 50%, var(--marinho-luz), transparent); opacity: var(--brilho-dep); transition: opacity .7s; }
-  .dep :global(.emblema) { transition: opacity .7s; }
+  .dep::before { content: ''; position: absolute; inset: 0; z-index: -2; background: radial-gradient(46rem 36rem at 28% 50%, var(--marinho-luz), transparent); opacity: var(--brilho-dep); }
   .dep :global(.dep-emblema-claro) { color: rgb(235 197 141 / .09); }
   .dep :global(.dep-emblema-escuro) { color: rgb(224 160 70 / .16); opacity: 0; }
   :global(.nh[data-tema='escuro']) .dep :global(.dep-emblema-claro) { opacity: 0; }
@@ -78,7 +173,10 @@ const itens = listarDepoimentos(dados);
   .dep .chapeu, .dep .titulo em { color: var(--dep-ouro); }
   .dep .titulo { margin-top: 1.25rem; color: var(--dep-tinta); }
   .dep-caixa { max-width: 80rem; width: calc(100% - 3rem); }
-  .dep-trilho { display: flex; gap: 1.15rem; margin: 3.25rem 0 2.3rem; padding: 0; overflow-x: auto; list-style: none; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 1rem; }
+  /* A folga em volta deixa o card crescer e a sombra aparecer sem corte. */
+  .dep-trilho { --folga: .6rem; display: flex; gap: 1.15rem; margin: 2.25rem calc(var(--folga) * -1) .8rem; padding: 1rem var(--folga) 1.5rem; overflow-x: auto; overscroll-behavior-x: contain; list-style: none; scroll-snap-type: x mandatory; scroll-padding-inline: var(--folga); scrollbar-width: none; cursor: grab; }
+  .dep-trilho:is(.solto, .arrastando) { scroll-snap-type: none; }
+  .dep-trilho.arrastando { cursor: grabbing; user-select: none; }
   .dep-trilho::-webkit-scrollbar { display: none; }
   .dep-card { flex: 0 0 calc((100% - 2.3rem) / 3); min-height: 15.8rem; padding: 1.5rem 1.45rem 1.2rem; border-radius: 1rem; background: #fff; scroll-snap-align: start; }
   .dep-pessoa { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr) 1.5rem; align-items: center; gap: .85rem; padding-bottom: 1.4rem; border-bottom: 1px solid #e3e5e4; }
@@ -91,18 +189,19 @@ const itens = listarDepoimentos(dados);
   .dep blockquote { margin: 1.2rem 0 0; padding: 0; border: 0; color: var(--tinta); font-size: 1.144rem; font-style: normal; line-height: 1.68rem; letter-spacing: .005em; }
   .dep .dep-frase-longa { font-size: 1.02rem; line-height: 1.5rem; }
   .dep-controles { display: flex; align-items: center; justify-content: center; gap: 1.35rem; }
-  .dep-controles > button { display: grid; place-items: center; width: 2.7rem; height: 2.7rem; padding: 0; border: 0; border-radius: 50%; background: #fff; color: var(--tinta); cursor: pointer; transition: transform .2s; }
-  .dep-controles > button:hover { transform: scale(1.07); }
+  .dep-controles > button { display: grid; place-items: center; width: 2.7rem; height: 2.7rem; padding: 0; border: 0; border-radius: 50%; background: #fff; color: var(--tinta); cursor: pointer; }
   .dep-controles > button :global(svg) { width: 1rem; }
+  .dep-controles > .pausa { width: 2.1rem; height: 2.1rem; margin-left: -.5rem; background: none; color: var(--dep-ouro); }
   .dep-pontos { display: flex; align-items: center; }
   .dep-pontos :global(button) { display: grid; place-items: center; min-width: 1rem; height: 1.6rem; padding: 0 .3rem; border: 0; background: none; cursor: pointer; }
-  .dep-pontos :global(button)::before { content: ''; width: .4rem; height: .4rem; border-radius: 1rem; background: #cfd3d3; transition: width .25s; }
-  .dep-pontos :global(button[aria-current])::before { width: 1.55rem; background: var(--dep-ouro); }
+  .dep-pontos :global(button)::before, .dep-pontos :global(button)::after { content: ''; grid-area: 1 / 1; width: .4rem; height: .4rem; border-radius: 1rem; background: #cfd3d3; transition: width .25s; }
+  .dep-pontos :global(button)::after { background: var(--dep-ouro); scale: 0 1; transform-origin: 0 50%; }
+  .dep-pontos :global(button[aria-current])::before, .dep-pontos :global(button[aria-current])::after { width: 1.55rem; }
   @media (max-width: 1023px) {
     .dep { min-height: 0; padding: 4.5rem 0 5rem; }
     .dep-caixa { width: min(42rem, 100% - 2.5rem); }
     .dep .titulo { margin-top: .9rem; }
-    .dep-trilho { gap: 1rem; margin: 2rem 0 1.5rem; }
+    .dep-trilho { gap: 1rem; margin-block: 1rem 0; }
     .dep-card { flex-basis: calc((100% - 1rem) / 2); min-height: 0; padding: 1.35rem 1.25rem 1.5rem; }
     .dep blockquote { font-size: 1.0625rem; line-height: 1.55; }
     .dep-controles { gap: .75rem; }

@@ -15,6 +15,17 @@
 
 **Ajustes da reunião de 19/11 (28/12/2026):** nova chamada “apoio de uma advisor estratégica”; “Mais de 30 anos transformando organizações”; categoria “Advisory de Negócios”; ícones no lugar de 01/02/03; frase do LinkedIn e “100% NDA” retirados; aviso dos formulários corrigido. Conferida a gravação: “Ver mais” na apresentação do Sobre, biografia da fundadora justificada, cards da Home sem o ícone principal e selo “Atuação em todo o Brasil” retirado. O formulário continua.
 
+## Atualização — 31/12/2026: revisão de carrosséis, animações, tipografia e desempenho
+
+- [x] Os dois carrosséis do site (topo e recomendações, ambos na Home) trocam sozinhos, dão a volta sem salto, pausam durante a interação e retomam depois. Setas, indicadores, teclado, arraste, toque e botão de pausa testados um a um, inclusive ao navegar e voltar.
+- [x] Microinterações iguais no site todo: cards, botões, imagens, ícones, links, menu, sanfonas, janela e formulário.
+- [x] Entrada pela rolagem, contadores, linhas, profundidade nas fotos e troca suave de página. Com "menos movimento" no sistema, tudo vira aparição simples.
+- [x] Pesos e tamanhos da tipografia revistos; fontes que não eram usadas deixaram de ser carregadas.
+- [x] Cinco fotos pesadas recomprimidas (de cerca de 170 KB para menos de 100 KB cada).
+- [x] Testado de 320 a 1920 px no Chrome, com teclado, foco visível e formulário.
+- [ ] **Will:** conferir em um celular de verdade e no Safari; os testes foram no Chrome, com celular simulado.
+- [ ] **Will:** entrar no painel e editar um texto da Home; o modo de edição para as animações, mas falta conferir com login.
+
 ## Atualização — 30/12/2026: nova Home e design system versão 3
 
 - [x] Home refeita a partir das duas referências do Will (topo claro e topo escuro), seção por seção: topo, números com formulário, conversa, soluções, cenários, diferenciais e processo, fundadora, recomendações, dúvidas, chamada final e rodapé.
@@ -22,7 +33,7 @@
 - [x] Fontes Lora e DM Sans, novas cores, botões, cabeçalho, rodapé e formulário no site inteiro (`.MD/DESIGN-SYSTEM.md`).
 - [x] Textos e fotos da nova Home editáveis no EmDash; `npm run nova-home` leva os campos, fotos e textos para um site já configurado.
 - [x] Comparação lado a lado com as referências em 1920 px, nas duas versões; larguras de 320 a 1920 px sem rolagem lateral; menu, carrosséis, dúvidas, botões e formulário testados (envio simulado).
-- [ ] **Will:** escolher entre manter o carrossel com as duas versões ou ficar com uma só.
+- [x] **Will:** decidido em 30/12/2026: ficam as duas versões no carrossel do topo.
 
 ## Atualização — 30/12/2026: imagens responsivas da Home
 
