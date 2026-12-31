@@ -66,7 +66,9 @@ jobs:
           alvo=(--d1 "$POWERRH_D1_DATABASE_ID" --account-id "$CLOUDFLARE_ACCOUNT_ID")
           relatorio=$(npx --no-install emdash migrate --check --json "${alvo[@]}") || [ $? -eq 2 ]
           digital=$(jq -re '.target.fingerprint' <<<"$relatorio")
-          npx --no-install emdash migrate "${alvo[@]}" --expected-target-fingerprint "$digital"
+          # Uma trava com mais de 10 minutos sobrou de uma tentativa que morreu no meio.
+          trava=$(jq -r 'select(.lock) | .lock | select((.heldSince | sub("\\.[0-9]+Z$"; "Z") | fromdateiso8601) < now - 600) | .id' <<<"$relatorio")
+          npx --no-install emdash migrate "${alvo[@]}" --expected-target-fingerprint "$digital" ${trava:+--take-over-lock "$trava"}
           npx --no-install cf deploy --prebuilt --no-provision
           for i in $(seq 1 12); do
             code=$(curl --silent --show-error --connect-timeout 10 --max-time 20 -o /dev/null -w '%{http_code}' "$POWERRH_PUBLIC_URL" || true)
