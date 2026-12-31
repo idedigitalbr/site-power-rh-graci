@@ -60,12 +60,15 @@ for (const colecao of seed.collections.filter((c) => /^(home|site)_/.test(c.slug
     data[campo] = await enviar(nome);
   }
   if (!Object.keys(data).length) continue;
+  let rascunho = false;
   if (principal) {
+    // Rascunho aberto no painel continua rascunho: publicar levaria junto o que a pessoa ainda edita.
+    rascunho = entrada.draftRevisionId && entrada.draftRevisionId !== entrada.liveRevisionId;
     await client.update(slug, entrada.id, { data, _rev: entrada._rev });
-    await client.publish(slug, entrada.id);
+    if (!rascunho) await client.publish(slug, entrada.id);
   } else {
     const criada = await client.create(slug, { slug: 'principal', data });
     await client.publish(slug, criada.id);
   }
-  console.log(`${slug}: ${Object.keys(data).join(', ')}`);
+  console.log(`${slug}: ${Object.keys(data).join(', ')}${rascunho ? ' (salvos como rascunho)' : ''}`);
 }
