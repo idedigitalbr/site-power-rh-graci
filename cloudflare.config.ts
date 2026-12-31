@@ -23,6 +23,10 @@ export default defineConfig({
 				name: "powerrh",
 				...(approvedDatabaseId ? { id: approvedDatabaseId } : {}),
 			}),
+			// Sessões de login do painel (KV grátis: ao passar do limite, para; não cobra).
+			SESSION: bindings.kv({
+				id: "6c590f3e986543eba575d54f2d18223d",
+			}),
 			MEDIA: bindings.r2({
 				name: "powerrh-media",
 			}),
