@@ -133,13 +133,33 @@
     },
     {
      "slug": "photo",
-     "label": "Imagem de abertura opcional",
+     "label": "Foto do 1º slide (topo claro)",
      "type": "image"
     },
     {
      "slug": "photo_mobile",
-     "label": "Imagem de abertura (celular)",
+     "label": "Foto do 1º slide (celular)",
      "type": "image"
+    },
+    {
+     "slug": "headline_middle",
+     "label": "Título — início da segunda linha",
+     "type": "string"
+    },
+    {
+     "slug": "photo2",
+     "label": "Foto do 2º slide (topo escuro)",
+     "type": "image"
+    },
+    {
+     "slug": "photo2_mobile",
+     "label": "Foto do 2º slide (celular)",
+     "type": "image"
+    },
+    {
+     "slug": "recommendations_text",
+     "label": "Texto do link das recomendações",
+     "type": "string"
     }
    ]
   },
@@ -184,6 +204,26 @@
      "slug": "card4",
      "label": "Cenário 4",
      "type": "string"
+    },
+    {
+     "slug": "title_highlight",
+     "label": "Título — destaque em itálico",
+     "type": "string"
+    },
+    {
+     "slug": "desc",
+     "label": "Texto",
+     "type": "text"
+    },
+    {
+     "slug": "photo1",
+     "label": "Foto da esquerda",
+     "type": "image"
+    },
+    {
+     "slug": "photo2",
+     "label": "Foto da direita",
+     "type": "image"
     }
    ]
   },
@@ -208,11 +248,6 @@
      "slug": "title",
      "label": "Título",
      "type": "string"
-    },
-    {
-     "slug": "desc",
-     "label": "Descrição",
-     "type": "text"
     },
     {
      "slug": "cta_text",
@@ -253,6 +288,11 @@
      "slug": "answer3",
      "label": "Resposta 3",
      "type": "text"
+    },
+    {
+     "slug": "title_highlight",
+     "label": "Título — destaque em itálico",
+     "type": "string"
     }
    ]
   },
@@ -314,41 +354,6 @@
      "type": "string"
     },
     {
-     "slug": "help_placeholder",
-     "label": "Desafio — opção inicial",
-     "type": "string"
-    },
-    {
-     "slug": "help_option1",
-     "label": "Desafio — opção 1",
-     "type": "string"
-    },
-    {
-     "slug": "help_option2",
-     "label": "Desafio — opção 2",
-     "type": "string"
-    },
-    {
-     "slug": "help_option3",
-     "label": "Desafio — opção 3",
-     "type": "string"
-    },
-    {
-     "slug": "help_option4",
-     "label": "Desafio — opção 4",
-     "type": "string"
-    },
-    {
-     "slug": "help_option5",
-     "label": "Desafio — opção 5",
-     "type": "string"
-    },
-    {
-     "slug": "help_option6",
-     "label": "Desafio — opção 6",
-     "type": "string"
-    },
-    {
      "slug": "metric_number1",
      "label": "Indicador 1 — número",
      "type": "string"
@@ -369,23 +374,23 @@
      "type": "string"
     },
     {
-     "slug": "metric_number3",
-     "label": "Indicador 3 — número",
+     "slug": "strip1",
+     "label": "Faixa abaixo da seção — palavra 1",
      "type": "string"
     },
     {
-     "slug": "metric_label3",
-     "label": "Indicador 3 — legenda",
+     "slug": "strip2",
+     "label": "Faixa abaixo da seção — palavra 2",
      "type": "string"
     },
     {
-     "slug": "metric_number4",
-     "label": "Indicador 4 — número",
+     "slug": "strip3",
+     "label": "Faixa abaixo da seção — palavra 3",
      "type": "string"
     },
     {
-     "slug": "metric_label4",
-     "label": "Indicador 4 — legenda",
+     "slug": "strip4",
+     "label": "Faixa abaixo da seção — palavra 4",
      "type": "string"
     }
    ]
@@ -451,6 +456,26 @@
      "slug": "step_desc4",
      "label": "Etapa 4 — descrição",
      "type": "text"
+    },
+    {
+     "slug": "title_highlight",
+     "label": "Título — destaque em itálico",
+     "type": "string"
+    },
+    {
+     "slug": "desc",
+     "label": "Texto",
+     "type": "text"
+    },
+    {
+     "slug": "cta_text",
+     "label": "Texto do botão",
+     "type": "string"
+    },
+    {
+     "slug": "cta_url",
+     "label": "Link do botão",
+     "type": "string"
     }
    ]
   },
@@ -487,44 +512,49 @@
      "type": "text"
     },
     {
-     "slug": "cta_text",
-     "label": "Texto do botão",
+     "slug": "stat_number1",
+     "label": "Número 1",
      "type": "string"
     },
     {
-     "slug": "cta_url",
-     "label": "Link do botão",
+     "slug": "stat_label1",
+     "label": "Legenda do número 1",
      "type": "string"
     },
     {
-     "slug": "photo",
-     "label": "Foto da fundadora",
+     "slug": "stat_number2",
+     "label": "Número 2",
+     "type": "string"
+    },
+    {
+     "slug": "stat_label2",
+     "label": "Legenda do número 2",
+     "type": "string"
+    },
+    {
+     "slug": "photo1",
+     "label": "Foto 1 do mosaico",
      "type": "image"
     },
     {
-     "slug": "photo_mobile",
-     "label": "Foto da fundadora (celular)",
+     "slug": "photo2",
+     "label": "Foto 2 do mosaico",
      "type": "image"
     },
     {
-     "slug": "credential1",
-     "label": "Credencial 1",
-     "type": "string"
+     "slug": "photo3",
+     "label": "Foto 3 do mosaico",
+     "type": "image"
     },
     {
-     "slug": "credential2",
-     "label": "Credencial 2",
-     "type": "string"
+     "slug": "photo4",
+     "label": "Foto 4 do mosaico",
+     "type": "image"
     },
     {
-     "slug": "credential3",
-     "label": "Credencial 3",
-     "type": "string"
-    },
-    {
-     "slug": "credential4",
-     "label": "Credencial 4",
-     "type": "string"
+     "slug": "photo1_dark",
+     "label": "Foto 1 do mosaico na versão escura",
+     "type": "image"
     }
    ]
   },
@@ -549,26 +579,6 @@
      "slug": "title",
      "label": "Título",
      "type": "string"
-    },
-    {
-     "slug": "highlight_title",
-     "label": "Título do destaque",
-     "type": "string"
-    },
-    {
-     "slug": "highlight_desc",
-     "label": "Descrição do destaque",
-     "type": "text"
-    },
-    {
-     "slug": "photo",
-     "label": "Imagem do destaque",
-     "type": "image"
-    },
-    {
-     "slug": "photo_mobile",
-     "label": "Imagem do destaque (celular)",
-     "type": "image"
     },
     {
      "slug": "item_name1",
@@ -609,6 +619,21 @@
      "slug": "item_desc4",
      "label": "Diferencial 4 — descrição",
      "type": "text"
+    },
+    {
+     "slug": "title_highlight",
+     "label": "Título — destaque em itálico",
+     "type": "string"
+    },
+    {
+     "slug": "cta_text",
+     "label": "Texto do botão",
+     "type": "string"
+    },
+    {
+     "slug": "cta_url",
+     "label": "Link do botão",
+     "type": "string"
     }
    ]
   },
@@ -813,6 +838,75 @@
      "slug": "photo9",
      "label": "Foto 9",
      "type": "image"
+    },
+    {
+     "slug": "title_highlight",
+     "label": "Título — destaque em itálico",
+     "type": "string"
+    }
+   ]
+  },
+  {
+   "slug": "home_conversa",
+   "label": "A PowerRH — conversa",
+   "labelSingular": "A PowerRH — conversa",
+   "group": "Início",
+   "sortOrder": 4,
+   "routable": false,
+   "supports": [
+    "drafts",
+    "revisions"
+   ],
+   "fields": [
+    {
+     "slug": "eyebrow",
+     "label": "Chamada",
+     "type": "string"
+    },
+    {
+     "slug": "title",
+     "label": "Título",
+     "type": "string"
+    },
+    {
+     "slug": "title_highlight",
+     "label": "Título — destaque em itálico",
+     "type": "string"
+    },
+    {
+     "slug": "desc",
+     "label": "Texto",
+     "type": "text"
+    },
+    {
+     "slug": "item1",
+     "label": "Item 1",
+     "type": "string"
+    },
+    {
+     "slug": "item2",
+     "label": "Item 2",
+     "type": "string"
+    },
+    {
+     "slug": "item3",
+     "label": "Item 3",
+     "type": "string"
+    },
+    {
+     "slug": "cta_text",
+     "label": "Texto do botão",
+     "type": "string"
+    },
+    {
+     "slug": "cta_url",
+     "label": "Link do botão",
+     "type": "string"
+    },
+    {
+     "slug": "photo",
+     "label": "Foto",
+     "type": "image"
     }
    ]
   },
@@ -859,16 +953,6 @@
      "type": "image"
     },
     {
-     "slug": "solution_image1_mobile",
-     "label": "Pilar 1 — imagem (celular)",
-     "type": "image"
-    },
-    {
-     "slug": "solution_alt1",
-     "label": "Pilar 1 — descrição da imagem",
-     "type": "string"
-    },
-    {
      "slug": "solution_sub1x1",
      "label": "Pilar 1 — subitem 1",
      "type": "string"
@@ -904,11 +988,6 @@
      "type": "image"
     },
     {
-     "slug": "solution_alt2",
-     "label": "Pilar 2 — descrição da imagem",
-     "type": "string"
-    },
-    {
      "slug": "solution_sub2x1",
      "label": "Pilar 2 — subitem 1",
      "type": "string"
@@ -934,21 +1013,6 @@
      "type": "string"
     },
     {
-     "slug": "solution_image3",
-     "label": "Pilar 3 — imagem",
-     "type": "image"
-    },
-    {
-     "slug": "solution_image3_mobile",
-     "label": "Pilar 3 — imagem (celular)",
-     "type": "image"
-    },
-    {
-     "slug": "solution_alt3",
-     "label": "Pilar 3 — descrição da imagem",
-     "type": "string"
-    },
-    {
      "slug": "solution_sub3x1",
      "label": "Pilar 3 — subitem 1",
      "type": "string"
@@ -966,6 +1030,46 @@
     {
      "slug": "solution_sub3x4",
      "label": "Pilar 3 — subitem 4",
+     "type": "string"
+    },
+    {
+     "slug": "subtitle",
+     "label": "Subtítulo",
+     "type": "text"
+    },
+    {
+     "slug": "solution_desc1",
+     "label": "Texto do Advisory",
+     "type": "text"
+    },
+    {
+     "slug": "cta_text",
+     "label": "Texto do botão",
+     "type": "string"
+    },
+    {
+     "slug": "cta_url",
+     "label": "Link do botão",
+     "type": "string"
+    },
+    {
+     "slug": "strip1",
+     "label": "Faixa abaixo da seção — palavra 1",
+     "type": "string"
+    },
+    {
+     "slug": "strip2",
+     "label": "Faixa abaixo da seção — palavra 2",
+     "type": "string"
+    },
+    {
+     "slug": "strip3",
+     "label": "Faixa abaixo da seção — palavra 3",
+     "type": "string"
+    },
+    {
+     "slug": "strip4",
+     "label": "Faixa abaixo da seção — palavra 4",
      "type": "string"
     }
    ]
@@ -2528,11 +2632,6 @@
      "type": "string"
     },
     {
-     "slug": "contact",
-     "label": "Contato",
-     "type": "string"
-    },
-    {
      "slug": "cta_text",
      "label": "Texto do botão",
      "type": "string"
@@ -2558,9 +2657,14 @@
      "type": "string"
     },
     {
-     "slug": "solutions_kicker",
-     "label": "Título do menu de soluções",
+     "slug": "faq",
+     "label": "Dúvidas",
      "type": "string"
+    },
+    {
+     "slug": "logo_light",
+     "label": "Logo para o topo escuro",
+     "type": "image"
     }
    ]
   },
@@ -2724,8 +2828,11 @@
      "headline_prefix": "Empresas evoluem",
      "headline_highlight": "pessoas e estratégia",
      "headline_suffix": "caminham juntas.",
-     "subtitle": "Conectamos decisões sobre pessoas, cultura, processos e estrutura aos resultados do negócio, a partir do pensamento sistêmico.",
-     "cta_text": "FALAR COM A ESPECIALISTA"
+     "subtitle": "A PowerRH conecta as decisões sobre pessoas, cultura e estrutura aos resultados do seu negócio.",
+     "cta_text": "Falar com a especialista",
+     "headline_middle": "quando",
+     "cta_url": "https://wa.me/5591998081949",
+     "recommendations_text": "Ver recomendações profissionais"
     }
    }
   ],
@@ -2736,11 +2843,13 @@
     "status": "published",
     "data": {
      "eyebrow": "CENÁRIOS DE TRANSIÇÃO",
-     "title": "Quando é a hora de contar com o apoio de uma advisor estratégica?",
-     "card1": "A empresa cresce, mas papéis, processos e responsabilidades ainda não estão claros.",
-     "card2": "A liderança precisa definir prioridades e desenvolver autonomia para tomar decisões.",
-     "card3": "A família empresária deseja preparar sucessores e organizar a transição de responsabilidades.",
-     "card4": "Avaliações, feedbacks e indicadores precisam orientar o desenvolvimento das pessoas e o acompanhamento dos resultados."
+     "title": "Quando é a hora de contar com o apoio de uma",
+     "card1": "Papéis pouco claros",
+     "card2": "Líderes sem autonomia",
+     "card3": "Sucessão familiar em aberto",
+     "card4": "Avaliações sem plano de ação",
+     "title_highlight": "advisor estratégica?",
+     "desc": "A empresa cresceu. E agora, quem decide o quê? Alguns sinais ajudam a identificar quando é hora de rever a gestão."
     }
    }
   ],
@@ -2751,15 +2860,16 @@
     "status": "published",
     "data": {
      "eyebrow": "DÚVIDAS FREQUENTES",
-     "title": "Conheça melhor nossa forma de atuação",
-     "desc": "Confira as respostas para as dúvidas mais comuns sobre o formato de trabalho da PowerRH.",
-     "cta_text": "FALAR COM A ESPECIALISTA",
+     "title": "Conheça melhor nossa forma de",
+     "cta_text": "Falar com a especialista",
      "question1": "Quais tipos de empresas a PowerRH atende?",
-     "answer1": "Apoiamos empresários, sócios e executivos, especialmente de empresas familiares e negócios liderados por seus proprietários que desejam profissionalizar a gestão, desenvolver lideranças, organizar processos e preparar sucessores.",
+     "answer1": "Atendemos empresários, sócios e executivos, em especial de empresas familiares e negócios que precisam organizar a gestão, desenvolver líderes ou preparar sucessores.",
      "question2": "Como começa um projeto com a PowerRH?",
      "answer2": "Começamos compreendendo os desafios do negócio, o que favorece ou limita as entregas e quais prioridades precisam ser estabelecidas, definindo o escopo conforme o momento da empresa.",
      "question3": "Os três pilares podem ser trabalhados em conjunto?",
-     "answer3": "Sim. Estratégia e cultura, pessoas e performance, processos e estrutura são frentes conectadas pelo pensamento sistêmico e podem ser combinadas conforme as necessidades da organização."
+     "answer3": "Sim. Estratégia e cultura, pessoas e performance, processos e estrutura são frentes conectadas pelo pensamento sistêmico e podem ser combinadas conforme as necessidades da organização.",
+     "title_highlight": "atuação.",
+     "cta_url": "https://wa.me/5591998081949"
     }
    }
   ],
@@ -2773,19 +2883,19 @@
      "headline_prefix": "Mais de 30 anos",
      "headline_middle": "transformando",
      "headline_highlight": "organizações.",
-     "description": "A PowerRH atua com Advisory de Negócios e Consultoria em DHO. Apoiamos empresários, sócios e executivos a definir prioridades, desenvolver lideranças e estruturar a gestão com uma visão sistêmica do negócio.",
+     "description": "Apoiamos empresários, sócios e executivos a definir prioridades, desenvolver líderes e organizar a gestão da empresa.",
      "form_title": "Falar com a especialista",
-     "form_desc": "Receba um diagnóstico inicial para a sua empresa.",
-     "button_text": "FALAR COM A ESPECIALISTA →",
-     "security_text": "Seus dados estão seguros conosco.",
-     "metric_number1": "+30",
-     "metric_label1": "anos de experiência executiva",
+     "form_desc": "Conte qual é o desafio da sua empresa.",
+     "button_text": "Conversar pelo WhatsApp",
+     "security_text": "Atendimento confidencial",
+     "metric_number1": "30+",
+     "metric_label1": "anos de experiência executiva em Gente e Gestão",
      "metric_number2": "2.000+",
-     "metric_label2": "colaboradores em operação sob sua gestão de pessoas",
-     "metric_number3": "",
-     "metric_label3": "",
-     "metric_number4": "",
-     "metric_label4": ""
+     "metric_label2": "colaboradores em uma operação sob sua gestão",
+     "strip1": "VISÃO ESTRATÉGICA",
+     "strip2": "FOCO EM RESULTADOS",
+     "strip3": "SOLUÇÕES SOB MEDIDA",
+     "strip4": "PARCERIA DE LONGO PRAZO"
     }
    }
   ],
@@ -2795,16 +2905,20 @@
     "slug": "principal",
     "status": "published",
     "data": {
-     "eyebrow": "COMO TRABALHAMOS",
-     "title": "Um processo claro, próximo e eficaz.",
+     "eyebrow": "NOSSO PROCESSO",
+     "title": "Como funciona,",
      "step_title1": "Diagnóstico",
-     "step_desc1": "Escuta confidencial e leitura sistêmica da realidade, da cultura e dos desafios do negócio.",
+     "step_desc1": "Ouvimos as lideranças e identificamos os desafios da empresa.",
      "step_title2": "Planejamento",
-     "step_desc2": "Desenho sob medida de prioridades, metas e soluções alinhadas ao momento da empresa.",
+     "step_desc2": "Definimos prioridades, metas e responsáveis pelas entregas.",
      "step_title3": "Implementação",
-     "step_desc3": "Atuação sênior e discreta, lado a lado com o empresário e as lideranças.",
+     "step_desc3": "Apoiamos a equipe na aplicação das mudanças acordadas.",
      "step_title4": "Evolução",
-     "step_desc4": "Acompanhamento contínuo dos resultados, feedbacks e ajustes para sustentar o legado."
+     "step_desc4": "Acompanhamos os resultados e ajustamos o plano com os gestores.",
+     "title_highlight": "na prática?",
+     "desc": "O trabalho começa com a escuta e continua durante a implementação das mudanças.",
+     "cta_text": "Conversar com Graciete",
+     "cta_url": "https://wa.me/5591998081949"
     }
    }
   ],
@@ -2816,13 +2930,12 @@
     "data": {
      "eyebrow": "SOBRE A FUNDADORA",
      "name": "Graciete Corrêa",
-     "title": "ADVISOR ESPECIALISTA EM ESTRATÉGIA DE NEGÓCIOS E PESSOAS",
-     "bio": "Executiva de Gente e Gestão, advisor comportamental e de negócios e fundadora da PowerRH, com mais de 30 anos de experiência executiva. Apoia empresários, sócios e executivos a conectar a estratégia às decisões sobre cultura, pessoas, processos e estrutura.",
-     "cta_text": "CONHEÇA SUA TRAJETÓRIA →",
-     "credential1": "Advisory de Negócios e Consultoria em DHO",
-     "credential2": "Planejamento estratégico, cultura e sucessão familiar",
-     "credential3": "Desenvolvimento de lideranças e performance",
-     "credential4": "Processos, estrutura organizacional e RH estratégico"
+     "title": "Advisor especialista em estratégia de negócios e pessoas",
+     "bio": "Graciete construiu sua carreira em Gente e Gestão, em setores como telecomunicações, varejo e saúde. Hoje, à frente da PowerRH, apoia empresários, sócios e diretores no desenvolvimento de lideranças e na preparação de sucessores.",
+     "stat_number1": "30+",
+     "stat_label1": "anos de experiência executiva",
+     "stat_number2": "2.000+",
+     "stat_label2": "colaboradores em uma operação sob sua gestão"
     }
    }
   ],
@@ -2832,18 +2945,19 @@
     "slug": "principal",
     "status": "published",
     "data": {
-     "eyebrow": "POR QUE ESCOLHER A POWERRH?",
-     "title": "O que distingue nossa atuação.",
-     "highlight_title": "Pessoas no centro. Resultados no futuro.",
-     "highlight_desc": "Estratégia e humanidade caminhando juntas para negócios mais fortes.",
-     "item_name1": "Senioridade Executiva",
-     "item_desc1": "Mais de 30 anos de vivência prática à mesa de decisões complexas em empresas e grupos familiares.",
-     "item_name2": "Pragmatismo e Método",
-     "item_desc2": "Diagnóstico objetivo, prioridades claras e planos aplicáveis à realidade de cada operação, sem fórmulas prontas.",
-     "item_name3": "Atuação Próxima",
-     "item_desc3": "Acompanhamento direto de sócios, conselhos e lideranças, com uma visão sistêmica das pessoas e do negócio.",
+     "eyebrow": "POR QUE ESCOLHER A POWERRH",
+     "title": "O que distingue",
+     "item_name1": "Senioridade executiva",
+     "item_desc1": "Mais de 30 anos tomando decisões de gestão em empresas e grupos familiares.",
+     "item_name2": "Pragmatismo e método",
+     "item_desc2": "Prioridades claras e planos que a equipe consegue aplicar na rotina.",
+     "item_name3": "Atuação próxima",
+     "item_desc3": "Graciete acompanha sócios, conselhos e lideranças ao longo de cada projeto.",
      "item_name4": "Confidencialidade",
-     "item_desc4": "Discrição executiva e sigilo absoluto em temas sensíveis de governança, sucessão e estrutura."
+     "item_desc4": "Discrição ao tratar de temas sensíveis de governança, sucessão e estrutura.",
+     "title_highlight": "nossa atuação",
+     "cta_text": "Falar com a especialista",
+     "cta_url": "https://wa.me/5591998081949"
     }
    }
   ],
@@ -2854,7 +2968,7 @@
     "status": "published",
     "data": {
      "eyebrow": "RECOMENDAÇÕES PROFISSIONAIS",
-     "title": "O que dizem profissionais sobre o trabalho de Graciete",
+     "title": "Quem já trabalhou",
      "quote1": "Especialista em implantação de governança corporativa e em processos de sucessão",
      "author1": "Walter Garcia",
      "role1": "CFO · Recomendação profissional no LinkedIn",
@@ -2881,7 +2995,8 @@
      "role8": "DHO e Recursos Humanos · Recomendação no LinkedIn",
      "quote9": "Capacidade de mudança e de transformação organizacional na área de gestão de pessoas. Foco em pessoas visando desenvolvimento e performance em resultados.",
      "author9": "Ari Girotto",
-     "role9": "Desenvolvimento de negócios · Recomendação no LinkedIn"
+     "role9": "Desenvolvimento de negócios · Recomendação no LinkedIn",
+     "title_highlight": "com Graciete"
     }
    }
   ],
@@ -2892,11 +3007,32 @@
     "status": "published",
     "data": {
      "eyebrow": "NOSSAS SOLUÇÕES",
-     "heading_first": "Três pilares integrados para",
-     "heading_second": "fortalecer a gestão e os resultados.",
+     "heading_first": "Três pilares para",
+     "heading_second": "fortalecer a gestão",
      "solution_title1": "Advisory de Negócios",
      "solution_title2": "Pessoas, Liderança e Performance",
-     "solution_title3": "Processos e Estrutura Organizacional"
+     "solution_title3": "Processos e Estrutura Organizacional",
+     "subtitle": "Estratégia, pessoas e processos se conectam no dia a dia da empresa.",
+     "solution_desc1": "Apoio aos sócios nas decisões sobre o futuro da empresa.",
+     "solution_url1": "/servicos/advisory-negocios-cultura",
+     "solution_sub1x1": "Planejamento estratégico",
+     "solution_sub1x2": "Governança e sucessão familiar",
+     "solution_sub1x3": "Cultura organizacional",
+     "solution_url2": "/servicos/pessoas-lideranca-performance",
+     "solution_sub2x1": "Engenharia de equipes",
+     "solution_sub2x2": "Desenvolvimento de lideranças e líderes de líderes",
+     "solution_sub2x3": "Performance e planos individuais de desenvolvimento",
+     "solution_url3": "/servicos/processos-estrutura-organizacional",
+     "solution_sub3x1": "Design organizacional",
+     "solution_sub3x2": "Mapeamento e melhoria de processos de pessoas",
+     "solution_sub3x3": "Plano de Cargos, Carreiras e Salários",
+     "solution_sub3x4": "RH estratégico e sistemas de gestão de pessoas",
+     "cta_text": "Conhecer as soluções da PowerRH",
+     "cta_url": "/servicos/advisory-negocios-cultura",
+     "strip1": "ESTRATÉGIA DE NEGÓCIOS",
+     "strip2": "GESTÃO DE PESSOAS",
+     "strip3": "LIDERANÇA E CULTURA",
+     "strip4": "ESTRUTURA E PROCESSOS"
     }
    }
   ],
@@ -2906,11 +3042,14 @@
     "slug": "principal",
     "status": "published",
     "data": {
-     "desc": "A PowerRH conecta estratégia, pessoas e processos para desenvolver a gestão e fortalecer a continuidade do negócio.",
-     "cta_text": "FALAR COM A ESPECIALISTA →",
+     "desc": "Conte à Graciete qual decisão ou desafio de gestão sua empresa enfrenta hoje.",
+     "cta_text": "Falar com a especialista",
      "check1": "Atendimento confidencial",
      "check2": "Conversa direta com a especialista",
-     "check3": "Soluções sob medida para a sua realidade"
+     "check3": "Soluções sob medida para sua empresa",
+     "heading_first": "Vamos conversar sobre",
+     "heading_highlight": "futuro da sua empresa?",
+     "cta_url": "https://wa.me/5591998081949"
     }
    }
   ],
@@ -3021,7 +3160,7 @@
      "hero_highlight": "visão sistêmica",
      "hero_suffix": "do negócio e de suas pessoas.",
      "hero_lead": "Apoiamos empresários, sócios e executivos na análise de desafios, na definição de prioridades e nas decisões sobre gestão e pessoas que orientam o crescimento e a continuidade do negócio.",
-     "hero_cta": "FALAR COM A ESPECIALISTA",
+     "hero_cta": "Falar com a especialista",
      "scenario_eyebrow": "DESAFIOS QUE ENFRENTAMOS",
      "scenario_title": "Quando faz sentido investir em advisory e cultura?",
      "scenario_subtitle": "Avaliamos a realidade de cada organização antes de construir o escopo do trabalho.",
@@ -3046,7 +3185,7 @@
      "hero_highlight": "lideranças preparadas",
      "hero_suffix": "e equipes que evoluem.",
      "hero_lead": "Preparamos líderes e equipes para entregar os resultados esperados, com clareza sobre suas responsabilidades, feedback e desenvolvimento contínuo.",
-     "hero_cta": "FALAR COM A ESPECIALISTA",
+     "hero_cta": "Falar com a especialista",
      "scenario_eyebrow": "DESAFIOS QUE ENFRENTAMOS",
      "scenario_title": "Quando faz sentido investir em liderança e performance?",
      "scenario_subtitle": "Avaliamos a realidade de cada organização antes de construir o escopo do trabalho.",
@@ -3071,7 +3210,7 @@
      "hero_highlight": "fortalecem a execução",
      "hero_suffix": "e a autonomia das equipes.",
      "hero_lead": "Organizamos cargos, responsabilidades e fluxos de trabalho. Implantamos rotinas de acompanhamento que fortalecem a execução e ajudam equipes e lideranças a melhorar suas entregas.",
-     "hero_cta": "FALAR COM A ESPECIALISTA",
+     "hero_cta": "Falar com a especialista",
      "scenario_eyebrow": "DESAFIOS QUE ENFRENTAMOS",
      "scenario_title": "Quando faz sentido investir em processos e estrutura?",
      "scenario_subtitle": "Avaliamos a realidade de cada organização antes de construir o escopo do trabalho.",
@@ -3187,13 +3326,13 @@
     "slug": "principal",
     "status": "published",
     "data": {
-     "home": "Home",
+     "home": "Início",
      "about": "Sobre",
      "solutions": "Soluções",
-     "contact": "Contato",
-     "cta_text": "FALAR COM A ESPECIALISTA",
+     "cta_text": "Falar com a especialista",
      "cta_mobile": "Falar com a especialista",
-     "cta_url": "https://wa.me/5591998081949?text=Ol%C3%A1%2C+gostaria+de+conversar+com+a+PowerRH"
+     "cta_url": "https://wa.me/5591998081949?text=Ol%C3%A1%2C+gostaria+de+conversar+com+a+PowerRH",
+     "faq": "Dúvidas"
     }
    }
   ],
@@ -3206,7 +3345,8 @@
      "copyright": "© 2026 PowerRH. Todos os direitos reservados.",
      "instagram": "https://www.instagram.com/gracietecoach/",
      "linkedin": "https://www.linkedin.com/in/gracietecorreacoach/",
-     "whatsapp": "https://wa.me/5591998081949"
+     "whatsapp": "https://wa.me/5591998081949",
+     "privacy_label": "Termos e privacidade"
     }
    }
   ],
@@ -3233,6 +3373,24 @@
      "metric_number4": "100%",
      "metric_label4": "Compromisso ético de sigilo e confidencialidade (NDA)",
      "phase4": "Sustentação & Governança"
+    }
+   }
+  ],
+  "home_conversa": [
+   {
+    "id": "home_conversa",
+    "slug": "principal",
+    "status": "published",
+    "data": {
+     "eyebrow": "A POWERRH",
+     "title": "Antes de qualquer plano, uma",
+     "title_highlight": "conversa.",
+     "desc": "Graciete Corrêa ouve os sócios e as lideranças para entender o momento da empresa e definir o que precisa mudar.",
+     "item1": "Escuta confidencial dos desafios da gestão",
+     "item2": "Definição de prioridades com a liderança",
+     "item3": "Acompanhamento das decisões na prática",
+     "cta_text": "Conversar com Graciete",
+     "cta_url": "https://wa.me/5591998081949"
     }
    }
   ]

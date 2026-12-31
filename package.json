@@ -12,7 +12,8 @@
     "trocar-whatsapp": "node scripts/trocar-whatsapp.mjs",
     "rotulos-cta": "node scripts/rotulos-cta.mjs",
     "curriculo": "node scripts/curriculo.mjs",
-    "revisao-conteudo": "node scripts/revisao-conteudo.mjs"
+    "revisao-conteudo": "node scripts/revisao-conteudo.mjs",
+    "nova-home": "node scripts/nova-home.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "15.0.0",

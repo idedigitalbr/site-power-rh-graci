@@ -1,840 +1,103 @@
 ---
-import { editor } from '../../lib/cms';
-// S4Solucoes.astro — Seção Nossas Soluções com layout Bento editorial assimétrico refinado
-import Container from '../ui/Container.astro';
-import { siteContent } from '../../data/siteContent';
-import { instanceSuffix } from '../../lib/sectionInstances';
-import { uploadedImage } from '../../lib/cms';
-import { getHomePhoto, type HomePhotoKey } from '../../lib/homePhotos';
+// S4 — Três pilares em mosaico e a segunda faixa.
+import Cta from '../ui/Cta.astro';
+import Emblema from '../ui/Emblema.astro';
+import Faixa from '../ui/Faixa.astro';
+import Icone from '../ui/Icone.astro';
+import Recorte from '../ui/Recorte.astro';
+import { foto, link, semSolto, textos } from '../../lib/homeSecao';
+import type { Section } from '../../lib/cms';
 
-const original = siteContent.solucoes;
-const suffix = instanceSuffix(typeof Astro.props.instanceId === 'string' ? Astro.props.instanceId : undefined);
-const value = (key: string, fallback: string) => typeof Astro.props[key] === 'string' && (Astro.props[key] as string).trim() ? Astro.props[key] as string : fallback;
-const solucoes = { ...original,
-  eyebrow: value('eyebrow', original.eyebrow),
-  items: original.items.map((item, index) => {
-    const n = index + 1;
-    return {
-      ...item,
-      title: value(`solutionTitle${n}`, item.title),
-      alt: value(`solutionAlt${n}`, item.alt),
-      url: value(`solutionUrl${n}`, `/servicos/${item.slug}`),
-      subitems: item.subitems.map((subitem, d) => value(`solutionSub${n}x${d + 1}`, subitem)),
-    };
-  }),
-};
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const link = (value: string) => /^https?:\/\//i.test(value) ? value : `${base}${value.startsWith('/') ? '' : '/'}${value}`;
-const imageDetails = (key: string, homeKey: HomePhotoKey, fallback: string) => {
-  const uploaded = typeof Astro.props[key] === 'string' ? uploadedImage(Astro.props[key] as string) : undefined;
-  const responsive = getHomePhoto(homeKey, base, Astro.props.useHomePhotos === true, Astro.props[key], Astro.props[`${key}Mobile`]);
-  return { src: responsive.desktop ?? uploaded?.url ?? `${base}/${fallback}`, responsive };
-};
-
-const cultura = solucoes.items[0];
-const lideranca = solucoes.items[1];
-const governanca = solucoes.items[2];
-const photo1 = imageDetails('solutionImage1', 'advisory', cultura.image);
-const photo2 = imageDetails('solutionImage2', 'lideranca', lideranca.image);
-const photo3 = imageDetails('solutionImage3', 'processos', governanca.image);
-const ed = editor(Astro.props.ed);
+interface Props { dados: Section }
+const { dados } = Astro.props;
+const { values, ed } = dados;
+const t = textos('solucoes', dados);
+const pilares = [
+  { n: 1, classe: 'advisory', icones: ['bussola', 'pessoas', 'camadas'] },
+  { n: 2, classe: 'pessoas', icones: ['pessoas', 'grafico', 'bussola'] },
+  { n: 3, classe: 'processos', icones: ['camadas', 'bussola', 'grafico', 'pessoas'] },
+] as const;
 ---
-
-<section class="section-solucoes-modern" id={`solucoes${suffix}`}>
-  <!-- Linhas decorativas douradas de fundo (curvas refinadas nas laterais) -->
-  <div class="solucoes-bg-decor" aria-hidden="true">
-    <svg class="decor-line-left" viewBox="0 0 360 600" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M-80 120 C100 160 180 340 30 520" stroke="#C88A3B" stroke-width="1.3" stroke-opacity="0.32" />
-      <path d="M-50 200 C120 240 200 400 70 570" stroke="#C88A3B" stroke-width="1.3" stroke-opacity="0.18" />
-    </svg>
-    <svg class="decor-line-right" viewBox="0 0 360 600" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M420 140 C240 200 180 380 310 560" stroke="#C88A3B" stroke-width="1.3" stroke-opacity="0.30" />
-      <path d="M400 220 C260 270 210 420 330 600" stroke="#C88A3B" stroke-width="1.3" stroke-opacity="0.18" />
-    </svg>
+<section class="secao sol" id="solucoes">
+  <div class="recorta"><Emblema x={-11} y={27.3} raio={27.65} lado="esquerda" /></div>
+  <div class="caixa">
+    <p class="chapeu chapeu--centro"><span {...ed('eyebrow')}>{t('eyebrow')}</span></p>
+    <h2 class="titulo titulo--centro"><span {...ed('headingFirst')}>{t('headingFirst')}</span> <em {...ed('headingSecond')}>{t('headingSecond')}</em></h2>
+    <p class="lide lide--centro" {...ed('subtitle')}>{t('subtitle')}</p>
+    <div class="sol-mosaico">
+      <img class="sol-foto1" src={foto(values.solutionImage1, 'solucao-advisory')} width="835" height="485" alt="Graciete Corrêa em conversa de advisory com uma empresária" loading="lazy" decoding="async" {...ed('solutionImage1')} />
+      <picture class="sol-foto2">
+        <source media="(max-width: 1023px)" srcset={foto(values.solutionImage2Mobile, 'solucao-pessoas-celular')} />
+        <img src={foto(values.solutionImage2, 'solucao-pessoas')} width="316" height="481" alt="Graciete Corrêa conduz uma reunião com a equipe" loading="lazy" decoding="async" {...ed('solutionImage2')} />
+      </picture>
+      {pilares.map(({ n, classe, icones }) => (
+        <article class:list={['sol-card', `sol-card--${classe}`]}>
+          {n !== 2 && <Emblema x={.7} y={n === 1 ? 23.75 : 23.5} raio={8.85} />}
+          <h3><a href={link(t(`solutionUrl${n}`))}><span {...ed(`solutionTitle${n}`)}>{semSolto(t(`solutionTitle${n}`))}</span></a></h3>
+          {n === 1 && <p {...ed('solutionDesc1')}>{t('solutionDesc1')}</p>}
+          <ul>{icones.map((icone, i) => <li><i><Icone nome={icone} /></i><span {...ed(`solutionSub${n}x${i + 1}`)}>{t(`solutionSub${n}x${i + 1}`)}</span></li>)}</ul>
+          <span class="sol-seta"><Icone nome="seta" /></span>
+        </article>
+      ))}
+    </div>
+    <div class="sol-botao"><Cta href={link(t('ctaUrl'))}><span {...ed('ctaText')}>{t('ctaText')}</span></Cta></div>
   </div>
-
-  <Container size="wide">
-    <!-- Cabeçalho Centralizado com Linhas Douradas -->
-    <div class="solucoes-header">
-      <div class="solucoes-eyebrow-wrap">
-        <span class="eyebrow-line" aria-hidden="true"></span>
-        <span class="eyebrow-text" {...ed('eyebrow')}>{solucoes.eyebrow}</span>
-        <span class="eyebrow-line" aria-hidden="true"></span>
-      </div>
-      <h2 class="solucoes-main-title">
-        <span {...ed('headingFirst')}>{value('headingFirst', 'Três pilares integrados para')}</span><br />
-        <span {...ed('headingSecond')}>{value('headingSecond', 'fortalecer a gestão e os resultados.')}</span>
-      </h2>
-    </div>
-
-    <!-- Layout Bento Editorial Monolítico -->
-    <div class="solucoes-bento-grid">
-      
-      <!-- LINHA 1: Foto Reunião Estratégica (Esquerda) + Card Advisory de Negócios e Cultura (Direita) -->
-      <div class="solucoes-row-top">
-        <!-- Foto Ampla da Reunião Executiva -->
-        <div class="solucao-media-card photo-wide">
-          <picture style="display: contents;">
-            {photo1.responsive.mobile && <source media={photo1.responsive.media} srcset={photo1.responsive.mobile} />}
-            <img
-              src={photo1.src}
-              alt={value('solutionAlt1', photo1.responsive.alt ?? cultura.alt)}
-              {...ed('solutionImage1')}
-              class="bento-photo-img"
-              loading="lazy"
-            />
-          </picture>
-        </div>
-
-        <!-- Card Navy: Advisory de Negócios e Cultura -->
-        <a
-          href={link(cultura.url)}
-          class="solucao-card-navy"
-        >
-          <div class="card-navy-header">
-            <!-- Ícone Gold: 2 Pessoas / Comunidade -->
-            <h3 class="card-navy-title">
-              <span {...ed('solutionTitle1')}>{cultura.title}</span>
-            </h3>
-          </div>
-
-          <!-- Subitens com Ícones Circulares (Estilo Anexo 3) -->
-          <div class="solucao-subitens-list">
-            <div class="subitem-row">
-              <div class="subitem-icon-circle">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="9"></circle>
-                  <polyline points="12 6 12 12 14 14"></polyline>
-                </svg>
-              </div>
-              <span class="subitem-title" {...ed('solutionSub1x1')}>{cultura.subitems[0]}</span>
-            </div>
-
-            <div class="subitem-row">
-              <div class="subitem-icon-circle">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                  <circle cx="9" cy="7" r="4"></circle>
-                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                </svg>
-              </div>
-              <span class="subitem-title" {...ed('solutionSub1x2')}>{cultura.subitems[1]}</span>
-            </div>
-
-            <div class="subitem-row">
-              <div class="subitem-icon-circle">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                </svg>
-              </div>
-              <span class="subitem-title" {...ed('solutionSub1x3')}>{cultura.subitems[2]}</span>
-            </div>
-          </div>
-
-          <div class="card-footer-action">
-            <span class="solucao-arrow-btn btn-right" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </span>
-          </div>
-        </a>
-      </div>
-
-      <!-- LINHA 2: (Card Líderes + Foto Retrato) + Card Processos e Estrutura Organizacional -->
-      <div class="solucoes-row-bottom">
-        
-        <!-- Subgrid Esquerda: Card Light + Foto Retrato -->
-        <div class="solucoes-subgrid-left">
-          
-          <!-- Card Light: Pessoas, Liderança e Performance com Curva Orgânica Quente no Canto -->
-          <a
-            href={link(lideranca.url)}
-            class="solucao-card-light"
-          >
-            <!-- Curva Orgânica Fluida em Tom Areia/Creme Quente -->
-            <div class="organic-wave-corner" aria-hidden="true">
-              <svg viewBox="0 0 180 150" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-                <path d="M180 15C150 55 120 90 75 115C35 135 15 142 0 150H180V15Z" fill="#F0E5D4" />
-              </svg>
-            </div>
-
-            <div class="card-light-header">
-              <!-- Ícone Gold: Gráfico de Barras / Performance -->
-              <h3 class="card-light-title">
-                <span {...ed('solutionTitle2')}>{lideranca.title}</span>
-              </h3>
-            </div>
-
-            <!-- Subitens com Ícones Circulares (Estilo Anexo 3) -->
-            <div class="solucao-subitens-list">
-              <div class="subitem-row">
-                <div class="subitem-icon-circle">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                    <circle cx="9" cy="7" r="4"></circle>
-                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                  </svg>
-                </div>
-              <span class="subitem-title" {...ed('solutionSub2x1')}>{lideranca.subitems[0]}</span>
-              </div>
-
-              <div class="subitem-row">
-                <div class="subitem-icon-circle">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                    <circle cx="12" cy="7" r="4"></circle>
-                  </svg>
-                </div>
-              <span class="subitem-title" {...ed('solutionSub2x2')}>{lideranca.subitems[1]}</span>
-              </div>
-
-              <div class="subitem-row">
-                <div class="subitem-icon-circle">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="18" y1="20" x2="18" y2="10"></line>
-                    <line x1="12" y1="20" x2="12" y2="4"></line>
-                    <line x1="6" y1="20" x2="6" y2="14"></line>
-                  </svg>
-                </div>
-              <span class="subitem-title" {...ed('solutionSub2x3')}>{lideranca.subitems[2]}</span>
-              </div>
-            </div>
-
-            <!-- Botão de Seta Alinhado à Direita -->
-            <div class="card-footer-action">
-              <span class="solucao-arrow-btn btn-right" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </span>
-            </div>
-          </a>
-
-          <!-- Foto Retrato do Líder / Facilitador -->
-          <div class="solucao-media-card photo-portrait">
-            <picture style="display: contents;">
-              {photo2.responsive.mobile && <source media={photo2.responsive.media} srcset={photo2.responsive.mobile} />}
-              <img
-                src={photo2.src}
-                alt={value('solutionAlt2', photo2.responsive.alt ?? lideranca.alt)}
-                {...ed('solutionImage2')}
-                class="bento-photo-img"
-                loading="lazy"
-              />
-            </picture>
-          </div>
-        </div>
-
-        <!-- Card Processos e Estrutura Organizacional -->
-        <a
-          href={link(governanca.url)}
-          class="solucao-card-navy solucao-card-processos"
-        >
-          <picture style="display: contents;">
-            {photo3.responsive.mobile && <source media={photo3.responsive.media} srcset={photo3.responsive.mobile} />}
-            <img
-              src={photo3.src}
-              alt={value('solutionAlt3', photo3.responsive.alt ?? governanca.alt)}
-              {...ed('solutionImage3')}
-              class="solucao-card-processos-image"
-              loading="lazy"
-            />
-          </picture>
-          <div class="card-navy-header">
-            <!-- Ícone Gold: Relógio / Estrutura e Governança -->
-            <h3 class="card-navy-title">
-              <span {...ed('solutionTitle3')}>{governanca.title}</span>
-            </h3>
-          </div>
-
-          <!-- Subitens com Ícones Circulares (Estilo Anexo 3) -->
-          <div class="solucao-subitens-list">
-            <div class="subitem-row">
-              <div class="subitem-icon-circle">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="3" width="7" height="7" rx="1"></rect>
-                  <rect x="14" y="3" width="7" height="7" rx="1"></rect>
-                  <rect x="8.5" y="14" width="7" height="7" rx="1"></rect>
-                  <path d="M6.5 10v3h11v-3M12 13v1"></path>
-                </svg>
-              </div>
-              <span class="subitem-title" {...ed('solutionSub3x1')}>{governanca.subitems[0]}</span>
-            </div>
-
-            <div class="subitem-row">
-              <div class="subitem-icon-circle">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
-                </svg>
-              </div>
-              <span class="subitem-title" {...ed('solutionSub3x2')}>{governanca.subitems[1]}</span>
-            </div>
-
-            <div class="subitem-row">
-              <div class="subitem-icon-circle">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="8" r="7"></circle>
-                  <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
-                </svg>
-              </div>
-              <span class="subitem-title" {...ed('solutionSub3x3')}>{governanca.subitems[2]}</span>
-            </div>
-
-            <div class="subitem-row">
-              <div class="subitem-icon-circle">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 20V10"></path>
-                  <path d="M18 20V4"></path>
-                  <path d="M6 20v-4"></path>
-                </svg>
-              </div>
-              <span class="subitem-title" {...ed('solutionSub3x4')}>{governanca.subitems[3]}</span>
-            </div>
-          </div>
-
-          <div class="card-footer-action">
-            <span class="solucao-arrow-btn btn-right" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </span>
-          </div>
-        </a>
-
-      </div>
-    </div>
-  </Container>
 </section>
+<div class="sol-faixa">
+  <Faixa itens={[1, 2, 3, 4].map((n) => t(`strip${n}`))} ed={ed} class="faixa--2" />
+  <Recorte fundo="var(--faixa2)" cor="var(--faixa2-tinta)" para="#cenarios" />
+</div>
 
 <style>
-  .section-solucoes-modern {
-    position: relative;
-    background-color: #FAF7F2;
-    padding: 85px 0 95px;
-    overflow: hidden;
-  }
-
-  /* Linhas decorativas douradas de fundo */
-  .solucoes-bg-decor {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    overflow: hidden;
-  }
-
-  .decor-line-left {
-    position: absolute;
-    top: 15%;
-    left: 0;
-    width: 340px;
-    height: 600px;
-    -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0.95) 45%, rgba(0,0,0,0) 95%);
-    mask-image: linear-gradient(to right, rgba(0,0,0,0.95) 45%, rgba(0,0,0,0) 95%);
-  }
-
-  .decor-line-right {
-    position: absolute;
-    top: 18%;
-    right: 0;
-    width: 340px;
-    height: 600px;
-    -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,0.95) 45%, rgba(0,0,0,0) 95%);
-    mask-image: linear-gradient(to left, rgba(0,0,0,0.95) 45%, rgba(0,0,0,0) 95%);
-  }
-
-  /* Cabeçalho da Seção */
-  .solucoes-header {
-    position: relative;
-    z-index: 1;
-    text-align: center;
-    margin-bottom: 44px;
-  }
-
-  .solucoes-eyebrow-wrap {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    margin-bottom: 14px;
-  }
-
-  .eyebrow-line {
-    display: inline-block;
-    width: 36px;
-    height: 1px;
-    background-color: #C88A3B;
-    opacity: 0.7;
-  }
-
-  .eyebrow-text {
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.15em;
-    color: #9A621D;
-    text-transform: uppercase;
-  }
-
-  .solucoes-main-title {
-    font-family: var(--font-sans);
-    font-size: clamp(28px, 3.6vw, 40px);
-    font-weight: 800;
-    color: #0A1F33;
-    line-height: 1.2;
-    margin: 0 auto;
-    max-width: 740px;
-    letter-spacing: -0.02em;
-  }
-
-  /* Grid Bento Monolítico com Gaps Precisos */
-  .solucoes-bento-grid {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    max-width: 1140px;
-    margin: 0 auto;
-    width: 100%;
-  }
-
-  /* Linhas do Bento Grid com proporção harmônica idêntica de cima a baixo */
-  .solucoes-row-top {
-    display: grid;
-    grid-template-columns: 1.48fr 1fr;
-    gap: 18px;
-    min-height: 345px;
-  }
-
-  .solucoes-row-bottom {
-    display: grid;
-    grid-template-columns: 1.48fr 1fr;
-    gap: 18px;
-    min-height: 380px;
-  }
-
-  .solucao-card-processos .solucao-subitens-list {
-    gap: 9px;
-    margin-top: 12px;
-    margin-bottom: 10px;
-  }
-
-  .solucoes-subgrid-left {
-    display: grid;
-    grid-template-columns: 1.32fr 1fr;
-    gap: 18px;
-    height: 100%;
-  }
-
-  /* Caixas de Fotos */
-  .solucao-media-card {
-    border-radius: 22px;
-    overflow: hidden;
-    position: relative;
-    box-shadow: 0 10px 30px -8px rgba(11, 27, 44, 0.08);
-    background-color: #EDE7DD;
-    height: 100%;
-  }
-
-  .bento-photo-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    display: block;
-    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .solucao-media-card:hover .bento-photo-img {
-    transform: scale(1.035);
-  }
-
-  /* Ícones Dourados */
-  .card-icon-gold {
-    color: #C88A3B;
-    display: inline-flex;
-    align-items: center;
-    justify-content: flex-start;
-    width: fit-content;
-  }
-
-  /* Botão de Seta Circular */
-  .solucao-arrow-btn {
-    width: 42px;
-    height: 42px;
-    border-radius: 9999px;
-    border: 1.5px solid #C88A3B;
-    color: #C88A3B;
-    background: transparent;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    flex-shrink: 0;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .solucao-arrow-btn:hover {
-    background-color: #C88A3B;
-    color: #FFFFFF;
-    transform: translateX(3px);
-  }
-
-  .btn-right {
-    margin-left: auto;
-    align-self: flex-end;
-  }
-
-  .btn-left {
-    margin-right: auto;
-    align-self: flex-start;
-    margin-top: auto;
-  }
-
-  /* Card Navy: Advisory de Negócios e Cultura */
-  .solucao-card-navy {
-    background-color: #072238;
-    background-image: linear-gradient(145deg, #09263E 0%, #051A2C 100%);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 22px;
-    padding: 30px 32px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    box-shadow: 0 14px 34px -8px rgba(5, 26, 44, 0.18);
-    cursor: pointer;
-    height: 100%;
-    text-decoration: none;
-    color: inherit;
-    transition: all 300ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .solucao-card-navy:hover,
-  .solucao-card-navy:focus-visible {
-    transform: translateY(-5px);
-    box-shadow: 0 22px 42px -8px rgba(5, 26, 44, 0.35), 0 0 16px -2px rgba(200, 138, 59, 0.2);
-    border-color: rgba(200, 138, 59, 0.65);
-    outline: 2px solid #C88A3B;
-    outline-offset: 2px;
-  }
-
-  .solucao-card-navy:hover .solucao-arrow-btn {
-    background-color: #C88A3B;
-    color: #FFFFFF;
-    border-color: #C88A3B;
-    transform: translateX(4px);
-  }
-
-  .card-navy-header {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-    text-align: left;
-  }
-
-  .card-navy-title {
-    font-family: var(--font-sans);
-    font-size: clamp(20px, 1.8vw, 24px);
-    font-weight: 800;
-    color: #FFFFFF;
-    line-height: 1.18;
-    margin: 0;
-    letter-spacing: -0.015em;
-  }
-
-  /* Card Ouro: Pessoas, Liderança e Performance */
-  .solucao-card-light {
-    position: relative;
-    background: linear-gradient(135deg, #C88A3B 0%, #B07427 100%);
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    border-radius: 22px;
-    padding: 28px 28px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    overflow: hidden;
-    box-shadow: 0 12px 30px -6px rgba(184, 123, 46, 0.35);
-    cursor: pointer;
-    height: 100%;
-    text-decoration: none;
-    color: inherit;
-    transition: all 300ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .solucao-card-light:hover,
-  .solucao-card-light:focus-visible {
-    transform: translateY(-5px);
-    box-shadow: 0 20px 42px -6px rgba(184, 123, 46, 0.5), 0 0 16px rgba(255, 255, 255, 0.25);
-    border-color: rgba(255, 255, 255, 0.5);
-    outline: 2px solid #01243E;
-    outline-offset: 2px;
-  }
-
-  .solucao-card-light .card-icon-gold {
-    color: #FFFFFF;
-  }
-
-  .organic-wave-corner {
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    width: 160px;
-    height: 135px;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  .organic-wave-corner svg {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-
-  .solucao-card-light .organic-wave-corner path {
-    fill: rgba(255, 255, 255, 0.14);
-  }
-
-  .card-light-header {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-    text-align: left;
-  }
-
-  .card-light-title {
-    font-family: var(--font-sans);
-    font-size: clamp(20px, 1.8vw, 24px);
-    font-weight: 800;
-    color: #FFFFFF;
-    line-height: 1.18;
-    margin: 0;
-    letter-spacing: -0.015em;
-  }
-
-  .solucao-card-light .solucao-arrow-btn {
-    position: relative;
-    z-index: 1;
-    background-color: #072238;
-    color: #FFFFFF;
-    border-color: #072238;
-    box-shadow: 0 4px 12px rgba(7, 34, 56, 0.3);
-  }
-
-  .solucao-card-light:hover .solucao-arrow-btn {
-    background-color: #FFFFFF;
-    color: #B07427;
-    border-color: #FFFFFF;
-    transform: translateX(4px);
-  }
-
-  /* Card Processos e Estrutura Organizacional: Estilo Navy com Textura Sutil */
-  .solucao-card-processos {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    background-color: #072238;
-  }
-
-  .solucao-card-processos::before {
-    content: '';
-    border-radius: inherit;
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    background: linear-gradient(145deg, rgba(9, 38, 62, 0.86) 0%, rgba(5, 26, 44, 0.84) 100%);
-    pointer-events: none;
-  }
-
-  .solucao-card-processos:hover::before {
-    background: linear-gradient(145deg, rgba(9, 38, 62, 0.8) 0%, rgba(5, 26, 44, 0.8) 100%);
-  }
-
-  .solucao-card-processos-image {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 30%;
-    border-radius: inherit;
-  }
-
-  /* Subitens com Ícones Circulares (Idêntico ao Padrão de Imagem 3 / S6Sobre) */
-  .solucao-subitens-list {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 11px;
-    margin-top: 16px;
-    margin-bottom: 12px;
-    width: 100%;
-  }
-
-  .subitem-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  /* Círculo com Ícone (Estilo Anexo 3) */
-  .subitem-icon-circle {
-    width: 36px;
-    height: 36px;
-    border-radius: 9999px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  /* No Card Navy (Card 1 e Card 3) */
-  .solucao-card-navy .subitem-icon-circle {
-    background: #FDF6EC;
-    color: #9A621D;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
-  }
-
-  .solucao-card-navy:hover .subitem-icon-circle {
-    background: #FFFFFF;
-    color: #7A4B13;
-    transform: scale(1.06);
-  }
-
-  .solucao-card-navy .subitem-title {
-    font-size: 13.5px;
-    font-weight: 700;
-    color: #FFFFFF;
-    line-height: 1.3;
-    letter-spacing: -0.01em;
-  }
-
-  /* No Card Gold (Card 2) */
-  .solucao-card-light .subitem-icon-circle {
-    background: #FFFFFF;
-    color: #9A621D;
-    box-shadow: 0 2px 8px rgba(112, 64, 12, 0.18);
-  }
-
-  .solucao-card-light:hover .subitem-icon-circle {
-    background: #FAF2E6;
-    color: #7A4B13;
-    transform: scale(1.06);
-  }
-
-  .solucao-card-light .subitem-title {
-    font-size: 13.5px;
-    font-weight: 700;
-    color: #FFFFFF;
-    line-height: 1.3;
-    letter-spacing: -0.01em;
-    text-shadow: 0 1px 2px rgba(112, 64, 12, 0.22);
-  }
-
-  /* Ação do Rodapé: Seta Alinhada à Direita */
-  .card-footer-action {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    justify-content: flex-end;
-    width: 100%;
-    margin-top: auto;
-  }
-
-  /* Responsividade Fluida */
-  @media (max-width: 1024px) {
-    .solucoes-row-top,
-    .solucoes-row-bottom {
-      grid-template-columns: 1fr;
-      height: auto;
-      gap: 18px;
-    }
-
-    .solucao-media-card.photo-wide {
-      height: 260px;
-    }
-
-    .solucao-card-navy {
-      height: auto;
-      min-height: 280px;
-    }
-
-    .solucoes-subgrid-left {
-      grid-template-columns: 1fr 1fr;
-      height: auto;
-    }
-
-    .solucao-card-light {
-      height: auto;
-      min-height: 280px;
-    }
-
-    .solucao-media-card.photo-portrait {
-      height: 280px;
-    }
-  }
-
-  @media (max-width: 680px) {
-    .section-solucoes-modern {
-      padding: 60px 0 70px;
-    }
-
-    .solucoes-header {
-      margin-bottom: 32px;
-    }
-
-    .solucoes-bento-grid {
-      gap: 16px;
-    }
-
-    .solucoes-subgrid-left {
-      grid-template-columns: 1fr;
-      height: auto;
-    }
-
-    .solucao-media-card.photo-portrait {
-      height: 240px;
-    }
-
-    .solucao-card-light {
-      padding: 24px 20px;
-      height: auto;
-      min-height: 250px;
-    }
-
-    .solucao-card-navy {
-      padding: 24px 20px;
-      height: auto;
-      min-height: 250px;
-    }
-
-    .subitem-title {
-      font-size: 13px;
-    }
-
-    .subitem-icon-circle {
-      width: 34px;
-      height: 34px;
-    }
-  }
-
-
-
-
-  @media (max-width: 640px) {
+  .sol { margin-top: -3.3rem; padding: 4.9rem 0 2.9rem; border-radius: 3.3rem 3.3rem 0 0; background: var(--sol-fundo); }
+  .sol .recorta { border-radius: inherit; }
+  .sol .titulo { margin-top: 1rem; font-size: 3.2rem !important; line-height: 4rem !important; }
+  .sol .lide { margin: .95rem 0 3.15rem; font-size: 1.175rem; }
+  .sol-mosaico { display: grid; grid-template: 24.25rem 24.05rem / 24.7fr 15.8fr 28.45fr; gap: 1.23rem; }
+  .sol-mosaico > img, .sol-foto2 img { width: 100%; height: 100%; border-radius: 1.2rem; object-fit: cover; }
+  .sol-foto1 { grid-area: 1 / 1 / 2 / 3; }
+  .sol-foto2 { grid-area: 2 / 2; min-height: 0; }
+  .sol-card { position: relative; isolation: isolate; overflow: hidden; padding: 1.65rem 2.1rem; border-radius: 1.2rem; color: var(--tinta); }
+  .sol-card h3 { color: inherit; font: 400 2.03rem/2.5rem var(--serifa); letter-spacing: -.03em; }
+  .sol-card h3 a::after { content: ''; position: absolute; inset: 0; }
+  .sol-card p { max-width: 23.4rem; margin: 1.4rem 0 0; color: #b8c7cf; font-size: 1.06rem; line-height: 1.65rem; text-align: left; hyphens: manual; }
+  .sol-card ul { display: grid; gap: .85rem; margin: 1.75rem 0 0 -.15rem; padding: 0; list-style: none; }
+  .sol-card li { display: grid; grid-template-columns: 1.8rem 1fr; gap: .7rem; font-size: 1.03rem; line-height: 1.4rem; letter-spacing: .01em; }
+  .sol-card li > span { padding-block: .2rem; }
+  .sol-card i { display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border: 1px solid rgb(145 95 40 / .3); border-radius: 50%; background: rgb(255 253 249 / .6); color: var(--ouro-escuro); }
+  .sol-card i :global(svg) { width: .92rem; }
+  .sol-card :global(.emblema) { color: rgb(224 172 94 / .32); }
+  .sol-seta { position: absolute; right: 1.5rem; bottom: 1.35rem; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border: 1px solid transparent; border-radius: 50%; background: var(--marinho); color: var(--ouro); transition: transform .25s; }
+  .sol-seta :global(svg) { width: 1.2rem; }
+  .sol-card:hover .sol-seta { transform: rotate(45deg); }
+  .sol-card--advisory { grid-area: 1 / 3; background: radial-gradient(24rem 20rem at 82% 12%, #143449, transparent) var(--marinho); color: #fff; }
+  .sol-card--advisory ul { margin-top: 1.15rem; }
+  .sol-card--advisory i { border-color: rgb(255 255 255 / .22); background: #1b303e; color: var(--ouro); }
+  .sol-card--advisory .sol-seta { border-color: #4a5f6c; background: #1a2d38; }
+  .sol-card--pessoas { grid-area: 2 / 1; padding-right: 1.6rem; background: linear-gradient(100deg, #f9e3be, #e3ba7c); }
+  .sol-card--pessoas h3 { max-width: 19rem; }
+  .sol-card--processos { grid-area: 2 / 3; background: var(--proc-fundo); color: var(--proc-tinta); }
+  .sol-card--processos h3 { max-width: 22rem; }
+  :global(.nh[data-tema='escuro']) .sol-card--processos i { border-color: rgb(255 255 255 / .22); background: #1b303e; color: var(--ouro); }
+  :global(.nh[data-tema='escuro']) .sol-card--processos .sol-seta { border-color: #4a5f6c; background: #1a2d38; }
+  .sol-botao { display: flex; justify-content: center; margin-top: 3.2rem; }
+  .sol-botao :global(.cta) { min-width: 23.8rem; }
+  .sol-faixa { position: relative; z-index: 1; }
+  @media (max-width: 1023px) {
+    .sol { margin-top: -2rem; padding: 3.75rem 0 3rem; border-radius: 2rem 2rem 0 0; }
+    .sol .titulo { margin-top: .9rem; font-size: clamp(1.95rem, 7.8vw, 2.75rem) !important; line-height: 1.22 !important; }
+    .sol .lide { margin: .9rem 0 2rem; font-size: 1.0625rem; }
+    .sol-mosaico { display: flex; flex-direction: column; gap: 1rem; }
+    .sol-mosaico > img { aspect-ratio: 835 / 485; height: auto; }
+    .sol-card--advisory { order: 1; }
+    .sol-foto2 { order: 2; aspect-ratio: 3 / 2; }
+    .sol-card--pessoas { order: 3; }
+    .sol-card--processos { order: 4; }
+    .sol-card { padding: 1.5rem 1.35rem 4.6rem; }
+    .sol-card h3 { font-size: 1.7rem; line-height: 1.25; }
+    .sol-card p { margin-top: .75rem; line-height: 1.55; }
+    .sol-card :global(.emblema) { top: auto !important; bottom: -9rem; }
+    .sol-botao { margin-top: 2rem; }
+    .sol-botao :global(.cta) { min-width: 0; width: 100%; max-width: 26rem; gap: .75rem; padding-left: 1.1rem; font-size: clamp(.8rem, 3.7vw, 1.0625rem); }
   }
 </style>

@@ -15,6 +15,15 @@
 
 **Ajustes da reunião de 19/11 (28/12/2026):** nova chamada “apoio de uma advisor estratégica”; “Mais de 30 anos transformando organizações”; categoria “Advisory de Negócios”; ícones no lugar de 01/02/03; frase do LinkedIn e “100% NDA” retirados; aviso dos formulários corrigido. Conferida a gravação: “Ver mais” na apresentação do Sobre, biografia da fundadora justificada, cards da Home sem o ícone principal e selo “Atuação em todo o Brasil” retirado. O formulário continua.
 
+## Atualização — 30/12/2026: nova Home e design system versão 3
+
+- [x] Home refeita a partir das duas referências do Will (topo claro e topo escuro), seção por seção: topo, números com formulário, conversa, soluções, cenários, diferenciais e processo, fundadora, recomendações, dúvidas, chamada final e rodapé.
+- [x] Carrossel no topo: o 1º slide é a versão clara e o 2º a escura; a troca muda a página inteira. `/?tema=escuro` abre direto na escura.
+- [x] Fontes Lora e DM Sans, novas cores, botões, cabeçalho, rodapé e formulário no site inteiro (`.MD/DESIGN-SYSTEM.md`).
+- [x] Textos e fotos da nova Home editáveis no EmDash; `npm run nova-home` leva os campos, fotos e textos para um site já configurado.
+- [x] Comparação lado a lado com as referências em 1920 px, nas duas versões; larguras de 320 a 1920 px sem rolagem lateral; menu, carrosséis, dúvidas, botões e formulário testados (envio simulado).
+- [ ] **Will:** escolher entre manter o carrossel com as duas versões ou ficar com uma só.
+
 ## Atualização — 30/12/2026: imagens responsivas da Home
 
 - [x] Integrar na Home as sete composições ilustrativas elaboradas a partir do novo ensaio da Graciete (14 WebP: desktop e mobile); preservar paleta, estrutura e campos de imagem EmDash, dando prioridade às mídias enviadas pelo editor.

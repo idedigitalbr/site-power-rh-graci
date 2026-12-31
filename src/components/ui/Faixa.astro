@@ -1,0 +1,9 @@
+---
+// Faixa com quatro palavras-chave entre seções.
+import type { Ed } from '../../lib/cms';
+interface Props { itens: string[]; ed: Ed; class?: string }
+const { itens, ed, class: classe } = Astro.props;
+---
+<div class:list={['faixa', classe]}>
+  <ul>{itens.map((item, i) => <li><span {...ed(`strip${i + 1}`)}>{item}</span></li>)}</ul>
+</div>

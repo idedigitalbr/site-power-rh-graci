@@ -3,35 +3,49 @@ import Layout from '../layouts/Layout.astro';
 import S0Header from '../components/common/S0Header.astro';
 import Footer from '../components/common/Footer.astro';
 import S1Hero from '../components/home/S1Hero.astro';
-import S2Metrics from '../components/home/S2Metrics.astro';
-import S3QuandoHora from '../components/home/S3QuandoHora.astro';
+import S2Diagnostico from '../components/home/S2Diagnostico.astro';
+import S3Conversa from '../components/home/S3Conversa.astro';
 import S4Solucoes from '../components/home/S4Solucoes.astro';
-import S5Processo from '../components/home/S5Processo.astro';
-import S6Sobre from '../components/home/S6Sobre.astro';
-import S7Diferenciais from '../components/home/S7Diferenciais.astro';
+import S5Cenarios from '../components/home/S5Cenarios.astro';
+import S6Diferenciais from '../components/home/S6Diferenciais.astro';
+import S7Fundadora from '../components/home/S7Fundadora.astro';
 import S8Depoimentos from '../components/home/S8Depoimentos.astro';
 import S9Faq from '../components/home/S9Faq.astro';
 import S10CtaBanner from '../components/home/S10CtaBanner.astro';
 import { section } from '../lib/cms';
+import { foto } from '../lib/homeSecao';
 import { siteContent } from '../data/siteContent';
-const [homeHero, homeDiagnostico, homeCenarios, homeSolucoes, homeProcesso, homeFundadora, homeDiferenciais, homeDepoimentos, homeFaq, homeCta] = await Promise.all(
-  ['home-hero', 'home-diagnostico', 'home-cenarios', 'home-solucoes', 'home-processo', 'home-fundadora', 'home-diferenciais', 'home-depoimentos', 'home-faq', 'home-cta'].map((name) => section(Astro, name)),
+
+const [hero, diagnostico, conversa, solucoes, cenarios, diferenciais, processo, fundadora, depoimentos, faq, cta] = await Promise.all(
+  ['home-hero', 'home-diagnostico', 'home-conversa', 'home-solucoes', 'home-cenarios', 'home-diferenciais', 'home-processo', 'home-fundadora', 'home-depoimentos', 'home-faq', 'home-cta'].map((name) => section(Astro, name)),
 );
+// O carrossel do topo troca o tema da página inteira; /?tema=escuro já abre no 2º slide.
+const tema = Astro.url.searchParams.get('tema') === 'escuro' ? 'escuro' : 'claro';
+const topo = {
+  desktop: foto(hero.values[tema === 'claro' ? 'photo' : 'photo2'], `topo-${tema}`),
+  celular: foto(hero.values[tema === 'claro' ? 'photoMobile' : 'photo2Mobile'], `topo-${tema}-celular`),
+};
 ---
 
 <Layout title={siteContent.meta.title} description={siteContent.meta.description}>
-  <S0Header />
-  <main>
-    <S1Hero {...homeHero.values} ed={homeHero.ed} useHomePhotos={true} />
-    <S2Metrics {...homeDiagnostico.values} ed={homeDiagnostico.ed} />
-    <S3QuandoHora {...homeCenarios.values} ed={homeCenarios.ed} />
-    <S4Solucoes {...homeSolucoes.values} ed={homeSolucoes.ed} useHomePhotos={true} />
-    <S5Processo {...homeProcesso.values} ed={homeProcesso.ed} />
-    <S6Sobre {...homeFundadora.values} ed={homeFundadora.ed} useHomePhotos={true} />
-    <S7Diferenciais {...homeDiferenciais.values} ed={homeDiferenciais.ed} useHomePhotos={true} />
-    <S8Depoimentos {...homeDepoimentos.values} ed={homeDepoimentos.ed} variant="carousel" />
-    <S9Faq {...homeFaq.values} ed={homeFaq.ed} />
-    <S10CtaBanner {...homeCta.values} ed={homeCta.ed} useHomePhotos={true} />
-  </main>
-  <Footer />
+  <Fragment slot="head">
+    <link rel="preload" as="image" href={topo.desktop} media="(min-width: 1024px)" fetchpriority="high" />
+    <link rel="preload" as="image" href={topo.celular} media="(max-width: 1023px)" fetchpriority="high" />
+  </Fragment>
+  <div class="nh" data-tema={tema}>
+    <S0Header />
+    <main class="nova-main">
+      <S1Hero dados={hero} depoimentos={depoimentos} tema={tema} />
+      <S2Diagnostico dados={diagnostico} />
+      <S3Conversa dados={conversa} />
+      <S4Solucoes dados={solucoes} />
+      <S5Cenarios dados={cenarios} />
+      <S6Diferenciais dados={diferenciais} processo={processo} />
+      <S7Fundadora dados={fundadora} />
+      <S8Depoimentos dados={depoimentos} />
+      <S9Faq dados={faq} />
+      <S10CtaBanner {...cta.values} ed={cta.ed} />
+    </main>
+    <Footer />
+  </div>
 </Layout>
