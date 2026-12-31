@@ -1,0 +1,168 @@
+/* ==============================================================================
+ * DESIGN SYSTEM POWERRH — VERSÃO 3 (nova Home, 30/12/2026)
+ * Lora nos títulos, DM Sans nos textos, marinho + dourado + creme.
+ * Medidas em rem. Na Home o rem acompanha a largura da tela (16px em 1536px),
+ * por isso a composição mantém as proporções da referência em qualquer monitor.
+ * ============================================================================== */
+@font-face { font-family: 'Lora'; font-weight: 400 700; font-style: normal; font-display: swap; src: url('/fonts/nova/lora-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Lora'; font-weight: 400 700; font-style: italic; font-display: swap; src: url('/fonts/nova/lora-latin-wght-italic.woff2') format('woff2'); }
+@font-face { font-family: 'DM Sans'; font-weight: 100 1000; font-style: normal; font-display: swap; src: url('/fonts/nova/dm-sans-latin-wght-normal.woff2') format('woff2'); }
+
+/* Cores que mudam com o slide do topo: registradas para a troca ser gradual. */
+@property --topo-fundo { syntax: '<color>'; inherits: true; initial-value: #fffefa; }
+@property --topo-tinta { syntax: '<color>'; inherits: true; initial-value: #132b39; }
+@property --topo-ouro { syntax: '<color>'; inherits: true; initial-value: #915f28; }
+@property --topo-texto { syntax: '<color>'; inherits: true; initial-value: #485861; }
+@property --barra-fundo { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
+@property --barra-linha { syntax: '<color>'; inherits: true; initial-value: #e4e3da; }
+@property --barra-bt { syntax: '<color>'; inherits: true; initial-value: #071b28; }
+@property --barra-bt-linha { syntax: '<color>'; inherits: true; initial-value: #071b28; }
+@property --dif-seta { syntax: '<color>'; inherits: true; initial-value: #132b39; }
+@property --emblema { syntax: '<color>'; inherits: true; initial-value: rgb(224 172 94 / .26); }
+@property --bt-a { syntax: '<color>'; inherits: true; initial-value: #071b28; }
+@property --bt-b { syntax: '<color>'; inherits: true; initial-value: #28475b; }
+@property --bt-tinta { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
+@property --bt-circulo { syntax: '<color>'; inherits: true; initial-value: #405868; }
+@property --diag-a { syntax: '<color>'; inherits: true; initial-value: #f9eedd; }
+@property --diag-b { syntax: '<color>'; inherits: true; initial-value: #efdfc2; }
+@property --faixa1 { syntax: '<color>'; inherits: true; initial-value: #f0d6aa; }
+@property --faixa2 { syntax: '<color>'; inherits: true; initial-value: #102c3d; }
+@property --faixa2-tinta { syntax: '<color>'; inherits: true; initial-value: #ebc58d; }
+@property --sol-fundo { syntax: '<color>'; inherits: true; initial-value: #f9f5ed; }
+@property --proc-fundo { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
+@property --proc-tinta { syntax: '<color>'; inherits: true; initial-value: #132b39; }
+@property --cen-fundo { syntax: '<color>'; inherits: true; initial-value: #fffefa; }
+@property --dif-a { syntax: '<color>'; inherits: true; initial-value: #f8e6cb; }
+@property --dif-b { syntax: '<color>'; inherits: true; initial-value: #edd1a1; }
+@property --dif-meio { syntax: '<color>'; inherits: true; initial-value: #f1d8ad; }
+@property --dif-tinta { syntax: '<color>'; inherits: true; initial-value: #132b39; }
+@property --dif-ouro { syntax: '<color>'; inherits: true; initial-value: #915f28; }
+@property --dif-card { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
+@property --passos-fundo { syntax: '<color>'; inherits: true; initial-value: #fffcf6; }
+@property --fun-fundo { syntax: '<color>'; inherits: true; initial-value: #fffaf1; }
+@property --dep-a { syntax: '<color>'; inherits: true; initial-value: #071b28; }
+@property --dep-b { syntax: '<color>'; inherits: true; initial-value: #071b28; }
+@property --dep-tinta { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
+@property --dep-ouro { syntax: '<color>'; inherits: true; initial-value: #ebc58d; }
+@property --rod-a { syntax: '<color>'; inherits: true; initial-value: #efd5a9; }
+@property --rod-b { syntax: '<color>'; inherits: true; initial-value: #faeacd; }
+
+:root {
+  --serifa: 'Lora', Georgia, serif;
+  --sem-serifa: 'DM Sans', -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-family-base: var(--sem-serifa);
+  --marinho: #071b28;
+  --marinho-2: #102c3d;
+  --tinta: #132b39;
+  --texto: #485861;
+  --ouro: #ebc58d;
+  --ouro-escuro: #915f28;
+  --creme: #f9f5ed;
+  --marinho-luz: #0d2836;
+  --brilho-dif: 0;
+  --brilho-dep: 1;
+  --largura: 71.4rem;
+  --largura-ampla: 80.5rem;
+}
+
+html.nova { font-size: clamp(87.5%, 1.04167vw, 150%); }
+@media (max-width: 1023px) { html.nova { font-size: 100%; } }
+
+.nh {
+  overflow-x: clip;
+  transition: --topo-fundo .7s, --topo-tinta .7s, --topo-ouro .7s, --topo-texto .7s, --barra-fundo .7s, --barra-linha .7s, --barra-bt .7s, --barra-bt-linha .7s, --dif-seta .7s, --emblema .7s,
+    --bt-a .7s, --bt-b .7s, --bt-tinta .7s, --bt-circulo .7s, --diag-a .7s, --diag-b .7s, --faixa1 .7s, --faixa2 .7s,
+    --faixa2-tinta .7s, --sol-fundo .7s, --proc-fundo .7s, --proc-tinta .7s, --cen-fundo .7s, --dif-a .7s, --dif-b .7s,
+    --dif-meio .7s, --dif-tinta .7s, --dif-ouro .7s, --dif-card .7s, --passos-fundo .7s, --fun-fundo .7s, --dep-a .7s,
+    --dep-b .7s, --dep-tinta .7s, --dep-ouro .7s, --rod-a .7s, --rod-b .7s;
+}
+.nh[data-tema='escuro'] {
+  --topo-fundo: #041521; --topo-tinta: #ffffff; --topo-ouro: #ebc58d; --topo-texto: #e4eaee;
+  --barra-fundo: #091e2b; --barra-linha: #2b414e; --barra-bt: #1a2d38; --barra-bt-linha: #66706f; --dif-seta: #ebc58d;
+  --bt-a: #e3b87a; --bt-b: #f6dfbb; --bt-tinta: #071b28; --bt-circulo: #071b28;
+  --diag-a: #f9f5ed; --diag-b: #f9f5ed;
+  --faixa1: #e9c994; --faixa2: #e9c994; --faixa2-tinta: #071b28;
+  --sol-fundo: #fffaf1; --proc-fundo: #081b29; --proc-tinta: #ffffff; --cen-fundo: #f9f5ed;
+  --dif-a: #071b28; --dif-b: #071b28; --dif-meio: #071b28; --dif-tinta: #ffffff; --dif-ouro: #ebc58d; --dif-card: #faf9f5;
+  --passos-fundo: #f6f5f1; --fun-fundo: #fffefa;
+  --dep-a: #f8e6cb; --dep-b: #edd1a1; --dep-tinta: #132b39; --dep-ouro: #915f28;
+  --rod-a: #e9c994; --rod-b: #f8e6c6;
+  --brilho-dif: 1; --brilho-dep: 0;
+}
+
+/* ---------- Peças comuns ---------- */
+.caixa { position: relative; width: min(var(--largura), 100% - 3rem); margin-inline: auto; }
+.caixa--ampla { width: min(var(--largura-ampla), 100% - 3rem); }
+.secao { position: relative; isolation: isolate; color: var(--texto); }
+
+.chapeu { display: flex; align-items: center; gap: .9rem; color: var(--ouro-escuro); font: 700 .8125rem/1.2rem var(--sem-serifa); letter-spacing: .12em; text-transform: uppercase; }
+.chapeu::before, .chapeu--centro::after { content: ''; flex: none; width: 2rem; height: 1px; background: currentColor; }
+.chapeu--centro { justify-content: center; }
+.chapeu--centro::before, .chapeu--centro::after { width: 2.3rem; }
+
+.titulo { margin: 0; color: var(--tinta); font: 400 3.19rem/4.1rem var(--serifa) !important; letter-spacing: -.035em !important; text-wrap: balance; }
+.titulo em { color: var(--ouro-escuro); font-style: italic; }
+.titulo--centro { text-align: center; }
+.lide { margin: 0; color: var(--texto); font-size: 1.2rem; line-height: 1.8rem; letter-spacing: .01em; text-align: left; hyphens: manual; }
+.lide--centro { text-align: center; text-wrap: balance; }
+.escuro .chapeu { color: var(--ouro); }
+.escuro .titulo { color: #fff; }
+.escuro .titulo em { color: var(--ouro); }
+.escuro .lide { color: #b8c7cf; }
+
+.cta { --bt-1: var(--marinho); --bt-2: #28475b; --bt-t: #fff; --bt-c: #405868; display: inline-flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 3.6rem; padding: .5rem .75rem .5rem 1.35rem; border-radius: .7rem; background: linear-gradient(100deg, var(--bt-1), var(--bt-2)); color: var(--bt-t); font: 700 1.0625rem/1.3 var(--sem-serifa); letter-spacing: .01em; text-decoration: none; transition: transform .25s, box-shadow .25s; }
+.cta--dourado { --bt-1: #e3b87a; --bt-2: #f6dfbb; --bt-t: var(--marinho); --bt-c: var(--marinho); }
+.cta--tema { --bt-1: var(--bt-a); --bt-2: var(--bt-b); --bt-t: var(--bt-tinta); --bt-c: var(--bt-circulo); }
+.cta--menor { min-height: 3.1rem; padding-block: .4rem; font-size: 1rem; }
+.cta-seta { flex: none; display: grid; place-items: center; width: 2.05rem; height: 2.05rem; border-radius: 50%; background: var(--bt-c); color: #fff; transition: transform .25s; }
+.cta-seta svg { width: 1.15rem; }
+.cta:hover { transform: translateY(-2px); box-shadow: 0 .8rem 1.6rem -.7rem rgb(7 27 40 / .5); }
+.cta:hover .cta-seta { transform: rotate(45deg); }
+
+.selo { position: absolute; width: 8.2rem; z-index: 3; }
+.emblema { position: absolute; z-index: -1; max-width: none; color: rgb(224 172 94 / .24); pointer-events: none; }
+.escuro .emblema { color: rgb(235 197 141 / .09); }
+.recorta { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+
+.recorte { position: absolute; z-index: 4; left: 50%; bottom: 0; width: 7.5rem; height: 2.1rem; transform: translate(-50%, 100%); color: var(--r-fundo); }
+.recorte-onda { position: absolute; inset: 0 0 auto; width: 100%; overflow: visible; }
+.recorte-circulo { position: absolute; left: 50%; top: -.85rem; display: grid; place-items: center; width: 2.3rem; height: 2.3rem; margin-left: -1.15rem; border: 1px solid color-mix(in srgb, var(--r-cor) 60%, transparent); border-radius: 50%; color: var(--r-cor); transition: transform .25s; }
+.recorte-circulo svg { width: 1.05rem; }
+.recorte:hover .recorte-circulo { transform: translateY(.2rem); }
+
+.faixa { position: relative; background: var(--faixa1); color: var(--marinho); }
+.faixa--2 { background: var(--faixa2); color: var(--faixa2-tinta); }
+.faixa ul { display: grid; grid-template-columns: repeat(4, 21.53rem); justify-content: center; translate: -.6rem; margin: 0; padding: 0; list-style: none; }
+.faixa li { position: relative; display: grid; place-items: center; min-height: 3.7rem; font: 700 .875rem/1.2 var(--sem-serifa); letter-spacing: .13em; text-align: center; text-transform: uppercase; }
+.faixa li + li::before { content: ''; position: absolute; left: -.2rem; width: .4rem; height: .4rem; border-radius: 50%; background: currentColor; }
+
+.nh :focus-visible, .cabecalho :focus-visible, .rodape :focus-visible { outline: 2px solid #c08a3e; outline-offset: 3px; box-shadow: none; border-radius: .4rem; }
+
+@media (max-width: 1439px) and (min-width: 1024px) {
+  .faixa ul { grid-template-columns: repeat(4, 1fr); padding-inline: 1.5rem; }
+}
+
+@media (max-width: 1023px) {
+  .caixa, .caixa--ampla { width: min(42rem, 100% - 2.5rem); }
+  .titulo { font-size: clamp(1.95rem, 7.8vw, 2.75rem) !important; line-height: 1.22 !important; }
+  .chapeu { font-size: .75rem; letter-spacing: .1em; }
+  .lide { font-size: 1.0625rem; line-height: 1.65; }
+  .selo { width: 6.2rem; }
+  .faixa ul { translate: none; grid-template-columns: 1fr 1fr; padding: .9rem 1rem; }
+  .faixa li { min-height: 2rem; font-size: .72rem; letter-spacing: .08em; }
+  .faixa li::before { display: none; }
+  .recorte { transform: translate(-50%, 100%) scale(.85); transform-origin: 50% 0; }
+}
+
+/* ---------- Páginas internas: mesma tipografia e botões ---------- */
+main:not(.nova-main) :is(h1, h2, h3):not(.titulo) { font-family: var(--serifa); font-weight: 500 !important; letter-spacing: -.025em !important; }
+/* O cabeçalho flutua por cima do topo: o texto começa abaixo dele. */
+main .hero-final-section .hero-copy-box { padding-top: 1.5rem; }
+@media (max-width: 1023px) { main .hero-final-section { padding-top: 5.75rem !important; } main .hero-final-section .hero-copy-box { padding-top: 0; } }
+.hero-title-final span { font-size: inherit !important; line-height: inherit !important; }
+main:not(.nova-main) .section-header-block.text-center .section-subtitle { text-align: center; text-wrap: balance; }
+main:not(.nova-main) :is(h1, h2) .highlight-gold { font-style: italic; color: var(--ouro-escuro); }
+.btn-gold, .btn-hero-pill, .btn-form-submit { border-radius: .7rem !important; background: linear-gradient(100deg, #e3b87a, #f6dfbb) !important; color: var(--marinho) !important; text-transform: none !important; letter-spacing: .01em !important; font-size: 1rem !important; }
+.btn-secondary, .btn-outline, .btn-navy { border-radius: .7rem !important; text-transform: none !important; }
+
+@media (prefers-reduced-motion: reduce) { .nh { transition: none; } }

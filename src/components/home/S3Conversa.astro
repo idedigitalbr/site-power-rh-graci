@@ -1,0 +1,60 @@
+---
+// S3 — A PowerRH: antes de qualquer plano, uma conversa.
+import Cta from '../ui/Cta.astro';
+import Emblema from '../ui/Emblema.astro';
+import Icone from '../ui/Icone.astro';
+import Selo from '../ui/Selo.astro';
+import { foto, link, textos } from '../../lib/homeSecao';
+import type { Section } from '../../lib/cms';
+
+interface Props { dados: Section }
+const { dados } = Astro.props;
+const { values, ed } = dados;
+const t = textos('conversa', dados);
+---
+<section class="secao escuro conversa" id="a-powerrh">
+  <div class="recorta"><Emblema x={-.75} y={27.45} raio={27.75} /></div>
+  <div class="caixa conversa-grade">
+    <div class="conversa-foto">
+      <img src={foto(values.photo, 'conversa')} width="586" height="636" alt="Graciete Corrêa, fundadora da PowerRH, sentada em uma poltrona" loading="lazy" decoding="async" {...ed('photo')} />
+      <Selo class="conversa-selo" />
+    </div>
+    <div class="conversa-texto">
+      <p class="chapeu"><span {...ed('eyebrow')}>{t('eyebrow')}</span></p>
+      <h2 class="titulo"><span {...ed('title')}>{t('title')}</span> <em {...ed('titleHighlight')}>{t('titleHighlight')}</em></h2>
+      <p class="lide" {...ed('desc')}>{t('desc')}</p>
+      <ul>
+        {(['cadeado', 'bussola', 'grafico'] as const).map((icone, i) => <li><i><Icone nome={icone} /></i><span {...ed(`item${i + 1}`)}>{t(`item${i + 1}`)}</span></li>)}
+      </ul>
+      <Cta href={link(t('ctaUrl'))} cor="dourado" menor><span {...ed('ctaText')}>{t('ctaText')}</span></Cta>
+    </div>
+  </div>
+</section>
+
+<style>
+  .conversa { min-height: 44rem; padding-bottom: 7.8rem; background: radial-gradient(44rem 34rem at 22% 60%, var(--marinho-luz), transparent) var(--marinho); }
+  .conversa-grade { display: grid; grid-template-columns: 29.3rem minmax(0, 35.5rem); gap: 6rem; padding-left: .3rem; }
+  .conversa-foto { position: relative; height: 31.8rem; margin-top: 4.4rem; }
+  .conversa-foto img { width: 100%; height: 100%; border-radius: 1.25rem; object-fit: cover; }
+  .conversa-foto :global(.conversa-selo) { right: -4rem; top: 11.85rem; }
+  .conversa-texto { padding-top: 5.7rem; }
+  .conversa .titulo { max-width: 32rem; margin-top: 1.4rem; font-size: 2.84rem !important; line-height: 3.6rem !important; text-wrap: wrap; }
+  .conversa .lide { max-width: 35.2rem; margin: 1.3rem 0 2.8rem; font-size: 1.175rem; }
+  .conversa ul { display: grid; gap: .95rem; margin: 0 0 1.7rem; padding: 0; list-style: none; }
+  .conversa li { position: relative; display: flex; align-items: center; gap: 1rem; min-height: 2.1rem; color: #fff; font-size: 1.056rem; letter-spacing: .01em; }
+  .conversa li:not(:last-child)::after { content: ''; position: absolute; left: .97rem; top: calc(50% + 1rem); height: calc(100% - 1.05rem); border-left: 1px solid rgb(235 197 141 / .45); }
+  .conversa i { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid rgb(235 197 141 / .45); border-radius: 50%; background: #122938; color: var(--ouro); }
+  .conversa i :global(svg) { width: 1.05rem; }
+  .conversa-texto :global(.cta) { min-width: 17.8rem; }
+  @media (max-width: 1160px) and (min-width: 1024px) { .conversa-grade { gap: 5rem; } }
+  @media (max-width: 1023px) {
+    .conversa { min-height: 0; padding-bottom: 6rem; }
+    .conversa-grade { grid-template-columns: minmax(0, 1fr); gap: 0; padding-left: 0; }
+    .conversa-foto { height: auto; aspect-ratio: 1 / 1; max-height: 34rem; width: 100%; margin-top: 3.5rem; }
+    .conversa-foto img { object-position: 50% 12%; }
+    .conversa-foto :global(.conversa-selo) { right: 1rem; top: auto; bottom: -2.2rem; }
+    .conversa-texto { padding-top: 3rem; }
+    .conversa .titulo { margin-top: .9rem; font-size: clamp(1.95rem, 7.8vw, 2.75rem) !important; line-height: 1.22 !important; }
+    .conversa .lide { margin: 1rem 0 1.75rem; }
+  }
+</style>

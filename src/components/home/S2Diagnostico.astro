@@ -1,0 +1,67 @@
+---
+// S2 — Mais de 30 anos transformando organizações, com o formulário, e a primeira faixa.
+import EspecialistaForm from '../common/EspecialistaForm.astro';
+import Emblema from '../ui/Emblema.astro';
+import Faixa from '../ui/Faixa.astro';
+import Icone from '../ui/Icone.astro';
+import { textos } from '../../lib/homeSecao';
+import type { Section } from '../../lib/cms';
+
+interface Props { dados: Section }
+const { dados } = Astro.props;
+const { ed } = dados;
+const t = textos('diagnostico', dados);
+---
+<section class="secao diag" id="diagnostico">
+  <div class="recorta"><Emblema x={4.35} y={32.65} raio={26.15} /></div>
+  <div class="caixa diag-grade">
+    <div class="diag-texto">
+      <p class="chapeu"><span {...ed('eyebrow')}>{t('eyebrow')}</span></p>
+      <h2 class="titulo"><span {...ed('headlinePrefix')}>{t('headlinePrefix')}</span> <br /><span class="diag-linha2"><span {...ed('headlineMiddle')}>{t('headlineMiddle')}</span> <em {...ed('headlineHighlight')}>{t('headlineHighlight')}</em></span></h2>
+      <p class="lide" {...ed('description')}>{t('description')}</p>
+      <ul class="diag-numeros">
+        {(['grafico', 'pessoas'] as const).map((icone, i) => (
+          <li>
+            <strong><Icone nome={icone} /><span {...ed(`metricNumber${i + 1}`)}>{t(`metricNumber${i + 1}`)}</span></strong>
+            <span {...ed(`metricLabel${i + 1}`)}>{t(`metricLabel${i + 1}`)}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="diag-form">
+      <h3 {...ed('formTitle')}>{t('formTitle')}</h3>
+      <p {...ed('formDesc')}>{t('formDesc')}</p>
+      <EspecialistaForm prefixo="home" botao={t('buttonText')} botaoAttrs={ed('buttonText')} seguranca={t('securityText')} segurancaAttrs={ed('securityText')} />
+    </div>
+  </div>
+</section>
+<Faixa itens={[1, 2, 3, 4].map((n) => t(`strip${n}`))} ed={ed} />
+
+<style>
+  .diag { min-height: 42.05rem; background: linear-gradient(90deg, var(--diag-a), var(--diag-b)); }
+  .diag-grade { display: grid; grid-template-columns: minmax(0, 38.2rem) minmax(0, 29.35rem); justify-content: space-between; }
+  .diag-texto { padding-top: 8.5rem; }
+  .diag .titulo { margin-top: 1.4rem; }
+  .diag-linha2 { font-size: .927em; }
+  .diag .lide { max-width: 38rem; margin: 1.05rem 0 2.95rem .1rem; line-height: 1.85rem; }
+  .diag-numeros { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; margin: 0; padding: 0; list-style: none; }
+  .diag-numeros li { min-height: 8.65rem; padding: 1.05rem 1.35rem; border: 1px solid #ebe4d6; border-radius: 1rem; background: #fffdf9; font-size: .912rem; line-height: 1.25rem; letter-spacing: .01em; }
+  .diag-numeros strong { display: flex; align-items: center; gap: .9rem; margin-bottom: .45rem; padding-left: .25rem; color: var(--tinta); font: 400 2.46rem/3.2rem var(--serifa); letter-spacing: -.035em; }
+  .diag-numeros strong :global(svg) { width: 1.55rem; color: var(--ouro-escuro); }
+  .diag-form { position: relative; margin: 4.35rem 0; padding: 1.6rem 1.92rem 1.1rem; border: 1px solid #1c394a; border-radius: 1.3rem; background: var(--marinho-2); color: #b8c7cf; }
+  .diag-form h3 { color: #fff; font: 400 1.81rem/2.4rem var(--serifa); letter-spacing: -.03em; }
+  .diag-form > p { margin: .4rem 0 1.1rem; color: inherit; font-size: 1.02rem; line-height: 1.5rem; }
+  @media (max-width: 1023px) {
+    .diag { min-height: 0; padding-block: 4.5rem 3.5rem; }
+    .diag-grade { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
+    .diag-texto { padding-top: 0; }
+    .diag .titulo { margin-top: .9rem; }
+    .diag-linha2 { font-size: .9em; }
+    .diag .lide { margin: 1rem 0 1.6rem; line-height: 1.65; }
+    .diag-form { margin: 0; padding: 1.6rem 1.25rem 1.15rem; }
+    .diag-numeros { gap: .75rem; }
+    .diag-numeros li { min-height: 0; padding: .9rem 1rem 1.1rem; }
+    .diag-numeros strong { gap: .5rem; font-size: 1.9rem; line-height: 2.6rem; }
+    .diag-numeros strong :global(svg) { width: 1.25rem; }
+  }
+</style>

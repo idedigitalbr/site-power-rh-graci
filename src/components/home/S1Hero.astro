@@ -1,160 +1,149 @@
 ---
-import { editor } from '../../lib/cms';
-// S1Hero.astro — Hero Section panorâmico de alta conversão e estética executiva
-import Container from '../ui/Container.astro';
-import Button from '../ui/Button.astro';
-import GoldenArcs from '../ui/GoldenArcs.astro';
-import { siteContent } from '../../data/siteContent';
-import { instanceSuffix } from '../../lib/sectionInstances';
-import { uploadedImage } from '../../lib/cms';
-import { getHomePhoto } from '../../lib/homePhotos';
+// S1 — Topo em carrossel: slide 1 claro, slide 2 escuro. O texto é um só; o que muda é a
+// foto e o tema da página inteira (data-tema em .nh, cores em src/styles/nova.css).
+import Cta from '../ui/Cta.astro';
+import Emblema from '../ui/Emblema.astro';
+import Icone from '../ui/Icone.astro';
+import Recorte from '../ui/Recorte.astro';
+import Selo from '../ui/Selo.astro';
+import { listarDepoimentos } from '../../lib/depoimentos';
+import { foto, link, textos } from '../../lib/homeSecao';
+import type { Section } from '../../lib/cms';
 
-const hero = { ...siteContent.hero, ...Astro.props };
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const ctaHref = typeof Astro.props.ctaUrl === 'string' && (Astro.props.ctaUrl as string).trim()
-  ? (/^https?:\/\//i.test(Astro.props.ctaUrl as string) ? Astro.props.ctaUrl as string : `${base}${(Astro.props.ctaUrl as string).startsWith('/') ? '' : '/'}${Astro.props.ctaUrl}`)
-  : hero.ctaHref;
-const suffix = instanceSuffix(typeof Astro.props.instanceId === 'string' ? Astro.props.instanceId : undefined);
-
-// Com alguém logado o slideshow para, para a imagem poder ser editada.
-const editing = !!Astro.locals.user;
-
-// Apenas as fotos oficiais da pasta 01_HOME_HERO_TOPO
-const heroImages = [
-  'topo-hero (1).webp',
-  'topo-hero (2).webp',
-  'topo-hero (3).webp',
-  'topo-hero (4).webp',
+interface Props { dados: Section; depoimentos: Section; tema: 'claro' | 'escuro' }
+const { dados, depoimentos, tema } = Astro.props;
+const { values, ed } = dados;
+const t = textos('hero', dados);
+const slides = [
+  { tema: 'claro', campo: 'photo', desktop: foto(values.photo, 'topo-claro'), celular: foto(values.photoMobile, 'topo-claro-celular'), w: 1000, h: 728 },
+  { tema: 'escuro', campo: 'photo2', desktop: foto(values.photo2, 'topo-escuro'), celular: foto(values.photo2Mobile, 'topo-escuro-celular'), w: 872, h: 727 },
 ];
-const uploaded = typeof Astro.props.photo === 'string' ? uploadedImage(Astro.props.photo) : undefined;
-const homePhoto = getHomePhoto('hero', base, Astro.props.useHomePhotos === true, Astro.props.photo, Astro.props.photoMobile);
-const imageUrls = homePhoto.desktop ? [homePhoto.desktop] : uploaded ? [uploaded.url] : heroImages.map((name) => `${base}/assets/imagens-diversas/fotos_graci_ia/01_HOME_HERO_TOPO/${encodeURI(name)}`);
-const subtitleHtml = typeof hero.subtitle === 'object' && hero.subtitle !== null && 'html' in hero.subtitle ? String(hero.subtitle.html) : null;
-const ed = editor(Astro.props.ed);
+const lista = listarDepoimentos(depoimentos);
+const avatares = [4, 2, 8, 3].map((n) => lista.find((item) => item.n === n)).filter((item) => item?.foto);
+// Com alguém logado o topo não troca sozinho, para dar tempo de editar.
+const editando = Boolean(Astro.locals.user);
 ---
-
-<section class="hero-final-section" id={`inicio${suffix}`}>
-  <!-- Uma foto responsiva na Home; slideshow legado apenas nos outros usos. -->
-  <div class="hero-bg-media-layer" id={`heroMediaLayer${suffix}`} aria-hidden="true">
-    {imageUrls.map((imageUrl, idx) => (
-      <picture style="display: contents;">
-        {homePhoto.mobile && <source media={homePhoto.media} srcset={homePhoto.mobile} />}
-        <img
-          src={imageUrl}
-          alt={homePhoto.alt ?? "Graciete Corrêa — Consultoria Estratégica em Pessoas"}
-          class={`hero-bg-media-img ${idx === 0 ? 'is-active' : ''}`}
-          loading={idx === 0 ? 'eager' : 'lazy'}
-          fetchpriority={idx === 0 ? 'high' : 'auto'}
-          decoding="async"
-          data-slide-index={idx}
-                          {...(idx === 0 ? ed('photo') : {})}
-        />
+<section class="secao topo" id="inicio" data-topo data-parado={editando || undefined} aria-roledescription="carrossel" aria-label="Abertura">
+  <div class="recorta">
+    <Emblema x={-9.5} y={31.1} raio={20.5} lado="esquerda" class="topo-emblema" />
+    {slides.map((slide) => (
+      <picture class:list={['topo-foto', `topo-foto--${slide.tema}`]}>
+        <source media="(max-width: 1023px)" srcset={slide.celular} />
+        <img src={slide.desktop} width={slide.w} height={slide.h} alt="Graciete Corrêa, advisor de negócios e pessoas" fetchpriority={slide.tema === tema ? 'high' : 'low'} decoding="async" {...ed(slide.campo)} />
       </picture>
     ))}
-    <div class="hero-bg-media-gradient"></div>
   </div>
-
-  <!-- Arcos Dourados Finos na margem direita -->
-  <GoldenArcs position="right" variant="arcs-right" />
-
-  <Container size="wide" class="hero-container-relative">
-    <div class="hero-panoramic-layout">
-      <!-- Coluna Esquerda: Copywriting, Headline e Mini-Badges -->
-      <div class="hero-copy-box">
-        <span class="hero-eyebrow-final" {...ed('eyebrow')}>{hero.eyebrow}</span>
-        <h1 class="hero-title-final">
-          <span {...ed('headlinePrefix')}>{hero.headlinePrefix}</span>{" "}<br />
-          quando <span class="highlight-gold" {...ed('headlineHighlight')}>{hero.headlineHighlight}</span>{" "}<br />
-          <span {...ed('headlineSuffix')}>{hero.headlineSuffix}</span>
-        </h1>
-        {subtitleHtml !== null ? <div class="hero-subtitle-final" {...ed('subtitle')} set:html={subtitleHtml} /> : <p class="hero-subtitle-final" {...ed('subtitle')}>{hero.subtitle}</p>}
-
-        <div>
-          <Button href={ctaHref} variant="hero-pill" whatsapp={true}>
-            <span {...ed('ctaText')}>{hero.ctaText}</span>
-          </Button>
-        </div>
-
-        <!-- Mini-Badges de Benefícios Rápidos com Ícones Dourados -->
-        <div class="hero-mini-badges-row">
-          {hero.miniBadges.map((badge, idx) => (
-            <div class="hero-mini-badge-item">
-              <div class="mini-badge-icon">
-                {idx === 0 && (
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C48D47" stroke-width="2">
-                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                    <circle cx="12" cy="12" r="3"></circle>
-                  </svg>
-                )}
-                {idx === 1 && (
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C48D47" stroke-width="2">
-                    <line x1="18" y1="20" x2="18" y2="10"></line>
-                    <line x1="12" y1="20" x2="12" y2="4"></line>
-                    <line x1="6" y1="20" x2="6" y2="14"></line>
-                  </svg>
-                )}
-                {idx === 2 && (
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C48D47" stroke-width="2">
-                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                    <circle cx="9" cy="7" r="4"></circle>
-                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                  </svg>
-                )}
-                {idx === 3 && (
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C48D47" stroke-width="2">
-                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-                  </svg>
-                )}
-              </div>
-              <div class="mini-badge-text">
-                <span>{badge.line1}</span>
-                <span>{badge.line2}</span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
+  <div class="caixa topo-caixa">
+    <div class="topo-texto">
+      <p class="chapeu"><span {...ed('eyebrow')}>{t('eyebrow')}</span></p>
+      <h1 class="titulo"><span {...ed('headlinePrefix')}>{t('headlinePrefix')}</span> <br /><span {...ed('headlineMiddle')}>{t('headlineMiddle')}</span> <em {...ed('headlineHighlight')}>{t('headlineHighlight')}</em> <br /><span {...ed('headlineSuffix')}>{t('headlineSuffix')}</span></h1>
+      <p class="lide" {...ed('subtitle')}>{t('subtitle')}</p>
+      <Cta href={link(t('ctaUrl'))} cor="tema"><span {...ed('ctaText')}>{t('ctaText')}</span></Cta>
+      <a class="topo-recomendacoes" href="#depoimentos">
+        <span class="topo-avatares">{avatares.map((item) => <img src={item!.foto} width="43" height="43" alt="" decoding="async" />)}</span>
+        <span {...ed('recommendationsText')}>{t('recommendationsText')}</span>
+        <Icone nome="direita" />
+      </a>
     </div>
-  </Container>
+    <Selo class="topo-selo" />
+    <div class="topo-controles" role="group" aria-label="Trocar a versão do topo">
+      <button type="button" data-ir="anterior" aria-label="Slide anterior"><Icone nome="esquerda" /></button>
+      {slides.map((slide, i) => <button type="button" class="topo-ponto" data-slide={slide.tema} aria-label={`Slide ${i + 1}: topo ${slide.tema}`} aria-current={slide.tema === tema ? 'true' : undefined}></button>)}
+      <button type="button" data-ir="proximo" aria-label="Próximo slide"><Icone nome="direita" /></button>
+    </div>
+  </div>
+  <Recorte fundo="var(--topo-fundo)" cor="var(--topo-ouro)" para="#diagnostico" />
 </section>
 
-<script is:inline define:vars={{ suffix, editing }}>
-  (() => {
-    if (editing) return;
-    function initHeroSlideshow() {
-      const root = document.querySelector('#heroMediaLayer' + suffix);
-      const slides = root ? root.querySelectorAll('.hero-bg-media-img') : [];
-      if (slides.length <= 1) return;
+<script>
+  const topo = document.querySelector<HTMLElement>('[data-topo]');
+  const pagina = topo?.closest<HTMLElement>('.nh');
+  if (topo && pagina) {
+    const pontos = topo.querySelectorAll<HTMLButtonElement>('[data-slide]');
+    const ir = (tema: string) => {
+      pagina.dataset.tema = tema;
+      pontos.forEach((ponto) => (ponto.dataset.slide === tema ? ponto.setAttribute('aria-current', 'true') : ponto.removeAttribute('aria-current')));
+    };
+    const trocar = () => ir(pagina.dataset.tema === 'escuro' ? 'claro' : 'escuro');
 
-      let current = 0;
-      const intervalMs = 20000; // Troca automaticamente a cada 20 segundos
+    // Troca sozinho só com o topo na tela; o primeiro gesto da pessoa desliga de vez.
+    let automatico = !('parado' in topo.dataset) && !location.search.includes('tema=') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let visivel = true;
+    let pausado = false;
+    new IntersectionObserver(([entrada]) => { visivel = entrada.intersectionRatio >= 0.6; }, { threshold: [0, 0.6] }).observe(topo);
+    topo.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pausado = true; });
+    topo.addEventListener('pointerleave', () => { pausado = false; });
+    topo.addEventListener('focusin', () => { pausado = true; });
+    topo.addEventListener('focusout', () => { pausado = false; });
+    const relogio = setInterval(() => {
+      if (!automatico) return clearInterval(relogio);
+      if (visivel && !pausado && !document.hidden && !document.querySelector('dialog[open]')) trocar();
+    }, 9000);
 
-      setInterval(() => {
-        const prev = current;
-        current = (current + 1) % slides.length;
-
-        const prevSlide = slides[prev];
-        const nextSlide = slides[current];
-
-        // Mantém a foto anterior como base para transição contínua sem piscar
-        prevSlide.classList.add('is-prev');
-        prevSlide.classList.remove('is-active');
-
-        // Foto seguinte entra com fade-in suave por cima
-        nextSlide.classList.add('is-active');
-
-        // Limpa a foto anterior após a transição de fade (1.3s)
-        setTimeout(() => {
-          prevSlide.classList.remove('is-prev');
-        }, 1300);
-      }, intervalMs);
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initHeroSlideshow);
-    } else {
-      initHeroSlideshow();
-    }
-  })();
+    const manual = (acao: () => void) => { automatico = false; acao(); };
+    pontos.forEach((ponto) => ponto.addEventListener('click', () => manual(() => ir(ponto.dataset.slide!))));
+    topo.querySelectorAll('[data-ir]').forEach((seta) => seta.addEventListener('click', () => manual(trocar)));
+    topo.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') manual(trocar); });
+    let inicio: Touch | undefined;
+    topo.addEventListener('touchstart', (e) => { inicio = e.changedTouches[0]; }, { passive: true });
+    topo.addEventListener('touchend', (e) => {
+      const fim = e.changedTouches[0];
+      if (!inicio) return;
+      const dx = fim.clientX - inicio.clientX;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(fim.clientY - inicio.clientY) * 1.5) manual(trocar);
+    }, { passive: true });
+  }
 </script>
+
+<style>
+  .topo { min-height: 47.35rem; background: var(--topo-fundo); z-index: 1; }
+  .topo-foto { position: absolute; display: block; right: 0; z-index: -1; opacity: 0; transform: translateX(3rem); transition: opacity .7s ease, transform .9s cubic-bezier(.2, .7, .2, 1); }
+  .topo-foto img { width: 100%; height: 100%; object-fit: cover; }
+  .topo-foto--claro { top: 6.4rem; bottom: 0; clip-path: inset(.2rem 0 0); width: calc(50% + 8.5rem); mask-image: linear-gradient(180deg, transparent .2rem, #000 3.6rem), linear-gradient(90deg, transparent, rgb(0 0 0 / .13) 7rem, rgb(0 0 0 / .34) 12rem, rgb(0 0 0 / .8) 17rem, #000 21rem); mask-composite: intersect; mask-repeat: no-repeat; }
+  .topo-foto--escuro { top: 0; bottom: 0; width: calc(50% + 8.5rem); mask-image: linear-gradient(90deg, transparent 5rem, rgb(0 0 0 / .14) 9.5rem, rgb(0 0 0 / .5) 14.5rem, rgb(0 0 0 / .9) 19.5rem, #000 22.5rem), linear-gradient(180deg, rgb(0 0 0 / .25), #000 9rem, #000 64%, rgb(0 0 0 / .45)); mask-composite: intersect; mask-repeat: no-repeat; }
+  :global(.nh[data-tema='claro']) .topo-foto--claro, :global(.nh[data-tema='escuro']) .topo-foto--escuro { opacity: 1; transform: none; }
+  .topo-caixa { min-height: 47.35rem; }
+  .topo-texto { position: relative; z-index: 2; padding: 11.75rem 0 0 .15rem; }
+  .topo .chapeu { color: var(--topo-ouro); }
+  .topo h1 { margin-top: 1.6rem; color: var(--topo-tinta); font-size: 3.34rem !important; }
+  .topo h1 em { color: var(--topo-ouro); }
+  .topo .lide { max-width: 34.5rem; margin: 1.6rem 0 2.48rem .1rem; color: var(--topo-texto); font-size: 1.24rem; line-height: 1.85rem; }
+  .topo-texto :global(.cta) { margin-left: .15rem; min-width: 18.3rem; }
+  .topo-recomendacoes { display: flex; width: fit-content; align-items: center; margin: 2.4rem 0 0 .15rem; color: var(--topo-tinta); font-size: .94rem; letter-spacing: .01em; }
+  .topo-recomendacoes > :global(svg) { width: 1.05rem; margin-left: .9rem; color: var(--topo-ouro); transition: transform .2s; }
+  .topo-recomendacoes:hover > :global(svg) { transform: translateX(.25rem); }
+  .topo-avatares { display: flex; margin-right: 1.25rem; }
+  .topo-avatares img { width: 2.25rem; height: 2.25rem; margin-right: -.65rem; border: .1rem solid var(--topo-fundo); border-radius: 50%; object-fit: cover; }
+  .topo-avatares img:last-child { margin-right: 0; }
+  .topo :global(.topo-selo) { right: max(-5.1rem, (100% - 100vw) / 2 + 1rem); top: 24.4rem; transition: translate .7s; }
+  :global(.nh[data-tema='escuro']) .topo :global(.topo-selo) { translate: -.4rem -.2rem; }
+  .topo :global(.topo-emblema) { color: rgb(224 172 94 / .22); transition: color .7s; }
+  :global(.nh[data-tema='escuro']) .topo :global(.topo-emblema) { color: rgb(255 255 255 / .09); }
+  .topo-controles { position: absolute; z-index: 3; right: max(-10.4rem, (100% - 100vw) / 2 + 1rem); bottom: 1.4rem; display: flex; align-items: center; gap: .35rem; padding: .3rem; border-radius: 9rem; background: rgb(7 27 40 / .62); color: #fff; }
+  .topo-controles button { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+  .topo-controles button:hover { background: rgb(255 255 255 / .14); }
+  .topo-controles :global(svg) { width: 1.1rem; }
+  .topo-controles .topo-ponto { width: 1.4rem; }
+  .topo-ponto::before { content: ''; width: .5rem; height: .5rem; border-radius: 1rem; background: #fff; transition: width .3s, background .3s; }
+  .topo-ponto[aria-current]::before { width: 1.3rem; background: var(--ouro); }
+
+  @media (max-width: 1023px) {
+    .topo, .topo-caixa { min-height: 0; }
+    .topo-caixa { padding-bottom: calc(min(108vw, 40rem) + 1rem); }
+    .topo-texto { padding: 6.9rem 0 0; }
+    .topo h1 { margin-top: 1rem; font-size: clamp(1.45rem, 7.4vw, 3.4rem) !important; line-height: 1.24 !important; }
+    .topo .lide { margin: 1rem 0 1.5rem; font-size: 1.0625rem; line-height: 1.6; }
+    .topo-texto :global(.cta), .topo-recomendacoes { margin-left: 0; }
+    .topo-recomendacoes { margin-top: 1.4rem; font-size: clamp(.72rem, 3.35vw, .94rem); }
+    .topo-recomendacoes > :global(svg) { margin-left: .5rem; }
+    .topo-avatares { flex: none; margin-right: .7rem; }
+    .topo-avatares img { width: 1.9rem; height: 1.9rem; }
+    .topo-foto--claro, .topo-foto--escuro { top: auto; bottom: 0; left: 0; width: 100%; height: min(118vw, 44rem); mask-image: linear-gradient(180deg, transparent, #000 22%); mask-composite: add; }
+    .topo-foto img { object-position: 50% 0; }
+    .topo :global(.topo-selo) { top: auto; right: 0; bottom: 6rem; }
+    .topo-controles { right: 0; bottom: 1.4rem; }
+    .topo-controles button { width: 2.6rem; height: 2.6rem; }
+    .topo-controles .topo-ponto { width: 1.75rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .topo-foto { transform: none; transition: none; } }
+</style>

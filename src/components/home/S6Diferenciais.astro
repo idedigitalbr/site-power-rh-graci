@@ -1,0 +1,105 @@
+---
+// S6 — O que distingue nossa atuação e, no mesmo fundo, como funciona o processo.
+import Cta from '../ui/Cta.astro';
+import Emblema from '../ui/Emblema.astro';
+import Icone from '../ui/Icone.astro';
+import Recorte from '../ui/Recorte.astro';
+import { link, semSolto, textos } from '../../lib/homeSecao';
+import type { Section } from '../../lib/cms';
+
+interface Props { dados: Section; processo: Section }
+const { dados, processo } = Astro.props;
+const { ed } = dados;
+const edp = processo.ed;
+const t = textos('diferenciais', dados);
+const p = textos('processo', processo);
+---
+<section class="secao dif" id="diferenciais">
+  <div class="recorta">
+    <Emblema x={4} y={60.7} raio={26.4} class="dif-emblema-claro" />
+    <Emblema x={-1.15} y={47.35} raio={28.15} class="dif-emblema-escuro" />
+  </div>
+  <div class="caixa caixa--ampla">
+    <p class="chapeu chapeu--centro"><span {...ed('eyebrow')}>{t('eyebrow')}</span></p>
+    <h2 class="titulo titulo--centro"><span {...ed('title')}>{t('title')}</span> <em {...ed('titleHighlight')}>{t('titleHighlight')}</em></h2>
+    <ul class="dif-cards">
+      {(['grafico', 'bussola', 'pessoas', 'escudo'] as const).map((icone, i) => (
+        <li>
+          <i><Icone nome={icone} /></i>
+          <h3 {...ed(`itemName${i + 1}`)}>{t(`itemName${i + 1}`)}</h3>
+          <p {...ed(`itemDesc${i + 1}`)}>{semSolto(t(`itemDesc${i + 1}`))}</p>
+        </li>
+      ))}
+    </ul>
+    <div class="dif-botao"><Cta href={link(t('ctaUrl'))} cor="tema"><span {...ed('ctaText')}>{t('ctaText')}</span></Cta></div>
+  </div>
+  <div class="caixa processo" id="processo">
+    <div class="processo-texto">
+      <p class="chapeu"><span {...edp('eyebrow')}>{p('eyebrow')}</span></p>
+      <h2 class="titulo"><span {...edp('title')}>{p('title')}</span> <br /><em {...edp('titleHighlight')}>{p('titleHighlight')}</em></h2>
+      <p class="lide" {...edp('desc')}>{p('desc')}</p>
+      <Cta href={link(p('ctaUrl'))} menor><span {...edp('ctaText')}>{p('ctaText')}</span></Cta>
+    </div>
+    <ol>
+      {[1, 2, 3, 4].map((n) => (
+        <li>
+          <b aria-hidden="true">0{n}</b>
+          <h3 {...edp(`stepTitle${n}`)}>{p(`stepTitle${n}`)}</h3>
+          <p {...edp(`stepDesc${n}`)}>{p(`stepDesc${n}`)}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <Recorte fundo="var(--dif-meio)" cor="var(--dif-seta)" para="#sobre" />
+</section>
+
+<style>
+  .dif { padding: 4.9rem 0 5.9rem; background: linear-gradient(90deg, var(--dif-a), var(--dif-b)); z-index: 2; }
+  .dif::before { content: ''; position: absolute; inset: 0; z-index: -2; background: radial-gradient(46rem 36rem at 28% 50%, var(--marinho-luz), transparent); opacity: var(--brilho-dif); transition: opacity .7s; }
+  .dif > .caixa > .chapeu { color: var(--dif-ouro); }
+  .dif > .caixa--ampla > .titulo { margin-top: 1rem; color: var(--dif-tinta); }
+  .dif > .caixa--ampla > .titulo em { color: var(--dif-ouro); }
+  .dif :global(.emblema) { transition: opacity .7s; }
+  .dif :global(.dif-emblema-claro) { color: rgb(224 160 70 / .16); }
+  .dif :global(.dif-emblema-escuro) { color: rgb(235 197 141 / .09); opacity: 0; }
+  :global(.nh[data-tema='escuro']) .dif :global(.dif-emblema-claro) { opacity: 0; }
+  :global(.nh[data-tema='escuro']) .dif :global(.dif-emblema-escuro) { opacity: 1; }
+  .dif-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; margin: 3.3rem 0 2.7rem; padding: 0; list-style: none; }
+  .dif-cards li { min-height: 15.45rem; padding: 1.45rem 1.4rem 1.2rem; border: 1px solid rgb(145 95 40 / .1); border-radius: 1rem; background: var(--dif-card); }
+  .dif-cards i { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--marinho); color: var(--ouro); }
+  .dif-cards i :global(svg) { width: 1.35rem; }
+  .dif h3 { color: var(--tinta); font: 400 1.33rem/1.8rem var(--serifa); letter-spacing: -.025em; }
+  .dif-cards h3 { margin: .9rem 0 .75rem; }
+  .dif-cards p, .processo li p { margin: 0; color: var(--texto); font-size: 1.053rem; line-height: 1.55rem; letter-spacing: .005em; text-align: left; hyphens: manual; }
+  .dif-botao { display: flex; justify-content: center; }
+  .dif-botao :global(.cta) { min-width: 18.3rem; }
+  .processo { display: grid; grid-template-columns: 22rem minmax(0, 1fr); gap: 6.75rem; min-height: 30.6rem; margin-top: 4.85rem; padding: 0 3.6rem; border-radius: 1.7rem; background: var(--passos-fundo); }
+  .processo-texto { padding-top: 4.5rem; }
+  .processo .titulo { margin-top: 1.6rem; font-size: 2.78rem !important; line-height: 3.28rem !important; }
+  .processo .lide { max-width: 21.5rem; margin: 1.35rem 0 3.4rem .1rem; font-size: 1.12rem; line-height: 1.68rem; }
+  .processo-texto :global(.cta) { min-width: 17.8rem; }
+  .processo ol { margin: 0; padding: 3.5rem 0 2rem; list-style: none; }
+  .processo li { position: relative; min-height: 6.3rem; padding: .2rem 0 .6rem 4.1rem; }
+  .processo li:not(:last-child)::before { content: ''; position: absolute; left: 1.25rem; top: 2.5rem; bottom: 0; border-left: 1px solid #c9b48f; }
+  .processo b { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: .6rem; background: var(--marinho); color: var(--ouro); font: 700 .9rem/1 var(--sem-serifa); letter-spacing: .04em; }
+  .processo h3 { margin-bottom: .4rem; font-size: 1.39rem; line-height: 1.7rem; }
+  .processo li p { max-width: 28.2rem; line-height: 1.4rem; }
+  @media (max-width: 1160px) and (min-width: 1024px) { .processo { gap: 4rem; } .dif-cards li { padding-inline: 1.15rem; } }
+  @media (max-width: 1023px) {
+    .dif { padding: 4rem 0 4.5rem; }
+    .dif-cards { grid-template-columns: 1fr 1fr; gap: 1rem; margin: 2rem 0; }
+    .dif-cards li { min-height: 0; padding: 1.35rem; }
+    .processo { grid-template-columns: minmax(0, 1fr); gap: 0; min-height: 0; margin-top: 3rem; padding: 2.25rem 1.5rem 1rem; border-radius: 1.4rem; }
+    .processo-texto { padding: 0; }
+    .processo .titulo { margin-top: .9rem; font-size: clamp(1.95rem, 7.8vw, 2.5rem) !important; line-height: 1.22 !important; }
+    .processo .lide { max-width: none; margin: 1rem 0 1.5rem; }
+    .processo ol { padding: 2.25rem 0 0; }
+    .processo li { padding-left: 3.6rem; }
+  }
+  @media (max-width: 639px) {
+    .dif-cards { grid-template-columns: 1fr; gap: .8rem; }
+    .dif-cards li { display: grid; grid-template-columns: 2.75rem 1fr; gap: 0 1rem; }
+    .dif-cards i { grid-row: 1 / 3; }
+    .dif-cards h3 { margin: 0 0 .3rem; }
+  }
+</style>

@@ -1,188 +1,119 @@
 ---
-import Container from '../ui/Container.astro';
-import Button from '../ui/Button.astro';
-import { siteContent } from '../../data/siteContent';
+// Cabeçalho flutuante de todas as páginas. As cores acompanham o tema do topo da Home.
+import Icone from '../ui/Icone.astro';
 import { solucoesOficiais } from '../../data/servicosOficiais';
-import { section, uploadedImage } from '../../lib/cms';
+import { section } from '../../lib/cms';
+import { foto, link } from '../../lib/homeSecao';
 
 interface Props {
   currentPage?: 'home' | 'sobre' | 'servicos' | 'privacidade' | 'design-system';
   currentServiceSlug?: string;
 }
 const { currentPage = 'home', currentServiceSlug } = Astro.props;
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const { navigation } = siteContent;
-const { values: edited, ed } = await section(Astro, 'site-navigation');
-const label = (key: string, fallback: string) => edited[key] ?? fallback;
-const ctaUrl = /^https?:\/\//i.test(label('ctaUrl', navigation.cta.href)) ? label('ctaUrl', navigation.cta.href) : navigation.cta.href;
-const uploadedLogo = uploadedImage(edited.logo);
-const logoUrl = uploadedLogo?.url ?? `${base}/assets/imagens-diversas/logo-powerrh.png`;
-const logoAlt = label('logoAlt', 'PowerRH — Pessoas que transformam negócios');
-const homeUrl = currentPage === 'home' ? '#inicio' : `${base}/`;
-const aboutUrl = currentPage === 'sobre' ? '#inicio-sobre' : `${base}/sobre`;
+const { values, ed } = await section(Astro, 'site-navigation');
+const t = (campo: string, padrao: string) => values[campo] ?? padrao;
+const naHome = currentPage === 'home';
+const logoAlt = t('logoAlt', 'PowerRH — Pessoas que transformam negócios');
+const ctaUrl = link(t('ctaUrl', 'https://wa.me/5591998081949'));
+const itens = [
+  { campo: 'home', texto: t('home', 'Início'), href: naHome ? '#inicio' : link('/'), ativo: naHome },
+  { campo: 'about', texto: t('about', 'Sobre'), href: link('/sobre'), ativo: currentPage === 'sobre' },
+  { campo: 'solutions', texto: t('solutions', 'Soluções'), ativo: currentPage === 'servicos' },
+  { campo: 'faq', texto: t('faq', 'Dúvidas'), href: naHome ? '#faq' : link('/#faq'), ativo: false },
+];
 ---
-
-<header class="site-header-final">
-  <Container size="wide">
-    <nav class="site-nav-final" aria-label="Navegação principal">
-      <a href={homeUrl} class="brand-link-final" aria-label="PowerRH — Página inicial">
-        <img src={logoUrl} alt={logoAlt} class="brand-logo-img" width="180" height="46" loading="eager" decoding="async" {...ed('logo')} />
-      </a>
-
-      <ul class="nav-links-final desktop-nav">
-        <li><a href={homeUrl} class={`nav-link-final ${currentPage === 'home' ? 'active' : ''}`} aria-current={currentPage === 'home' ? 'page' : undefined}><span {...ed('home')}>{label('home', 'Home')}</span></a></li>
-        <li><a href={aboutUrl} class={`nav-link-final ${currentPage === 'sobre' ? 'active' : ''}`} aria-current={currentPage === 'sobre' ? 'page' : undefined}><span {...ed('about')}>{label('about', 'Sobre')}</span></a></li>
+<header class:list={['cabecalho', !naHome && 'cabecalho--interna']}>
+  <nav class="barra" aria-label="Navegação principal">
+    <a href={itens[0].href} class="barra-logo" aria-label="PowerRH, página inicial">
+      <img class="logo-claro" src={foto(values.logo, 'logo')} alt={logoAlt} width="218" height="49" decoding="async" {...ed('logo')} />
+      {naHome && <img class="logo-escuro" src={foto(values.logoLight, 'logo-claro')} alt="" width="218" height="49" decoding="async" {...ed('logoLight')} />}
+    </a>
+    <details class="barra-menu">
+      <summary aria-label="Abrir menu de navegação"><Icone nome="menu" traco={2} /></summary>
+    </details>
+    <ul class="barra-links">
+      {itens.map((item) => item.href ? (
+        <li><a href={item.href} class="barra-link" aria-current={item.ativo ? 'page' : undefined}><span {...ed(item.campo)}>{item.texto}</span></a></li>
+      ) : (
         <li>
-          <details class="solutions-dropdown">
-            <summary class={`nav-link-final solutions-trigger ${currentPage === 'servicos' ? 'active' : ''}`} aria-label="Abrir menu de soluções">
-              <span {...ed('solutions')}>{label('solutions', 'Soluções')}</span>
-              <svg class="chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </summary>
-            <div class="solutions-menu">
-              <span class="solutions-kicker" {...ed('solutionsKicker')}>{label('solutionsKicker', 'NOSSAS SOLUÇÕES')}</span>
-              {solucoesOficiais.map((s, i) => {
-                const isActiveService = currentServiceSlug === s.slug;
-                return (
-                  <a
-                    class={`solution-link ${isActiveService ? 'is-active' : ''}`}
-                    href={`${base}/servicos/${s.slug}`}
-                    aria-current={isActiveService ? 'page' : undefined}
-                  >
-                    <span class="solution-number">{String(i + 1).padStart(2,'0')}</span>
-                    <span>{s.title}</span>
-                    <span class="solution-arrow" aria-hidden="true">↗</span>
-                  </a>
-                );
-              })}
+          <details class="barra-solucoes">
+            <summary class="barra-link" aria-current={item.ativo ? 'true' : undefined}><span {...ed(item.campo)}>{item.texto}</span><Icone nome="abaixo" /></summary>
+            <div class="barra-painel">
+              {solucoesOficiais.map((s) => <a href={link(`/servicos/${s.slug}`)} aria-current={currentServiceSlug === s.slug ? 'page' : undefined}>{s.title}<Icone nome="seta" /></a>)}
             </div>
           </details>
         </li>
-      </ul>
-
-      <div class="desktop-cta">
-        <Button href={ctaUrl} variant="gold" whatsapp={true}><span {...ed('ctaText')}>{label('ctaText', navigation.cta.text)}</span></Button>
-      </div>
-
-      <details class="mobile-nav">
-        <summary class="mobile-nav-trigger" aria-label="Abrir menu de navegação">
-          <span>Menu</span>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </summary>
-        <div class="mobile-nav-panel">
-          <a href={homeUrl} class={currentPage === 'home' ? 'is-active' : ''} aria-current={currentPage === 'home' ? 'page' : undefined}><span {...ed('home')}>{label('home', 'Home')}</span></a>
-          <a href={aboutUrl} class={currentPage === 'sobre' ? 'is-active' : ''} aria-current={currentPage === 'sobre' ? 'page' : undefined}><span {...ed('about')}>{label('about', 'Sobre')}</span></a>
-          <details class="mobile-solutions">
-            <summary class={currentPage === 'servicos' ? 'is-active' : ''}><span {...ed('solutions')}>{label('solutions', 'Soluções')}</span> <span aria-hidden="true">⌄</span></summary>
-            <div class="mobile-submenu">
-              {solucoesOficiais.map(s => {
-                const isActiveService = currentServiceSlug === s.slug;
-                return (
-                  <a
-                    href={`${base}/servicos/${s.slug}`}
-                    class={isActiveService ? 'is-active' : ''}
-                    aria-current={isActiveService ? 'page' : undefined}
-                  >
-                    {s.title}
-                  </a>
-                );
-              })}
-            </div>
-          </details>
-          <a class="mobile-contact" href={ctaUrl} target="_blank" rel="noopener noreferrer"><span {...ed('ctaMobile')}>{label('ctaMobile', 'Falar com a especialista')}</span></a>
-        </div>
-      </details>
-    </nav>
-  </Container>
+      ))}
+      <li class="barra-cta-celular"><a class="barra-cta" href={ctaUrl} target="_blank" rel="noopener noreferrer"><Icone nome="whatsapp" /><span {...ed('ctaMobile')}>{t('ctaMobile', 'Falar com a especialista')}</span></a></li>
+    </ul>
+    <a class="barra-cta barra-cta--topo" href={ctaUrl} target="_blank" rel="noopener noreferrer"><Icone nome="whatsapp" /><span {...ed('ctaText')}>{t('ctaText', 'Falar com a especialista')}</span></a>
+  </nav>
 </header>
 
-<script is:inline>
-  (() => {
-    const menus = Array.from(document.querySelectorAll('.solutions-dropdown, .mobile-nav, .mobile-solutions'));
-    const hoverEnabled = window.matchMedia('(hover: hover) and (pointer: fine)');
-
-    menus.forEach((menu) => {
-      // <details> fechado oculta o painel no navegador, mesmo que haja :hover no CSS.
-      // Por isso abrimos o elemento nativamente ao passar o mouse.
-      menu.addEventListener('pointerenter', (event) => {
-        if (hoverEnabled.matches && event.pointerType === 'mouse') menu.open = true;
-      });
-      menu.addEventListener('pointerleave', (event) => {
-        if (hoverEnabled.matches && event.pointerType === 'mouse') menu.open = false;
-      });
-
-      // Em computadores, o clique nao deve fechar o submenu que ja abriu no hover.
-      // Em celulares e tablets, o toque continua funcionando normalmente.
-      const trigger = menu.querySelector(':scope > summary');
-      trigger?.addEventListener('click', (event) => {
-        if (hoverEnabled.matches && event.detail > 0) {
-          event.preventDefault();
-          menu.open = true;
-        }
-      });
-
-      menu.addEventListener('focusin', () => { menu.open = true; });
-      menu.addEventListener('focusout', (event) => {
-        if (!menu.contains(event.relatedTarget)) menu.open = false;
-      });
-    });
-
-    document.addEventListener('click', (event) => {
-      menus.forEach(menu => {
-        if (menu.open && !menu.contains(event.target)) menu.open = false;
-      });
-    });
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') {
-        menus.forEach(menu => menu.open = false);
-        document.activeElement?.blur?.();
-      }
-    });
-
-    const headerEl = document.querySelector('.site-header-final');
-    if (headerEl) {
-      const syncScrolled = () => {
-        headerEl.classList.toggle('is-scrolled', window.scrollY > 12);
-      };
-      syncScrolled();
-      window.addEventListener('scroll', syncScrolled, { passive: true });
-    }
-  })();
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.barra-menu')!;
+  const solucoes = document.querySelector<HTMLDetailsElement>('.barra-solucoes')!;
+  const mouse = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1024px)');
+  solucoes.addEventListener('pointerenter', () => { if (mouse.matches) solucoes.open = true; });
+  solucoes.addEventListener('pointerleave', () => { if (mouse.matches) solucoes.open = false; });
+  // Com o mouse o submenu já abriu ao passar por cima: o clique não deve fechá-lo.
+  solucoes.querySelector('summary')!.addEventListener('click', (e) => { if (mouse.matches && e.detail > 0) { e.preventDefault(); solucoes.open = true; } });
+  solucoes.addEventListener('focusout', (e) => { if (mouse.matches && !solucoes.contains(e.relatedTarget as Node)) solucoes.open = false; });
+  const fechar = () => { menu.open = false; solucoes.open = false; };
+  document.addEventListener('click', (e) => {
+    const alvo = e.target as Element;
+    if (!alvo.closest('.barra') || alvo.closest('.barra a')) fechar();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !(menu.open || solucoes.open)) return;
+    (menu.open ? menu : solucoes).querySelector('summary')!.focus();
+    fechar();
+  });
 </script>
 
 <style>
-  .brand-logo-img { height:44px; width:auto; max-height:48px; object-fit:contain; display:block; transition:transform .2s ease,opacity .2s ease; }
-  .brand-link-final:hover .brand-logo-img { transform:scale(1.02); opacity:.95; }
-  .solutions-dropdown { position:relative; }
-  .solutions-trigger { display:inline-flex; align-items:center; gap:7px; cursor:pointer; list-style:none; white-space:nowrap; }
-  .solutions-trigger::-webkit-details-marker { display:none; }
-  .chevron { transition:transform .2s ease; }
-  .solutions-dropdown[open] .chevron, .solutions-dropdown:hover .chevron { transform:rotate(180deg); }
-  .solutions-menu { display:none; position:absolute; z-index:1001; top:calc(100% + 19px); left:50%; transform:translateX(-50%); width:min(380px,90vw); padding:16px; background:#fff; border:1px solid #EDE7DD; border-radius:14px; box-shadow:0 18px 46px rgba(1,36,62,.16); }
-  .solutions-menu::before { content:""; position:absolute; height:24px; top:-24px; right:0; left:0; }
-  .solutions-dropdown[open] .solutions-menu, .solutions-dropdown:hover .solutions-menu, .solutions-dropdown:focus-within .solutions-menu { display:block; }
-  .solutions-kicker { display:block; font-size:10px; font-weight:800; letter-spacing:.15em; color: #9A621D; margin:3px 10px 11px; }
-  .solution-link { display:grid; grid-template-columns:22px minmax(0,1fr) 14px; align-items:center; gap:10px; padding:12px 10px; border-radius:9px; text-decoration:none; color:#123049; font-size:13px; font-weight:600; line-height:1.4; }
-  .solution-link:hover, .solution-link:focus-visible, .solution-link.is-active { background:#FAF7F2; color:#98621E; outline-offset:2px; }
-  .solution-link.is-active { font-weight:700; }
-  .solution-number { color: #9A621D; font-size:11px; font-weight:800; }
-  .solution-arrow { opacity:.65; }
-  .mobile-nav { display:none; position:relative; }
-  .mobile-nav-trigger { display:flex; align-items:center; gap:8px; cursor:pointer; list-style:none; font-weight:700; color:#0A1F33; }
-  .mobile-nav-trigger::-webkit-details-marker, .mobile-solutions summary::-webkit-details-marker { display:none; }
-  .mobile-nav-panel { position:absolute; top:calc(100% + 18px); right:0; width:min(340px,calc(100vw - 24px)); padding:12px; border:1px solid #EDE7DD; border-radius:14px; background:#FFF; box-shadow:0 18px 46px rgba(1,36,62,.2); z-index:1002; display:flex; flex-direction:column; }
-  /* Ponte invisivel entre o gatilho e o painel: evita fechar ao atravessar o espaco. */
-  .mobile-nav-panel::before { content:""; position:absolute; top:-20px; right:0; left:0; height:20px; }
-  .mobile-nav-panel > a, .mobile-solutions > summary { display:block; padding:13px 14px; color:#123049; font-size:14px; text-decoration:none; border-radius:7px; }
-  .mobile-solutions summary { cursor:pointer; font-weight:700; display:flex; justify-content:space-between; }
-  .mobile-nav-panel > a:hover, .mobile-solutions > summary:hover, .mobile-nav-panel > a.is-active, .mobile-solutions > summary.is-active { background:#FAF7F2; color:#9A621D; font-weight:700; }
-  .mobile-submenu { display:flex; flex-direction:column; padding:0 4px 8px 16px; }
-  .mobile-submenu a { padding:11px 10px; font-size:13px; text-decoration:none; color:#475569; border-left:2px solid #EDE7DD; line-height:1.35; }
-  .mobile-submenu a:hover, .mobile-submenu a.is-active { color:#9A621D; border-color:#C88A3B; font-weight:700; }
-  .mobile-nav-panel > .mobile-contact { color:#FFF; background:#092238; text-align:center; font-weight:700; margin-top:6px; }
-  @media (max-width:860px) {
-    .site-header-final .desktop-nav, .site-header-final .desktop-cta { display:none; }
-    .mobile-nav { display:block; }
-    .brand-logo-img { height:38px; }
+  .cabecalho { position: fixed; z-index: 50; top: 1.4rem; left: 0; right: 0; pointer-events: none; }
+  .barra { position: relative; display: flex; align-items: center; width: min(74.3rem, 100% - 2rem); height: 4.85rem; margin: 0 auto; padding: 0 1.4rem 0 1.95rem; border: 1px solid var(--barra-linha); border-radius: 1.1rem; background: var(--barra-fundo); color: var(--topo-tinta); pointer-events: auto; }
+  .barra-logo { position: relative; flex: none; width: 11rem; }
+  .barra-logo img { width: 100%; height: auto; transition: opacity .7s; }
+  .logo-escuro { position: absolute; inset: 0; opacity: 0; }
+  :global(.nh[data-tema='escuro']) .logo-escuro { opacity: 1; }
+  :global(.nh[data-tema='escuro']) .logo-claro { opacity: 0; }
+  .barra-links { display: flex; align-items: center; gap: 3.05rem; margin: 0 2.45rem 0 auto; padding: 0; list-style: none; }
+  .barra-link { position: relative; display: flex; align-items: center; gap: .6rem; padding: .5rem 0; color: inherit; font-size: 1rem; line-height: 1.5rem; letter-spacing: .01em; white-space: nowrap; cursor: pointer; list-style: none; }
+  .barra-link::-webkit-details-marker { display: none; }
+  .barra-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: .15rem; height: 2px; background: var(--topo-ouro); scale: 0 1; transition: scale .25s; }
+  .barra-link:hover::after, .barra-link[aria-current]::after { scale: 1 1; }
+  .barra-link :global(svg) { width: .75rem; color: var(--topo-ouro); transition: rotate .2s; }
+  .barra-solucoes { position: relative; margin-right: -.6rem; }
+  .barra-solucoes[open] summary :global(svg) { rotate: 180deg; }
+  .barra-painel { position: absolute; top: calc(100% + 1.2rem); left: 50%; width: 23rem; margin-left: -11.5rem; padding: .6rem; border: 1px solid var(--barra-linha); border-radius: 1rem; background: var(--barra-fundo); box-shadow: 0 1.2rem 2.6rem -1rem rgb(7 27 40 / .4); }
+  .barra-painel::before { content: ''; position: absolute; inset: -1.4rem 0 auto; height: 1.4rem; }
+  .barra-painel a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .8rem .9rem; border-radius: .6rem; font-size: .97rem; line-height: 1.4; }
+  .barra-painel a:hover, .barra-painel a[aria-current] { background: color-mix(in srgb, var(--topo-ouro) 13%, transparent); }
+  .barra-painel :global(svg) { flex: none; width: 1rem; color: var(--topo-ouro); }
+  .barra-cta { display: inline-flex; align-items: center; justify-content: center; gap: .65rem; min-height: 2.9rem; padding: .4rem .9rem; border: 1px solid var(--barra-bt-linha); border-radius: .6rem; background: var(--barra-bt); color: #fff; font-size: .875rem; font-weight: 700; white-space: nowrap; transition: background .3s; }
+  .barra-cta:hover { background: #17384c; }
+  .barra-cta :global(svg) { width: 1.3rem; color: var(--ouro); }
+  .barra-menu, .barra-cta-celular { display: none; }
+  @media (max-width: 1160px) and (min-width: 1024px) { .barra-links { gap: 2.2rem; margin-right: 1.8rem; } }
+  @media (max-width: 1023px) {
+    .cabecalho { top: .75rem; }
+    .barra { width: calc(100% - 1.5rem); height: 4rem; padding: 0 .6rem 0 1.1rem; }
+    .barra-logo { width: 9.4rem; }
+    .barra-cta--topo { display: none; }
+    .barra-menu { display: block; margin-left: auto; }
+    .barra-menu summary { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; cursor: pointer; list-style: none; }
+    .barra-menu summary::-webkit-details-marker { display: none; }
+    .barra-menu summary :global(svg) { width: 1.6rem; }
+    .barra-links { position: absolute; top: calc(100% + .5rem); left: -1px; right: -1px; display: none; max-height: calc(100dvh - 6rem); margin: 0; padding: .8rem; overflow-y: auto; border: 1px solid var(--barra-linha); border-radius: 1.1rem; background: var(--barra-fundo); box-shadow: 0 1.2rem 2.6rem -1rem rgb(7 27 40 / .45); }
+    .barra-menu[open] + .barra-links { display: grid; gap: .1rem; }
+    .barra-link { justify-content: space-between; min-height: 3rem; padding: .5rem .8rem; border-radius: .6rem; font-size: 1.06rem; }
+    .barra-link::after { display: none; }
+    .barra-link[aria-current] { background: color-mix(in srgb, var(--topo-ouro) 12%, transparent); font-weight: 600; }
+    .barra-painel { position: static; width: auto; margin: 0; padding: 0 0 .4rem .8rem; border: 0; box-shadow: none; }
+    .barra-painel::before { display: none; }
+    .barra-cta-celular { display: block; margin-top: .5rem; }
+    .barra-cta { width: 100%; min-height: 3.2rem; font-size: 1rem; }
   }
-  @media (prefers-reduced-motion:reduce) { .chevron,.brand-logo-img { transition:none; } }
 </style>

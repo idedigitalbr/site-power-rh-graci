@@ -1,67 +1,56 @@
 ---
-import { editor } from '../../lib/cms';
-// S9Faq.astro — Seção FAQ orientada a dados com acordeão interativo
-import Container from '../ui/Container.astro';
-import Button from '../ui/Button.astro';
-import GoldenArcs from '../ui/GoldenArcs.astro';
-import { siteContent } from '../../data/siteContent';
-import { instanceSuffix } from '../../lib/sectionInstances';
+// S9 — Dúvidas frequentes. <details> com o mesmo nome: abre uma por vez, sem JavaScript.
+import Cta from '../ui/Cta.astro';
+import Emblema from '../ui/Emblema.astro';
+import { link, textos } from '../../lib/homeSecao';
+import type { Section } from '../../lib/cms';
 
-const suffix = instanceSuffix(typeof Astro.props.instanceId === 'string' ? Astro.props.instanceId : undefined);
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const ctaUrl = typeof Astro.props.ctaUrl === 'string' && (Astro.props.ctaUrl as string).trim()
-  ? (/^https?:\/\//i.test(Astro.props.ctaUrl as string) ? Astro.props.ctaUrl as string : `${base}${(Astro.props.ctaUrl as string).startsWith('/') ? '' : '/'}${Astro.props.ctaUrl}`)
-  : siteContent.faq.ctaHref;
-const faq = {
-  ...siteContent.faq,
-  eyebrow: Astro.props.eyebrow ?? siteContent.faq.eyebrow,
-  title: Astro.props.title ?? siteContent.faq.title,
-  desc: Astro.props.desc ?? siteContent.faq.desc,
-  ctaText: Astro.props.ctaText ?? siteContent.faq.ctaText,
-  ctaHref: ctaUrl,
-  items: siteContent.faq.items.map((item, index) => ({ ...item, question: Astro.props[`question${index + 1}`] ?? item.question, answer: Astro.props[`answer${index + 1}`] ?? item.answer })),
-};
-const ed = editor(Astro.props.ed);
+interface Props { dados: Section }
+const { dados } = Astro.props;
+const { ed } = dados;
+const t = textos('faq', dados);
 ---
-
-<section class="section-faq-final" id={`faq${suffix}`}>
-  <!-- Arcos Dourados Finos Orgânicos na margem esquerda -->
-  <GoldenArcs position="left" variant="intersect-left" />
-
-  <Container size="wide">
-    <div class="faq-layout-final">
-      <div>
-        <span class="hero-eyebrow-final" style="margin-bottom: 4px;" {...ed('eyebrow')}>{faq.eyebrow}</span>
-        <h2 class="faq-title-final" {...ed('title')}>{faq.title}</h2>
-        <p class="faq-desc-final" {...ed('desc')}>{faq.desc}</p>
-        <Button
-          href={faq.ctaHref}
-          variant="gold"
-          class="text-xs py-2 px-5"
-          whatsapp={true}
-        >
-          <span {...ed('ctaText')}>{faq.ctaText}</span>
-        </Button>
-      </div>
-
-      <div class="faq-accordion-list">
-        {faq.items.map((item, idx) => (
-          <div class={`faq-item-final ${item.isOpenDefault ? 'active' : ''}`.trim()}>
-            <button
-              type="button"
-              class="faq-btn-trigger"
-              aria-expanded={item.isOpenDefault ? 'true' : 'false'}
-              aria-controls={`faq-answer-${idx}${suffix}`}
-            >
-              <span {...ed(`question${idx + 1}`)}>{item.question}</span>
-              <span class="faq-chevron-icon" aria-hidden="true">▼</span>
-            </button>
-            <div class="faq-answer-body" id={`faq-answer-${idx}${suffix}`}>
-              <span {...ed(`answer${idx + 1}`)}>{item.answer}</span>
-            </div>
-          </div>
-        ))}
-      </div>
+<section class="secao faq" id="faq">
+  <div class="recorta"><Emblema x={-2.05} y={28.75} raio={19.05} lado="esquerda" /></div>
+  <div class="caixa faq-grade">
+    <div class="faq-texto">
+      <p class="chapeu"><span {...ed('eyebrow')}>{t('eyebrow')}</span></p>
+      <h2 class="titulo"><span {...ed('title')}>{t('title')}</span> <em {...ed('titleHighlight')}>{t('titleHighlight')}</em></h2>
+      <Cta href={link(t('ctaUrl'))} menor><span {...ed('ctaText')}>{t('ctaText')}</span></Cta>
     </div>
-  </Container>
+    <div class="faq-lista">
+      {[1, 2, 3].map((n) => (
+        <details name="duvidas" open={n === 1}>
+          <summary><span {...ed(`question${n}`)}>{t(`question${n}`)}</span></summary>
+          <p {...ed(`answer${n}`)}>{t(`answer${n}`)}</p>
+        </details>
+      ))}
+    </div>
+  </div>
 </section>
+
+<style>
+  .faq { min-height: 29.95rem; margin-top: -3.2rem; padding-bottom: 4.4rem; border-bottom: 1px solid #cfcfca; border-radius: 3.2rem 3.2rem 0 0; background: var(--creme); }
+  .faq .recorta { border-radius: inherit; }
+  .faq-grade { display: grid; grid-template-columns: minmax(0, 24rem) minmax(0, 39rem); justify-content: space-between; padding-right: .2rem; }
+  .faq-texto { padding-top: 6.3rem; }
+  .faq .titulo { max-width: 20rem; margin: 1.5rem 0 2.85rem; font-size: 2.6rem !important; line-height: 3.2rem !important; text-wrap: wrap; }
+  .faq-texto :global(.cta) { min-width: 17.6rem; }
+  .faq-lista { display: grid; align-content: start; gap: .82rem; padding-top: 5.3rem; }
+  .faq details { border: 1px solid #ebe9e2; border-radius: .7rem; background: #fff; }
+  .faq summary { position: relative; display: flex; align-items: center; min-height: 4.2rem; padding: .8rem 4.2rem .8rem 1.6rem; color: var(--tinta); font-size: 1.0625rem; font-weight: 600; line-height: 1.5rem; letter-spacing: .005em; cursor: pointer; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::before, .faq summary::after { content: ''; position: absolute; right: 1.9rem; top: 50%; width: .95rem; border-top: .09rem solid var(--ouro-escuro); transition: rotate .25s; }
+  .faq summary::after { rotate: 90deg; }
+  .faq [open] summary::after { rotate: 0deg; }
+  .faq details p { margin: -.55rem 0 0; padding: 0 5.5rem 1.55rem 1.6rem; color: var(--texto); font-size: 1.03rem; line-height: 1.56rem; letter-spacing: .005em; text-align: left; hyphens: manual; }
+  @media (max-width: 1023px) {
+    .faq { min-height: 0; margin-top: -2rem; padding: 4rem 0 3.5rem; border-radius: 2rem 2rem 0 0; }
+    .faq-grade { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-right: 0; }
+    .faq-texto, .faq-lista { padding-top: 0; }
+    .faq .titulo { max-width: none; margin: .9rem 0 1.5rem; font-size: clamp(1.95rem, 7.8vw, 2.75rem) !important; line-height: 1.22 !important; }
+    .faq summary { padding: .9rem 3.2rem .9rem 1.15rem; }
+    .faq summary::before, .faq summary::after { right: 1.15rem; }
+    .faq details p { padding: 0 1.15rem 1.35rem; }
+  }
+</style>
