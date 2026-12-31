@@ -24,7 +24,7 @@
 - [x] Conferido de 320 a 1920 px, sem rolagem lateral nem erro no console.
 - [ ] **Edmundo:** validar a frase do card novo ("Precisam conectar as práticas de RH às prioridades do negócio."), escrita a partir do texto já aprovado de Processos.
 - [ ] **Edmundo/Graciete:** confirmar com as empresas a autorização de uso dos logotipos.
-- [ ] Site publicado: rodar o workflow "Atualizar conteúdo do site" para criar os campos novos no painel.
+- [x] Site publicado: workflow "Atualizar conteúdo do site" rodado em 31/12; campos novos criados e nenhum texto do painel trocado. Ponto de restauração do banco (Time Travel do D1): 2026-12-31T14:54:38Z.
 
 ## Atualização — 31/12/2026: três páginas de soluções novas
 
