@@ -22,7 +22,7 @@
 - [x] Textos só do que já estava confirmado no projeto. Títulos e frases que existiam apenas nas imagens de referência ficaram de fora.
 - [x] Textos e fotos editáveis no EmDash; os componentes antigos dessas páginas foram removidos.
 - [x] Testadas de 320 a 1920 px, sem rolagem lateral nem erro no console; botões, menu, dúvidas e “menos movimento” conferidos; build aprovado.
-- [ ] Site publicado: copiar o banco e rodar `npm run nova-solucoes`, depois de `nova-home` e `nova-sobre`.
+- [ ] Site publicado: copiar o banco e rodar, nesta ordem, `npm run rotulos-cta`, `nova-home`, `nova-sobre` e `nova-solucoes`.
 - [ ] **Edmundo:** validar os títulos novos do topo das três páginas.
 
 ## Atualização — 31/12/2026: revisão de carrosséis, animações, tipografia e desempenho
