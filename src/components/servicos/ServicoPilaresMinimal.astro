@@ -95,8 +95,6 @@ const ed = editor(Astro.props.ed);
   }
 
   .pilar-minimal-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 20px 40px rgba(1, 36, 62, 0.08);
     border-color: rgba(200, 138, 59, 0.35);
   }
 
@@ -111,14 +109,13 @@ const ed = editor(Astro.props.ed);
 
   .pilar-card-num {
     font-size: 28px;
-    font-weight: 800;
+    font-weight: 600;
     color: var(--color-gold, #C88A3B);
-    font-family: var(--font-mono, monospace);
     line-height: 1;
   }
 
   .pilar-card-tag {
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     color: #64748B;
     background: var(--color-bg-warm, #FAF7F2);
@@ -131,7 +128,7 @@ const ed = editor(Astro.props.ed);
 
   .pilar-card-title {
     font-size: clamp(20px, 1.6vw, 22px);
-    font-weight: 800;
+    font-weight: 600;
     color: var(--color-navy-deep, #01243E);
     line-height: 1.25;
     margin: 0 0 14px;
@@ -139,7 +136,7 @@ const ed = editor(Astro.props.ed);
   }
 
   .pilar-card-desc {
-    font-size: 14.5px;
+    font-size: 15.5px;
     color: #4A5568;
     line-height: 1.6;
     margin: 0 0 24px;
@@ -168,7 +165,7 @@ const ed = editor(Astro.props.ed);
     display: flex;
     align-items: flex-start;
     gap: 8px;
-    font-size: 13px;
+    font-size: 14px;
     color: #334155;
     line-height: 1.4;
   }

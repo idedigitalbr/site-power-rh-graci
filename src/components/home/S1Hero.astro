@@ -20,10 +20,8 @@ const slides = [
 ];
 const lista = listarDepoimentos(depoimentos);
 const avatares = [4, 2, 8, 3].map((n) => lista.find((item) => item.n === n)).filter((item) => item?.foto);
-// Com alguém logado o topo não troca sozinho, para dar tempo de editar.
-const editando = Boolean(Astro.locals.user);
 ---
-<section class="secao topo" id="inicio" data-topo data-parado={editando || undefined} aria-roledescription="carrossel" aria-label="Abertura">
+<section class="secao topo" id="inicio" data-topo aria-roledescription="carrossel" aria-label="Abertura">
   <div class="recorta">
     <Emblema x={-9.5} y={31.1} raio={20.5} lado="esquerda" class="topo-emblema" />
     {slides.map((slide) => (
@@ -50,82 +48,88 @@ const editando = Boolean(Astro.locals.user);
       <button type="button" data-ir="anterior" aria-label="Slide anterior"><Icone nome="esquerda" /></button>
       {slides.map((slide, i) => <button type="button" class="topo-ponto" data-slide={slide.tema} aria-label={`Slide ${i + 1}: topo ${slide.tema}`} aria-current={slide.tema === tema ? 'true' : undefined}></button>)}
       <button type="button" data-ir="proximo" aria-label="Próximo slide"><Icone nome="direita" /></button>
+      <button type="button" class="pausa" data-pausa aria-label="Pausar a troca automática"><Icone nome="pausa" /><Icone nome="tocar" /></button>
     </div>
   </div>
   <Recorte fundo="var(--topo-fundo)" cor="var(--topo-ouro)" para="#diagnostico" />
 </section>
 
 <script>
+  import { autoplay } from '../../scripts/autoplay';
+
   const topo = document.querySelector<HTMLElement>('[data-topo]');
   const pagina = topo?.closest<HTMLElement>('.nh');
   if (topo && pagina) {
     const pontos = topo.querySelectorAll<HTMLButtonElement>('[data-slide]');
+    const raiz = document.documentElement;
+    let fim = 0;
     const ir = (tema: string) => {
-      pagina.dataset.tema = tema;
-      pontos.forEach((ponto) => (ponto.dataset.slide === tema ? ponto.setAttribute('aria-current', 'true') : ponto.removeAttribute('aria-current')));
+      if (tema !== pagina.dataset.tema) {
+        // A foto e o fundo escuro mudam por opacidade; com esta classe, os textos e a barra
+        // do topo também mudam aos poucos. O resto da página, fora da tela, muda de uma vez.
+        raiz.classList.add('trocando');
+        clearTimeout(fim);
+        fim = window.setTimeout(() => raiz.classList.remove('trocando'), 900);
+        pagina.dataset.tema = tema;
+        pontos.forEach((ponto) => (ponto.dataset.slide === tema ? ponto.setAttribute('aria-current', 'true') : ponto.removeAttribute('aria-current')));
+      }
+      relogio.reiniciar();
     };
     const trocar = () => ir(pagina.dataset.tema === 'escuro' ? 'claro' : 'escuro');
+    const relogio = autoplay(topo, {
+      ms: 8000, avancar: trocar, ponto: () => topo.querySelector('[data-slide][aria-current]'),
+      mouse: '.topo-controles, .topo-texto a', foco: '.topo-controles',
+    });
 
-    // Troca sozinho só com o topo na tela; o primeiro gesto da pessoa desliga de vez.
-    let automatico = !('parado' in topo.dataset) && !location.search.includes('tema=') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let visivel = true;
-    let pausado = false;
-    new IntersectionObserver(([entrada]) => { visivel = entrada.intersectionRatio >= 0.6; }, { threshold: [0, 0.6] }).observe(topo);
-    topo.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pausado = true; });
-    topo.addEventListener('pointerleave', () => { pausado = false; });
-    topo.addEventListener('focusin', () => { pausado = true; });
-    topo.addEventListener('focusout', () => { pausado = false; });
-    const relogio = setInterval(() => {
-      if (!automatico) return clearInterval(relogio);
-      if (visivel && !pausado && !document.hidden && !document.querySelector('dialog[open]')) trocar();
-    }, 9000);
-
-    const manual = (acao: () => void) => { automatico = false; acao(); };
-    pontos.forEach((ponto) => ponto.addEventListener('click', () => manual(() => ir(ponto.dataset.slide!))));
-    topo.querySelectorAll('[data-ir]').forEach((seta) => seta.addEventListener('click', () => manual(trocar)));
-    topo.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') manual(trocar); });
+    pontos.forEach((ponto) => ponto.addEventListener('click', () => ir(ponto.dataset.slide!)));
+    topo.querySelectorAll('[data-ir]').forEach((seta) => seta.addEventListener('click', trocar));
+    topo.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') trocar(); });
     let inicio: Touch | undefined;
     topo.addEventListener('touchstart', (e) => { inicio = e.changedTouches[0]; }, { passive: true });
     topo.addEventListener('touchend', (e) => {
       const fim = e.changedTouches[0];
       if (!inicio) return;
       const dx = fim.clientX - inicio.clientX;
-      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(fim.clientY - inicio.clientY) * 1.5) manual(trocar);
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(fim.clientY - inicio.clientY) * 1.5) trocar();
     }, { passive: true });
   }
 </script>
 
 <style>
-  .topo { min-height: 47.35rem; background: var(--topo-fundo); z-index: 1; }
-  .topo-foto { position: absolute; display: block; right: 0; z-index: -1; opacity: 0; transform: translateX(3rem); transition: opacity .7s ease, transform .9s cubic-bezier(.2, .7, .2, 1); }
+  .topo { min-height: 47.35rem; background: #fffefa; z-index: 1; isolation: isolate; }
+  .topo::before { content: ''; position: absolute; inset: 0; z-index: -2; background: #041521; opacity: 0; transition: opacity .7s ease; }
+  :global(.nh[data-tema='escuro']) .topo::before { opacity: 1; }
+  .topo-foto { position: absolute; display: block; right: 0; z-index: -1; opacity: 0; transition: opacity .7s ease; }
   .topo-foto img { width: 100%; height: 100%; object-fit: cover; }
   .topo-foto--claro { top: 6.4rem; bottom: 0; clip-path: inset(.2rem 0 0); width: calc(50% + 8.5rem); mask-image: linear-gradient(180deg, transparent .2rem, #000 3.6rem), linear-gradient(90deg, transparent, rgb(0 0 0 / .13) 7rem, rgb(0 0 0 / .34) 12rem, rgb(0 0 0 / .8) 17rem, #000 21rem); mask-composite: intersect; mask-repeat: no-repeat; }
   .topo-foto--escuro { top: 0; bottom: 0; width: calc(50% + 8.5rem); mask-image: linear-gradient(90deg, transparent 5rem, rgb(0 0 0 / .14) 9.5rem, rgb(0 0 0 / .5) 14.5rem, rgb(0 0 0 / .9) 19.5rem, #000 22.5rem), linear-gradient(180deg, rgb(0 0 0 / .25), #000 9rem, #000 64%, rgb(0 0 0 / .45)); mask-composite: intersect; mask-repeat: no-repeat; }
-  :global(.nh[data-tema='claro']) .topo-foto--claro, :global(.nh[data-tema='escuro']) .topo-foto--escuro { opacity: 1; transform: none; }
+  :global(.nh[data-tema='claro']) .topo-foto--claro, :global(.nh[data-tema='escuro']) .topo-foto--escuro { opacity: 1; }
   .topo-caixa { min-height: 47.35rem; }
   .topo-texto { position: relative; z-index: 2; padding: 11.75rem 0 0 .15rem; }
   .topo .chapeu { color: var(--topo-ouro); }
-  .topo h1 { margin-top: 1.6rem; color: var(--topo-tinta); font-size: 3.34rem !important; }
+  .topo h1 { margin-top: 1.6rem; color: var(--topo-tinta); font-size: 3.24rem !important; }
   .topo h1 em { color: var(--topo-ouro); }
   .topo .lide { max-width: 34.5rem; margin: 1.6rem 0 2.48rem .1rem; color: var(--topo-texto); font-size: 1.24rem; line-height: 1.85rem; }
   .topo-texto :global(.cta) { margin-left: .15rem; min-width: 18.3rem; }
-  .topo-recomendacoes { display: flex; width: fit-content; align-items: center; margin: 2.4rem 0 0 .15rem; color: var(--topo-tinta); font-size: .94rem; letter-spacing: .01em; }
+  .topo-recomendacoes { display: flex; width: fit-content; align-items: center; margin: 2.4rem 0 0 .15rem; color: var(--topo-tinta); font-size: .94rem; font-weight: 500; letter-spacing: .01em; }
   .topo-recomendacoes > :global(svg) { width: 1.05rem; margin-left: .9rem; color: var(--topo-ouro); transition: transform .2s; }
   .topo-recomendacoes:hover > :global(svg) { transform: translateX(.25rem); }
   .topo-avatares { display: flex; margin-right: 1.25rem; }
   .topo-avatares img { width: 2.25rem; height: 2.25rem; margin-right: -.65rem; border: .1rem solid var(--topo-fundo); border-radius: 50%; object-fit: cover; }
   .topo-avatares img:last-child { margin-right: 0; }
-  .topo :global(.topo-selo) { right: max(-5.1rem, (100% - 100vw) / 2 + 1rem); top: 24.4rem; transition: translate .7s; }
+  .topo :global(.topo-selo) { right: max(-5.1rem, (100% - 100vw) / 2 + 1rem); top: 24.4rem; }
   :global(.nh[data-tema='escuro']) .topo :global(.topo-selo) { translate: -.4rem -.2rem; }
-  .topo :global(.topo-emblema) { color: rgb(224 172 94 / .22); transition: color .7s; }
+  .topo :global(.topo-emblema) { color: rgb(224 172 94 / .22); }
   :global(.nh[data-tema='escuro']) .topo :global(.topo-emblema) { color: rgb(255 255 255 / .09); }
   .topo-controles { position: absolute; z-index: 3; right: max(-10.4rem, (100% - 100vw) / 2 + 1rem); bottom: 1.4rem; display: flex; align-items: center; gap: .35rem; padding: .3rem; border-radius: 9rem; background: rgb(7 27 40 / .62); color: #fff; }
   .topo-controles button { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
   .topo-controles button:hover { background: rgb(255 255 255 / .14); }
   .topo-controles :global(svg) { width: 1.1rem; }
-  .topo-controles .topo-ponto { width: 1.4rem; }
-  .topo-ponto::before { content: ''; width: .5rem; height: .5rem; border-radius: 1rem; background: #fff; transition: width .3s, background .3s; }
-  .topo-ponto[aria-current]::before { width: 1.3rem; background: var(--ouro); }
+  .topo-controles .topo-ponto { width: 1.6rem; }
+  .topo-ponto::before, .topo-ponto::after { content: ''; grid-area: 1 / 1; width: .5rem; height: .5rem; border-radius: 1rem; background: #fff; transition: width .3s; }
+  .topo-ponto::after { background: var(--ouro); scale: 0 1; transform-origin: 0 50%; }
+  .topo-ponto[aria-current]::before, .topo-ponto[aria-current]::after { width: 1.5rem; }
+  .topo-ponto[aria-current]::before { background: rgb(255 255 255 / .38); }
 
   @media (max-width: 1023px) {
     .topo, .topo-caixa { min-height: 0; }
@@ -134,7 +138,7 @@ const editando = Boolean(Astro.locals.user);
     .topo h1 { margin-top: 1rem; font-size: clamp(1.45rem, 7.4vw, 3.4rem) !important; line-height: 1.24 !important; }
     .topo .lide { margin: 1rem 0 1.5rem; font-size: 1.0625rem; line-height: 1.6; }
     .topo-texto :global(.cta), .topo-recomendacoes { margin-left: 0; }
-    .topo-recomendacoes { margin-top: 1.4rem; font-size: clamp(.72rem, 3.35vw, .94rem); }
+    .topo-recomendacoes { margin-top: 1.4rem; font-size: clamp(.75rem, 3.35vw, .94rem); }
     .topo-recomendacoes > :global(svg) { margin-left: .5rem; }
     .topo-avatares { flex: none; margin-right: .7rem; }
     .topo-avatares img { width: 1.9rem; height: 1.9rem; }
@@ -143,7 +147,6 @@ const editando = Boolean(Astro.locals.user);
     .topo :global(.topo-selo) { top: auto; right: 0; bottom: 6rem; }
     .topo-controles { right: 0; bottom: 1.4rem; }
     .topo-controles button { width: 2.6rem; height: 2.6rem; }
-    .topo-controles .topo-ponto { width: 1.75rem; }
+    .topo-controles .topo-ponto { width: 2rem; }
   }
-  @media (prefers-reduced-motion: reduce) { .topo-foto { transform: none; transition: none; } }
 </style>

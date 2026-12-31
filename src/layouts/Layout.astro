@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import '../styles/nova.css';
+import '../styles/movimento.css';
 import EspecialistaModal from '../components/common/EspecialistaModal.astro';
 import { siteOrigin } from '../lib/siteOrigin';
 
@@ -21,10 +22,12 @@ const origin = siteOrigin(Astro.url);
 const canonicalUrl = `${origin}${Astro.url.pathname}`;
 const pageTitle = title;
 const pageDescription = description;
+// Editando pelo painel, a página fica parada: sem entrada pela rolagem nem carrossel automático.
+const editando = Boolean(Astro.locals.user) && Astro.cookies.get('emdash-edit-mode')?.value === 'true';
 ---
 
 <!doctype html>
-<html lang="pt-BR" class="nova">
+<html lang="pt-BR" class="nova" data-edicao={editando || undefined}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -57,40 +60,15 @@ const pageDescription = description;
 
     <link rel="preload" href={`/fonts/nova/lora-latin-wght-normal.woff2`} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={`/fonts/nova/dm-sans-latin-wght-normal.woff2`} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={`/fonts/nova/lora-latin-wght-italic.woff2`} as="font" type="font/woff2" crossorigin />
     <slot name="head" />
-    <!-- Fontes oficiais armazenadas localmente para execução offline. -->
-    <link href={`${base}/fonts/fonts.css`} rel="stylesheet" />
   </head>
   <body>
     <slot />
     <EspecialistaModal />
 
-    <!-- Script de Interatividade Unificado (FAQ Accordion, Smooth Scroll) -->
-    <script is:inline>
-      document.addEventListener('DOMContentLoaded', () => {
-        // FAQ Accordion Interativo
-        const faqTriggers = document.querySelectorAll('.faq-btn-trigger');
-        faqTriggers.forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const item = btn.closest('.faq-item-final');
-            if (!item) return;
-            const isActive = item.classList.contains('active');
-
-            // Fecha todos os acordeões do bloco
-            document.querySelectorAll('.faq-item-final').forEach((i) => {
-              i.classList.remove('active');
-              const trigger = i.querySelector('.faq-btn-trigger');
-              if (trigger) trigger.setAttribute('aria-expanded', 'false');
-            });
-
-            // Se não estava ativo, abre
-            if (!isActive) {
-              item.classList.add('active');
-              btn.setAttribute('aria-expanded', 'true');
-            }
-          });
-        });
-      });
+    <script>
+      import '../scripts/movimento';
     </script>
   </body>
 </html>

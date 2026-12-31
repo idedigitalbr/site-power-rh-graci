@@ -1,5 +1,6 @@
 ---
-// S9 — Dúvidas frequentes. <details> com o mesmo nome: abre uma por vez, sem JavaScript.
+// S9 — Dúvidas frequentes. <details> com o mesmo nome: abre uma por vez, sem JavaScript
+// (abrir e fechar animado em src/styles/movimento.css).
 import Cta from '../ui/Cta.astro';
 import Emblema from '../ui/Emblema.astro';
 import { link, textos } from '../../lib/homeSecao';
@@ -34,7 +35,7 @@ const t = textos('faq', dados);
   .faq .recorta { border-radius: inherit; }
   .faq-grade { display: grid; grid-template-columns: minmax(0, 24rem) minmax(0, 39rem); justify-content: space-between; padding-right: .2rem; }
   .faq-texto { padding-top: 6.3rem; }
-  .faq .titulo { max-width: 20rem; margin: 1.5rem 0 2.85rem; font-size: 2.6rem !important; line-height: 3.2rem !important; text-wrap: wrap; }
+  .faq .titulo { max-width: 20rem; margin: 1.5rem 0 2.85rem; font-size: 2.48rem !important; line-height: 3.2rem !important; text-wrap: wrap; }
   .faq-texto :global(.cta) { min-width: 17.6rem; }
   .faq-lista { display: grid; align-content: start; gap: .82rem; padding-top: 5.3rem; }
   .faq details { border: 1px solid #ebe9e2; border-radius: .7rem; background: #fff; }
@@ -43,7 +44,8 @@ const t = textos('faq', dados);
   .faq summary::before, .faq summary::after { content: ''; position: absolute; right: 1.9rem; top: 50%; width: .95rem; border-top: .09rem solid var(--ouro-escuro); transition: rotate .25s; }
   .faq summary::after { rotate: 90deg; }
   .faq [open] summary::after { rotate: 0deg; }
-  .faq details p { margin: -.55rem 0 0; padding: 0 5.5rem 1.55rem 1.6rem; color: var(--texto); font-size: 1.03rem; line-height: 1.56rem; letter-spacing: .005em; text-align: left; hyphens: manual; }
+  .faq details[open]::details-content { margin-top: -.55rem; }
+  .faq details p { margin: 0; padding: 0 5.5rem 1.55rem 1.6rem; color: var(--texto); font-size: 1.03rem; line-height: 1.56rem; letter-spacing: .005em; text-align: left; hyphens: manual; }
   @media (max-width: 1023px) {
     .faq { min-height: 0; margin-top: -2rem; padding: 4rem 0 3.5rem; border-radius: 2rem 2rem 0 0; }
     .faq-grade { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-right: 0; }

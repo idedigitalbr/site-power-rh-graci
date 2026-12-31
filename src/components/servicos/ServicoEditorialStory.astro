@@ -30,7 +30,9 @@ const ed = editor(Astro.props.ed);
             alt={`${service.shortTitle} — Graciete Corrêa`}
             class="editorial-photo-img"
             {...ed('storyPhoto')}
+            width="900" height="1102"
             loading="lazy"
+            decoding="async"
           />
         </div>
 
@@ -112,7 +114,6 @@ const ed = editor(Astro.props.ed);
     box-shadow: 0 20px 50px rgba(1, 36, 62, 0.12);
     border: 1px solid rgba(1, 36, 62, 0.08);
     aspect-ratio: 4 / 4.9;
-    background: #01243E;
   }
 
   .editorial-photo-img {
@@ -121,11 +122,6 @@ const ed = editor(Astro.props.ed);
     object-fit: cover;
     object-position: center top;
     display: block;
-    transition: transform 0.4s ease;
-  }
-
-  .editorial-photo-box:hover .editorial-photo-img {
-    transform: scale(1.02);
   }
 
 
@@ -138,7 +134,7 @@ const ed = editor(Astro.props.ed);
 
   .editorial-title-h2 {
     font-size: clamp(24px, 2.7vw, 34px);
-    font-weight: 800;
+    font-weight: 600;
     color: var(--color-navy-deep, #01243E);
     line-height: 1.22;
     letter-spacing: -0.02em;
@@ -181,7 +177,7 @@ const ed = editor(Astro.props.ed);
   }
 
   .insight-text-wrap {
-    font-size: 14.5px;
+    font-size: 15.5px;
     line-height: 1.5;
     color: #2D3748;
     text-align: left;
@@ -215,13 +211,13 @@ const ed = editor(Astro.props.ed);
     right: 16px;
     font-size: 44px;
     color: rgba(200, 138, 59, 0.2);
-    font-family: serif;
+    font-family: var(--serifa);
     line-height: 1;
     pointer-events: none;
   }
 
   .quote-body {
-    font-size: 14.5px;
+    font-size: 15.5px;
     font-style: italic;
     color: #1A202C;
     line-height: 1.6;
@@ -259,7 +255,7 @@ const ed = editor(Astro.props.ed);
 
   .quote-author-name {
     font-size: 13.5px;
-    font-weight: 800;
+    font-weight: 600;
     color: #01243E;
     line-height: 1.2;
   }
