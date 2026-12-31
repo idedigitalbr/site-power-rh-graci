@@ -1,0 +1,35 @@
+name: Atualizar conteúdo do site
+
+# Só roda quando alguém aperta "Run workflow". Os scripts não apagam nada e não mexem
+# em campo editado no painel.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: powerrh-conteudo
+
+jobs:
+  conteudo:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Levar o conteúdo novo ao site publicado
+        env:
+          EMDASH_URL: https://powerrh.appide.site
+          EMDASH_TOKEN: ${{ secrets.EMDASH_TOKEN }}
+        run: |
+          test -n "$EMDASH_TOKEN" || { echo "Falta o secret EMDASH_TOKEN" >&2; exit 1; }
+          for passo in rotulos-cta nova-home nova-sobre nova-solucoes; do
+            echo "== $passo"
+            npm run -s "$passo"
+          done
