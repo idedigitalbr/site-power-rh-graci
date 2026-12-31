@@ -1,0 +1,10 @@
+---
+// Recorte em onda entre duas seções, com a seta que leva à próxima.
+import Icone from './Icone.astro';
+interface Props { fundo: string; cor: string; para: string }
+const { fundo, cor, para } = Astro.props;
+---
+<a class="recorte" href={para} aria-label="Ir para a próxima seção" style={`--r-fundo:${fundo};--r-cor:${cor}`}>
+  <svg class="recorte-onda" viewBox="0 0 150 42" aria-hidden="true"><path fill="currentColor" d="M0 0C15 1 28 6 36 17c10 14 22 25 39 25s29-11 39-25c8-11 21-16 36-17zM3-1.6V.5H147V-1.6z" /></svg>
+  <span class="recorte-circulo"><Icone nome="abaixo" /></span>
+</a>

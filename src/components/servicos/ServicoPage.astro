@@ -1,42 +1,54 @@
 ---
-// Página de uma das três soluções: mesmas seções, conteúdo próprio por solução.
+// Página de uma das três soluções. As seções são as mesmas; o desenho de cada uma muda por solução.
+import '../../styles/solucoes.css';
 import Layout from '../../layouts/Layout.astro';
 import S0Header from '../common/S0Header.astro';
 import Footer from '../common/Footer.astro';
-import ServicoHero from './ServicoHero.astro';
-import ServicoEditorialStory from './ServicoEditorialStory.astro';
-import ServicoPilaresMinimal from './ServicoPilaresMinimal.astro';
-import ServicoAutoridadeMetodo from './ServicoAutoridadeMetodo.astro';
+import SolTopo from './SolTopo.astro';
+import SolCenarios from './SolCenarios.astro';
+import FrentesAdvisory from './FrentesAdvisory.astro';
+import FrentesPessoas from './FrentesPessoas.astro';
+import FrentesProcessos from './FrentesProcessos.astro';
+import SolPublico from './SolPublico.astro';
+import SolMetodo from './SolMetodo.astro';
+import S9Faq from '../home/S9Faq.astro';
 import S10CtaBanner from '../home/S10CtaBanner.astro';
-import { siteContent } from '../../data/siteContent';
-import { applyServiceContent, applyServiceModules } from '../../data/serviceCms';
-import { section } from '../../lib/cms';
+import { servicosDetalhadosOficiais } from '../../data/servicosOficiais';
+import { solucoes, textosSolucao, type SlugSolucao } from '../../data/solucoesContent';
+import { section, type Section } from '../../lib/cms';
 
-const keys = {
-  'advisory-negocios-cultura': 'advisory',
-  'pessoas-lideranca-performance': 'pessoas',
-  'processos-estrutura-organizacional': 'processos',
-} as const;
-
-interface Props {
-  slug: keyof typeof keys;
-}
-
+interface Props { slug: SlugSolucao }
 const { slug } = Astro.props;
+const { chave, tema } = solucoes[slug];
+const { meta } = servicosDetalhadosOficiais[slug];
 const [servico, detalhes, metodo, cta] = await Promise.all(
-  [`servico-${keys[slug]}`, `detalhes-${keys[slug]}`, 'metodo-servicos', 'home-cta'].map((name) => section(Astro, name)),
+  [`servico-${chave}`, `detalhes-${chave}`, 'metodo-servicos', 'home-cta'].map((name) => section(Astro, name)),
 );
-const service = applyServiceModules(applyServiceContent(siteContent.servicos[slug], servico.values), detalhes.values);
+const s = textosSolucao(slug, { servico, detalhes, metodo });
+
+// As dúvidas usam a mesma seção da Home, com as perguntas desta solução.
+const camposFaq: Record<string, string> = { eyebrow: 'faqEyebrow', title: 'faqTitle', titleHighlight: 'faqTitleHighlight' };
+for (const n of [1, 2, 3]) for (const c of ['question', 'answer']) camposFaq[`${c}${n}`] = `${c}${n}`;
+const faq: Section = {
+  values: Object.fromEntries(Object.entries(camposFaq).map(([campo, origem]) => [campo, s.servico.t(origem)])),
+  ed: (campo) => (camposFaq[campo] ? s.servico.ed(camposFaq[campo]) : {}),
+};
 ---
 
-<Layout title={service.meta.title} description={service.meta.description}>
-  <S0Header currentPage="servicos" currentServiceSlug={service.slug} />
-  <main>
-    <ServicoHero service={service} ed={servico.ed} />
-    <ServicoEditorialStory service={service} ed={servico.ed} />
-    <ServicoPilaresMinimal service={service} ed={detalhes.ed} />
-    <ServicoAutoridadeMetodo service={service} content={metodo.values} ed={metodo.ed} />
-    <S10CtaBanner {...cta.values} ed={cta.ed} />
-  </main>
-  <Footer />
+<Layout title={meta.title} description={meta.description}>
+  <div class="nh" data-tema={tema}>
+    <S0Header currentPage="servicos" currentServiceSlug={slug} tema={tema} />
+    <main class="nova-main">
+      <SolTopo slug={slug} s={s.servico} />
+      <SolCenarios chave={chave} s={s.servico} />
+      {chave === 'advisory' && <FrentesAdvisory s={s.detalhes} />}
+      {chave === 'pessoas' && <FrentesPessoas s={s.detalhes} publico={s.servico} />}
+      {chave === 'processos' && <FrentesProcessos s={s.detalhes} />}
+      {chave !== 'pessoas' && <SolPublico cards={chave === 'advisory'} s={s.servico} />}
+      <SolMetodo chave={chave} s={s.metodo} pagina={s.servico} />
+      <S9Faq dados={faq} />
+      <S10CtaBanner {...cta.values} ed={cta.ed} />
+    </main>
+    <Footer />
+  </div>
 </Layout>

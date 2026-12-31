@@ -1,413 +1,210 @@
 ---
-import { editor } from '../../lib/cms';
-// S8Depoimentos.astro — Seção Depoimentos (Grade, Carrossel na Sobre e Destaque por Serviço)
-import Container from '../ui/Container.astro';
-import SectionHeader from '../ui/SectionHeader.astro';
-import { siteContent } from '../../data/siteContent';
-import { instanceSuffix } from '../../lib/sectionInstances';
+// S8 — Recomendações profissionais, em carrossel sem fim (só na Home). A rolagem é a do
+// navegador; cópias dos cards antes e depois permitem dar a volta sem salto.
+import Emblema from '../ui/Emblema.astro';
+import Icone from '../ui/Icone.astro';
+import { listarDepoimentos } from '../../lib/depoimentos';
+import { textos } from '../../lib/homeSecao';
+import type { Section } from '../../lib/cms';
 
-interface Props {
-  variant?: 'grid' | 'carousel';
-  serviceSlug?: string;
-  [key: string]: unknown;
-}
-
-const { variant = 'grid', serviceSlug } = Astro.props;
-const suffix = instanceSuffix(typeof Astro.props.instanceId === 'string' ? Astro.props.instanceId : undefined);
-const original = siteContent.depoimentos;
-const value = (key: string, fallback: string) => typeof Astro.props[key] === 'string' ? Astro.props[key] as string : fallback;
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-// A foto enviada no painel vale; sem ela, usa a do arquivo enquanto o autor for o mesmo.
-const photoOf = (author: string, uploaded?: unknown) => {
-  if (typeof uploaded === 'string' && uploaded) return uploaded;
-  const known = original.items.find((item) => item.author === author)?.photo;
-  return known ? `${base}/${known}` : undefined;
-};
-const depoimentos = { ...original, eyebrow: value('eyebrow', original.eyebrow), title: value('title', original.title), items: original.items.map((item, index) => ({ ...item, quote: value(`quote${index + 1}`, item.quote), author: value(`author${index + 1}`, item.author), role: value(`role${index + 1}`, item.role), photo: photoOf(value(`author${index + 1}`, item.author), Astro.props[`photo${index + 1}`]), slot: index + 1 })).filter((item) => item.quote) };
-
-const chosen = serviceSlug
-  ? (typeof Astro.props.quote === 'string'
-    ? { quote: Astro.props.quote, author: value('author', depoimentos.items[0].author), role: value('role', depoimentos.items[0].role), serviceTag: value('serviceTag', depoimentos.items[0].serviceTag ?? '') }
-    : depoimentos.items.find((item) => item.serviceSlug === serviceSlug) || depoimentos.items[0])
-  : null;
-const singleCard = chosen ? { ...chosen, photo: depoimentos.items.find((item) => item.author === chosen.author)?.photo ?? photoOf(chosen.author) } : null;
-
-const getInitials = (author: string) =>
-  author
-    .split(' ')
-    .slice(0, 2)
-    .map((name) => name.charAt(0))
-    .join('');
-const ed = editor(Astro.props.ed);
+interface Props { dados: Section }
+const { dados } = Astro.props;
+const { ed } = dados;
+const t = textos('depoimentos', dados);
+const itens = listarDepoimentos(dados);
 ---
-
-<section class="section-depoimentos-final" id={`depoimentos${suffix}`}>
-  <Container size="wide">
-    <SectionHeader
-      ed={ed}
-      eyebrow={singleCard ? value('singleEyebrow', 'RECOMENDAÇÃO EM DESTAQUE') : depoimentos.eyebrow}
-      title={depoimentos.title}
-      center={true}
-      inlineFields={!singleCard ? { eyebrow: 'eyebrow', title: 'title' } : undefined}
-    />
-
-    {singleCard ? (
-      <div class="depoimento-featured-wrap">
-        <article class="depoimento-card-final depoimento-card-featured">
-          <div>
-            {singleCard.serviceTag && (
-              <span class="depoimento-service-tag">{singleCard.serviceTag}</span>
-            )}
-            <div class="depoimento-quote-mark">“</div>
-            <p class="depoimento-text-final depoimento-text-featured">{singleCard.quote}</p>
+<section class="secao dep" id="depoimentos">
+  <div class="recorta"><Emblema x={-.75} y={23.7} raio={27.75} class="dep-emblema-claro" /><Emblema x={4.35} y={33.9} raio={26.15} class="dep-emblema-escuro" /></div>
+  <div class="caixa dep-caixa">
+    <p class="chapeu chapeu--centro"><span {...ed('eyebrow')}>{t('eyebrow')}</span></p>
+    <h2 class="titulo titulo--centro"><span {...ed('title')}>{t('title')}</span> <em {...ed('titleHighlight')}>{t('titleHighlight')}</em></h2>
+    <ul class="dep-trilho" tabindex="0" aria-label="Recomendações: use as setas para ver todas">
+      {itens.map((item) => (
+        <li class="dep-card">
+          <div class="dep-pessoa">
+            {item.foto ? <img src={item.foto} width="65" height="65" alt="" loading="lazy" decoding="async" /> : <span class="dep-iniciais" aria-hidden="true">{item.iniciais}</span>}
+            <p><strong class:list={[item.autor.length > 28 && 'dep-nome-longo']} {...ed(`author${item.n}`)}>{item.autor}</strong><span {...ed(`role${item.n}`)}>{item.cargo}</span></p>
+            <svg class="dep-in" viewBox="0 0 30 30" role="img" aria-label="Recomendação no LinkedIn"><rect width="30" height="30" rx="4" fill="#24689c" /><path fill="#fff" d="M5.500 11.500h4V24.500h-4zM7.500 5.400a2.200 2.200 0 1 1 0 4.400 2.200 2.200 0 0 1 0-4.400M12 11.500h3.800v1.800c.7-1.200 2.100-2.100 4-2.100 3.900 0 4.900 2.500 4.900 6v7.300h-4V18c0-1.700-.2-3.400-2.200-3.400S16 16.100 16 17.900v6.600h-4z" /></svg>
           </div>
-          <div class="depoimento-author-row">
-            {singleCard.photo ? (
-              <img class="depoimento-avatar-photo" src={singleCard.photo} alt="" width="46" height="46" loading="lazy" />
-            ) : (
-              <span class="depoimento-avatar-initials" aria-hidden="true">{getInitials(singleCard.author)}</span>
-            )}
-            <div>
-              <div class="depoimento-author-name">{singleCard.author}</div>
-              <div class="depoimento-author-role">{singleCard.role}</div>
-            </div>
-          </div>
-        </article>
-      </div>
-    ) : variant === 'carousel' ? (
-      <div class="depoimentos-carousel-shell" data-carousel tabindex="0" aria-roledescription="carrossel" aria-label="Recomendações profissionais">
-        <div class="depoimentos-carousel-viewport">
-          <div class="depoimentos-carousel-track" data-carousel-track>
-            {depoimentos.items.map((card, index) => (
-              <div class="depoimentos-carousel-slide" data-slide-index={index}>
-                <article class="depoimento-card-final depoimento-card-carousel">
-                  <div>
-                    {card.serviceTag && (
-                      <span class="depoimento-service-tag">{card.serviceTag}</span>
-                    )}
-                    <div class="depoimento-quote-mark">“</div>
-                    <p class="depoimento-text-final depoimento-text-featured">{card.quote}</p>
-                  </div>
-                  <div class="depoimento-author-row">
-                    {card.photo ? (
-              <img class="depoimento-avatar-photo" src={card.photo} alt="" width="46" height="46" loading="lazy" />
-            ) : (
-              <span class="depoimento-avatar-initials" aria-hidden="true">{getInitials(card.author)}</span>
-            )}
-                    <div>
-                      <div class="depoimento-author-name">{card.author}</div>
-                      <div class="depoimento-author-role">{card.role}</div>
-                    </div>
-                  </div>
-                </article>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div class="depoimentos-carousel-controls">
-          <button type="button" class="carousel-nav-btn" data-carousel-prev aria-label="Recomendação anterior">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="15 18 9 12 15 6"></polyline>
-            </svg>
-          </button>
-
-          <div class="carousel-dots-wrap" role="group" aria-label="Selecionar recomendação">
-            {depoimentos.items.map((card, index) => (
-              <button
-                type="button"
-                class={`carousel-dot-btn ${index === 0 ? 'is-active' : ''}`}
-                data-carousel-dot={index}
-                aria-label={`Ver recomendação de ${card.author}`}
-                aria-pressed={index === 0 ? 'true' : 'false'}
-              ></button>
-            ))}
-          </div>
-
-          <span class="carousel-counter" data-carousel-counter aria-live="polite">01 / {String(depoimentos.items.length).padStart(2, '0')}</span>
-
-          <button type="button" class="carousel-nav-btn" data-carousel-next aria-label="Próxima recomendação">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
-          </button>
-        </div>
-      </div>
-    ) : (
-      <div class="depoimentos-grid-final">
-        {depoimentos.items.slice(0, 3).map((card) => (
-          <div class="depoimento-card-final">
-            <div>
-              <div class="depoimento-quote-mark">“</div>
-              <p class="depoimento-text-final" {...ed(`quote${card.slot}`)}>{card.quote}</p>
-            </div>
-            <div class="depoimento-author-row">
-              {card.photo ? (
-              <img class="depoimento-avatar-photo" src={card.photo} alt="" width="46" height="46" loading="lazy" />
-            ) : (
-              <span class="depoimento-avatar-initials" aria-hidden="true">{getInitials(card.author)}</span>
-            )}
-              <div>
-                <div class="depoimento-author-name" {...ed(`author${card.slot}`)}>{card.author}</div>
-                <div class="depoimento-author-role" {...ed(`role${card.slot}`)}>{card.role}</div>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-    )}
-
-  </Container>
+          <blockquote class:list={[item.frase.length > 118 && 'dep-frase-longa']}>“<span {...ed(`quote${item.n}`)}>{item.frase}</span>”</blockquote>
+        </li>
+      ))}
+    </ul>
+    <div class="dep-controles">
+      <button type="button" data-dep="-1" aria-label="Recomendações anteriores"><Icone nome="esquerda" /></button>
+      <div class="dep-pontos"></div>
+      <button type="button" data-dep="1" aria-label="Próximas recomendações"><Icone nome="direita" /></button>
+      <button type="button" class="pausa" data-pausa aria-label="Pausar a troca automática"><Icone nome="pausa" /><Icone nome="tocar" /></button>
+    </div>
+  </div>
 </section>
 
-{variant === 'carousel' && !singleCard && (
-  <script is:inline>
-    (() => {
-      const initCarousels = () => {
-        const shells = document.querySelectorAll('[data-carousel]');
-        shells.forEach((shell) => {
-          if (shell.dataset.initialized === 'true') return;
-          shell.dataset.initialized = 'true';
+<script>
+  import { autoplay, editando, menosMovimento } from '../../scripts/autoplay';
 
-          const track = shell.querySelector('[data-carousel-track]');
-          const slides = shell.querySelectorAll('.depoimentos-carousel-slide');
-          const prevBtn = shell.querySelector('[data-carousel-prev]');
-          const nextBtn = shell.querySelector('[data-carousel-next]');
-          const dots = shell.querySelectorAll('[data-carousel-dot]');
-          const counter = shell.querySelector('[data-carousel-counter]');
+  const secao = document.querySelector<HTMLElement>('.dep');
+  const trilho = secao?.querySelector<HTMLElement>('.dep-trilho');
+  if (secao && trilho) {
+    const cards = [...trilho.children] as HTMLElement[];
+    const total = cards.length;
+    // Editando pelo painel não há cópias, para cada texto aparecer uma vez só.
+    const sobra = editando ? 0 : total;
+    if (sobra) {
+      const copiar = () => cards.map((card) => {
+        const copia = card.cloneNode(true) as HTMLElement;
+        copia.setAttribute('aria-hidden', 'true');
+        [copia, ...copia.querySelectorAll('[data-emdash-ref]')].forEach((el) => el.removeAttribute('data-emdash-ref'));
+        return copia;
+      });
+      trilho.prepend(...copiar());
+      trilho.append(...copiar());
+    }
 
-          if (!track || slides.length === 0) return;
+    let passo = 1;
+    let alvo = sobra;
+    let atual = -1;
+    let dedo = false;
+    let descanso = 0;
 
-          let current = 0;
-          const total = slides.length;
-          let touchStartX = 0;
+    const pontos = cards.map((_, i) => {
+      const ponto = document.createElement('button');
+      ponto.type = 'button';
+      ponto.setAttribute('aria-label', `Recomendação ${i + 1} de ${total}`);
+      ponto.addEventListener('click', () => {
+        const distancia = (i - (alvo % total) + total) % total;
+        ir(alvo + (sobra && distancia > total / 2 ? distancia - total : sobra ? distancia : i - alvo));
+      });
+      return ponto;
+    });
+    secao.querySelector('.dep-pontos')!.replaceChildren(...pontos);
 
-          const updateSlide = (idx) => {
-            current = (idx + total) % total;
-            track.style.transform = `translateX(-${current * 100}%)`;
-
-            dots.forEach((dot, i) => {
-              const active = i === current;
-              dot.classList.toggle('is-active', active);
-              dot.setAttribute('aria-pressed', active ? 'true' : 'false');
-            });
-
-            if (counter) {
-              counter.textContent = `${String(current + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
-            }
-          };
-
-          prevBtn?.addEventListener('click', () => updateSlide(current - 1));
-          nextBtn?.addEventListener('click', () => updateSlide(current + 1));
-
-          dots.forEach((dot) => {
-            dot.addEventListener('click', () => {
-              const targetIdx = Number(dot.getAttribute('data-carousel-dot'));
-              if (!Number.isNaN(targetIdx)) updateSlide(targetIdx);
-            });
-          });
-
-          shell.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowLeft') {
-              e.preventDefault();
-              updateSlide(current - 1);
-            } else if (e.key === 'ArrowRight') {
-              e.preventDefault();
-              updateSlide(current + 1);
-            }
-          });
-
-          shell.addEventListener('touchstart', (e) => {
-            touchStartX = e.changedTouches[0]?.screenX || 0;
-          }, { passive: true });
-
-          shell.addEventListener('touchend', (e) => {
-            const touchEndX = e.changedTouches[0]?.screenX || 0;
-            const delta = touchStartX - touchEndX;
-            if (Math.abs(delta) > 40) {
-              updateSlide(delta > 0 ? current + 1 : current - 1);
-            }
-          }, { passive: true });
-        });
-      };
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initCarousels);
-      } else {
-        initCarousels();
+    const relogio = autoplay(secao, {
+      ms: 6000, avancar: () => ir(alvo + 1), ponto: () => pontos[Math.max(0, atual)],
+      mouse: '.dep-trilho, .dep-controles', foco: '.dep-trilho, .dep-controles',
+    });
+    const marcar = () => {
+      const novo = ((Math.round(trilho.scrollLeft / passo) % total) + total) % total;
+      if (novo === atual) return;
+      pontos[atual]?.removeAttribute('aria-current');
+      atual = novo;
+      pontos[atual].setAttribute('aria-current', 'true');
+      relogio.reiniciar();
+    };
+    const ir = (posicao: number) => {
+      const ultima = trilho.children.length - Math.max(1, Math.round(trilho.clientWidth / passo));
+      alvo = sobra ? Math.max(0, Math.min(ultima, posicao)) : (posicao + ultima + 1) % (ultima + 1);
+      if (menosMovimento.matches) {
+        trilho.scrollTo({ left: alvo * passo, behavior: 'instant' });
+        trilho.animate([{ opacity: 0.15 }, { opacity: 1 }], { duration: 450 });
+      } else trilho.scrollTo({ left: alvo * passo, behavior: 'smooth' });
+      relogio.reiniciar();
+    };
+    // Parou de rolar sobre as cópias: volta para os cards originais, que são iguais.
+    const assentar = () => {
+      if (dedo || trilho.classList.contains('arrastando')) return;
+      trilho.classList.remove('solto');
+      const posicao = Math.round(trilho.scrollLeft / passo);
+      if (sobra && (posicao < total || posicao >= 2 * total)) {
+        trilho.scrollTo({ left: trilho.scrollLeft + (posicao < total ? total : -total) * passo, behavior: 'instant' });
       }
-      document.addEventListener('astro:page-load', initCarousels);
-    })();
-  </script>
-)}
+      alvo = Math.round(trilho.scrollLeft / passo);
+    };
+    trilho.addEventListener('scroll', () => {
+      marcar();
+      clearTimeout(descanso);
+      descanso = window.setTimeout(assentar, 130);
+    }, { passive: true });
+    new ResizeObserver(() => {
+      const caixas = [trilho.children[0], trilho.children[trilho.children.length - 1]].map((card) => card.getBoundingClientRect().left);
+      passo = (caixas[1] - caixas[0]) / (trilho.children.length - 1);
+      trilho.scrollTo({ left: alvo * passo, behavior: 'instant' });
+      marcar();
+    }).observe(trilho);
+
+    secao.querySelectorAll<HTMLElement>('[data-dep]').forEach((seta) => seta.addEventListener('click', () => ir(alvo + Number(seta.dataset.dep))));
+    trilho.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      ir(alvo + (e.key === 'ArrowRight' ? 1 : -1));
+    });
+    trilho.addEventListener('touchstart', () => { dedo = true; }, { passive: true });
+    for (const fim of ['touchend', 'touchcancel']) {
+      trilho.addEventListener(fim, () => { dedo = false; clearTimeout(descanso); descanso = window.setTimeout(assentar, 200); }, { passive: true });
+    }
+
+    // Arrastar com o mouse (no celular a rolagem com o dedo já é a do navegador).
+    trilho.addEventListener('dragstart', (e) => e.preventDefault());
+    trilho.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button) return;
+      const x = e.clientX;
+      const rolagem = trilho.scrollLeft;
+      const mover = (m: PointerEvent) => {
+        if (!trilho.classList.contains('arrastando')) {
+          if (Math.abs(m.clientX - x) < 5) return;
+          trilho.classList.add('arrastando', 'solto');
+          trilho.setPointerCapture(m.pointerId);
+        }
+        trilho.scrollLeft = rolagem - (m.clientX - x);
+      };
+      const soltar = (s: PointerEvent) => {
+        trilho.removeEventListener('pointermove', mover);
+        trilho.removeEventListener('pointerup', soltar);
+        trilho.removeEventListener('pointercancel', soltar);
+        if (!trilho.classList.contains('arrastando')) return;
+        trilho.classList.remove('arrastando');
+        const dx = s.clientX - x;
+        const posicao = trilho.scrollLeft / passo;
+        ir(dx < -40 ? Math.ceil(posicao) : dx > 40 ? Math.floor(posicao) : Math.round(posicao));
+      };
+      trilho.addEventListener('pointermove', mover);
+      trilho.addEventListener('pointerup', soltar);
+      trilho.addEventListener('pointercancel', soltar);
+    });
+  }
+</script>
 
 <style>
-  .depoimento-avatar-photo {
-    width: 46px;
-    height: 46px;
-    min-width: 46px;
-    border-radius: 50%;
-    object-fit: cover;
+  .dep { min-height: 39.95rem; padding: 5.95rem 0 6.7rem; background: linear-gradient(90deg, var(--dep-a), var(--dep-b)); }
+  .dep::before { content: ''; position: absolute; inset: 0; z-index: -2; background: radial-gradient(46rem 36rem at 28% 50%, var(--marinho-luz), transparent); opacity: var(--brilho-dep); }
+  .dep :global(.dep-emblema-claro) { color: rgb(235 197 141 / .09); }
+  .dep :global(.dep-emblema-escuro) { color: rgb(224 160 70 / .16); opacity: 0; }
+  :global(.nh[data-tema='escuro']) .dep :global(.dep-emblema-claro) { opacity: 0; }
+  :global(.nh[data-tema='escuro']) .dep :global(.dep-emblema-escuro) { opacity: 1; }
+  .dep .chapeu, .dep .titulo em { color: var(--dep-ouro); }
+  .dep .titulo { margin-top: 1.25rem; color: var(--dep-tinta); }
+  .dep-caixa { max-width: 80rem; width: calc(100% - 3rem); }
+  /* A folga em volta deixa o card crescer e a sombra aparecer sem corte. */
+  .dep-trilho { --folga: .6rem; display: flex; gap: 1.15rem; margin: 2.25rem calc(var(--folga) * -1) .8rem; padding: 1rem var(--folga) 1.5rem; overflow-x: auto; overscroll-behavior-x: contain; list-style: none; scroll-snap-type: x mandatory; scroll-padding-inline: var(--folga); scrollbar-width: none; cursor: grab; }
+  .dep-trilho:is(.solto, .arrastando) { scroll-snap-type: none; }
+  .dep-trilho.arrastando { cursor: grabbing; user-select: none; }
+  .dep-trilho::-webkit-scrollbar { display: none; }
+  .dep-card { flex: 0 0 calc((100% - 2.3rem) / 3); min-height: 15.8rem; padding: 1.5rem 1.45rem 1.2rem; border-radius: 1rem; background: #fff; scroll-snap-align: start; }
+  .dep-pessoa { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr) 1.5rem; align-items: center; gap: .85rem; padding-bottom: 1.4rem; border-bottom: 1px solid #e3e5e4; }
+  .dep-pessoa img, .dep-iniciais { width: 3.25rem; height: 3.25rem; border-radius: 50%; object-fit: cover; }
+  .dep-iniciais { display: grid; place-items: center; background: var(--marinho); color: var(--ouro); font-weight: 700; }
+  .dep-pessoa p { margin: 0; color: var(--texto); font-size: .856rem; line-height: 1.3rem; text-align: left; hyphens: manual; }
+  .dep-pessoa strong { display: block; color: var(--tinta); font-size: 1.056rem; font-weight: 600; line-height: 1.5rem; }
+  .dep-pessoa .dep-nome-longo { font-size: .9rem; }
+  .dep-in { align-self: start; width: 1.5rem; margin-top: .1rem; }
+  .dep blockquote { margin: 1.2rem 0 0; padding: 0; border: 0; color: var(--tinta); font-size: 1.144rem; font-style: normal; line-height: 1.68rem; letter-spacing: .005em; }
+  .dep .dep-frase-longa { font-size: 1.02rem; line-height: 1.5rem; }
+  .dep-controles { display: flex; align-items: center; justify-content: center; gap: 1.35rem; }
+  .dep-controles > button { display: grid; place-items: center; width: 2.7rem; height: 2.7rem; padding: 0; border: 0; border-radius: 50%; background: #fff; color: var(--tinta); cursor: pointer; }
+  .dep-controles > button :global(svg) { width: 1rem; }
+  .dep-controles > .pausa { width: 2.1rem; height: 2.1rem; margin-left: -.5rem; background: none; color: var(--dep-ouro); }
+  .dep-pontos { display: flex; align-items: center; }
+  .dep-pontos :global(button) { display: grid; place-items: center; min-width: 1rem; height: 1.6rem; padding: 0 .3rem; border: 0; background: none; cursor: pointer; }
+  .dep-pontos :global(button)::before, .dep-pontos :global(button)::after { content: ''; grid-area: 1 / 1; width: .4rem; height: .4rem; border-radius: 1rem; background: #cfd3d3; transition: width .25s; }
+  .dep-pontos :global(button)::after { background: var(--dep-ouro); scale: 0 1; transform-origin: 0 50%; }
+  .dep-pontos :global(button[aria-current])::before, .dep-pontos :global(button[aria-current])::after { width: 1.55rem; }
+  @media (max-width: 1023px) {
+    .dep { min-height: 0; padding: 4.5rem 0 5rem; }
+    .dep-caixa { width: min(42rem, 100% - 2.5rem); }
+    .dep .titulo { margin-top: .9rem; }
+    .dep-trilho { gap: 1rem; margin-block: 1rem 0; }
+    .dep-card { flex-basis: calc((100% - 1rem) / 2); min-height: 0; padding: 1.35rem 1.25rem 1.5rem; }
+    .dep blockquote { font-size: 1.0625rem; line-height: 1.55; }
+    .dep-controles { gap: .75rem; }
   }
-
-  .depoimento-avatar-initials {
-    width: 46px;
-    height: 46px;
-    min-width: 46px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    background: #F6E8D5;
-    color: #01243E;
-    font-size: 15px;
-    font-weight: 800;
-    letter-spacing: 0.02em;
-  }
-
-  .depoimento-source-note {
-    text-align: center;
-    margin: 26px auto 0;
-    font-size: 13px;
-    color: #64748B;
-  }
-
-  .depoimento-source-note a {
-    color: #81551E;
-    font-weight: 700;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  .depoimento-featured-wrap {
-    max-width: 780px;
-    margin: 0 auto;
-    position: relative;
-    z-index: 2;
-  }
-
-  .depoimento-card-featured,
-  .depoimento-card-carousel {
-    padding: 38px 36px;
-  }
-
-  .depoimento-service-tag {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #9A621D;
-    background: #FDF6EC;
-    border: 1px solid rgba(200, 138, 59, 0.35);
-    border-radius: 9999px;
-    padding: 4px 12px;
-    margin-bottom: 14px;
-  }
-
-  .depoimento-card-final:hover .depoimento-service-tag {
-    background: rgba(200, 138, 59, 0.18);
-    color: #ECC78A;
-    border-color: rgba(200, 138, 59, 0.5);
-  }
-
-  .depoimento-text-featured {
-    font-size: 17px;
-    line-height: 1.68;
-  }
-
-  .depoimentos-carousel-shell {
-    max-width: 780px;
-    margin: 0 auto;
-    position: relative;
-    z-index: 2;
-    outline: none;
-  }
-
-  .depoimentos-carousel-viewport {
-    overflow: hidden;
-    border-radius: 18px;
-  }
-
-  .depoimentos-carousel-track {
-    display: flex;
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    will-change: transform;
-  }
-
-  .depoimentos-carousel-slide {
-    min-width: 100%;
-    padding: 4px;
-    box-sizing: border-box;
-  }
-
-  .depoimentos-carousel-controls {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    margin-top: 22px;
-  }
-
-  .carousel-nav-btn {
-    width: 40px;
-    height: 40px;
-    border-radius: 9999px;
-    border: 1px solid rgba(200, 138, 59, 0.45);
-    background: #FFFFFF;
-    color: #01243E;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    box-shadow: 0 4px 12px rgba(1, 36, 62, 0.08);
-  }
-
-  .carousel-nav-btn:hover,
-  .carousel-nav-btn:focus-visible {
-    background: #01243E;
-    color: #FFFFFF;
-    border-color: #01243E;
-  }
-
-  .carousel-dots-wrap {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .carousel-dot-btn {
-    width: 10px;
-    height: 10px;
-    border-radius: 9999px;
-    border: none;
-    background: #CBD5E1;
-    cursor: pointer;
-    padding: 0;
-    transition: all 0.25s ease;
-  }
-
-  .carousel-dot-btn.is-active {
-    width: 26px;
-    background: #C88A3B;
-  }
-
-  .carousel-counter {
-    font-family: var(--font-mono, monospace);
-    font-size: 12px;
-    font-weight: 700;
-    color: #64748B;
-  }
-
-  @media (max-width: 640px) {
-    .depoimento-card-featured,
-    .depoimento-card-carousel {
-      padding: 26px 22px;
-    }
-
-    .depoimento-text-featured {
-      font-size: 15px;
-    }
-  }
+  @media (max-width: 699px) { .dep-card { flex-basis: 100%; } }
 </style>

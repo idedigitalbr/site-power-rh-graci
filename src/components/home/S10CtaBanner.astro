@@ -1,79 +1,61 @@
 ---
+// S10 — Chamada final sobre o rodapé. Usada na Home, na Sobre e nas páginas de solução.
+import Cta from '../ui/Cta.astro';
+import Emblema from '../ui/Emblema.astro';
+import Icone from '../ui/Icone.astro';
 import { editor } from '../../lib/cms';
-// S10CtaBanner.astro — Banner CTA Final orientado a dados com foto panorâmica e checklist
-import Container from '../ui/Container.astro';
-import Button from '../ui/Button.astro';
-import GoldenArcs from '../ui/GoldenArcs.astro';
-import { siteContent } from '../../data/siteContent';
-import { instanceSuffix } from '../../lib/sectionInstances';
-import { getHomePhoto } from '../../lib/homePhotos';
+import { foto, link } from '../../lib/homeSecao';
+import { homeContent } from '../../data/homeContent';
 
-const suffix = instanceSuffix(typeof Astro.props.instanceId === 'string' ? Astro.props.instanceId : undefined);
-const original = siteContent.ctaBanner;
-const value = (key: string, fallback: string) => typeof Astro.props[key] === 'string' ? Astro.props[key] as string : fallback;
-const headingFirst = value('headingFirst', 'Vamos conversar sobre');
-const headingHighlight = value('headingHighlight', 'futuro da sua empresa?');
-const ctaBanner = { ...original, desc: value('desc', original.desc), ctaText: value('ctaText', original.ctaText), ctaHref: value('ctaUrl', original.ctaHref), checklist: original.checklist.map((item, index) => value(`check${index + 1}`, item)) };
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const home = Astro.props.useHomePhotos === true;
-const homePhoto = getHomePhoto('cta', base, home, Astro.props.photo, Astro.props.photoMobile);
-const ctaHref = ctaBanner.ctaHref.startsWith('http')
-  ? ctaBanner.ctaHref
-  : `${base}${ctaBanner.ctaHref}`;
-const isWhatsappCta = ctaHref.includes('wa.me') || ctaHref.includes('whatsapp');
-const ed = editor(Astro.props.ed);
+const { ed: marcacao, ...values } = Astro.props as Record<string, unknown>;
+const ed = editor(marcacao);
+const texto = (campo: string) => values[campo] as string | undefined;
+const t = (campo: keyof typeof homeContent.cta) => texto(campo) || homeContent.cta[campo];
 ---
-
-<section class="section-cta-final-banner" id={`cta-final${suffix}`}>
-  <Container size="wide">
-    <div class="cta-banner-wrapper">
-      <div class="cta-banner-inner-grid">
-        <!-- Coluna 1: Foto da Reunião Estratégica com Executivos -->
-        <div class="cta-banner-photo-col">
-          <picture style="display: contents;">
-            {homePhoto.mobile && <source media={homePhoto.media} srcset={homePhoto.mobile} />}
-            <img
-              src={homePhoto.desktop ?? `${base}/${ctaBanner.image}`}
-              alt={value('photoAlt', homePhoto.alt ?? 'Graciete Corrêa em reunião executiva estratégica com líderes empresariais')}
-              loading="lazy"
-              {...(home ? ed('photo') : {})}
-            />
-          </picture>
-          <div class="cta-banner-photo-gradient"></div>
-        </div>
-
-        <!-- Coluna 2: Título e Descrição Comercial -->
-        <div class="cta-banner-content-col">
-          <h2 class="cta-banner-heading"><span {...ed('headingFirst')}>{headingFirst}</span><br />o <span class="highlight-gold" {...ed('headingHighlight')}>{headingHighlight}</span></h2>
-          <p class="cta-banner-sub" {...ed('desc')}>
-            {ctaBanner.desc}
-          </p>
-        </div>
-
-        <!-- Coluna 3: Checklist Dourado e Botão CTA -->
-        <div class="cta-banner-actions-col">
-          <ul class="cta-checklist-final">
-            {ctaBanner.checklist.map((item, index) => (
-              <li class="cta-check-item-final">
-                <span class="cta-check-gold-icon">✓</span>
-                <span {...ed(`check${index + 1}`)}>{item}</span>
-              </li>
-            ))}
-          </ul>
-
-          <div>
-            <Button
-              href={ctaHref}
-              variant="gold"
-              class="w-full text-center flex items-center justify-center py-3.5 px-6.5"
-              whatsapp={isWhatsappCta}
-              data-especialista={ctaHref.endsWith('/contato') || undefined}
-            >
-              <span {...ed('ctaText')}>{ctaBanner.ctaText}</span>
-            </Button>
-          </div>
-        </div>
-      </div>
+<section class="secao fim" id="cta-final">
+  <div class="fim-card">
+    <Emblema x={-.55} y={2.85} raio={11.5} />
+    <picture class="fim-foto">
+      {texto('photoMobile') && <source media="(max-width: 1023px)" srcset={texto('photoMobile')} />}
+      <img src={foto(texto('photo'), 'chamada-final')} width="560" height="362" alt={texto('photoAlt') ?? 'Graciete Corrêa em reunião com empresários'} loading="lazy" decoding="async" {...ed('photo')} />
+    </picture>
+    <div class="fim-texto escuro">
+      <h2 class="titulo"><span {...ed('headingFirst')}>{t('headingFirst')}</span> <br /><em>o <span {...ed('headingHighlight')}>{t('headingHighlight')}</span></em></h2>
+      <p {...ed('desc')}>{t('desc')}</p>
     </div>
-  </Container>
+    <div class="fim-acao">
+      <ul>{([1, 2, 3] as const).map((n) => <li><Icone nome="certo" traco={2.4} /><span {...ed(`check${n}`)}>{t(`check${n}`)}</span></li>)}</ul>
+      <Cta href={link(t('ctaUrl'))} cor="dourado" menor data-especialista><span {...ed('ctaText')}>{t('ctaText')}</span></Cta>
+    </div>
+  </div>
 </section>
+
+<style>
+  .fim { z-index: 2; padding-top: 4.2rem; }
+  .fim::before { content: ''; position: absolute; inset: 0 0 11.9rem; z-index: -1; background: var(--creme); }
+  .fim-card { position: relative; isolation: isolate; display: grid; grid-template-columns: 25.25rem minmax(0, 1fr) 21.3rem; width: min(80.2rem, 100% - 3rem); min-height: 18.1rem; margin-inline: auto; padding-right: 4.8rem; overflow: hidden; border-radius: 1.5rem; background: var(--marinho); box-shadow: 0 1rem 3rem -1rem rgb(7 27 40 / .16); }
+  .fim-card :global(.emblema) { color: rgb(235 197 141 / .12); }
+  .fim-foto { position: absolute; z-index: -1; inset: 0 auto 0 0; width: 25.7rem; mask-image: linear-gradient(90deg, #000 45%, rgb(0 0 0 / .6) 72%, rgb(0 0 0 / .25) 92%, transparent 99%); }
+  .fim-foto img { width: 100%; height: 100%; object-fit: cover; }
+  .fim-texto { grid-column: 2; padding: 3.2rem 1.5rem 2rem 0; }
+  .fim .titulo { font-size: 2.1rem !important; line-height: 2.87rem !important; }
+  .fim-texto p { max-width: 24rem; margin: 1.25rem 0 0 .1rem; color: #b8c7cf; font-size: 1.11rem; line-height: 1.67rem; text-align: left; hyphens: manual; }
+  .fim-acao { padding-top: 3.2rem; }
+  .fim ul { display: grid; gap: 1.1rem; margin: 0 0 1.55rem; padding: 0; list-style: none; }
+  .fim li { display: flex; align-items: center; gap: .75rem; color: #fff; font-size: 1rem; font-weight: 500; line-height: 1.5rem; letter-spacing: .01em; }
+  .fim li :global(svg) { flex: none; width: 1.25rem; padding: .16rem; border-radius: 50%; background: var(--ouro); color: var(--marinho); }
+  .fim-acao :global(.cta) { min-width: 17.65rem; }
+  @media (max-width: 1240px) and (min-width: 1024px) { .fim-card { grid-template-columns: 21rem minmax(0, 1fr) 19.5rem; padding-right: 2.5rem; } .fim-foto { width: 22rem; } }
+  @media (max-width: 1023px) {
+    .fim { padding-top: 2.5rem; }
+    .fim::before { bottom: 9.95rem; }
+    .fim-card { display: block; width: min(42rem, 100% - 2.5rem); padding: 0 1.4rem 1.75rem; }
+    .fim-foto { position: relative; display: block; width: calc(100% + 2.8rem); height: 13.5rem; margin-inline: -1.4rem; mask-image: linear-gradient(180deg, #000 62%, transparent); }
+    .fim-texto { padding: .5rem 0 0; }
+    .fim .titulo { font-size: clamp(1.7rem, 7vw, 2.3rem) !important; line-height: 1.25 !important; }
+    .fim-texto p { max-width: none; margin-top: .8rem; line-height: 1.6; }
+    .fim-acao { padding-top: 1.4rem; }
+    .fim ul { gap: .75rem; }
+    .fim-acao :global(.cta) { width: 100%; min-width: 0; }
+  }
+</style>

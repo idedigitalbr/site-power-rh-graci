@@ -1,0 +1,161 @@
+/* ==============================================================================
+ * MOVIMENTO E MICROINTERAÇÕES (todas as páginas)
+ * Só opacity, translate, scale e rotate, que a placa de vídeo anima sem refazer a página.
+ * O prefixo "html.nova body" dá precedência sobre o estilo de cada componente.
+ * Entradas pela rolagem e contadores: src/scripts/movimento.ts
+ * ============================================================================== */
+:root { --curva: cubic-bezier(.2, .7, .2, 1); --mov: 1; interpolate-size: allow-keywords; }
+/* Quem pede menos movimento no aparelho: tudo funciona igual, sem deslocar nem girar. */
+@media (prefers-reduced-motion: reduce) { :root { --mov: 0; } }
+
+[data-mov] { opacity: 0 !important; }
+@media print { [data-mov] { opacity: 1 !important; } }
+.mov-palavra { display: inline-block; }
+
+/* ---------- Troca de página ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; }
+  .cabecalho { view-transition-name: cabecalho; }
+}
+
+/* ---------- Troca do topo (claro / escuro) ---------- */
+.trocando :is(.topo .chapeu, .topo h1, .topo h1 em, .topo .lide, .topo-recomendacoes, .barra) { transition: color .6s ease, background-color .6s ease, border-color .6s ease; }
+html.trocando .cabecalho .barra :is(a, summary) { transition: none; }
+.barra-logo img { transition: opacity .6s ease; }
+
+/* ---------- Cards: crescem, sobem e ganham sombra ---------- */
+html.nova body :is(.diag-numeros li, .sol-card, .dif-cards li, .dep-card, .fun-fotos img, .faq details, .fundamento-card-single, .sobre-metric-box, .sobre-story-quote, .galeria-photo-card, .diferencial-card-single, .pilar-minimal-card, .kpi-box-item, .editorial-quote-box, .editorial-insights-list, .slc-card, .slc-fluxo li) {
+  transition: translate .4s var(--curva), scale .4s var(--curva), box-shadow .4s var(--curva), border-color .3s, background-color .3s;
+}
+@media (hover: hover) {
+  html.nova body :is(.diag-numeros li, .sol-card, .dif-cards li, .dep-card, .fun-fotos img, .fundamento-card-single, .sobre-metric-box, .galeria-photo-card, .diferencial-card-single, .pilar-minimal-card, .kpi-box-item):hover {
+    z-index: 2; translate: 0 calc(-.4rem * var(--mov)); scale: 1.025; border-color: rgb(192 138 62 / .5); box-shadow: 0 1.5rem 2.5rem -1.1rem rgb(7 27 40 / .34);
+  }
+  html.nova body :is(.faq details, .sobre-story-quote, .editorial-quote-box, .editorial-insights-list, .slc-card, .slc-fluxo li):hover {
+    translate: 0 calc(-.15rem * var(--mov)); scale: 1.01; border-color: rgb(192 138 62 / .5); box-shadow: 0 1rem 1.8rem -1.1rem rgb(7 27 40 / .28);
+  }
+  /* Ícones acompanham o card. */
+  html.nova body :is(.dif-cards li, .sol-card li, .conversa li, .diag-numeros li, .slc-itens li):hover :is(i, strong svg) { scale: 1.12; rotate: calc(-6deg * var(--mov)); }
+  html.nova body :is(.fundamento-card-single:hover .fundamento-icon-badge, .diferencial-card-single:hover .diferencial-icon-final, .pilar-minimal-card:hover .pilar-card-num, .credential-item-final:hover .credential-icon-circle) { scale: 1.1; rotate: calc(-5deg * var(--mov)); }
+  .processo li:hover b { scale: 1.1; }
+  .cen li:hover { translate: 0 calc(-.2rem * var(--mov)); scale: 1.04; border-color: #c9954f; }
+  .cen li:hover::before { scale: 1.5; }
+  .cen-foto:hover { transform: scale(1.05) rotate(3deg); }
+  .cen-foto--2:hover { transform: scale(1.05) rotate(-3deg); }
+  .faixa li:hover span { translate: 0 -.12rem; }
+}
+.dif-cards i, .slc-itens i, .sol-card i, .conversa i, .diag-numeros strong svg, .processo b, .fundamento-icon-badge, .diferencial-icon-final, .pilar-card-num, .credential-icon-circle, .cen li::before { transition: scale .35s var(--curva), rotate .35s var(--curva); }
+.cen li { transition: translate .3s var(--curva), scale .3s var(--curva), border-color .3s; }
+.cen-foto { transition: transform .5s var(--curva); }
+.faixa li span { transition: translate .3s var(--curva); }
+
+/* ---------- Fotos: zoom dentro da moldura e profundidade na rolagem ---------- */
+.moldura { display: block; overflow: clip; }
+html.nova body :is(.moldura img, .galeria-img, .editorial-photo-img, .sobre-photo-final, .fim-foto img) { transition: scale .8s var(--curva); }
+@media (hover: hover) {
+  html.nova body :is(.moldura:hover img, .galeria-photo-card:hover .galeria-img, .editorial-photo-box:hover img, .sobre-img-box:hover img, .fim-card:hover .fim-foto img) { scale: 1.07; }
+}
+/* overflow: clip não cria área de rolagem, senão a animação ligada à rolagem não funciona. */
+.section-sobre-final, .section-editorial-story, .section-autoridade-metodo, .section-diferenciais-final, .sobre-img-box, .editorial-photo-box { overflow: clip !important; }
+
+/* ---------- Botões e chamadas ---------- */
+.cta, .btn-hero-pill, .btn-gold, .btn-secondary, .barra-cta, .esp-submit, .bio-toggle-btn { position: relative; }
+html.nova body :is(.cta, .btn-hero-pill, .btn-gold, .btn-secondary, .barra-cta, .esp-submit, .bio-toggle-btn, .topo-controles button, .dep-controles > button, .rodape-redes a, .esp-close) {
+  transition: translate .25s var(--curva), scale .25s var(--curva), box-shadow .25s, background-color .25s, color .25s, border-color .25s;
+}
+/* Brilho que clareia o botão: só opacity, sem repintar o degradê. */
+:is(.cta, .btn-hero-pill, .btn-gold, .barra-cta, .esp-submit)::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(100deg, rgb(255 255 255 / .06), rgb(255 255 255 / .26)); opacity: 0; transition: opacity .3s; pointer-events: none; }
+@media (hover: hover) {
+  html.nova body :is(.cta, .btn-hero-pill, .btn-gold, .btn-secondary, .barra-cta, .esp-submit, .bio-toggle-btn):hover { translate: 0 calc(-.12rem * var(--mov)); scale: 1.025; transform: none; box-shadow: 0 .9rem 1.6rem -.8rem rgb(7 27 40 / .55); }
+  :is(.cta, .btn-hero-pill, .btn-gold, .barra-cta, .esp-submit):hover::after { opacity: 1; }
+  html.nova body :is(.topo-controles button, .dep-controles > button, .rodape-redes a, .esp-close):hover { scale: 1.1; transform: none; }
+  :is([data-ir='anterior'], [data-dep='-1']):hover svg { translate: -.15rem 0; }
+  :is([data-ir='proximo'], [data-dep='1']):hover svg, .barra-painel a:hover svg, .esp-submit:hover svg:last-child { translate: .15rem 0; }
+}
+:is(.topo-controles, .dep-controles, .barra-painel, .esp-submit) svg { transition: translate .25s var(--curva); }
+html.nova body :is(.cta, .btn-hero-pill, .btn-gold, .btn-secondary, .barra-cta, .esp-submit, .bio-toggle-btn, .topo-controles button, .dep-controles > button, .rodape-redes a, .esp-close):active { translate: 0 0; scale: .96; transition-duration: .08s; }
+/* Toque: retorno imediato no lugar do hover. */
+@media (hover: none) {
+  html.nova body :is(.sol-card, .diferencial-card-single, .dif-cards li, .diag-numeros li, .pilar-minimal-card, .fundamento-card-single):active { scale: .985; }
+  .sol-card:active .sol-seta { transform: rotate(45deg); }
+}
+
+/* ---------- Links: sublinhado que cresce ---------- */
+:is(.rodape-barra a, .esp-nota span, .link-saiba-mais, .privacidade-card p a, .topo-recomendacoes > span:not(.topo-avatares)) { background: linear-gradient(currentColor 0 0) 0 100% / 0 1px no-repeat; transition: background-size .35s var(--curva), color .2s; }
+:is(.rodape-barra a:hover, .esp-nota:hover span, .diferencial-card-single:hover .link-saiba-mais, .privacidade-card p a:hover, .topo-recomendacoes:hover > span) { background-size: 100% 1px; }
+.anda { display: inline-block; transition: translate .3s var(--curva); }
+:hover > .link-saiba-mais .anda { translate: .3rem 0; }
+
+/* ---------- Abrir e fechar ---------- */
+:is(.faq details, .proposta-mais)::details-content { block-size: 0; overflow: clip; opacity: 0; transition: block-size .4s var(--curva), opacity .3s, content-visibility .4s allow-discrete; }
+:is(.faq details, .proposta-mais)[open]::details-content { block-size: auto; opacity: 1; }
+.barra-solucoes::details-content { opacity: 0; transition: opacity .2s, content-visibility .2s allow-discrete; }
+.barra-solucoes[open]::details-content { opacity: 1; }
+.barra-solucoes[open] .barra-painel { animation: mov-desce .3s var(--curva); }
+.barra-solucoes[open] .barra-painel a { animation: mov-desce .35s var(--curva) backwards; }
+.barra-solucoes[open] .barra-painel a:nth-child(2) { animation-delay: .05s; }
+.barra-solucoes[open] .barra-painel a:nth-child(3) { animation-delay: .1s; }
+.barra-painel a { transition: background-color .25s, translate .25s var(--curva); }
+.barra-painel a:hover { translate: .2rem 0; }
+@keyframes mov-desce { from { opacity: 0; translate: 0 -.6rem; } }
+@keyframes mov-sobe { from { opacity: 0; translate: 0 1.5rem; } }
+
+.esp-modal, .esp-modal::backdrop { opacity: 0; transition: opacity .25s, translate .3s var(--curva), scale .3s var(--curva), overlay .3s allow-discrete, display .3s allow-discrete; }
+.esp-modal { translate: 0 1.25rem; scale: .97; }
+.esp-modal[open], .esp-modal[open]::backdrop { opacity: 1; }
+.esp-modal[open] { translate: 0 0; scale: 1; }
+@starting-style {
+  .esp-modal[open], .esp-modal[open]::backdrop { opacity: 0; }
+  .esp-modal[open] { translate: 0 1.25rem; scale: .97; }
+}
+.esp-field :is(input, select) { transition: border-color .2s, background-color .2s, box-shadow .2s; }
+@media (hover: hover) { .esp-field :is(input, select):hover { border-color: #50707f; } }
+.esp-field :is(input, select):focus { background-color: #0d2a3b; box-shadow: 0 0 0 .25rem rgb(235 197 141 / .14); }
+.esp-erro:not([hidden]) { animation: mov-treme .35s; }
+.esp-ok:not([hidden]) { animation: mov-sobe .45s var(--curva); }
+.esp-submit:disabled svg:last-child { animation: mov-vai .8s ease-in-out infinite alternate; }
+@keyframes mov-treme { 25% { translate: -.3rem 0; } 60% { translate: .25rem 0; } 85% { translate: -.12rem 0; } }
+@keyframes mov-vai { to { translate: .4rem 0; } }
+
+@media (max-width: 1023px) {
+  .barra-links { opacity: 0; translate: 0 -.6rem; transition: opacity .22s, translate .28s var(--curva), display .28s allow-discrete; }
+  .barra-menu[open] + .barra-links { opacity: 1; translate: 0 0; }
+  @starting-style { .barra-menu[open] + .barra-links { opacity: 0; translate: 0 -.6rem; } }
+  .barra-menu svg { transition: rotate .3s var(--curva), scale .15s; }
+  .barra-menu[open] svg { rotate: 90deg; }
+  .barra-menu summary:active svg { scale: .88; }
+  .barra-link:active { background: color-mix(in srgb, var(--topo-ouro) 14%, transparent); }
+}
+
+/* ---------- Com movimento permitido ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Topo das páginas: entra em sequência, junto com o carregamento. */
+  :is(.topo-texto, .hero-copy-box) > * { animation: mov-sobe .85s var(--curva) backwards; }
+  :is(.topo-texto, .hero-copy-box) > :nth-child(2) { animation-delay: .08s; }
+  :is(.topo-texto, .hero-copy-box) > :nth-child(3) { animation-delay: .18s; }
+  :is(.topo-texto, .hero-copy-box) > :nth-child(4) { animation-delay: .28s; }
+  :is(.topo-texto, .hero-copy-box) > :nth-child(n + 5) { animation-delay: .38s; }
+
+  /* Contínuos: parados até entrarem na tela (.mov-ativo). */
+  .selo-aro { animation: mov-gira 60s linear infinite paused; }
+  .recorte-circulo svg { animation: mov-aceno 2.8s ease-in-out infinite paused; }
+  .mov-ativo .selo-aro, .mov-ativo .recorte-circulo svg { animation-play-state: running; }
+  .golden-arc-svg:not(.mov-ativo) { animation-play-state: paused; }
+  @keyframes mov-gira { to { rotate: 360deg; } }
+  @keyframes mov-aceno { 0%, 55%, 100% { translate: 0 -.06rem; } 28% { translate: 0 .16rem; } }
+
+  /* Profundidade ligada à rolagem, sem JavaScript. */
+  @supports (animation-timeline: view()) {
+    @media (min-width: 1024px) {
+      .recorta .emblema { animation: mov-emblema linear both; animation-timeline: view(); }
+      .barra::before { animation: mov-sombra linear both; animation-timeline: scroll(root); animation-range: 0 14rem; }
+    }
+    .profunda img, .editorial-photo-img { height: 108% !important; max-height: none !important; animation: mov-foto linear both; animation-timeline: view(); }
+    @keyframes mov-emblema { from { translate: 0 3.5rem; } to { translate: 0 -3.5rem; } }
+    @keyframes mov-foto { from { translate: 0 -7.4%; } to { translate: 0 0; } }
+    @keyframes mov-sombra { from { opacity: 0; } }
+  }
+}
+.barra::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; box-shadow: 0 1rem 2.2rem -1rem rgb(7 27 40 / .35); pointer-events: none; }
+

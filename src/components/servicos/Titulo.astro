@@ -1,0 +1,11 @@
+---
+// Chapéu, título com destaque e, se houver, a linha de apoio.
+import type { Textos } from '../../data/solucoesContent';
+interface Props { s: Textos; chapeu: string; titulo: string; apoio?: string; centro?: boolean }
+const { s: { t, ed }, chapeu, titulo, apoio, centro = false } = Astro.props;
+---
+<div class:list={['slc-titulo', centro && 'slc-titulo--centro']}>
+  <p class:list={['chapeu', centro && 'chapeu--centro']}><span {...ed(chapeu)}>{t(chapeu)}</span></p>
+  <h2 class:list={['titulo', centro && 'titulo--centro']}><span {...ed(titulo)}>{t(titulo)}</span> <em {...ed(`${titulo}Highlight`)}>{t(`${titulo}Highlight`)}</em></h2>
+  {apoio && <p class:list={['lide', centro && 'lide--centro']} {...ed(apoio)}>{t(apoio)}</p>}
+</div>

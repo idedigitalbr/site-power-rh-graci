@@ -1,0 +1,41 @@
+---
+// Processos: design organizacional com o desenho da estrutura; as outras três frentes em cards.
+import Cta from '../ui/Cta.astro';
+import Emblema from '../ui/Emblema.astro';
+import Icone from '../ui/Icone.astro';
+import Titulo from './Titulo.astro';
+import Frente from './Frente.astro';
+import FotoFrente from './FotoFrente.astro';
+import { homeContent } from '../../data/homeContent';
+import type { Textos } from '../../data/solucoesContent';
+
+interface Props { s: Textos }
+const { s } = Astro.props;
+---
+<section class="secao escuro slc slc--marinho" id="frentes">
+  <div class="recorta"><Emblema x={-5} y={20} raio={24} /></div>
+  <div class="caixa">
+    <Titulo s={s} chapeu="eyebrow" titulo="heading" apoio="subtitle" centro />
+    <div class="slc-duas">
+      <Frente s={s} n={1} />
+      {/* Desenho das ideias que o texto ao lado já descreve. */}
+      <div class="slc-org" aria-hidden="true">
+        <span class="slc-org-topo"><Icone nome="camadas" />Relações entre as áreas</span>
+        <span>Quem decide</span>
+        <span>Quem executa</span>
+        <span class="slc-org-base">Como as equipes trabalham juntas</span>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="secao slc slc--claro" id="processos-pessoas">
+  <div class="recorta"><Emblema x={-7} y={30} raio={20} lado="esquerda" /></div>
+  <div class="caixa">
+    <div class="slc-cards slc-cards--par">
+      <article class="slc-card slc-card--foto slc-card--inverso"><Frente s={s} n={2} /><FotoFrente s={s} n={2} foto="mapeamento" /></article>
+      <article class="slc-card slc-card--ouro"><Frente s={s} n={3} /></article>
+      <article class="slc-card"><Frente s={s} n={4} /></article>
+    </div>
+    <div class="slc-botao"><Cta href={homeContent.cta.ctaUrl} data-especialista>{homeContent.cta.ctaText}</Cta></div>
+  </div>
+</section>

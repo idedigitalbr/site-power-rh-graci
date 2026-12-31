@@ -1,0 +1,16 @@
+---
+// Texto de uma frente de atuação: chapéu, nome, descrição e o que inclui.
+import Icone from '../ui/Icone.astro';
+import type { Textos } from '../../data/solucoesContent';
+interface Props { s: Textos; n: number }
+const { s: { t, ed }, n } = Astro.props;
+---
+<div class="slc-frente">
+  <p class="chapeu"><span {...ed(`subtitle${n}`)}>{t(`subtitle${n}`)}</span></p>
+  <h3 {...ed(`title${n}`)}>{t(`title${n}`)}</h3>
+  <p class="slc-desc" {...ed(`desc${n}`)}>{t(`desc${n}`)}</p>
+  <ul class="slc-checks">
+    {[1, 2, 3].map((e) => <li><Icone nome="certo" traco={2} /><span {...ed(`delivery${n}x${e}`)}>{t(`delivery${n}x${e}`)}</span></li>)}
+  </ul>
+  <slot />
+</div>

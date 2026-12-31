@@ -15,6 +15,37 @@
 
 **Ajustes da reunião de 19/11 (28/12/2026):** nova chamada “apoio de uma advisor estratégica”; “Mais de 30 anos transformando organizações”; categoria “Advisory de Negócios”; ícones no lugar de 01/02/03; frase do LinkedIn e “100% NDA” retirados; aviso dos formulários corrigido. Conferida a gravação: “Ver mais” na apresentação do Sobre, biografia da fundadora justificada, cards da Home sem o ícone principal e selo “Atuação em todo o Brasil” retirado. O formulário continua.
 
+## Atualização — 31/12/2026: três páginas de soluções novas
+
+- [x] Advisory, Pessoas e Processos refeitas a partir das referências do Will, cada uma com composição própria: topo, desafios, frentes de atuação, para quem é, como trabalhamos, dúvidas e chamada final.
+- [x] Sem formulário no fim da página. Os botões “Falar com a especialista” abrem o pré-formulário.
+- [x] Textos só do que já estava confirmado no projeto. Títulos e frases que existiam apenas nas imagens de referência ficaram de fora.
+- [x] Textos e fotos editáveis no EmDash; os componentes antigos dessas páginas foram removidos.
+- [x] Testadas de 320 a 1920 px, sem rolagem lateral nem erro no console; botões, menu, dúvidas e “menos movimento” conferidos; build aprovado.
+- [ ] Site publicado: copiar o banco e rodar, nesta ordem, `npm run rotulos-cta`, `nova-home`, `nova-sobre` e `nova-solucoes`.
+- [ ] **Edmundo:** validar os títulos novos do topo das três páginas.
+
+## Atualização — 31/12/2026: revisão de carrosséis, animações, tipografia e desempenho
+
+- [x] Os dois carrosséis do site (topo e recomendações, ambos na Home) trocam sozinhos, dão a volta sem salto, pausam durante a interação e retomam depois. Setas, indicadores, teclado, arraste, toque e botão de pausa testados um a um, inclusive ao navegar e voltar.
+- [x] Microinterações iguais no site todo: cards, botões, imagens, ícones, links, menu, sanfonas, janela e formulário.
+- [x] Entrada pela rolagem, contadores, linhas, profundidade nas fotos e troca suave de página. Com "menos movimento" no sistema, tudo vira aparição simples.
+- [x] Pesos e tamanhos da tipografia revistos; fontes que não eram usadas deixaram de ser carregadas.
+- [x] Cinco fotos pesadas recomprimidas (de cerca de 170 KB para menos de 100 KB cada).
+- [x] Testado de 320 a 1920 px no Chrome, com teclado, foco visível e formulário.
+- [x] Menu do topo (31/12): item “Dúvidas” removido; o cabeçalho some ao rolar para baixo e volta ao rolar para cima.
+- [ ] **Will:** conferir em um celular de verdade e no Safari; os testes foram no Chrome, com celular simulado.
+- [ ] **Will:** entrar no painel e editar um texto da Home; o modo de edição para as animações, mas falta conferir com login.
+
+## Atualização — 30/12/2026: nova Home e design system versão 3
+
+- [x] Home refeita a partir das duas referências do Will (topo claro e topo escuro), seção por seção: topo, números com formulário, conversa, soluções, cenários, diferenciais e processo, fundadora, recomendações, dúvidas, chamada final e rodapé.
+- [x] Carrossel no topo: o 1º slide é a versão clara e o 2º a escura; a troca muda a página inteira. `/?tema=escuro` abre direto na escura.
+- [x] Fontes Lora e DM Sans, novas cores, botões, cabeçalho, rodapé e formulário no site inteiro (`.MD/DESIGN-SYSTEM.md`).
+- [x] Textos e fotos da nova Home editáveis no EmDash; `npm run nova-home` leva os campos, fotos e textos para um site já configurado.
+- [x] Comparação lado a lado com as referências em 1920 px, nas duas versões; larguras de 320 a 1920 px sem rolagem lateral; menu, carrosséis, dúvidas, botões e formulário testados (envio simulado).
+- [x] **Will:** decidido em 30/12/2026: ficam as duas versões no carrossel do topo.
+
 ## Atualização — 30/12/2026: imagens responsivas da Home
 
 - [x] Integrar na Home as sete composições ilustrativas elaboradas a partir do novo ensaio da Graciete (14 WebP: desktop e mobile); preservar paleta, estrutura e campos de imagem EmDash, dando prioridade às mídias enviadas pelo editor.
@@ -714,3 +745,9 @@ Contagem por linha `[ ]` do checklist; a mesma tarefa pode aparecer em mais de u
 - [x] Auditoria Impeccable (detector) em src: 4 ocorrências de barra lateral colorida em caixas arredondadas (ServicoDiferencial, ServicoDores, ServicoEditorialStory, SobreSplitStory). Substituídas por borda completa em tom dourado suave ou efeito de hover sem faixa lateral. Cores da paleta aprovada mantidas.
 - [x] un run build aprovado após os ajustes.
 - [ ] Pendente: o texto justificado em vários blocos (ex.: global.css, SobreProposta, ServicoFaq) pode gerar espaçamentos irregulares. Não alterado nesta rodada por ser decisão visual do site inteiro; a equipe deve decidir.
+## Página Sobre no design da Home — 31/12/2026
+
+- [x] Refeita no design system 3: fundadora com mosaico, números, a PowerRH, trajetória em linha do tempo, missão/visão/valores em cards, tríade e chamada final. Textos e fotos editáveis no painel.
+- [x] Galeria antiga removida; depoimentos seguem só na Home.
+- [x] Testada de 320 a 1920 px, sem rolagem lateral; build aprovado.
+- [ ] Site já configurado: copiar o banco e rodar `npm run nova-sobre` com o site ligado.

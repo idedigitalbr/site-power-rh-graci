@@ -4,26 +4,29 @@ import S0Header from '../components/common/S0Header.astro';
 import Footer from '../components/common/Footer.astro';
 import SobreHero from '../components/sobre/SobreHero.astro';
 import SobreProposta from '../components/sobre/SobreProposta.astro';
-import SobreSplitStory from '../components/sobre/SobreSplitStory.astro';
+import SobreTrajetoria from '../components/sobre/SobreTrajetoria.astro';
 import SobreFundamentos from '../components/sobre/SobreFundamentos.astro';
-import SobreGaleriaAtuacao from '../components/sobre/SobreGaleriaAtuacao.astro';
+import SobreTriade from '../components/sobre/SobreTriade.astro';
 import S10CtaBanner from '../components/home/S10CtaBanner.astro';
 import { section } from '../lib/cms';
 import { siteContent } from '../data/siteContent';
-const [sobreHero, sobreProposta, sobreHistoria, sobreFundamentos, sobreGaleria, homeCta] = await Promise.all(
-  ['sobre-hero', 'sobre-proposta', 'sobre-historia', 'sobre-fundamentos', 'sobre-galeria', 'home-cta'].map((name) => section(Astro, name)),
+
+const [hero, proposta, historia, fundamentos, triade, cta] = await Promise.all(
+  ['sobre-hero', 'sobre-proposta', 'sobre-historia', 'sobre-fundamentos', 'sobre-triade', 'home-cta'].map((name) => section(Astro, name)),
 );
 ---
 
 <Layout title={siteContent.sobrePage.meta.title} description={siteContent.sobrePage.meta.description}>
-  <S0Header currentPage="sobre" />
-  <main>
-    <SobreHero {...sobreHero.values} ed={sobreHero.ed} />
-    <SobreProposta {...sobreProposta.values} ed={sobreProposta.ed} />
-    <SobreSplitStory {...sobreHistoria.values} ed={sobreHistoria.ed} />
-    <SobreFundamentos {...sobreFundamentos.values} ed={sobreFundamentos.ed} />
-    <SobreGaleriaAtuacao {...sobreGaleria.values} ed={sobreGaleria.ed} />
-    <S10CtaBanner {...homeCta.values} ed={homeCta.ed} />
-  </main>
-  <Footer />
+  <div class="nh">
+    <S0Header currentPage="sobre" />
+    <main class="nova-main">
+      <SobreHero dados={hero} />
+      <SobreProposta dados={proposta} />
+      <SobreTrajetoria dados={historia} />
+      <SobreFundamentos dados={fundamentos} />
+      <SobreTriade dados={triade} />
+      <S10CtaBanner {...cta.values} ed={cta.ed} />
+    </main>
+    <Footer />
+  </div>
 </Layout>

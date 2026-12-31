@@ -50,7 +50,7 @@ const ed = editor(Astro.props.ed);
 
         <div class="privacidade-actions">
           <Button href={value('ctaUrl', 'https://wa.me/5591998081949')} variant="gold" data-especialista>
-            <span {...ed('ctaText')}>{value('ctaText', 'FALAR COM A ESPECIALISTA →')}</span>
+            <span {...ed('ctaText')}>{value('ctaText', 'Falar com a especialista')}</span>
           </Button>
           <Button href={href(value('backUrl', '/'))} variant="secondary">
             <span {...ed('backText')}>{value('backText', 'Voltar à página inicial')}</span>
@@ -75,7 +75,7 @@ const ed = editor(Astro.props.ed);
   .privacidade-eyebrow {
     display: block;
     font-size: 12px;
-    font-weight: 800;
+    font-weight: 600;
     letter-spacing: 0.14em;
     color: #C88A3B;
     text-transform: uppercase;
@@ -84,7 +84,7 @@ const ed = editor(Astro.props.ed);
 
   .privacidade-title {
     font-size: clamp(2rem, 3.2vw, 2.8rem);
-    font-weight: 800;
+    font-weight: 600;
     color: #FFFFFF;
     margin: 0 0 14px;
     line-height: 1.15;
@@ -114,7 +114,7 @@ const ed = editor(Astro.props.ed);
 
   .privacidade-card h2 {
     font-size: 20px;
-    font-weight: 800;
+    font-weight: 600;
     color: #01243E;
     margin: 28px 0 10px;
   }

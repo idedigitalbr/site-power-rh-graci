@@ -133,13 +133,33 @@
     },
     {
      "slug": "photo",
-     "label": "Imagem de abertura opcional",
+     "label": "Foto do 1º slide (topo claro)",
      "type": "image"
     },
     {
      "slug": "photo_mobile",
-     "label": "Imagem de abertura (celular)",
+     "label": "Foto do 1º slide (celular)",
      "type": "image"
+    },
+    {
+     "slug": "headline_middle",
+     "label": "Título — início da segunda linha",
+     "type": "string"
+    },
+    {
+     "slug": "photo2",
+     "label": "Foto do 2º slide (topo escuro)",
+     "type": "image"
+    },
+    {
+     "slug": "photo2_mobile",
+     "label": "Foto do 2º slide (celular)",
+     "type": "image"
+    },
+    {
+     "slug": "recommendations_text",
+     "label": "Texto do link das recomendações",
+     "type": "string"
     }
    ]
   },
@@ -184,6 +204,26 @@
      "slug": "card4",
      "label": "Cenário 4",
      "type": "string"
+    },
+    {
+     "slug": "title_highlight",
+     "label": "Título — destaque em itálico",
+     "type": "string"
+    },
+    {
+     "slug": "desc",
+     "label": "Texto",
+     "type": "text"
+    },
+    {
+     "slug": "photo1",
+     "label": "Foto da esquerda",
+     "type": "image"
+    },
+    {
+     "slug": "photo2",
+     "label": "Foto da direita",
+     "type": "image"
     }
    ]
   },
@@ -208,11 +248,6 @@
      "slug": "title",
      "label": "Título",
      "type": "string"
-    },
-    {
-     "slug": "desc",
-     "label": "Descrição",
-     "type": "text"
     },
     {
      "slug": "cta_text",
@@ -253,6 +288,11 @@
      "slug": "answer3",
      "label": "Resposta 3",
      "type": "text"
+    },
+    {
+     "slug": "title_highlight",
+     "label": "Título — destaque em itálico",
+     "type": "string"
     }
    ]
   },
@@ -314,41 +354,6 @@
      "type": "string"
     },
     {
-     "slug": "help_placeholder",
-     "label": "Desafio — opção inicial",
-     "type": "string"
-    },
-    {
-     "slug": "help_option1",
-     "label": "Desafio — opção 1",
-     "type": "string"
-    },
-    {
-     "slug": "help_option2",
-     "label": "Desafio — opção 2",
-     "type": "string"
-    },
-    {
-     "slug": "help_option3",
-     "label": "Desafio — opção 3",
-     "type": "string"
-    },
-    {
-     "slug": "help_option4",
-     "label": "Desafio — opção 4",
-     "type": "string"
-    },
-    {
-     "slug": "help_option5",
-     "label": "Desafio — opção 5",
-     "type": "string"
-    },
-    {
-     "slug": "help_option6",
-     "label": "Desafio — opção 6",
-     "type": "string"
-    },
-    {
      "slug": "metric_number1",
      "label": "Indicador 1 — número",
      "type": "string"
@@ -369,23 +374,23 @@
      "type": "string"
     },
     {
-     "slug": "metric_number3",
-     "label": "Indicador 3 — número",
+     "slug": "strip1",
+     "label": "Faixa abaixo da seção — palavra 1",
      "type": "string"
     },
     {
-     "slug": "metric_label3",
-     "label": "Indicador 3 — legenda",
+     "slug": "strip2",
+     "label": "Faixa abaixo da seção — palavra 2",
      "type": "string"
     },
     {
-     "slug": "metric_number4",
-     "label": "Indicador 4 — número",
+     "slug": "strip3",
+     "label": "Faixa abaixo da seção — palavra 3",
      "type": "string"
     },
     {
-     "slug": "metric_label4",
-     "label": "Indicador 4 — legenda",
+     "slug": "strip4",
+     "label": "Faixa abaixo da seção — palavra 4",
      "type": "string"
     }
    ]
@@ -451,6 +456,26 @@
      "slug": "step_desc4",
      "label": "Etapa 4 — descrição",
      "type": "text"
+    },
+    {
+     "slug": "title_highlight",
+     "label": "Título — destaque em itálico",
+     "type": "string"
+    },
+    {
+     "slug": "desc",
+     "label": "Texto",
+     "type": "text"
+    },
+    {
+     "slug": "cta_text",
+     "label": "Texto do botão",
+     "type": "string"
+    },
+    {
+     "slug": "cta_url",
+     "label": "Link do botão",
+     "type": "string"
     }
    ]
   },
@@ -487,44 +512,49 @@
      "type": "text"
     },
     {
-     "slug": "cta_text",
-     "label": "Texto do botão",
+     "slug": "stat_number1",
+     "label": "Número 1",
      "type": "string"
     },
     {
-     "slug": "cta_url",
-     "label": "Link do botão",
+     "slug": "stat_label1",
+     "label": "Legenda do número 1",
      "type": "string"
     },
     {
-     "slug": "photo",
-     "label": "Foto da fundadora",
+     "slug": "stat_number2",
+     "label": "Número 2",
+     "type": "string"
+    },
+    {
+     "slug": "stat_label2",
+     "label": "Legenda do número 2",
+     "type": "string"
+    },
+    {
+     "slug": "photo1",
+     "label": "Foto 1 do mosaico",
      "type": "image"
     },
     {
-     "slug": "photo_mobile",
-     "label": "Foto da fundadora (celular)",
+     "slug": "photo2",
+     "label": "Foto 2 do mosaico",
      "type": "image"
     },
     {
-     "slug": "credential1",
-     "label": "Credencial 1",
-     "type": "string"
+     "slug": "photo3",
+     "label": "Foto 3 do mosaico",
+     "type": "image"
     },
     {
-     "slug": "credential2",
-     "label": "Credencial 2",
-     "type": "string"
+     "slug": "photo4",
+     "label": "Foto 4 do mosaico",
+     "type": "image"
     },
     {
-     "slug": "credential3",
-     "label": "Credencial 3",
-     "type": "string"
-    },
-    {
-     "slug": "credential4",
-     "label": "Credencial 4",
-     "type": "string"
+     "slug": "photo1_dark",
+     "label": "Foto 1 do mosaico na versão escura",
+     "type": "image"
     }
    ]
   },
@@ -549,26 +579,6 @@
      "slug": "title",
      "label": "Título",
      "type": "string"
-    },
-    {
-     "slug": "highlight_title",
-     "label": "Título do destaque",
-     "type": "string"
-    },
-    {
-     "slug": "highlight_desc",
-     "label": "Descrição do destaque",
-     "type": "text"
-    },
-    {
-     "slug": "photo",
-     "label": "Imagem do destaque",
-     "type": "image"
-    },
-    {
-     "slug": "photo_mobile",
-     "label": "Imagem do destaque (celular)",
-     "type": "image"
     },
     {
      "slug": "item_name1",
@@ -609,6 +619,21 @@
      "slug": "item_desc4",
      "label": "Diferencial 4 — descrição",
      "type": "text"
+    },
+    {
+     "slug": "title_highlight",
+     "label": "Título — destaque em itálico",
+     "type": "string"
+    },
+    {
+     "slug": "cta_text",
+     "label": "Texto do botão",
+     "type": "string"
+    },
+    {
+     "slug": "cta_url",
+     "label": "Link do botão",
+     "type": "string"
     }
    ]
   },
@@ -813,6 +838,75 @@
      "slug": "photo9",
      "label": "Foto 9",
      "type": "image"
+    },
+    {
+     "slug": "title_highlight",
+     "label": "Título — destaque em itálico",
+     "type": "string"
+    }
+   ]
+  },
+  {
+   "slug": "home_conversa",
+   "label": "A PowerRH — conversa",
+   "labelSingular": "A PowerRH — conversa",
+   "group": "Início",
+   "sortOrder": 4,
+   "routable": false,
+   "supports": [
+    "drafts",
+    "revisions"
+   ],
+   "fields": [
+    {
+     "slug": "eyebrow",
+     "label": "Chamada",
+     "type": "string"
+    },
+    {
+     "slug": "title",
+     "label": "Título",
+     "type": "string"
+    },
+    {
+     "slug": "title_highlight",
+     "label": "Título — destaque em itálico",
+     "type": "string"
+    },
+    {
+     "slug": "desc",
+     "label": "Texto",
+     "type": "text"
+    },
+    {
+     "slug": "item1",
+     "label": "Item 1",
+     "type": "string"
+    },
+    {
+     "slug": "item2",
+     "label": "Item 2",
+     "type": "string"
+    },
+    {
+     "slug": "item3",
+     "label": "Item 3",
+     "type": "string"
+    },
+    {
+     "slug": "cta_text",
+     "label": "Texto do botão",
+     "type": "string"
+    },
+    {
+     "slug": "cta_url",
+     "label": "Link do botão",
+     "type": "string"
+    },
+    {
+     "slug": "photo",
+     "label": "Foto",
+     "type": "image"
     }
    ]
   },
@@ -859,16 +953,6 @@
      "type": "image"
     },
     {
-     "slug": "solution_image1_mobile",
-     "label": "Pilar 1 — imagem (celular)",
-     "type": "image"
-    },
-    {
-     "slug": "solution_alt1",
-     "label": "Pilar 1 — descrição da imagem",
-     "type": "string"
-    },
-    {
      "slug": "solution_sub1x1",
      "label": "Pilar 1 — subitem 1",
      "type": "string"
@@ -904,11 +988,6 @@
      "type": "image"
     },
     {
-     "slug": "solution_alt2",
-     "label": "Pilar 2 — descrição da imagem",
-     "type": "string"
-    },
-    {
      "slug": "solution_sub2x1",
      "label": "Pilar 2 — subitem 1",
      "type": "string"
@@ -934,21 +1013,6 @@
      "type": "string"
     },
     {
-     "slug": "solution_image3",
-     "label": "Pilar 3 — imagem",
-     "type": "image"
-    },
-    {
-     "slug": "solution_image3_mobile",
-     "label": "Pilar 3 — imagem (celular)",
-     "type": "image"
-    },
-    {
-     "slug": "solution_alt3",
-     "label": "Pilar 3 — descrição da imagem",
-     "type": "string"
-    },
-    {
      "slug": "solution_sub3x1",
      "label": "Pilar 3 — subitem 1",
      "type": "string"
@@ -966,6 +1030,46 @@
     {
      "slug": "solution_sub3x4",
      "label": "Pilar 3 — subitem 4",
+     "type": "string"
+    },
+    {
+     "slug": "subtitle",
+     "label": "Subtítulo",
+     "type": "text"
+    },
+    {
+     "slug": "solution_desc1",
+     "label": "Texto do Advisory",
+     "type": "text"
+    },
+    {
+     "slug": "cta_text",
+     "label": "Texto do botão",
+     "type": "string"
+    },
+    {
+     "slug": "cta_url",
+     "label": "Link do botão",
+     "type": "string"
+    },
+    {
+     "slug": "strip1",
+     "label": "Faixa abaixo da seção — palavra 1",
+     "type": "string"
+    },
+    {
+     "slug": "strip2",
+     "label": "Faixa abaixo da seção — palavra 2",
+     "type": "string"
+    },
+    {
+     "slug": "strip3",
+     "label": "Faixa abaixo da seção — palavra 3",
+     "type": "string"
+    },
+    {
+     "slug": "strip4",
+     "label": "Faixa abaixo da seção — palavra 4",
      "type": "string"
     }
    ]
@@ -1058,7 +1162,7 @@
     },
     {
      "slug": "title_first",
-     "label": "Título — primeira linha",
+     "label": "Título — primeira parte",
      "type": "string"
     },
     {
@@ -1067,13 +1171,18 @@
      "type": "string"
     },
     {
-     "slug": "motto",
-     "label": "Frase de manifesto",
-     "type": "text"
+     "slug": "role",
+     "label": "Cargo",
+     "type": "string"
     },
     {
      "slug": "lead",
-     "label": "Texto de apresentação",
+     "label": "Apresentação — parágrafo 1",
+     "type": "text"
+    },
+    {
+     "slug": "lead2",
+     "label": "Apresentação — parágrafo 2",
      "type": "text"
     },
     {
@@ -1087,61 +1196,61 @@
      "type": "string"
     },
     {
-     "slug": "photo",
-     "label": "Imagem de abertura",
+     "slug": "photo1",
+     "label": "Foto 1 do mosaico",
      "type": "image"
     },
     {
-     "slug": "photo_alt",
-     "label": "Descrição da imagem",
+     "slug": "photo2",
+     "label": "Foto 2 do mosaico",
+     "type": "image"
+    },
+    {
+     "slug": "photo3",
+     "label": "Foto 3 do mosaico",
+     "type": "image"
+    },
+    {
+     "slug": "photo4",
+     "label": "Foto 4 do mosaico",
+     "type": "image"
+    },
+    {
+     "slug": "stat_number1",
+     "label": "Número 1",
      "type": "string"
     },
     {
-     "slug": "badge1_line1",
-     "label": "Selo 1 — linha 1",
+     "slug": "stat_label1",
+     "label": "Número 1 — legenda",
      "type": "string"
     },
     {
-     "slug": "badge1_line2",
-     "label": "Selo 1 — linha 2",
+     "slug": "stat_number2",
+     "label": "Número 2",
      "type": "string"
     },
     {
-     "slug": "badge2_line1",
-     "label": "Selo 2 — linha 1",
+     "slug": "stat_label2",
+     "label": "Número 2 — legenda",
      "type": "string"
     },
     {
-     "slug": "badge2_line2",
-     "label": "Selo 2 — linha 2",
+     "slug": "stat_number3",
+     "label": "Número 3",
      "type": "string"
     },
     {
-     "slug": "badge3_line1",
-     "label": "Selo 3 — linha 1",
-     "type": "string"
-    },
-    {
-     "slug": "badge3_line2",
-     "label": "Selo 3 — linha 2",
-     "type": "string"
-    },
-    {
-     "slug": "badge4_line1",
-     "label": "Selo 4 — linha 1",
-     "type": "string"
-    },
-    {
-     "slug": "badge4_line2",
-     "label": "Selo 4 — linha 2",
+     "slug": "stat_label3",
+     "label": "Número 3 — legenda",
      "type": "string"
     }
    ]
   },
   {
    "slug": "sobre_proposta",
-   "label": "Sobre — proposta",
-   "labelSingular": "Sobre — proposta",
+   "label": "Sobre — a PowerRH",
+   "labelSingular": "Sobre — a PowerRH",
    "group": "Sobre",
    "sortOrder": 11,
    "routable": false,
@@ -1161,8 +1270,8 @@
      "type": "string"
     },
     {
-     "slug": "tagline",
-     "label": "Frase de apoio",
+     "slug": "title_highlight",
+     "label": "Título — destaque",
      "type": "string"
     },
     {
@@ -1179,18 +1288,13 @@
      "slug": "paragraph3",
      "label": "Parágrafo 3",
      "type": "text"
-    },
-    {
-     "slug": "paragraph4",
-     "label": "Parágrafo 4",
-     "type": "text"
     }
    ]
   },
   {
    "slug": "sobre_historia",
-   "label": "Sobre — história",
-   "labelSingular": "Sobre — história",
+   "label": "Sobre — trajetória",
+   "labelSingular": "Sobre — trajetória",
    "group": "Sobre",
    "sortOrder": 12,
    "routable": false,
@@ -1205,101 +1309,141 @@
      "type": "string"
     },
     {
-     "slug": "founder_name",
-     "label": "Nome",
+     "slug": "title",
+     "label": "Título",
      "type": "string"
     },
     {
-     "slug": "founder_role",
-     "label": "Cargo da fundadora",
+     "slug": "title_highlight",
+     "label": "Título — destaque",
      "type": "string"
     },
     {
-     "slug": "subtitle",
-     "label": "Subtítulo em dourado",
+     "slug": "lead",
+     "label": "Texto",
      "type": "text"
     },
     {
-     "slug": "quote",
-     "label": "Citação",
-     "type": "text"
-    },
-    {
-     "slug": "photo",
-     "label": "Foto da fundadora",
+     "slug": "photo_timeline",
+     "label": "Foto da trajetória",
      "type": "image"
     },
     {
-     "slug": "paragraph1",
-     "label": "Parágrafo 1",
+     "slug": "photo_alt",
+     "label": "Descrição da foto",
+     "type": "string"
+    },
+    {
+     "slug": "milestone_date1",
+     "label": "Marco 1 — período",
+     "type": "string"
+    },
+    {
+     "slug": "milestone_title1",
+     "label": "Marco 1 — título",
+     "type": "string"
+    },
+    {
+     "slug": "milestone_desc1",
+     "label": "Marco 1 — descrição",
      "type": "text"
     },
     {
-     "slug": "paragraph2",
-     "label": "Parágrafo 2",
+     "slug": "milestone_date2",
+     "label": "Marco 2 — período",
+     "type": "string"
+    },
+    {
+     "slug": "milestone_title2",
+     "label": "Marco 2 — título",
+     "type": "string"
+    },
+    {
+     "slug": "milestone_desc2",
+     "label": "Marco 2 — descrição",
      "type": "text"
     },
     {
-     "slug": "paragraph3",
-     "label": "Parágrafo 3",
+     "slug": "milestone_date3",
+     "label": "Marco 3 — período",
+     "type": "string"
+    },
+    {
+     "slug": "milestone_title3",
+     "label": "Marco 3 — título",
+     "type": "string"
+    },
+    {
+     "slug": "milestone_desc3",
+     "label": "Marco 3 — descrição",
      "type": "text"
     },
     {
-     "slug": "credential1",
-     "label": "Credencial 1",
+     "slug": "milestone_date4",
+     "label": "Marco 4 — período",
      "type": "string"
     },
     {
-     "slug": "credential2",
-     "label": "Credencial 2",
+     "slug": "milestone_title4",
+     "label": "Marco 4 — título",
      "type": "string"
     },
     {
-     "slug": "credential3",
-     "label": "Credencial 3",
+     "slug": "milestone_desc4",
+     "label": "Marco 4 — descrição",
+     "type": "text"
+    },
+    {
+     "slug": "training_title",
+     "label": "Formação — título",
      "type": "string"
     },
     {
-     "slug": "credential4",
-     "label": "Credencial 4",
+     "slug": "training_name1",
+     "label": "Formação 1 — nome",
      "type": "string"
     },
     {
-     "slug": "indicator_number1",
-     "label": "Indicador 1 — número",
+     "slug": "training_desc1",
+     "label": "Formação 1 — descrição",
      "type": "string"
     },
     {
-     "slug": "indicator_label1",
-     "label": "Indicador 1 — legenda",
+     "slug": "training_name2",
+     "label": "Formação 2 — nome",
      "type": "string"
     },
     {
-     "slug": "indicator_number2",
-     "label": "Indicador 2 — número",
+     "slug": "training_desc2",
+     "label": "Formação 2 — descrição",
      "type": "string"
     },
     {
-     "slug": "indicator_label2",
-     "label": "Indicador 2 — legenda",
+     "slug": "training_name3",
+     "label": "Formação 3 — nome",
      "type": "string"
     },
     {
-     "slug": "indicator_number3",
-     "label": "Indicador 3 — número",
+     "slug": "training_desc3",
+     "label": "Formação 3 — descrição",
      "type": "string"
     },
     {
-     "slug": "indicator_label3",
-     "label": "Indicador 3 — legenda",
+     "slug": "training_name4",
+     "label": "Formação 4 — nome",
+     "type": "string"
+    },
+    {
+     "slug": "training_desc4",
+     "label": "Formação 4 — descrição",
      "type": "string"
     }
    ]
   },
   {
    "slug": "sobre_fundamentos",
-   "label": "Sobre — fundamentos",
-   "labelSingular": "Sobre — fundamentos",
+   "label": "Sobre — missão, visão e valores",
+   "labelSingular": "Sobre — missão, visão e valores",
    "group": "Sobre",
    "sortOrder": 13,
    "routable": false,
@@ -1314,166 +1458,81 @@
      "type": "string"
     },
     {
+     "slug": "title",
+     "label": "Título",
+     "type": "string"
+    },
+    {
+     "slug": "title_highlight",
+     "label": "Título — destaque",
+     "type": "string"
+    },
+    {
      "slug": "subtitle",
      "label": "Subtítulo",
      "type": "text"
     },
     {
      "slug": "item_title1",
-     "label": "Fundamento 1 — título",
+     "label": "Card 1 — título",
      "type": "string"
     },
     {
      "slug": "item_desc1",
-     "label": "Fundamento 1 — descrição",
+     "label": "Card 1 — texto",
      "type": "text"
     },
     {
-     "slug": "accordion_label1",
-     "label": "Fundamento 1 — rótulo fechado",
-     "type": "string"
-    },
-    {
-     "slug": "accordion_label_open1",
-     "label": "Fundamento 1 — rótulo aberto",
-     "type": "string"
-    },
-    {
-     "slug": "highlight1x1",
-     "label": "Fundamento 1 — item 1",
-     "type": "string"
-    },
-    {
-     "slug": "highlight1x2",
-     "label": "Fundamento 1 — item 2",
-     "type": "string"
-    },
-    {
-     "slug": "highlight1x3",
-     "label": "Fundamento 1 — item 3",
-     "type": "string"
-    },
-    {
-     "slug": "highlight1x4",
-     "label": "Fundamento 1 — item 4",
-     "type": "string"
-    },
-    {
-     "slug": "highlight1x5",
-     "label": "Fundamento 1 — item 5",
-     "type": "string"
-    },
-    {
-     "slug": "highlight1x6",
-     "label": "Fundamento 1 — item 6",
-     "type": "string"
-    },
-    {
      "slug": "item_title2",
-     "label": "Fundamento 2 — título",
+     "label": "Card 2 — título",
      "type": "string"
     },
     {
      "slug": "item_desc2",
-     "label": "Fundamento 2 — descrição",
+     "label": "Card 2 — texto",
      "type": "text"
-    },
-    {
-     "slug": "accordion_label2",
-     "label": "Fundamento 2 — rótulo fechado",
-     "type": "string"
-    },
-    {
-     "slug": "accordion_label_open2",
-     "label": "Fundamento 2 — rótulo aberto",
-     "type": "string"
-    },
-    {
-     "slug": "highlight2x1",
-     "label": "Fundamento 2 — item 1",
-     "type": "string"
-    },
-    {
-     "slug": "highlight2x2",
-     "label": "Fundamento 2 — item 2",
-     "type": "string"
-    },
-    {
-     "slug": "highlight2x3",
-     "label": "Fundamento 2 — item 3",
-     "type": "string"
-    },
-    {
-     "slug": "highlight2x4",
-     "label": "Fundamento 2 — item 4",
-     "type": "string"
-    },
-    {
-     "slug": "highlight2x5",
-     "label": "Fundamento 2 — item 5",
-     "type": "string"
-    },
-    {
-     "slug": "highlight2x6",
-     "label": "Fundamento 2 — item 6",
-     "type": "string"
     },
     {
      "slug": "item_title3",
-     "label": "Fundamento 3 — título",
+     "label": "Card 3 — título",
      "type": "string"
     },
     {
-     "slug": "item_desc3",
-     "label": "Fundamento 3 — descrição",
-     "type": "text"
-    },
-    {
-     "slug": "accordion_label3",
-     "label": "Fundamento 3 — rótulo fechado",
+     "slug": "value1",
+     "label": "Valor 1",
      "type": "string"
     },
     {
-     "slug": "accordion_label_open3",
-     "label": "Fundamento 3 — rótulo aberto",
+     "slug": "value2",
+     "label": "Valor 2",
      "type": "string"
     },
     {
-     "slug": "highlight3x1",
-     "label": "Fundamento 3 — item 1",
+     "slug": "value3",
+     "label": "Valor 3",
      "type": "string"
     },
     {
-     "slug": "highlight3x2",
-     "label": "Fundamento 3 — item 2",
+     "slug": "value4",
+     "label": "Valor 4",
      "type": "string"
     },
     {
-     "slug": "highlight3x3",
-     "label": "Fundamento 3 — item 3",
+     "slug": "value5",
+     "label": "Valor 5",
      "type": "string"
     },
     {
-     "slug": "highlight3x4",
-     "label": "Fundamento 3 — item 4",
-     "type": "string"
-    },
-    {
-     "slug": "highlight3x5",
-     "label": "Fundamento 3 — item 5",
-     "type": "string"
-    },
-    {
-     "slug": "highlight3x6",
-     "label": "Fundamento 3 — item 6",
+     "slug": "value6",
+     "label": "Valor 6",
      "type": "string"
     }
    ]
   },
   {
-   "slug": "sobre_galeria",
-   "label": "Sobre — galeria",
-   "labelSingular": "Sobre — galeria",
+   "slug": "sobre_triade",
+   "label": "Sobre — tríade",
+   "labelSingular": "Sobre — tríade",
    "group": "Sobre",
    "sortOrder": 14,
    "routable": false,
@@ -1493,34 +1552,44 @@
      "type": "string"
     },
     {
-     "slug": "photo1",
-     "label": "Foto 1",
-     "type": "image"
-    },
-    {
-     "slug": "photo_alt1",
-     "label": "Foto 1 — descrição",
+     "slug": "title_highlight",
+     "label": "Título — destaque",
      "type": "string"
     },
     {
-     "slug": "photo2",
-     "label": "Foto 2",
-     "type": "image"
+     "slug": "lead",
+     "label": "Texto",
+     "type": "text"
     },
     {
-     "slug": "photo_alt2",
-     "label": "Foto 2 — descrição",
+     "slug": "item_name1",
+     "label": "Item 1 — nome",
      "type": "string"
     },
     {
-     "slug": "photo3",
-     "label": "Foto 3",
-     "type": "image"
+     "slug": "item_desc1",
+     "label": "Item 1 — descrição",
+     "type": "text"
     },
     {
-     "slug": "photo_alt3",
-     "label": "Foto 3 — descrição",
+     "slug": "item_name2",
+     "label": "Item 2 — nome",
      "type": "string"
+    },
+    {
+     "slug": "item_desc2",
+     "label": "Item 2 — descrição",
+     "type": "text"
+    },
+    {
+     "slug": "item_name3",
+     "label": "Item 3 — nome",
+     "type": "string"
+    },
+    {
+     "slug": "item_desc3",
+     "label": "Item 3 — descrição",
+     "type": "text"
     }
    ]
   },
@@ -1755,92 +1824,187 @@
    "fields": [
     {
      "slug": "eyebrow",
-     "label": "Chamada",
+     "label": "Topo — chamada",
      "type": "string"
     },
     {
      "slug": "hero_prefix",
-     "label": "Título inicial",
+     "label": "Topo — título, início",
      "type": "string"
     },
     {
      "slug": "hero_highlight",
-     "label": "Destaque do título",
+     "label": "Topo — título, destaque",
      "type": "string"
     },
     {
      "slug": "hero_suffix",
-     "label": "Título final",
+     "label": "Topo — título, final",
      "type": "string"
     },
     {
      "slug": "hero_lead",
-     "label": "Apresentação",
+     "label": "Topo — apresentação",
      "type": "text"
     },
     {
      "slug": "hero_cta",
-     "label": "Texto do botão",
+     "label": "Topo — texto do botão",
      "type": "string"
     },
     {
      "slug": "hero_photo",
-     "label": "Imagem de abertura",
+     "label": "Topo — foto",
+     "type": "image"
+    },
+    {
+     "slug": "hero_photo_mobile",
+     "label": "Topo — foto (celular)",
      "type": "image"
     },
     {
      "slug": "scenario_eyebrow",
-     "label": "Chamada de cenários",
+     "label": "Desafios — chamada",
      "type": "string"
     },
     {
-     "slug": "scenario_title",
-     "label": "Título de cenários",
+     "slug": "scenario_heading",
+     "label": "Desafios — título",
      "type": "string"
     },
     {
-     "slug": "scenario_subtitle",
-     "label": "Descrição de cenários",
-     "type": "text"
-    },
-    {
-     "slug": "quote",
-     "label": "Citação",
-     "type": "text"
-    },
-    {
-     "slug": "story_photo",
-     "label": "Imagem da seção de cenários",
-     "type": "image"
+     "slug": "scenario_heading_highlight",
+     "label": "Desafios — título, destaque",
+     "type": "string"
     },
     {
      "slug": "scenario_title1",
-     "label": "Cenário 1 — título",
+     "label": "Desafio 1 — título",
      "type": "string"
     },
     {
      "slug": "scenario_desc1",
-     "label": "Cenário 1 — descrição",
+     "label": "Desafio 1 — descrição",
      "type": "text"
     },
     {
      "slug": "scenario_title2",
-     "label": "Cenário 2 — título",
+     "label": "Desafio 2 — título",
      "type": "string"
     },
     {
      "slug": "scenario_desc2",
-     "label": "Cenário 2 — descrição",
+     "label": "Desafio 2 — descrição",
      "type": "text"
     },
     {
      "slug": "scenario_title3",
-     "label": "Cenário 3 — título",
+     "label": "Desafio 3 — título",
      "type": "string"
     },
     {
      "slug": "scenario_desc3",
-     "label": "Cenário 3 — descrição",
+     "label": "Desafio 3 — descrição",
+     "type": "text"
+    },
+    {
+     "slug": "audience_eyebrow",
+     "label": "Para quem é — chamada",
+     "type": "string"
+    },
+    {
+     "slug": "audience_heading",
+     "label": "Para quem é — título",
+     "type": "string"
+    },
+    {
+     "slug": "audience_heading_highlight",
+     "label": "Para quem é — título, destaque",
+     "type": "string"
+    },
+    {
+     "slug": "audience_subtitle",
+     "label": "Para quem é — descrição",
+     "type": "text"
+    },
+    {
+     "slug": "audience_role1",
+     "label": "Público 1 — nome",
+     "type": "string"
+    },
+    {
+     "slug": "audience_desc1",
+     "label": "Público 1 — descrição",
+     "type": "text"
+    },
+    {
+     "slug": "audience_role2",
+     "label": "Público 2 — nome",
+     "type": "string"
+    },
+    {
+     "slug": "audience_desc2",
+     "label": "Público 2 — descrição",
+     "type": "text"
+    },
+    {
+     "slug": "audience_role3",
+     "label": "Público 3 — nome",
+     "type": "string"
+    },
+    {
+     "slug": "audience_desc3",
+     "label": "Público 3 — descrição",
+     "type": "text"
+    },
+    {
+     "slug": "method_photo",
+     "label": "Como trabalhamos — foto",
+     "type": "image"
+    },
+    {
+     "slug": "faq_eyebrow",
+     "label": "Dúvidas — chamada",
+     "type": "string"
+    },
+    {
+     "slug": "faq_title",
+     "label": "Dúvidas — título",
+     "type": "string"
+    },
+    {
+     "slug": "faq_title_highlight",
+     "label": "Dúvidas — título, destaque",
+     "type": "string"
+    },
+    {
+     "slug": "question1",
+     "label": "Pergunta 1",
+     "type": "string"
+    },
+    {
+     "slug": "answer1",
+     "label": "Resposta 1",
+     "type": "text"
+    },
+    {
+     "slug": "question2",
+     "label": "Pergunta 2",
+     "type": "string"
+    },
+    {
+     "slug": "answer2",
+     "label": "Resposta 2",
+     "type": "text"
+    },
+    {
+     "slug": "question3",
+     "label": "Pergunta 3",
+     "type": "string"
+    },
+    {
+     "slug": "answer3",
+     "label": "Resposta 3",
      "type": "text"
     }
    ]
@@ -1859,92 +2023,177 @@
    "fields": [
     {
      "slug": "eyebrow",
-     "label": "Chamada",
+     "label": "Topo — chamada",
      "type": "string"
     },
     {
      "slug": "hero_prefix",
-     "label": "Título inicial",
+     "label": "Topo — título, início",
      "type": "string"
     },
     {
      "slug": "hero_highlight",
-     "label": "Destaque do título",
+     "label": "Topo — título, destaque",
      "type": "string"
     },
     {
      "slug": "hero_suffix",
-     "label": "Título final",
+     "label": "Topo — título, final",
      "type": "string"
     },
     {
      "slug": "hero_lead",
-     "label": "Apresentação",
+     "label": "Topo — apresentação",
      "type": "text"
     },
     {
      "slug": "hero_cta",
-     "label": "Texto do botão",
+     "label": "Topo — texto do botão",
      "type": "string"
     },
     {
      "slug": "hero_photo",
-     "label": "Imagem de abertura",
+     "label": "Topo — foto",
+     "type": "image"
+    },
+    {
+     "slug": "hero_photo_mobile",
+     "label": "Topo — foto (celular)",
      "type": "image"
     },
     {
      "slug": "scenario_eyebrow",
-     "label": "Chamada de cenários",
+     "label": "Desafios — chamada",
      "type": "string"
     },
     {
-     "slug": "scenario_title",
-     "label": "Título de cenários",
+     "slug": "scenario_heading",
+     "label": "Desafios — título",
      "type": "string"
     },
     {
-     "slug": "scenario_subtitle",
-     "label": "Descrição de cenários",
-     "type": "text"
-    },
-    {
-     "slug": "quote",
-     "label": "Citação",
-     "type": "text"
-    },
-    {
-     "slug": "story_photo",
-     "label": "Imagem da seção de cenários",
-     "type": "image"
+     "slug": "scenario_heading_highlight",
+     "label": "Desafios — título, destaque",
+     "type": "string"
     },
     {
      "slug": "scenario_title1",
-     "label": "Cenário 1 — título",
+     "label": "Desafio 1 — título",
      "type": "string"
     },
     {
      "slug": "scenario_desc1",
-     "label": "Cenário 1 — descrição",
+     "label": "Desafio 1 — descrição",
      "type": "text"
     },
     {
      "slug": "scenario_title2",
-     "label": "Cenário 2 — título",
+     "label": "Desafio 2 — título",
      "type": "string"
     },
     {
      "slug": "scenario_desc2",
-     "label": "Cenário 2 — descrição",
+     "label": "Desafio 2 — descrição",
      "type": "text"
     },
     {
      "slug": "scenario_title3",
-     "label": "Cenário 3 — título",
+     "label": "Desafio 3 — título",
      "type": "string"
     },
     {
      "slug": "scenario_desc3",
-     "label": "Cenário 3 — descrição",
+     "label": "Desafio 3 — descrição",
+     "type": "text"
+    },
+    {
+     "slug": "story_photo",
+     "label": "Desafios — foto",
+     "type": "image"
+    },
+    {
+     "slug": "audience_eyebrow",
+     "label": "Para quem é — chamada",
+     "type": "string"
+    },
+    {
+     "slug": "audience_role1",
+     "label": "Público 1 — nome",
+     "type": "string"
+    },
+    {
+     "slug": "audience_desc1",
+     "label": "Público 1 — descrição",
+     "type": "text"
+    },
+    {
+     "slug": "audience_role2",
+     "label": "Público 2 — nome",
+     "type": "string"
+    },
+    {
+     "slug": "audience_desc2",
+     "label": "Público 2 — descrição",
+     "type": "text"
+    },
+    {
+     "slug": "audience_role3",
+     "label": "Público 3 — nome",
+     "type": "string"
+    },
+    {
+     "slug": "audience_desc3",
+     "label": "Público 3 — descrição",
+     "type": "text"
+    },
+    {
+     "slug": "method_photo",
+     "label": "Como trabalhamos — foto",
+     "type": "image"
+    },
+    {
+     "slug": "faq_eyebrow",
+     "label": "Dúvidas — chamada",
+     "type": "string"
+    },
+    {
+     "slug": "faq_title",
+     "label": "Dúvidas — título",
+     "type": "string"
+    },
+    {
+     "slug": "faq_title_highlight",
+     "label": "Dúvidas — título, destaque",
+     "type": "string"
+    },
+    {
+     "slug": "question1",
+     "label": "Pergunta 1",
+     "type": "string"
+    },
+    {
+     "slug": "answer1",
+     "label": "Resposta 1",
+     "type": "text"
+    },
+    {
+     "slug": "question2",
+     "label": "Pergunta 2",
+     "type": "string"
+    },
+    {
+     "slug": "answer2",
+     "label": "Resposta 2",
+     "type": "text"
+    },
+    {
+     "slug": "question3",
+     "label": "Pergunta 3",
+     "type": "string"
+    },
+    {
+     "slug": "answer3",
+     "label": "Resposta 3",
      "type": "text"
     }
    ]
@@ -1963,92 +2212,192 @@
    "fields": [
     {
      "slug": "eyebrow",
-     "label": "Chamada",
+     "label": "Topo — chamada",
      "type": "string"
     },
     {
      "slug": "hero_prefix",
-     "label": "Título inicial",
+     "label": "Topo — título, início",
      "type": "string"
     },
     {
      "slug": "hero_highlight",
-     "label": "Destaque do título",
+     "label": "Topo — título, destaque",
      "type": "string"
     },
     {
      "slug": "hero_suffix",
-     "label": "Título final",
+     "label": "Topo — título, final",
      "type": "string"
     },
     {
      "slug": "hero_lead",
-     "label": "Apresentação",
+     "label": "Topo — apresentação",
      "type": "text"
     },
     {
      "slug": "hero_cta",
-     "label": "Texto do botão",
+     "label": "Topo — texto do botão",
      "type": "string"
     },
     {
      "slug": "hero_photo",
-     "label": "Imagem de abertura",
+     "label": "Topo — foto",
+     "type": "image"
+    },
+    {
+     "slug": "hero_photo_mobile",
+     "label": "Topo — foto (celular)",
      "type": "image"
     },
     {
      "slug": "scenario_eyebrow",
-     "label": "Chamada de cenários",
+     "label": "Desafios — chamada",
      "type": "string"
     },
     {
-     "slug": "scenario_title",
-     "label": "Título de cenários",
+     "slug": "scenario_heading",
+     "label": "Desafios — título",
      "type": "string"
     },
     {
-     "slug": "scenario_subtitle",
-     "label": "Descrição de cenários",
-     "type": "text"
-    },
-    {
-     "slug": "quote",
-     "label": "Citação",
-     "type": "text"
-    },
-    {
-     "slug": "story_photo",
-     "label": "Imagem da seção de cenários",
-     "type": "image"
+     "slug": "scenario_heading_highlight",
+     "label": "Desafios — título, destaque",
+     "type": "string"
     },
     {
      "slug": "scenario_title1",
-     "label": "Cenário 1 — título",
+     "label": "Desafio 1 — título",
      "type": "string"
     },
     {
      "slug": "scenario_desc1",
-     "label": "Cenário 1 — descrição",
+     "label": "Desafio 1 — descrição",
      "type": "text"
     },
     {
      "slug": "scenario_title2",
-     "label": "Cenário 2 — título",
+     "label": "Desafio 2 — título",
      "type": "string"
     },
     {
      "slug": "scenario_desc2",
-     "label": "Cenário 2 — descrição",
+     "label": "Desafio 2 — descrição",
      "type": "text"
     },
     {
      "slug": "scenario_title3",
-     "label": "Cenário 3 — título",
+     "label": "Desafio 3 — título",
      "type": "string"
     },
     {
      "slug": "scenario_desc3",
-     "label": "Cenário 3 — descrição",
+     "label": "Desafio 3 — descrição",
+     "type": "text"
+    },
+    {
+     "slug": "story_photo",
+     "label": "Desafios — foto",
+     "type": "image"
+    },
+    {
+     "slug": "audience_eyebrow",
+     "label": "Para quem é — chamada",
+     "type": "string"
+    },
+    {
+     "slug": "audience_heading",
+     "label": "Para quem é — título",
+     "type": "string"
+    },
+    {
+     "slug": "audience_heading_highlight",
+     "label": "Para quem é — título, destaque",
+     "type": "string"
+    },
+    {
+     "slug": "audience_subtitle",
+     "label": "Para quem é — descrição",
+     "type": "text"
+    },
+    {
+     "slug": "audience_role1",
+     "label": "Público 1 — nome",
+     "type": "string"
+    },
+    {
+     "slug": "audience_desc1",
+     "label": "Público 1 — descrição",
+     "type": "text"
+    },
+    {
+     "slug": "audience_role2",
+     "label": "Público 2 — nome",
+     "type": "string"
+    },
+    {
+     "slug": "audience_desc2",
+     "label": "Público 2 — descrição",
+     "type": "text"
+    },
+    {
+     "slug": "audience_role3",
+     "label": "Público 3 — nome",
+     "type": "string"
+    },
+    {
+     "slug": "audience_desc3",
+     "label": "Público 3 — descrição",
+     "type": "text"
+    },
+    {
+     "slug": "method_photo",
+     "label": "Como trabalhamos — foto",
+     "type": "image"
+    },
+    {
+     "slug": "faq_eyebrow",
+     "label": "Dúvidas — chamada",
+     "type": "string"
+    },
+    {
+     "slug": "faq_title",
+     "label": "Dúvidas — título",
+     "type": "string"
+    },
+    {
+     "slug": "faq_title_highlight",
+     "label": "Dúvidas — título, destaque",
+     "type": "string"
+    },
+    {
+     "slug": "question1",
+     "label": "Pergunta 1",
+     "type": "string"
+    },
+    {
+     "slug": "answer1",
+     "label": "Resposta 1",
+     "type": "text"
+    },
+    {
+     "slug": "question2",
+     "label": "Pergunta 2",
+     "type": "string"
+    },
+    {
+     "slug": "answer2",
+     "label": "Resposta 2",
+     "type": "text"
+    },
+    {
+     "slug": "question3",
+     "label": "Pergunta 3",
+     "type": "string"
+    },
+    {
+     "slug": "answer3",
+     "label": "Resposta 3",
      "type": "text"
     }
    ]
@@ -2071,8 +2420,13 @@
      "type": "string"
     },
     {
-     "slug": "title",
+     "slug": "heading",
      "label": "Título",
+     "type": "string"
+    },
+    {
+     "slug": "heading_highlight",
+     "label": "Título — destaque",
      "type": "string"
     },
     {
@@ -2082,123 +2436,108 @@
     },
     {
      "slug": "title1",
-     "label": "Pilar 1 — título",
+     "label": "Frente 1 — título",
      "type": "string"
     },
     {
      "slug": "subtitle1",
-     "label": "Pilar 1 — subtítulo",
+     "label": "Frente 1 — chamada",
      "type": "text"
     },
     {
      "slug": "desc1",
-     "label": "Pilar 1 — descrição",
+     "label": "Frente 1 — descrição",
      "type": "text"
     },
     {
      "slug": "delivery1x1",
-     "label": "Pilar 1 — entrega 1",
+     "label": "Frente 1 — entrega 1",
      "type": "string"
     },
     {
      "slug": "delivery1x2",
-     "label": "Pilar 1 — entrega 2",
+     "label": "Frente 1 — entrega 2",
      "type": "string"
     },
     {
      "slug": "delivery1x3",
-     "label": "Pilar 1 — entrega 3",
+     "label": "Frente 1 — entrega 3",
      "type": "string"
     },
     {
+     "slug": "photo1",
+     "label": "Frente 1 — foto",
+     "type": "image"
+    },
+    {
      "slug": "title2",
-     "label": "Pilar 2 — título",
+     "label": "Frente 2 — título",
      "type": "string"
     },
     {
      "slug": "subtitle2",
-     "label": "Pilar 2 — subtítulo",
+     "label": "Frente 2 — chamada",
      "type": "text"
     },
     {
      "slug": "desc2",
-     "label": "Pilar 2 — descrição",
+     "label": "Frente 2 — descrição",
      "type": "text"
     },
     {
      "slug": "delivery2x1",
-     "label": "Pilar 2 — entrega 1",
+     "label": "Frente 2 — entrega 1",
      "type": "string"
     },
     {
      "slug": "delivery2x2",
-     "label": "Pilar 2 — entrega 2",
+     "label": "Frente 2 — entrega 2",
      "type": "string"
     },
     {
      "slug": "delivery2x3",
-     "label": "Pilar 2 — entrega 3",
+     "label": "Frente 2 — entrega 3",
      "type": "string"
     },
     {
+     "slug": "photo2",
+     "label": "Frente 2 — foto",
+     "type": "image"
+    },
+    {
      "slug": "title3",
-     "label": "Pilar 3 — título",
+     "label": "Frente 3 — título",
      "type": "string"
     },
     {
      "slug": "subtitle3",
-     "label": "Pilar 3 — subtítulo",
+     "label": "Frente 3 — chamada",
      "type": "text"
     },
     {
      "slug": "desc3",
-     "label": "Pilar 3 — descrição",
+     "label": "Frente 3 — descrição",
      "type": "text"
     },
     {
      "slug": "delivery3x1",
-     "label": "Pilar 3 — entrega 1",
+     "label": "Frente 3 — entrega 1",
      "type": "string"
     },
     {
      "slug": "delivery3x2",
-     "label": "Pilar 3 — entrega 2",
+     "label": "Frente 3 — entrega 2",
      "type": "string"
     },
     {
      "slug": "delivery3x3",
-     "label": "Pilar 3 — entrega 3",
+     "label": "Frente 3 — entrega 3",
      "type": "string"
     },
     {
-     "slug": "title4",
-     "label": "Pilar 4 — título",
-     "type": "string"
-    },
-    {
-     "slug": "subtitle4",
-     "label": "Pilar 4 — subtítulo",
-     "type": "text"
-    },
-    {
-     "slug": "desc4",
-     "label": "Pilar 4 — descrição",
-     "type": "text"
-    },
-    {
-     "slug": "delivery4x1",
-     "label": "Pilar 4 — entrega 1",
-     "type": "string"
-    },
-    {
-     "slug": "delivery4x2",
-     "label": "Pilar 4 — entrega 2",
-     "type": "string"
-    },
-    {
-     "slug": "delivery4x3",
-     "label": "Pilar 4 — entrega 3",
-     "type": "string"
+     "slug": "photo3",
+     "label": "Frente 3 — foto",
+     "type": "image"
     }
    ]
   },
@@ -2220,8 +2559,13 @@
      "type": "string"
     },
     {
-     "slug": "title",
+     "slug": "heading",
      "label": "Título",
+     "type": "string"
+    },
+    {
+     "slug": "heading_highlight",
+     "label": "Título — destaque",
      "type": "string"
     },
     {
@@ -2231,122 +2575,97 @@
     },
     {
      "slug": "title1",
-     "label": "Pilar 1 — título",
+     "label": "Frente 1 — título",
      "type": "string"
     },
     {
      "slug": "subtitle1",
-     "label": "Pilar 1 — subtítulo",
+     "label": "Frente 1 — chamada",
      "type": "text"
     },
     {
      "slug": "desc1",
-     "label": "Pilar 1 — descrição",
+     "label": "Frente 1 — descrição",
      "type": "text"
     },
     {
      "slug": "delivery1x1",
-     "label": "Pilar 1 — entrega 1",
+     "label": "Frente 1 — entrega 1",
      "type": "string"
     },
     {
      "slug": "delivery1x2",
-     "label": "Pilar 1 — entrega 2",
+     "label": "Frente 1 — entrega 2",
      "type": "string"
     },
     {
      "slug": "delivery1x3",
-     "label": "Pilar 1 — entrega 3",
+     "label": "Frente 1 — entrega 3",
      "type": "string"
     },
     {
+     "slug": "photo1",
+     "label": "Frente 1 — foto",
+     "type": "image"
+    },
+    {
      "slug": "title2",
-     "label": "Pilar 2 — título",
+     "label": "Frente 2 — título",
      "type": "string"
     },
     {
      "slug": "subtitle2",
-     "label": "Pilar 2 — subtítulo",
+     "label": "Frente 2 — chamada",
      "type": "text"
     },
     {
      "slug": "desc2",
-     "label": "Pilar 2 — descrição",
+     "label": "Frente 2 — descrição",
      "type": "text"
     },
     {
      "slug": "delivery2x1",
-     "label": "Pilar 2 — entrega 1",
+     "label": "Frente 2 — entrega 1",
      "type": "string"
     },
     {
      "slug": "delivery2x2",
-     "label": "Pilar 2 — entrega 2",
+     "label": "Frente 2 — entrega 2",
      "type": "string"
     },
     {
      "slug": "delivery2x3",
-     "label": "Pilar 2 — entrega 3",
+     "label": "Frente 2 — entrega 3",
      "type": "string"
     },
     {
      "slug": "title3",
-     "label": "Pilar 3 — título",
+     "label": "Frente 3 — título",
      "type": "string"
     },
     {
      "slug": "subtitle3",
-     "label": "Pilar 3 — subtítulo",
+     "label": "Frente 3 — chamada",
      "type": "text"
     },
     {
      "slug": "desc3",
-     "label": "Pilar 3 — descrição",
+     "label": "Frente 3 — descrição",
      "type": "text"
     },
     {
      "slug": "delivery3x1",
-     "label": "Pilar 3 — entrega 1",
+     "label": "Frente 3 — entrega 1",
      "type": "string"
     },
     {
      "slug": "delivery3x2",
-     "label": "Pilar 3 — entrega 2",
+     "label": "Frente 3 — entrega 2",
      "type": "string"
     },
     {
      "slug": "delivery3x3",
-     "label": "Pilar 3 — entrega 3",
-     "type": "string"
-    },
-    {
-     "slug": "title4",
-     "label": "Pilar 4 — título",
-     "type": "string"
-    },
-    {
-     "slug": "subtitle4",
-     "label": "Pilar 4 — subtítulo",
-     "type": "text"
-    },
-    {
-     "slug": "desc4",
-     "label": "Pilar 4 — descrição",
-     "type": "text"
-    },
-    {
-     "slug": "delivery4x1",
-     "label": "Pilar 4 — entrega 1",
-     "type": "string"
-    },
-    {
-     "slug": "delivery4x2",
-     "label": "Pilar 4 — entrega 2",
-     "type": "string"
-    },
-    {
-     "slug": "delivery4x3",
-     "label": "Pilar 4 — entrega 3",
+     "label": "Frente 3 — entrega 3",
      "type": "string"
     }
    ]
@@ -2369,8 +2688,13 @@
      "type": "string"
     },
     {
-     "slug": "title",
+     "slug": "heading",
      "label": "Título",
+     "type": "string"
+    },
+    {
+     "slug": "heading_highlight",
+     "label": "Título — destaque",
      "type": "string"
     },
     {
@@ -2380,122 +2704,127 @@
     },
     {
      "slug": "title1",
-     "label": "Pilar 1 — título",
+     "label": "Frente 1 — título",
      "type": "string"
     },
     {
      "slug": "subtitle1",
-     "label": "Pilar 1 — subtítulo",
+     "label": "Frente 1 — chamada",
      "type": "text"
     },
     {
      "slug": "desc1",
-     "label": "Pilar 1 — descrição",
+     "label": "Frente 1 — descrição",
      "type": "text"
     },
     {
      "slug": "delivery1x1",
-     "label": "Pilar 1 — entrega 1",
+     "label": "Frente 1 — entrega 1",
      "type": "string"
     },
     {
      "slug": "delivery1x2",
-     "label": "Pilar 1 — entrega 2",
+     "label": "Frente 1 — entrega 2",
      "type": "string"
     },
     {
      "slug": "delivery1x3",
-     "label": "Pilar 1 — entrega 3",
+     "label": "Frente 1 — entrega 3",
      "type": "string"
     },
     {
      "slug": "title2",
-     "label": "Pilar 2 — título",
+     "label": "Frente 2 — título",
      "type": "string"
     },
     {
      "slug": "subtitle2",
-     "label": "Pilar 2 — subtítulo",
+     "label": "Frente 2 — chamada",
      "type": "text"
     },
     {
      "slug": "desc2",
-     "label": "Pilar 2 — descrição",
+     "label": "Frente 2 — descrição",
      "type": "text"
     },
     {
      "slug": "delivery2x1",
-     "label": "Pilar 2 — entrega 1",
+     "label": "Frente 2 — entrega 1",
      "type": "string"
     },
     {
      "slug": "delivery2x2",
-     "label": "Pilar 2 — entrega 2",
+     "label": "Frente 2 — entrega 2",
      "type": "string"
     },
     {
      "slug": "delivery2x3",
-     "label": "Pilar 2 — entrega 3",
+     "label": "Frente 2 — entrega 3",
      "type": "string"
     },
     {
+     "slug": "photo2",
+     "label": "Frente 2 — foto",
+     "type": "image"
+    },
+    {
      "slug": "title3",
-     "label": "Pilar 3 — título",
+     "label": "Frente 3 — título",
      "type": "string"
     },
     {
      "slug": "subtitle3",
-     "label": "Pilar 3 — subtítulo",
+     "label": "Frente 3 — chamada",
      "type": "text"
     },
     {
      "slug": "desc3",
-     "label": "Pilar 3 — descrição",
+     "label": "Frente 3 — descrição",
      "type": "text"
     },
     {
      "slug": "delivery3x1",
-     "label": "Pilar 3 — entrega 1",
+     "label": "Frente 3 — entrega 1",
      "type": "string"
     },
     {
      "slug": "delivery3x2",
-     "label": "Pilar 3 — entrega 2",
+     "label": "Frente 3 — entrega 2",
      "type": "string"
     },
     {
      "slug": "delivery3x3",
-     "label": "Pilar 3 — entrega 3",
+     "label": "Frente 3 — entrega 3",
      "type": "string"
     },
     {
      "slug": "title4",
-     "label": "Pilar 4 — título",
+     "label": "Frente 4 — título",
      "type": "string"
     },
     {
      "slug": "subtitle4",
-     "label": "Pilar 4 — subtítulo",
+     "label": "Frente 4 — chamada",
      "type": "text"
     },
     {
      "slug": "desc4",
-     "label": "Pilar 4 — descrição",
+     "label": "Frente 4 — descrição",
      "type": "text"
     },
     {
      "slug": "delivery4x1",
-     "label": "Pilar 4 — entrega 1",
+     "label": "Frente 4 — entrega 1",
      "type": "string"
     },
     {
      "slug": "delivery4x2",
-     "label": "Pilar 4 — entrega 2",
+     "label": "Frente 4 — entrega 2",
      "type": "string"
     },
     {
      "slug": "delivery4x3",
-     "label": "Pilar 4 — entrega 3",
+     "label": "Frente 4 — entrega 3",
      "type": "string"
     }
    ]
@@ -2528,11 +2857,6 @@
      "type": "string"
     },
     {
-     "slug": "contact",
-     "label": "Contato",
-     "type": "string"
-    },
-    {
      "slug": "cta_text",
      "label": "Texto do botão",
      "type": "string"
@@ -2558,9 +2882,14 @@
      "type": "string"
     },
     {
-     "slug": "solutions_kicker",
-     "label": "Título do menu de soluções",
+     "slug": "faq",
+     "label": "Dúvidas",
      "type": "string"
+    },
+    {
+     "slug": "logo_light",
+     "label": "Logo para o topo escuro",
+     "type": "image"
     }
    ]
   },
@@ -2626,89 +2955,74 @@
    ],
    "fields": [
     {
-     "slug": "eyebrow",
+     "slug": "method_eyebrow",
      "label": "Chamada",
      "type": "string"
     },
     {
-     "slug": "title",
+     "slug": "method_heading",
      "label": "Título",
      "type": "string"
     },
     {
-     "slug": "description",
+     "slug": "method_heading_highlight",
+     "label": "Título — destaque",
+     "type": "string"
+    },
+    {
+     "slug": "method_lead",
      "label": "Descrição",
      "type": "text"
     },
     {
-     "slug": "process_eyebrow",
-     "label": "Chamada do processo",
+     "slug": "step_title1",
+     "label": "Etapa 1 — título",
      "type": "string"
     },
     {
-     "slug": "process_title",
-     "label": "Título do processo",
+     "slug": "step_desc1",
+     "label": "Etapa 1 — descrição",
+     "type": "text"
+    },
+    {
+     "slug": "step_title2",
+     "label": "Etapa 2 — título",
      "type": "string"
     },
     {
-     "slug": "metric_number1",
-     "label": "Indicador 1 — número",
+     "slug": "step_desc2",
+     "label": "Etapa 2 — descrição",
+     "type": "text"
+    },
+    {
+     "slug": "step_title3",
+     "label": "Etapa 3 — título",
      "type": "string"
     },
     {
-     "slug": "metric_label1",
-     "label": "Indicador 1 — legenda",
+     "slug": "step_desc3",
+     "label": "Etapa 3 — descrição",
+     "type": "text"
+    },
+    {
+     "slug": "step_title4",
+     "label": "Etapa 4 — título",
      "type": "string"
     },
     {
-     "slug": "phase1",
-     "label": "Etapa 1",
+     "slug": "step_desc4",
+     "label": "Etapa 4 — descrição",
+     "type": "text"
+    },
+    {
+     "slug": "founder_name",
+     "label": "Apresentação — nome",
      "type": "string"
     },
     {
-     "slug": "metric_number2",
-     "label": "Indicador 2 — número",
-     "type": "string"
-    },
-    {
-     "slug": "metric_label2",
-     "label": "Indicador 2 — legenda",
-     "type": "string"
-    },
-    {
-     "slug": "phase2",
-     "label": "Etapa 2",
-     "type": "string"
-    },
-    {
-     "slug": "metric_number3",
-     "label": "Indicador 3 — número",
-     "type": "string"
-    },
-    {
-     "slug": "metric_label3",
-     "label": "Indicador 3 — legenda",
-     "type": "string"
-    },
-    {
-     "slug": "phase3",
-     "label": "Etapa 3",
-     "type": "string"
-    },
-    {
-     "slug": "metric_number4",
-     "label": "Indicador 4 — número",
-     "type": "string"
-    },
-    {
-     "slug": "metric_label4",
-     "label": "Indicador 4 — legenda",
-     "type": "string"
-    },
-    {
-     "slug": "phase4",
-     "label": "Etapa 4",
-     "type": "string"
+     "slug": "founder_lead",
+     "label": "Apresentação — texto",
+     "type": "text"
     }
    ]
   }
@@ -2724,8 +3038,11 @@
      "headline_prefix": "Empresas evoluem",
      "headline_highlight": "pessoas e estratégia",
      "headline_suffix": "caminham juntas.",
-     "subtitle": "Conectamos decisões sobre pessoas, cultura, processos e estrutura aos resultados do negócio, a partir do pensamento sistêmico.",
-     "cta_text": "FALAR COM A ESPECIALISTA"
+     "subtitle": "A PowerRH conecta as decisões sobre pessoas, cultura e estrutura aos resultados do seu negócio.",
+     "cta_text": "Falar com a especialista",
+     "headline_middle": "quando",
+     "cta_url": "https://wa.me/5591998081949",
+     "recommendations_text": "Ver recomendações profissionais"
     }
    }
   ],
@@ -2736,11 +3053,13 @@
     "status": "published",
     "data": {
      "eyebrow": "CENÁRIOS DE TRANSIÇÃO",
-     "title": "Quando é a hora de contar com o apoio de uma advisor estratégica?",
-     "card1": "A empresa cresce, mas papéis, processos e responsabilidades ainda não estão claros.",
-     "card2": "A liderança precisa definir prioridades e desenvolver autonomia para tomar decisões.",
-     "card3": "A família empresária deseja preparar sucessores e organizar a transição de responsabilidades.",
-     "card4": "Avaliações, feedbacks e indicadores precisam orientar o desenvolvimento das pessoas e o acompanhamento dos resultados."
+     "title": "Quando é a hora de contar com o apoio de uma",
+     "card1": "Papéis pouco claros",
+     "card2": "Líderes sem autonomia",
+     "card3": "Sucessão familiar em aberto",
+     "card4": "Avaliações sem plano de ação",
+     "title_highlight": "advisor estratégica?",
+     "desc": "A empresa cresceu. E agora, quem decide o quê? Alguns sinais ajudam a identificar quando é hora de rever a gestão."
     }
    }
   ],
@@ -2751,15 +3070,16 @@
     "status": "published",
     "data": {
      "eyebrow": "DÚVIDAS FREQUENTES",
-     "title": "Conheça melhor nossa forma de atuação",
-     "desc": "Confira as respostas para as dúvidas mais comuns sobre o formato de trabalho da PowerRH.",
-     "cta_text": "FALAR COM A ESPECIALISTA",
+     "title": "Conheça melhor nossa forma de",
+     "cta_text": "Falar com a especialista",
      "question1": "Quais tipos de empresas a PowerRH atende?",
-     "answer1": "Apoiamos empresários, sócios e executivos, especialmente de empresas familiares e negócios liderados por seus proprietários que desejam profissionalizar a gestão, desenvolver lideranças, organizar processos e preparar sucessores.",
+     "answer1": "Atendemos empresários, sócios e executivos, em especial de empresas familiares e negócios que precisam organizar a gestão, desenvolver líderes ou preparar sucessores.",
      "question2": "Como começa um projeto com a PowerRH?",
      "answer2": "Começamos compreendendo os desafios do negócio, o que favorece ou limita as entregas e quais prioridades precisam ser estabelecidas, definindo o escopo conforme o momento da empresa.",
      "question3": "Os três pilares podem ser trabalhados em conjunto?",
-     "answer3": "Sim. Estratégia e cultura, pessoas e performance, processos e estrutura são frentes conectadas pelo pensamento sistêmico e podem ser combinadas conforme as necessidades da organização."
+     "answer3": "Sim. Estratégia e cultura, pessoas e performance, processos e estrutura são frentes conectadas pelo pensamento sistêmico e podem ser combinadas conforme as necessidades da organização.",
+     "title_highlight": "atuação.",
+     "cta_url": "https://wa.me/5591998081949"
     }
    }
   ],
@@ -2773,19 +3093,19 @@
      "headline_prefix": "Mais de 30 anos",
      "headline_middle": "transformando",
      "headline_highlight": "organizações.",
-     "description": "A PowerRH atua com Advisory de Negócios e Consultoria em DHO. Apoiamos empresários, sócios e executivos a definir prioridades, desenvolver lideranças e estruturar a gestão com uma visão sistêmica do negócio.",
+     "description": "Apoiamos empresários, sócios e executivos a definir prioridades, desenvolver líderes e organizar a gestão da empresa.",
      "form_title": "Falar com a especialista",
-     "form_desc": "Receba um diagnóstico inicial para a sua empresa.",
-     "button_text": "FALAR COM A ESPECIALISTA →",
-     "security_text": "Seus dados estão seguros conosco.",
-     "metric_number1": "+30",
-     "metric_label1": "anos de experiência executiva",
+     "form_desc": "Conte qual é o desafio da sua empresa.",
+     "button_text": "Conversar pelo WhatsApp",
+     "security_text": "Atendimento confidencial",
+     "metric_number1": "30+",
+     "metric_label1": "anos de experiência executiva em Gente e Gestão",
      "metric_number2": "2.000+",
-     "metric_label2": "colaboradores em operação sob sua gestão de pessoas",
-     "metric_number3": "",
-     "metric_label3": "",
-     "metric_number4": "",
-     "metric_label4": ""
+     "metric_label2": "colaboradores em uma operação sob sua gestão",
+     "strip1": "VISÃO ESTRATÉGICA",
+     "strip2": "FOCO EM RESULTADOS",
+     "strip3": "SOLUÇÕES SOB MEDIDA",
+     "strip4": "PARCERIA DE LONGO PRAZO"
     }
    }
   ],
@@ -2795,16 +3115,20 @@
     "slug": "principal",
     "status": "published",
     "data": {
-     "eyebrow": "COMO TRABALHAMOS",
-     "title": "Um processo claro, próximo e eficaz.",
+     "eyebrow": "NOSSO PROCESSO",
+     "title": "Como funciona,",
      "step_title1": "Diagnóstico",
-     "step_desc1": "Escuta confidencial e leitura sistêmica da realidade, da cultura e dos desafios do negócio.",
+     "step_desc1": "Ouvimos as lideranças e identificamos os desafios da empresa.",
      "step_title2": "Planejamento",
-     "step_desc2": "Desenho sob medida de prioridades, metas e soluções alinhadas ao momento da empresa.",
+     "step_desc2": "Definimos prioridades, metas e responsáveis pelas entregas.",
      "step_title3": "Implementação",
-     "step_desc3": "Atuação sênior e discreta, lado a lado com o empresário e as lideranças.",
+     "step_desc3": "Apoiamos a equipe na aplicação das mudanças acordadas.",
      "step_title4": "Evolução",
-     "step_desc4": "Acompanhamento contínuo dos resultados, feedbacks e ajustes para sustentar o legado."
+     "step_desc4": "Acompanhamos os resultados e ajustamos o plano com os gestores.",
+     "title_highlight": "na prática?",
+     "desc": "O trabalho começa com a escuta e continua durante a implementação das mudanças.",
+     "cta_text": "Conversar com Graciete",
+     "cta_url": "https://wa.me/5591998081949"
     }
    }
   ],
@@ -2816,13 +3140,12 @@
     "data": {
      "eyebrow": "SOBRE A FUNDADORA",
      "name": "Graciete Corrêa",
-     "title": "ADVISOR ESPECIALISTA EM ESTRATÉGIA DE NEGÓCIOS E PESSOAS",
-     "bio": "Executiva de Gente e Gestão, advisor comportamental e de negócios e fundadora da PowerRH, com mais de 30 anos de experiência executiva. Apoia empresários, sócios e executivos a conectar a estratégia às decisões sobre cultura, pessoas, processos e estrutura.",
-     "cta_text": "CONHEÇA SUA TRAJETÓRIA →",
-     "credential1": "Advisory de Negócios e Consultoria em DHO",
-     "credential2": "Planejamento estratégico, cultura e sucessão familiar",
-     "credential3": "Desenvolvimento de lideranças e performance",
-     "credential4": "Processos, estrutura organizacional e RH estratégico"
+     "title": "Advisor especialista em estratégia de negócios e pessoas",
+     "bio": "Graciete construiu sua carreira em Gente e Gestão, em setores como telecomunicações, varejo e saúde. Hoje, à frente da PowerRH, apoia empresários, sócios e diretores no desenvolvimento de lideranças e na preparação de sucessores.",
+     "stat_number1": "30+",
+     "stat_label1": "anos de experiência executiva",
+     "stat_number2": "2.000+",
+     "stat_label2": "colaboradores em uma operação sob sua gestão"
     }
    }
   ],
@@ -2832,18 +3155,19 @@
     "slug": "principal",
     "status": "published",
     "data": {
-     "eyebrow": "POR QUE ESCOLHER A POWERRH?",
-     "title": "O que distingue nossa atuação.",
-     "highlight_title": "Pessoas no centro. Resultados no futuro.",
-     "highlight_desc": "Estratégia e humanidade caminhando juntas para negócios mais fortes.",
-     "item_name1": "Senioridade Executiva",
-     "item_desc1": "Mais de 30 anos de vivência prática à mesa de decisões complexas em empresas e grupos familiares.",
-     "item_name2": "Pragmatismo e Método",
-     "item_desc2": "Diagnóstico objetivo, prioridades claras e planos aplicáveis à realidade de cada operação, sem fórmulas prontas.",
-     "item_name3": "Atuação Próxima",
-     "item_desc3": "Acompanhamento direto de sócios, conselhos e lideranças, com uma visão sistêmica das pessoas e do negócio.",
+     "eyebrow": "POR QUE ESCOLHER A POWERRH",
+     "title": "O que distingue",
+     "item_name1": "Senioridade executiva",
+     "item_desc1": "Mais de 30 anos tomando decisões de gestão em empresas e grupos familiares.",
+     "item_name2": "Pragmatismo e método",
+     "item_desc2": "Prioridades claras e planos que a equipe consegue aplicar na rotina.",
+     "item_name3": "Atuação próxima",
+     "item_desc3": "Graciete acompanha sócios, conselhos e lideranças ao longo de cada projeto.",
      "item_name4": "Confidencialidade",
-     "item_desc4": "Discrição executiva e sigilo absoluto em temas sensíveis de governança, sucessão e estrutura."
+     "item_desc4": "Discrição ao tratar de temas sensíveis de governança, sucessão e estrutura.",
+     "title_highlight": "nossa atuação",
+     "cta_text": "Falar com a especialista",
+     "cta_url": "https://wa.me/5591998081949"
     }
    }
   ],
@@ -2854,7 +3178,7 @@
     "status": "published",
     "data": {
      "eyebrow": "RECOMENDAÇÕES PROFISSIONAIS",
-     "title": "O que dizem profissionais sobre o trabalho de Graciete",
+     "title": "Quem já trabalhou",
      "quote1": "Especialista em implantação de governança corporativa e em processos de sucessão",
      "author1": "Walter Garcia",
      "role1": "CFO · Recomendação profissional no LinkedIn",
@@ -2881,7 +3205,8 @@
      "role8": "DHO e Recursos Humanos · Recomendação no LinkedIn",
      "quote9": "Capacidade de mudança e de transformação organizacional na área de gestão de pessoas. Foco em pessoas visando desenvolvimento e performance em resultados.",
      "author9": "Ari Girotto",
-     "role9": "Desenvolvimento de negócios · Recomendação no LinkedIn"
+     "role9": "Desenvolvimento de negócios · Recomendação no LinkedIn",
+     "title_highlight": "com Graciete"
     }
    }
   ],
@@ -2892,11 +3217,32 @@
     "status": "published",
     "data": {
      "eyebrow": "NOSSAS SOLUÇÕES",
-     "heading_first": "Três pilares integrados para",
-     "heading_second": "fortalecer a gestão e os resultados.",
+     "heading_first": "Três pilares para",
+     "heading_second": "fortalecer a gestão",
      "solution_title1": "Advisory de Negócios",
      "solution_title2": "Pessoas, Liderança e Performance",
-     "solution_title3": "Processos e Estrutura Organizacional"
+     "solution_title3": "Processos e Estrutura Organizacional",
+     "subtitle": "Estratégia, pessoas e processos se conectam no dia a dia da empresa.",
+     "solution_desc1": "Apoio aos sócios nas decisões sobre o futuro da empresa.",
+     "solution_url1": "/servicos/advisory-negocios-cultura",
+     "solution_sub1x1": "Planejamento estratégico",
+     "solution_sub1x2": "Governança e sucessão familiar",
+     "solution_sub1x3": "Cultura organizacional",
+     "solution_url2": "/servicos/pessoas-lideranca-performance",
+     "solution_sub2x1": "Engenharia de equipes",
+     "solution_sub2x2": "Desenvolvimento de lideranças e líderes de líderes",
+     "solution_sub2x3": "Performance e planos individuais de desenvolvimento",
+     "solution_url3": "/servicos/processos-estrutura-organizacional",
+     "solution_sub3x1": "Design organizacional",
+     "solution_sub3x2": "Mapeamento e melhoria de processos de pessoas",
+     "solution_sub3x3": "Plano de Cargos, Carreiras e Salários",
+     "solution_sub3x4": "RH estratégico e sistemas de gestão de pessoas",
+     "cta_text": "Conhecer as soluções da PowerRH",
+     "cta_url": "/servicos/advisory-negocios-cultura",
+     "strip1": "ESTRATÉGIA DE NEGÓCIOS",
+     "strip2": "GESTÃO DE PESSOAS",
+     "strip3": "LIDERANÇA E CULTURA",
+     "strip4": "ESTRUTURA E PROCESSOS"
     }
    }
   ],
@@ -2906,11 +3252,14 @@
     "slug": "principal",
     "status": "published",
     "data": {
-     "desc": "A PowerRH conecta estratégia, pessoas e processos para desenvolver a gestão e fortalecer a continuidade do negócio.",
-     "cta_text": "FALAR COM A ESPECIALISTA →",
+     "desc": "Conte à Graciete qual decisão ou desafio de gestão sua empresa enfrenta hoje.",
+     "cta_text": "Falar com a especialista",
      "check1": "Atendimento confidencial",
      "check2": "Conversa direta com a especialista",
-     "check3": "Soluções sob medida para a sua realidade"
+     "check3": "Soluções sob medida para sua empresa",
+     "heading_first": "Vamos conversar sobre",
+     "heading_highlight": "futuro da sua empresa?",
+     "cta_url": "https://wa.me/5591998081949"
     }
    }
   ],
@@ -2920,7 +3269,20 @@
     "slug": "principal",
     "status": "published",
     "data": {
-     "lead": "A PowerRH atua com Advisory de Negócios e Consultoria em DHO para desenvolver a visão estratégica das lideranças e conectar as decisões sobre pessoas, cultura, processos e estrutura aos resultados."
+     "eyebrow": "NOSSA HISTÓRIA · A FUNDADORA",
+     "title_first": "Graciete",
+     "title_highlight": "Corrêa",
+     "role": "Advisor de Negócios e CEO da PowerRH",
+     "lead": "Executiva de Gente e Gestão, com mais de 30 anos de carreira em telecomunicações, varejo farmacêutico e saúde.",
+     "lead2": "À frente da PowerRH, apoia empresários, sócios e lideranças em estratégia, cultura, sucessão e desenvolvimento de equipes.",
+     "cta_text": "Falar com a especialista",
+     "cta_url": "https://wa.me/5591998081949",
+     "stat_number1": "30+",
+     "stat_label1": "anos de experiência em Gente e Gestão",
+     "stat_number2": "2.000+",
+     "stat_label2": "colaboradores em uma operação sob sua gestão",
+     "stat_number3": "2015",
+     "stat_label3": "início da atuação na PowerRH"
     }
    }
   ],
@@ -2931,7 +3293,8 @@
     "status": "published",
     "data": {
      "eyebrow": "SOBRE A POWERRH",
-     "title": "Uma visão sistêmica para decisões mais consistentes.",
+     "title": "Uma visão sistêmica para",
+     "title_highlight": "decisões mais consistentes.",
      "paragraph1": "A PowerRH atua com Advisory de Negócios e Consultoria em Desenvolvimento Humano e Organizacional (DHO). Apoia empresários, sócios e executivos a desenvolver uma visão estratégica a partir do pensamento sistêmico, compreendendo como as decisões sobre pessoas, cultura, processos e estrutura afetam os resultados da empresa.",
      "paragraph2": "Na prática, ajudamos a liderança a construir um modelo de gestão a partir do pensamento estratégico para definir os resultados que deseja alcançar, identificar o que favorece ou limita essas entregas, estabelecer prioridades e acompanhar a execução. A partir dessa direção, apoiamos a empresa a estruturar seus processos, desenvolver pessoas e capacitar líderes para assumir responsabilidades e tomar decisões com mais autonomia.",
      "paragraph3": "Atuamos especialmente com empresas familiares e negócios liderados por seus proprietários que desejam profissionalizar a gestão, preparar sucessores e preservar seu legado. Nosso trabalho ajuda a criar as condições para que a empresa cresça de forma sustentável, mantenha a consistência dos resultados e esteja preparada para dar continuidade ao negócio ao longo das gerações."
@@ -2944,20 +3307,32 @@
     "slug": "principal",
     "status": "published",
     "data": {
-     "credential3": "Presidente do Conselho Deliberativo da ABRH-Pará",
-     "credential1": "Psicologia e Administração, MBAs pela FGV e Conselheira de Administração",
-     "founder_role": "Advisor de Negócios · CEO da PowerRH",
-     "eyebrow": "TRAJETÓRIA & AUTORIDADE",
-     "founder_name": "Graciete Corrêa",
-     "quote": "",
-     "paragraph1": "Graciete Corrêa é Advisor de Negócios, CEO da PowerRH Consultoria e Coaching Empresarial e estrategista em Desenvolvimento Humano, com mais de 30 anos de carreira executiva. Foi Diretora de RH da Extrafarma/Imifarma, com passagens por Souza Cruz, Compar, Amazônia/Telemig Celular e Hospital Porto Dias, e é Presidente do Conselho Deliberativo da ABRH-Pará.",
-     "paragraph2": "Possui formação em Psicologia e Administração de Empresas, MBAs pela FGV, formação de Conselheira de Administração e diversas formações em desenvolvimento humano organizacional. Apoia empresas familiares no planejamento estratégico, na gestão de indicadores, na gestão estratégica de pessoas, no fortalecimento e na evolução da cultura, em programas de sucessão e no desenvolvimento de equipes e líderes de alta performance.",
-     "paragraph3": "",
-     "credential2": "Diretora de RH da Extrafarma/Imifarma",
-     "credential4": "Apoio a empresas familiares em estratégia, pessoas e sucessão",
-     "indicator_label2": "COLABORADORES EM OPERAÇÃO SOB SUA GESTÃO",
-     "indicator_number3": "",
-     "indicator_label3": ""
+     "eyebrow": "NOSSA TRAJETÓRIA",
+     "title": "Uma trajetória construída",
+     "title_highlight": "dentro das empresas.",
+     "lead": "A PowerRH carrega a experiência de Graciete em empresas de diferentes setores, com passagens também por Souza Cruz, Compar e Amazônia/Telemig Celular, e o seu conhecimento de como as decisões sobre pessoas impactam a gestão.",
+     "photo_alt": "Graciete Corrêa conduz uma reunião com lideranças",
+     "milestone_date1": "2009 – 2015",
+     "milestone_title1": "Extrafarma / Imifarma",
+     "milestone_desc1": "Diretora de RH, incluindo a integração de culturas com o Grupo Ultrapar.",
+     "milestone_date2": "Desde 2015",
+     "milestone_title2": "PowerRH",
+     "milestone_desc2": "Advisory de Negócios e consultoria em Desenvolvimento Humano e Organizacional.",
+     "milestone_date3": "2020 – 2025",
+     "milestone_title3": "Hospital Porto Dias",
+     "milestone_desc3": "Liderança de Gente e Gestão no setor hospitalar.",
+     "milestone_date4": "Atuação institucional",
+     "milestone_title4": "ABRH-Pará",
+     "milestone_desc4": "Presidente do Conselho Deliberativo.",
+     "training_title": "Formação e desenvolvimento profissional",
+     "training_name1": "Psicologia e Administração",
+     "training_desc1": "Formações de graduação.",
+     "training_name2": "MBAs pela FGV",
+     "training_desc2": "Gestão Estratégica de Pessoas e Gestão Empresarial.",
+     "training_name3": "Conselheira de Administração",
+     "training_desc3": "Formação para atuar em conselhos e governança.",
+     "training_name4": "Advisor e Mentoria Executiva",
+     "training_desc4": "Formações em aconselhamento, comportamento e mentoria."
     }
    }
   ],
@@ -2967,23 +3342,41 @@
     "slug": "principal",
     "status": "published",
     "data": {
-     "eyebrow": "O QUE NOS GUIA",
-     "subtitle": "Princípios inegociáveis que norteiam cada diagnóstico, mentoria e projeto desenvolvido pela PowerRH.",
+     "eyebrow": "NOSSO PROPÓSITO",
+     "title": "Honrar o passado.",
+     "title_highlight": "Estruturar o futuro.",
+     "subtitle": "Respeitamos a história de cada empresa e unimos sensibilidade humana e firmeza técnica para que ela siga crescendo.",
      "item_title1": "Missão",
-     "item_desc1": "Potencializar o legado comportamental e os resultados de empresas familiares através da profissionalização da gestão, do desenvolvimento estratégico das lideranças e da preparação segura de herdeiros e sucessores, equilibrando a racionalidade do negócio com a preservação da harmonia familiar.",
+     "item_desc1": "Potencializar os resultados e o legado de empresas familiares, profissionalizando a gestão, desenvolvendo lideranças e preparando sucessores.",
      "item_title2": "Visão",
-     "item_desc2": "Ser a consultoria de referência em Desenvolvimento Humano e Organizacional (Cultura, Design Organizacional e Sucessão Estratégica), reconhecida pela senioridade na atuação, pelo pragmatismo nos resultados e pela discrição na blindagem do legado de nossos clientes.",
+     "item_desc2": "Ser a consultoria de referência em Desenvolvimento Humano e Organizacional, reconhecida pela senioridade, pelo pragmatismo e pela discrição.",
      "item_title3": "Valores",
-     "item_desc3": "Princípios que definem como nos relacionamos com cada cliente, líder e colaborador:"
+     "value1": "Transparência e pragmatismo",
+     "value2": "Foco em resultados",
+     "value3": "Senioridade e autoridade",
+     "value4": "Confidencialidade e discrição",
+     "value5": "Conexão humana",
+     "value6": "Perenidade e foco no futuro"
     }
    }
   ],
-  "sobre_galeria": [
+  "sobre_triade": [
    {
-    "id": "sobre_galeria",
+    "id": "sobre_triade",
     "slug": "principal",
     "status": "published",
-    "data": {}
+    "data": {
+     "eyebrow": "NOSSA FORMA DE ATUAR",
+     "title": "A tríade estratégica",
+     "title_highlight": "da PowerRH.",
+     "lead": "O pensamento sistêmico orienta a atuação de Graciete: estratégia, pessoas e resultados são trabalhados em conjunto.",
+     "item_name1": "Estratégia",
+     "item_desc1": "Apoio a empresários e líderes na definição de prioridades e na tomada de decisões.",
+     "item_name2": "Pessoas",
+     "item_desc2": "Desenvolvimento humano, cultura e preparação de lideranças.",
+     "item_name3": "Resultados",
+     "item_desc3": "Alinhamento dos processos e do trabalho das equipes aos objetivos do negócio."
+    }
    }
   ],
   "privacidade_conteudo": [
@@ -3016,22 +3409,40 @@
     "slug": "principal",
     "status": "published",
     "data": {
-     "eyebrow": "SOLUÇÃO 01 · ESTRATÉGIA · CULTURA · SUCESSÃO",
+     "eyebrow": "Advisory de Negócios",
      "hero_prefix": "Decisões consistentes exigem",
-     "hero_highlight": "visão sistêmica",
-     "hero_suffix": "do negócio e de suas pessoas.",
+     "hero_highlight": "visão sistêmica.",
+     "hero_suffix": "",
      "hero_lead": "Apoiamos empresários, sócios e executivos na análise de desafios, na definição de prioridades e nas decisões sobre gestão e pessoas que orientam o crescimento e a continuidade do negócio.",
-     "hero_cta": "FALAR COM A ESPECIALISTA",
+     "hero_cta": "Falar com a especialista",
      "scenario_eyebrow": "DESAFIOS QUE ENFRENTAMOS",
-     "scenario_title": "Quando faz sentido investir em advisory e cultura?",
-     "scenario_subtitle": "Avaliamos a realidade de cada organização antes de construir o escopo do trabalho.",
-     "quote": "A clareza nas decisões, nos papéis e nas prioridades sustenta a evolução da gestão.",
+     "scenario_heading": "Quando investir em",
+     "scenario_heading_highlight": "advisory e cultura?",
+     "audience_eyebrow": "PARA QUEM É",
+     "audience_heading": "Quem pode",
+     "audience_heading_highlight": "se beneficiar?",
+     "audience_subtitle": "Atuação adaptada ao contexto de cada empresa.",
+     "faq_eyebrow": "DÚVIDAS FREQUENTES",
+     "faq_title": "Perguntas sobre",
+     "faq_title_highlight": "Advisory de Negócios",
      "scenario_title1": "Decisões concentradas em poucas pessoas",
      "scenario_desc1": "É preciso definir prioridades para que a liderança assuma responsabilidades e acompanhe a execução.",
      "scenario_title2": "Crescimento sem direção compartilhada",
      "scenario_desc2": "Planejamento, metas e indicadores precisam orientar as decisões do dia a dia.",
      "scenario_title3": "Sucessão familiar em preparação",
-     "scenario_desc3": "Sócios, familiares e gestores precisam esclarecer seus papéis e preparar os sucessores."
+     "scenario_desc3": "Sócios, familiares e gestores precisam esclarecer seus papéis e preparar os sucessores.",
+     "audience_role1": "Empresários e sócios",
+     "audience_desc1": "Precisam analisar desafios, definir prioridades e orientar o crescimento.",
+     "audience_role2": "Famílias empresárias",
+     "audience_desc2": "Precisam alinhar papéis e preparar a continuidade do negócio.",
+     "audience_role3": "CEOs e diretores",
+     "audience_desc3": "Precisam conectar estratégia, cultura e pessoas.",
+     "question1": "Advisory de Negócios é apenas consultoria de RH?",
+     "answer1": "Não. A atuação considera a empresa como um sistema integrado: pessoas, cultura, processos, estrutura e resultados.",
+     "question2": "A sucessão familiar faz parte deste pilar?",
+     "answer2": "Sim. Inclui apoio à definição de papéis, preparação de herdeiros e sucessores e transição de responsabilidades.",
+     "question3": "Vocês apoiam planejamento estratégico?",
+     "answer3": "Sim. Apoiamos a definição de prioridades, metas e indicadores que a liderança pode acompanhar."
     }
    }
   ],
@@ -3041,22 +3452,37 @@
     "slug": "principal",
     "status": "published",
     "data": {
-     "eyebrow": "SOLUÇÃO 02 · PESSOAS · EQUIPES · RESULTADOS",
-     "hero_prefix": "Resultados sustentáveis pedem",
-     "hero_highlight": "lideranças preparadas",
+     "eyebrow": "Pessoas, Liderança e Performance",
+     "hero_prefix": "",
+     "hero_highlight": "Lideranças preparadas",
      "hero_suffix": "e equipes que evoluem.",
      "hero_lead": "Preparamos líderes e equipes para entregar os resultados esperados, com clareza sobre suas responsabilidades, feedback e desenvolvimento contínuo.",
-     "hero_cta": "FALAR COM A ESPECIALISTA",
+     "hero_cta": "Falar com a especialista",
      "scenario_eyebrow": "DESAFIOS QUE ENFRENTAMOS",
-     "scenario_title": "Quando faz sentido investir em liderança e performance?",
-     "scenario_subtitle": "Avaliamos a realidade de cada organização antes de construir o escopo do trabalho.",
-     "quote": "A clareza nas decisões, nos papéis e nas prioridades sustenta a evolução da gestão.",
+     "scenario_heading": "Quando investir em",
+     "scenario_heading_highlight": "liderança e performance?",
+     "audience_eyebrow": "PARA QUEM É",
+     "faq_eyebrow": "DÚVIDAS FREQUENTES",
+     "faq_title": "Perguntas sobre",
+     "faq_title_highlight": "liderança e performance",
      "scenario_title1": "Liderança sem autonomia",
      "scenario_desc1": "Gestores precisam assumir responsabilidades e decidir com mais clareza.",
      "scenario_title2": "Perfis profissionais e funções desalinhados",
      "scenario_desc2": "É importante conhecer perfis comportamentais, pontos fortes e aderência às responsabilidades.",
      "scenario_title3": "Avaliação sem impacto no desenvolvimento",
-     "scenario_desc3": "Feedbacks e planos individuais precisam ser construídos e acompanhados."
+     "scenario_desc3": "Feedbacks e planos individuais precisam ser construídos e acompanhados.",
+     "audience_role1": "Gestores de primeira viagem",
+     "audience_desc1": "Precisam de apoio na transição para sua primeira posição de liderança.",
+     "audience_role2": "Líderes de líderes e executivos",
+     "audience_desc2": "Precisam desenvolver a capacidade de orientar outras lideranças.",
+     "audience_role3": "Profissionais e equipes",
+     "audience_desc3": "Buscam feedbacks e desenvolvimento contínuo.",
+     "question1": "A PowerRH atende novos gestores?",
+     "answer1": "Sim. Há programas e mentorias para quem assume a primeira gestão, além de executivos e líderes de líderes.",
+     "question2": "O que é engenharia de equipes?",
+     "answer2": "Envolve assessment e análise de perfis, pontos fortes e aderência às responsabilidades de cada função.",
+     "question3": "Qual a diferença entre performance e ciclo de avaliação?",
+     "answer3": "Neste pilar, apoiamos feedbacks, leitura de avaliações e PDIs. O desenho de critérios, instrumentos e ciclo da avaliação integra o pilar Processos e Estrutura Organizacional."
     }
    }
   ],
@@ -3066,22 +3492,40 @@
     "slug": "principal",
     "status": "published",
     "data": {
-     "eyebrow": "SOLUÇÃO 03 · PROCESSOS · CARGOS · RH ESTRATÉGICO",
+     "eyebrow": "Processos e Estrutura Organizacional",
      "hero_prefix": "Estrutura e processos claros",
-     "hero_highlight": "fortalecem a execução",
-     "hero_suffix": "e a autonomia das equipes.",
+     "hero_highlight": "fortalecem a execução.",
+     "hero_suffix": "",
      "hero_lead": "Organizamos cargos, responsabilidades e fluxos de trabalho. Implantamos rotinas de acompanhamento que fortalecem a execução e ajudam equipes e lideranças a melhorar suas entregas.",
-     "hero_cta": "FALAR COM A ESPECIALISTA",
+     "hero_cta": "Falar com a especialista",
      "scenario_eyebrow": "DESAFIOS QUE ENFRENTAMOS",
-     "scenario_title": "Quando faz sentido investir em processos e estrutura?",
-     "scenario_subtitle": "Avaliamos a realidade de cada organização antes de construir o escopo do trabalho.",
-     "quote": "A clareza nas decisões, nos papéis e nas prioridades sustenta a evolução da gestão.",
+     "scenario_heading": "Quando investir em",
+     "scenario_heading_highlight": "processos e estrutura?",
+     "audience_eyebrow": "PARA QUEM É",
+     "audience_heading": "Quem pode",
+     "audience_heading_highlight": "se beneficiar?",
+     "audience_subtitle": "Atuação adaptada ao contexto de cada empresa.",
+     "faq_eyebrow": "DÚVIDAS FREQUENTES",
+     "faq_title": "Perguntas sobre",
+     "faq_title_highlight": "processos e estrutura",
      "scenario_title1": "Responsabilidades pouco claras",
      "scenario_desc1": "A organização precisa definir quem decide, quem executa e como as equipes trabalham juntas.",
      "scenario_title2": "Retrabalho e dependência de pessoas-chave",
      "scenario_desc2": "Os fluxos de trabalho precisam de responsáveis, procedimentos e rotinas de acompanhamento.",
      "scenario_title3": "RH desconectado das prioridades",
-     "scenario_desc3": "Políticas, indicadores, cargos e avaliação de desempenho devem apoiar os resultados do negócio."
+     "scenario_desc3": "Políticas, indicadores, cargos e avaliação de desempenho devem apoiar os resultados do negócio.",
+     "audience_role1": "Empresários e diretores",
+     "audience_desc1": "Precisam reduzir a dependência de pessoas-chave para manter a operação.",
+     "audience_role2": "Gestores de áreas",
+     "audience_desc2": "Enfrentam indefinições sobre processos e responsabilidades.",
+     "audience_role3": "Responsáveis por RH",
+     "audience_desc3": "Precisam estruturar políticas e critérios de gestão de pessoas.",
+     "question1": "A PowerRH desenvolve PCCS?",
+     "answer1": "Sim. O escopo pode incluir descrição e avaliação de cargos, níveis de responsabilidade e critérios de remuneração e evolução.",
+     "question2": "Vocês desenham o ciclo de avaliação de desempenho?",
+     "answer2": "Sim. A atuação inclui critérios, instrumentos e definição de responsabilidades de aplicação.",
+     "question3": "O serviço envolve implantação de software?",
+     "answer3": "A proposta descreve estruturação de sistemas e práticas de gestão de pessoas. A implantação de software não é uma entrega padrão especificada e deve ser definida no escopo."
     }
    }
   ],
@@ -3092,7 +3536,8 @@
     "status": "published",
     "data": {
      "eyebrow": "O QUE FAZEMOS",
-     "title": "Nossas frentes de atuação na prática",
+     "heading": "Nossas frentes de atuação",
+     "heading_highlight": "na prática",
      "subtitle": "As entregas são definidas conforme as necessidades e prioridades de cada projeto.",
      "title1": "Planejamento estratégico",
      "subtitle1": "DIREÇÃO E INDICADORES",
@@ -3122,7 +3567,8 @@
     "status": "published",
     "data": {
      "eyebrow": "O QUE FAZEMOS",
-     "title": "Nossas frentes de atuação na prática",
+     "heading": "Nossas frentes de atuação",
+     "heading_highlight": "na prática",
      "subtitle": "As entregas são definidas conforme as necessidades e prioridades de cada projeto.",
      "title1": "Engenharia de equipes",
      "subtitle1": "ASSESSMENT E PERFIS",
@@ -3152,7 +3598,8 @@
     "status": "published",
     "data": {
      "eyebrow": "O QUE FAZEMOS",
-     "title": "Nossas frentes de atuação na prática",
+     "heading": "Nossas frentes de atuação",
+     "heading_highlight": "na prática",
      "subtitle": "As entregas são definidas conforme as necessidades e prioridades de cada projeto.",
      "title1": "Design organizacional",
      "subtitle1": "ESTRUTURA E ALÇADAS",
@@ -3187,13 +3634,13 @@
     "slug": "principal",
     "status": "published",
     "data": {
-     "home": "Home",
+     "home": "Início",
      "about": "Sobre",
      "solutions": "Soluções",
-     "contact": "Contato",
-     "cta_text": "FALAR COM A ESPECIALISTA",
+     "cta_text": "Falar com a especialista",
      "cta_mobile": "Falar com a especialista",
-     "cta_url": "https://wa.me/5591998081949?text=Ol%C3%A1%2C+gostaria+de+conversar+com+a+PowerRH"
+     "cta_url": "https://wa.me/5591998081949?text=Ol%C3%A1%2C+gostaria+de+conversar+com+a+PowerRH",
+     "faq": "Dúvidas"
     }
    }
   ],
@@ -3206,7 +3653,8 @@
      "copyright": "© 2026 PowerRH. Todos os direitos reservados.",
      "instagram": "https://www.instagram.com/gracietecoach/",
      "linkedin": "https://www.linkedin.com/in/gracietecorreacoach/",
-     "whatsapp": "https://wa.me/5591998081949"
+     "whatsapp": "https://wa.me/5591998081949",
+     "privacy_label": "Termos e privacidade"
     }
    }
   ],
@@ -3216,23 +3664,38 @@
     "slug": "principal",
     "status": "published",
     "data": {
-     "eyebrow": "MÉTODO & CREDENCIAIS",
-     "title": "Experiência executiva para decisões que não cabem em fórmulas prontas.",
-     "description": "A PowerRH alia +30 anos de experiência executiva nas corporações a uma atuação discreta e sob medida ao lado do empresário.",
-     "process_eyebrow": "NOSSO PROCESSO",
-     "process_title": "Como o trabalho acontece:",
-     "metric_number1": "+30",
-     "metric_label1": "Anos de experiência executiva em Gente e Gestão",
-     "phase1": "Diagnóstico & Escuta",
-     "metric_number2": "2.000+",
-     "metric_label2": "Colaboradores em operação sob sua gestão de pessoas",
-     "phase2": "Desenho Sob Medida",
-     "metric_number3": "",
-     "metric_label3": "",
-     "phase3": "Implantação Lado a Lado",
-     "metric_number4": "100%",
-     "metric_label4": "Compromisso ético de sigilo e confidencialidade (NDA)",
-     "phase4": "Sustentação & Governança"
+     "method_eyebrow": "COMO TRABALHAMOS",
+     "method_heading": "Da análise à execução",
+     "method_heading_highlight": "acompanhada",
+     "method_lead": "Método adaptado à maturidade da organização.",
+     "founder_name": "Graciete Corrêa",
+     "founder_lead": "Graciete Corrêa reúne mais de 30 anos de experiência executiva em Gente e Gestão e uma abordagem que conecta estratégia, cultura, pessoas e estrutura.",
+     "step_title1": "Compreender",
+     "step_desc1": "Entender os desafios, a cultura, as pessoas e os resultados desejados.",
+     "step_title2": "Priorizar",
+     "step_desc2": "Definir objetivos, prioridades e responsáveis.",
+     "step_title3": "Desenvolver",
+     "step_desc3": "Apoiar a liderança e as equipes na construção das soluções.",
+     "step_title4": "Acompanhar",
+     "step_desc4": "Monitorar a execução e revisar prioridades e entregas."
+    }
+   }
+  ],
+  "home_conversa": [
+   {
+    "id": "home_conversa",
+    "slug": "principal",
+    "status": "published",
+    "data": {
+     "eyebrow": "A POWERRH",
+     "title": "Antes de qualquer plano, uma",
+     "title_highlight": "conversa.",
+     "desc": "Graciete Corrêa ouve os sócios e as lideranças para entender o momento da empresa e definir o que precisa mudar.",
+     "item1": "Escuta confidencial dos desafios da gestão",
+     "item2": "Definição de prioridades com a liderança",
+     "item3": "Acompanhamento das decisões na prática",
+     "cta_text": "Conversar com Graciete",
+     "cta_url": "https://wa.me/5591998081949"
     }
    }
   ]

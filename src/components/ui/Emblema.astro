@@ -1,0 +1,14 @@
+---
+// Emblema da marca (círculo duplo com o raio) em linha fina, decorando o fundo das seções.
+// x, y e raio em rem; "lado" diz de qual borda o x é contado. O traço tem sempre a mesma
+// espessura, qualquer que seja o tamanho.
+interface Props { x: number; y: number; raio: number; lado?: 'esquerda' | 'direita'; class?: string }
+const { x, y, raio, lado = 'direita', class: classe } = Astro.props;
+const rem = (n: number) => `${+n.toFixed(3)}rem`;
+const escala = (n: number) => +((n / raio) * 100).toFixed(2);
+const estilo = `${lado === 'direita' ? 'right' : 'left'}:${rem(x - raio * 1.02)};top:${rem(y - raio * 1.02)};width:${rem(raio * 2.04)}`;
+---
+<svg class:list={['emblema', classe]} style={estilo} viewBox="-102 -102 204 204" fill="none" stroke="currentColor" aria-hidden="true">
+  <circle r="100" stroke-width={escala(.11)} /><circle r={100 - escala(.9)} stroke-width={escala(.06)} />
+  <path stroke-width={escala(.19)} d="M39.6-95-46.9 6.600-1.100 13.600-39.6 91.800 55-5 7-13z" />
+</svg>

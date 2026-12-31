@@ -1,12 +1,16 @@
 ---
 // O único formulário do site: usado na janela "Falar com a especialista" e na seção da Home.
 // Grava o contato em "Contatos" e continua a conversa no WhatsApp, em nova guia.
+import Icone from '../ui/Icone.astro';
+
 interface Props {
   prefixo: string;
   botao?: string;
   botaoAttrs?: Record<string, string>;
+  seguranca?: string;
+  segurancaAttrs?: Record<string, string>;
 }
-const { prefixo, botao = 'Falar com a especialista →', botaoAttrs = {} } = Astro.props;
+const { prefixo, botao = 'Conversar pelo WhatsApp', botaoAttrs = {}, seguranca = 'Atendimento confidencial', segurancaAttrs = {} } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const interesses = [
   'Atendimento geral',
@@ -23,18 +27,20 @@ const inicial = rota.includes('advisory') ? interesses[1] : rota.includes('pesso
       <label for={`${prefixo}-website`}>Não preencha este campo</label>
       <input type="text" id={`${prefixo}-website`} name="website" tabindex="-1" autocomplete="off" />
     </div>
-    <label class="esp-field">Nome *<input name="nome" autocomplete="name" required /></label>
-    <div class="esp-row">
-      <label class="esp-field">E-mail *<input name="email" type="email" autocomplete="email" required /></label>
-      <label class="esp-field">Telefone / WhatsApp *<input name="telefone" type="tel" autocomplete="tel" placeholder="(00) 00000-0000" required /></label>
-    </div>
-    <label class="esp-field">Empresa<input name="empresa" autocomplete="organization" /></label>
-    <label class="esp-field">Assunto de interesse
-      <select name="ajuda">{interesses.map((item) => <option selected={item === inicial}>{item}</option>)}</select>
+    <label class="esp-field"><span>Nome</span><input name="nome" autocomplete="name" placeholder="Nome" required /></label>
+    <label class="esp-field"><span>E-mail</span><input name="email" type="email" autocomplete="email" placeholder="E-mail" required /></label>
+    <label class="esp-field"><span>Telefone / WhatsApp</span><input name="telefone" type="tel" autocomplete="tel" placeholder="Telefone / WhatsApp" required /></label>
+    <label class="esp-field"><span>Empresa (opcional)</span><input name="empresa" autocomplete="organization" placeholder="Empresa" /></label>
+    <label class="esp-field esp-field--select"><span>Assunto de interesse</span>
+      <select name="ajuda">
+        {rota === '/' && <option value={interesses[0]} selected hidden>Assunto de interesse</option>}
+        {interesses.map((item) => <option selected={rota !== '/' && item === inicial}>{item}</option>)}
+      </select>
+      <Icone nome="abaixo" />
     </label>
     <p class="esp-erro" role="alert" hidden></p>
-    <button type="submit" class="esp-submit"><span {...botaoAttrs}>{botao}</span></button>
-    <p class="esp-nota">Ao enviar, você concorda com a <a href={`${base}/privacidade`}>Política de Privacidade</a>.</p>
+    <button type="submit" class="esp-submit"><Icone nome="whatsapp" /><span {...botaoAttrs}>{botao}</span><Icone nome="seta" /></button>
+    <a class="esp-nota" href={`${base}/privacidade`} title="Ver a Política de Privacidade"><Icone nome="cadeado" /><span {...segurancaAttrs}>{seguranca}</span></a>
   </form>
   <div class="esp-ok" role="status" hidden>
     <p>Recebemos seus dados.</p>
@@ -48,7 +54,7 @@ const inicial = rota.includes('advisory') ? interesses[1] : rota.includes('pesso
     const erro = caixa.querySelector<HTMLElement>('.esp-erro')!;
     const ok = caixa.querySelector<HTMLElement>('.esp-ok')!;
     const enviar = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
-    const rotulo = enviar.querySelector('span')!;
+    const rotulo = enviar.querySelector<HTMLElement>('span')!;
     const texto = rotulo.textContent;
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
@@ -104,22 +110,35 @@ const inicial = rota.includes('advisory') ? interesses[1] : rota.includes('pesso
 </script>
 
 <style>
-  .esp-form { display: grid; gap: 12px; }
+  .esp-form { display: grid; gap: .775rem; }
   .esp-form[hidden], .esp-ok[hidden] { display: none; }
-  .esp-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-  .esp-field { display: grid; gap: 4px; color: #fff; font-size: 13px; font-weight: 600; text-align: left; }
+  .esp-field { position: relative; display: block; }
+  .esp-field > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .esp-field input, .esp-field select {
-    width: 100%; padding: 10px 14px; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 12px;
-    background: #0f2234; color: #fff; font: inherit; font-weight: 400; font-size: 16px;
+    width: 100%; height: 2.95rem; padding: 0 1rem; border: 1px solid #2b4756; border-radius: .5rem;
+    background: #0a2231; color: #fff; font: 400 max(.99rem, 16px)/1.4 var(--sem-serifa); letter-spacing: .01em; appearance: none;
   }
+  .esp-field input::placeholder { color: #c1cdd3; opacity: 1; }
+  .esp-field select { padding-right: 2.6rem; color: #c1cdd3; cursor: pointer; }
+  .esp-field select option { background: #0a2231; color: #fff; }
+  .esp-field input:focus-visible, .esp-field select:focus-visible { border-color: var(--ouro); outline: 1px solid var(--ouro); outline-offset: 0; border-radius: .5rem; }
+  .esp-field--select :global(svg) { position: absolute; right: 1rem; top: 50%; width: 1rem; translate: 0 -50%; color: var(--ouro); pointer-events: none; }
   .esp-submit {
-    display: block; width: 100%; padding: 14px 20px; border: 0; border-radius: 999px;
-    background: linear-gradient(135deg, #d59a4a, #b37a31); color: #fff; font-weight: 700;
-    text-align: center; text-decoration: none; cursor: pointer;
+    display: grid; grid-template-columns: .78fr auto auto 1.22fr; align-items: center; gap: .75rem; width: 100%; min-height: 3.4rem; margin-top: .7rem; padding: .5rem 1.1rem; border: 0; border-radius: .55rem;
+    background: var(--ouro); color: var(--marinho); font: 600 1rem/1.4 var(--sem-serifa); text-decoration: none; cursor: pointer;
   }
-  .esp-submit:disabled { opacity: 0.7; cursor: wait; }
-  .esp-erro { margin: 0; color: #ffb4a8; font-size: 14px; }
-  .esp-nota { margin: 0; color: rgba(255, 255, 255, 0.6); font-size: 12px; text-align: center; }
-  .esp-nota a { color: #e2b777; }
+  .esp-submit :global(svg) { width: 1.35rem; }
+  .esp-submit :global(svg:first-child) { grid-column: 2; }
+  .esp-submit :global(svg:last-child:not(:first-child)) { width: 1.2rem; justify-self: end; }
+  .esp-submit:hover { background: #f3d6a8; }
+  .esp-submit:disabled { opacity: .7; cursor: wait; }
+  @media (max-width: 1023px) { .esp-submit { grid-template-columns: 1fr auto auto 1fr; gap: .6rem; padding-inline: .8rem; } }
+  .esp-submit :global(svg) { flex: none; min-width: 1.1rem; }
+  .esp-ok p { color: #fff; }
+  .esp-ok .esp-submit { display: block; text-align: center; padding-top: 1rem; }
+  .esp-erro { margin: 0; color: #ffb4a8; font-size: .95rem; }
+  .esp-nota { display: flex; align-items: center; justify-content: center; gap: .55rem; margin-top: .15rem; padding-right: 1rem; color: #b8c7cf; font-size: .86rem; line-height: 1.4rem; }
+  .esp-nota:hover { color: #fff; }
+  .esp-nota :global(svg) { width: .95rem; color: var(--ouro); }
   .esp-honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 </style>

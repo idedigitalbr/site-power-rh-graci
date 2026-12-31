@@ -1,0 +1,66 @@
+{
+ "home_hero": {
+  "subtitle": "Conectamos decisões sobre pessoas, cultura, processos e estrutura aos resultados do negócio, a partir do pensamento sistêmico.",
+  "cta_text": "FALAR COM A ESPECIALISTA"
+ },
+ "home_diagnostico": {
+  "description": "A PowerRH atua com Advisory de Negócios e Consultoria em DHO. Apoiamos empresários, sócios e executivos a definir prioridades, desenvolver lideranças e estruturar a gestão com uma visão sistêmica do negócio.",
+  "metric_number1": "+30",
+  "metric_label1": "anos de experiência executiva",
+  "metric_label2": "colaboradores em operação sob sua gestão de pessoas",
+  "form_desc": "Receba um diagnóstico inicial para a sua empresa.",
+  "button_text": "FALAR COM A ESPECIALISTA →",
+  "security_text": "Seus dados estão seguros conosco."
+ },
+ "home_solucoes": {
+  "heading_first": "Três pilares integrados para",
+  "heading_second": "fortalecer a gestão e os resultados."
+ },
+ "home_cenarios": {
+  "title": "Quando é a hora de contar com o apoio de uma advisor estratégica?",
+  "card1": "A empresa cresce, mas papéis, processos e responsabilidades ainda não estão claros.",
+  "card2": "A liderança precisa definir prioridades e desenvolver autonomia para tomar decisões.",
+  "card3": "A família empresária deseja preparar sucessores e organizar a transição de responsabilidades.",
+  "card4": "Avaliações, feedbacks e indicadores precisam orientar o desenvolvimento das pessoas e o acompanhamento dos resultados."
+ },
+ "home_diferenciais": {
+  "eyebrow": "POR QUE ESCOLHER A POWERRH?",
+  "title": "O que distingue nossa atuação.",
+  "item_name1": "Senioridade Executiva",
+  "item_desc1": "Mais de 30 anos de vivência prática à mesa de decisões complexas em empresas e grupos familiares.",
+  "item_name2": "Pragmatismo e Método",
+  "item_desc2": "Diagnóstico objetivo, prioridades claras e planos aplicáveis à realidade de cada operação, sem fórmulas prontas.",
+  "item_name3": "Atuação Próxima",
+  "item_desc3": "Acompanhamento direto de sócios, conselhos e lideranças, com uma visão sistêmica das pessoas e do negócio.",
+  "item_desc4": "Discrição executiva e sigilo absoluto em temas sensíveis de governança, sucessão e estrutura."
+ },
+ "home_processo": {
+  "eyebrow": "COMO TRABALHAMOS",
+  "title": "Um processo claro, próximo e eficaz.",
+  "step_desc1": "Escuta confidencial e leitura sistêmica da realidade, da cultura e dos desafios do negócio.",
+  "step_desc2": "Desenho sob medida de prioridades, metas e soluções alinhadas ao momento da empresa.",
+  "step_desc3": "Atuação sênior e discreta, lado a lado com o empresário e as lideranças.",
+  "step_desc4": "Acompanhamento contínuo dos resultados, feedbacks e ajustes para sustentar o legado."
+ },
+ "home_fundadora": {
+  "title": "ADVISOR ESPECIALISTA EM ESTRATÉGIA DE NEGÓCIOS E PESSOAS",
+  "bio": "Executiva de Gente e Gestão, advisor comportamental e de negócios e fundadora da PowerRH, com mais de 30 anos de experiência executiva. Apoia empresários, sócios e executivos a conectar a estratégia às decisões sobre cultura, pessoas, processos e estrutura."
+ },
+ "home_depoimentos": {
+  "title": "O que dizem profissionais sobre o trabalho de Graciete"
+ },
+ "home_faq": {
+  "title": "Conheça melhor nossa forma de atuação",
+  "cta_text": "FALAR COM A ESPECIALISTA",
+  "answer1": "Apoiamos empresários, sócios e executivos, especialmente de empresas familiares e negócios liderados por seus proprietários que desejam profissionalizar a gestão, desenvolver lideranças, organizar processos e preparar sucessores."
+ },
+ "home_cta": {
+  "desc": "A PowerRH conecta estratégia, pessoas e processos para desenvolver a gestão e fortalecer a continuidade do negócio.",
+  "cta_text": "FALAR COM A ESPECIALISTA →",
+  "check3": "Soluções sob medida para a sua realidade"
+ },
+ "site_navigation": {
+  "home": "Home",
+  "cta_text": "FALAR COM A ESPECIALISTA"
+ }
+}

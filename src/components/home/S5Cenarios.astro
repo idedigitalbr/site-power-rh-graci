@@ -1,0 +1,49 @@
+---
+// S5 — Quando é a hora de contar com o apoio de uma advisor estratégica.
+import Emblema from '../ui/Emblema.astro';
+import { foto, semSolto, textos } from '../../lib/homeSecao';
+import type { Section } from '../../lib/cms';
+
+interface Props { dados: Section }
+const { dados } = Astro.props;
+const { values, ed } = dados;
+const t = textos('cenarios', dados);
+---
+<section class="secao cen" id="cenarios">
+  <div class="recorta"><Emblema x={-11} y={11.8} raio={27.65} lado="esquerda" /></div>
+  <img class="cen-foto cen-foto--1" src={foto(values.photo1, 'cenario-1')} width="306" height="281" alt="Graciete Corrêa conversa com um empresário ao ar livre" loading="lazy" decoding="async" {...ed('photo1')} />
+  <img class="cen-foto cen-foto--2" src={foto(values.photo2, 'cenario-2')} width="299" height="290" alt="Graciete Corrêa em reunião com lideranças" loading="lazy" decoding="async" {...ed('photo2')} />
+  <div class="caixa cen-caixa">
+    <p class="chapeu chapeu--centro"><span {...ed('eyebrow')}>{t('eyebrow')}</span></p>
+    <h2 class="titulo titulo--centro"><span {...ed('title')}>{semSolto(t('title'))}</span> <em {...ed('titleHighlight')}>{t('titleHighlight')}</em></h2>
+    <p class="lide lide--centro" {...ed('desc')}>{t('desc')}</p>
+    <ul>{[1, 2, 3, 4].map((n) => <li><span {...ed(`card${n}`)}>{t(`card${n}`)}</span></li>)}</ul>
+  </div>
+</section>
+
+<style>
+  .cen { isolation: auto; min-height: 34.1rem; padding: 6.15rem 0 5.2rem; background: var(--cen-fundo); }
+  .cen .recorta { z-index: 0; }
+  .cen-caixa { z-index: 1; max-width: 50rem; }
+  .cen .titulo { margin-top: 1.3rem; font-size: 2.94rem !important; line-height: 3.75rem !important; }
+  .cen .lide { max-width: 43rem; margin: 1.1rem auto 1.95rem; font-size: 1.235rem; text-wrap: wrap; line-height: 1.85rem; }
+  .cen ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem .65rem; max-width: 40rem; margin: 0 auto; padding: 0; list-style: none; }
+  .cen li { display: flex; align-items: center; gap: .65rem; min-height: 2.6rem; padding: .3rem 1.2rem .3rem 1rem; border: 1px solid #e2e4e3; border-radius: 9rem; background: #fff; color: var(--tinta); font-size: 1rem; font-weight: 500; letter-spacing: .01em; }
+  .cen li::before { content: ''; width: .45rem; height: .45rem; border-radius: 50%; background: #c9954f; }
+  .cen-foto { position: absolute; z-index: 2; border: .45rem solid #fff; border-radius: .25rem; object-fit: cover; box-shadow: 0 1rem 2.4rem -.7rem rgb(19 43 57 / .16); }
+  .cen-foto--1 { left: calc(50% - 44.65rem); top: .85rem; width: 16.2rem; height: 14.95rem; rotate: -7.9deg; }
+  .cen-foto--2 { left: calc(50% + 29.15rem); top: 17.3rem; width: 15.85rem; height: 15.4rem; rotate: 9.2deg; }
+  @media (min-width: 1024px) and (max-width: 1240px) {
+    .cen-foto { scale: .72; }
+    .cen-foto--1 { left: -2.5rem; } .cen-foto--2 { left: auto; right: -2.5rem; }
+  }
+  @media (max-width: 1023px) {
+    .cen { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1rem; min-height: 0; padding: 4.5rem 0 3.5rem; }
+    .cen-caixa { order: -1; flex: 0 0 auto; margin-inline: calc((100% - min(42rem, 100% - 2.5rem)) / 2); }
+    .cen .titulo { margin-top: .9rem; font-size: clamp(1.95rem, 7.8vw, 2.75rem) !important; line-height: 1.22 !important; }
+    .cen .lide { margin: 1rem auto 1.5rem; font-size: 1.0625rem; line-height: 1.65; }
+    .cen ul { gap: .6rem; }
+    .cen li { font-size: .94rem; }
+    .cen-foto { position: static; width: min(42vw, 16rem); height: min(38vw, 14.5rem); margin-top: 2.5rem; }
+  }
+</style>

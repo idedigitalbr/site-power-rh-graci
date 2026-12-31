@@ -1,0 +1,41 @@
+---
+// Desafios: em três colunas (Advisory) ou em lista ao lado de uma foto (Pessoas e Processos).
+import Emblema from '../ui/Emblema.astro';
+import Icone from '../ui/Icone.astro';
+import Selo from '../ui/Selo.astro';
+import Titulo from './Titulo.astro';
+import { fotoSolucao, fotos, type Textos } from '../../data/solucoesContent';
+
+interface Props { chave: 'advisory' | 'pessoas' | 'processos'; s: Textos }
+const { chave, s } = Astro.props;
+const { t, ed, values } = s;
+const icones = ['bussola', 'pessoas', 'camadas'] as const;
+const colunas = chave === 'advisory';
+const foto = chave === 'pessoas' ? fotos.cenariosPessoas : fotos.cenariosProcessos;
+---
+<section class:list={['secao', 'slc', `slc-desafios--${chave}`, chave === 'pessoas' ? 'escuro slc--marinho' : 'slc--claro']} id="desafios">
+  <div class="recorta"><Emblema x={-6} y={14} raio={19} lado={chave === 'pessoas' ? 'direita' : 'esquerda'} /></div>
+  <div class:list={['caixa', !colunas && 'slc-duas']}>
+    {colunas ? <Titulo s={s} chapeu="scenarioEyebrow" titulo="scenarioHeading" centro /> : (
+      <div class="slc-desafios-foto">
+        {chave === 'processos' && <Titulo s={s} chapeu="scenarioEyebrow" titulo="scenarioHeading" />}
+        <div class="moldura profunda"><img src={fotoSolucao(values.storyPhoto, foto.arquivo)} width={foto.w} height={foto.h} alt={foto.alt} loading="lazy" decoding="async" {...ed('storyPhoto')} /></div>
+        {chave === 'pessoas' && <Selo class="slc-selo" />}
+      </div>
+    )}
+    <div>
+      {chave === 'pessoas' && <Titulo s={s} chapeu="scenarioEyebrow" titulo="scenarioHeading" />}
+      <ul class:list={['slc-itens', colunas && 'slc-itens--colunas']}>
+        {icones.map((icone, i) => (
+          <li>
+            <i><Icone nome={icone} /></i>
+            <div>
+              <h3 {...ed(`scenarioTitle${i + 1}`)}>{t(`scenarioTitle${i + 1}`)}</h3>
+              <p {...ed(`scenarioDesc${i + 1}`)}>{t(`scenarioDesc${i + 1}`)}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

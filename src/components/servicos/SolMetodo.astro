@@ -1,0 +1,43 @@
+---
+// Como trabalhamos: quatro etapas e a apresentação da Graciete, com um arranjo por solução.
+import Emblema from '../ui/Emblema.astro';
+import Titulo from './Titulo.astro';
+import { fotoSobre } from '../../data/sobreContent';
+import { fotoSolucao, fotos, type Textos } from '../../data/solucoesContent';
+
+interface Props { chave: 'advisory' | 'pessoas' | 'processos'; s: Textos; pagina: Textos }
+const { chave, s, pagina } = Astro.props;
+const { t, ed } = s;
+const enviada = pagina.values.methodPhoto;
+const { w, h, alt } = { advisory: fotos.metodoAdvisory, pessoas: fotos.metodoPessoas, processos: { w: 620, h: 672, alt: 'Retrato de Graciete Corrêa' } }[chave];
+const src = chave === 'processos' ? fotoSobre(enviada, 'retrato-1') : fotoSolucao(enviada, `metodo-${chave}`);
+const imagem = { src, width: w, height: h, alt, loading: 'lazy', decoding: 'async', ...pagina.ed('methodPhoto') } as const;
+---
+<section class:list={['secao escuro slc slc--marinho slc-metodo', `slc-metodo--${chave}`]} id="metodo">
+  <div class="recorta"><Emblema x={-6} y={18} raio={23} /></div>
+  <div class:list={['caixa', chave !== 'processos' && 'slc-duas']}>
+    <div class="slc-metodo-texto">
+      <Titulo s={s} chapeu="methodEyebrow" titulo="methodHeading" apoio="methodLead" centro={chave === 'processos'} />
+      {chave === 'advisory' && <p class="slc-desc" {...ed('founderLead')}>{t('founderLead')}</p>}
+      {chave === 'advisory' && <div class="moldura profunda"><img {...imagem} /></div>}
+    </div>
+    <ol class="slc-passos processo">
+      {[1, 2, 3, 4].map((n) => (
+        <li>
+          <b aria-hidden="true">0{n}</b>
+          <h3 {...ed(`stepTitle${n}`)}>{t(`stepTitle${n}`)}</h3>
+          <p {...ed(`stepDesc${n}`)}>{t(`stepDesc${n}`)}</p>
+        </li>
+      ))}
+    </ol>
+    {chave !== 'advisory' && (
+      <div class="slc-graciete">
+        <div class="moldura"><img {...imagem} /></div>
+        <div>
+          <h3 {...ed('founderName')}>{t('founderName')}</h3>
+          <p {...ed('founderLead')}>{t('founderLead')}</p>
+        </div>
+      </div>
+    )}
+  </div>
+</section>

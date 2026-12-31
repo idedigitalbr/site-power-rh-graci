@@ -1,412 +1,62 @@
 ---
-import { editor } from '../../lib/cms';
-// SobreFundamentos.astro — S3 NOSSA MISSÃO, VISÃO E VALORES (Identidade Visual 100% Unificada com a Home da PowerRH)
-import Container from '../ui/Container.astro';
-import SectionHeader from '../ui/SectionHeader.astro';
-import OrganicTransition from '../ui/OrganicTransition.astro';
-import { siteContent } from '../../data/siteContent';
-import { instanceSuffix } from '../../lib/sectionInstances';
+// Sobre 4 — Propósito: missão, visão e valores em três cards.
+import Emblema from '../ui/Emblema.astro';
+import Icone from '../ui/Icone.astro';
+import Recorte from '../ui/Recorte.astro';
+import { textosSobre } from '../../data/sobreContent';
+import type { Section } from '../../lib/cms';
 
-const suffix = instanceSuffix(typeof Astro.props.instanceId === 'string' ? Astro.props.instanceId : undefined);
-const { sobrePage } = siteContent;
-const original = sobrePage.fundamentos;
-const value = (key: string, fallback: string) => typeof Astro.props[key] === 'string' && (Astro.props[key] as string).trim() ? Astro.props[key] as string : fallback;
-const fundamentos = { ...original, eyebrow: value('eyebrow', original.eyebrow), subtitle: value('subtitle', original.subtitle), items: original.items.map((item, index) => {
-  const n = index + 1;
-  return { ...item,
-    title: value(`itemTitle${n}`, item.title),
-    desc: value(`itemDesc${n}`, item.desc),
-    accordionLabel: value(`accordionLabel${n}`, item.accordionLabel),
-    accordionLabelOpen: value(`accordionLabelOpen${n}`, item.accordionLabelOpen),
-    highlights: item.highlights.map((highlight, h) => value(`highlight${n}x${h + 1}`, highlight)),
-  };
-}) };
-const ed = editor(Astro.props.ed);
+interface Props { dados: Section }
+const { dados } = Astro.props;
+const { ed } = dados;
+const t = textosSobre('fundamentos', dados);
 ---
-
-<section class="section-fundamentos-final" id={`fundamentos${suffix}`}>
-  <!-- Transição Orgânica Sutil (cor exata da seção anterior #FFFFFF) -->
-  <OrganicTransition position="top" fill="#FFFFFF" direction="sweep-b" height={32} />
-
-  <Container size="wide">
-    <SectionHeader
-      eyebrow={fundamentos.eyebrow}
-      title={fundamentos.title}
-      subtitle={fundamentos.subtitle}
-      ed={ed}
-      inlineFields={{ eyebrow: 'eyebrow', subtitle: 'subtitle' }}
-      center={true}
-    />
-
-    <!-- Grid dos 3 Cards Oficiais da Home (Missão, Visão e Valores) -->
-    <div class="fundamentos-cards-grid">
-      {fundamentos.items.map((item, i) => (
-        <div class="fundamento-card-single">
-          <div class="fundamento-card-header">
-            <!-- Selo Circular Dourado Oficial da Home -->
-            <div class="fundamento-icon-badge">
-              {item.id === 'proposito' && (
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <circle cx="12" cy="12" r="6"></circle>
-                  <circle cx="12" cy="12" r="2"></circle>
-                </svg>
-              )}
-              {item.id === 'visao' && (
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                  <circle cx="12" cy="12" r="3"></circle>
-                </svg>
-              )}
-              {item.id === 'valores' && (
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                </svg>
-              )}
-            </div>
-            <span class="fundamento-tag-pill">{item.badge}</span>
-          </div>
-
-          <h3 class="fundamento-card-title" {...ed(`itemTitle${i + 1}`)}>{item.title}</h3>
-          <p class="fundamento-card-desc" {...ed(`itemDesc${i + 1}`)}>{item.desc}</p>
-
-          <!-- Sanfona Interativa dos Itens com Check (Linha Expansível) -->
-          <div class="fundamento-accordion-box">
-            <button
-              type="button"
-              class="fundamento-accordion-toggle"
-              aria-expanded="false"
-              aria-controls={`accordion-panel-${item.id}${suffix}`}
-              id={`accordion-btn-${item.id}${suffix}`}
-              data-label-closed={item.accordionLabel || 'Ver compromissos e diferenciais'}
-              data-label-open={item.accordionLabelOpen || 'Ocultar diferenciais'}
-            >
-              <span class="accordion-toggle-left">
-                <span class="accordion-toggle-dot" aria-hidden="true"></span>
-                <span class="accordion-label-text">{item.accordionLabel || 'Ver compromissos e diferenciais'}</span>
-              </span>
-              <span class="accordion-chevron-circle" aria-hidden="true">
-                <svg class="accordion-chevron-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="6 9 12 15 18 9"></polyline>
-                </svg>
-              </span>
-            </button>
-
-            <div
-              id={`accordion-panel-${item.id}${suffix}`}
-              class="fundamento-accordion-panel"
-              role="region"
-              aria-labelledby={`accordion-btn-${item.id}${suffix}`}
-            >
-              <div class="fundamento-accordion-inner">
-                <ul class="fundamento-highlights-list">
-                  {item.highlights.map((hl, h) => (
-                    <li>
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C88A3B" stroke-width="2.5" class="hl-check-icon">
-                        <polyline points="20 6 9 17 4 12"></polyline>
-                      </svg>
-                      <span {...ed(`highlight${i + 1}x${h + 1}`)}>{hl}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      ))}
+<section class="secao mvv" id="fundamentos">
+  <div class="recorta"><Emblema x={-4} y={24} raio={24} /></div>
+  <div class="caixa">
+    <p class="chapeu chapeu--centro"><span {...ed('eyebrow')}>{t('eyebrow')}</span></p>
+    <h2 class="titulo titulo--centro"><span {...ed('title')}>{t('title')}</span> <em {...ed('titleHighlight')}>{t('titleHighlight')}</em></h2>
+    <p class="lide lide--centro" {...ed('subtitle')}>{t('subtitle')}</p>
+    <div class="dif-cards">
+      <ul>
+        {(['bussola', 'grafico', 'escudo'] as const).map((icone, i) => (
+          <li>
+            <i><Icone nome={icone} /></i>
+            <h3 {...ed(`itemTitle${i + 1}`)}>{t(`itemTitle${i + 1}`)}</h3>
+            {i < 2 ? <p {...ed(`itemDesc${i + 1}`)}>{t(`itemDesc${i + 1}`)}</p> : (
+              <div class="mvv-valores">{[1, 2, 3, 4, 5, 6].map((n) => <p><Icone nome="certo" traco={2} /><span {...ed(`value${n}`)}>{t(`value${n}`)}</span></p>)}</div>
+            )}
+          </li>
+        ))}
+      </ul>
     </div>
-  </Container>
-
-  <!-- Transição Orgânica Sutil (entrega no fundo Dark Navy da próxima seção) -->
-  <OrganicTransition position="bottom" fill="#01243E" direction="sweep-a" height={32} />
+  </div>
+  <Recorte fundo="#f1d8ad" cor="var(--tinta)" para="#triade" />
 </section>
 
-<script is:inline>
-  (() => {
-    const initFundamentosAccordions = () => {
-      const toggles = document.querySelectorAll('.fundamento-accordion-toggle');
-      toggles.forEach((btn) => {
-        if (btn.dataset.initialized === 'true') return;
-        btn.dataset.initialized = 'true';
-
-        btn.addEventListener('click', (e) => {
-          e.preventDefault();
-          const box = btn.closest('.fundamento-accordion-box');
-          if (!box) return;
-
-          const panel = box.querySelector('.fundamento-accordion-panel');
-          const labelEl = btn.querySelector('.accordion-label-text');
-          const isExpanded = btn.getAttribute('aria-expanded') === 'true';
-
-          if (isExpanded) {
-            btn.setAttribute('aria-expanded', 'false');
-            btn.classList.remove('is-open');
-            panel?.classList.remove('is-open');
-            if (labelEl) {
-              const closedLabel = btn.getAttribute('data-label-closed');
-              if (closedLabel) labelEl.textContent = closedLabel;
-            }
-          } else {
-            btn.setAttribute('aria-expanded', 'true');
-            btn.classList.add('is-open');
-            panel?.classList.add('is-open');
-            if (labelEl) {
-              const openLabel = btn.getAttribute('data-label-open');
-              if (openLabel) labelEl.textContent = openLabel;
-            }
-          }
-        });
-      });
-    };
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initFundamentosAccordions);
-    } else {
-      initFundamentosAccordions();
-    }
-    document.addEventListener('astro:page-load', initFundamentosAccordions);
-  })();
-</script>
-
 <style>
-  .section-fundamentos-final {
-    position: relative;
-    padding: 95px 0 100px;
-    background-color: var(--final-bg-sand, #F6DAAA);
-    overflow: hidden;
-  }
-
-  .fundamentos-cards-grid {
-    position: relative;
-    z-index: 2;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 28px;
-    margin-top: 48px;
-  }
-
-  @media (max-width: 991px) {
-    .fundamentos-cards-grid {
-      grid-template-columns: 1fr;
-      gap: 24px;
-    }
-  }
-
-  .fundamento-card-single {
-    background: #FFFFFF;
-    border-radius: 20px;
-    padding: 36px 30px 28px;
-    border: 1px solid rgba(200, 138, 59, 0.25);
-    box-shadow: 0 8px 24px -4px rgba(11, 27, 44, 0.06);
-    display: flex;
-    flex-direction: column;
-    transition: all 300ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .fundamento-card-single:hover {
-    transform: translateY(-6px);
-    border-color: rgba(200, 138, 59, 0.65);
-    box-shadow: 0 18px 38px -6px rgba(1, 24, 45, 0.12), 0 0 16px -2px rgba(200, 138, 59, 0.25);
-  }
-
-  .fundamento-card-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 20px;
-  }
-
-  .fundamento-icon-badge {
-    width: 48px;
-    height: 48px;
-    border-radius: 9999px;
-    background: var(--final-gold-gradient, linear-gradient(135deg, #CB9857 0%, #B87B2E 100%));
-    color: #FFFFFF;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 14px rgba(184, 123, 46, 0.35);
-    transition: transform 280ms ease;
-  }
-
-  .fundamento-card-single:hover .fundamento-icon-badge {
-    transform: scale(1.08);
-  }
-
-  .fundamento-tag-pill {
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--final-gold-dark, #9A621D);
-    background: rgba(200, 138, 59, 0.12);
-    padding: 5px 12px;
-    border-radius: 9999px;
-    border: 1px solid rgba(200, 138, 59, 0.25);
-  }
-
-  .fundamento-card-title {
-    font-size: 24px;
-    font-weight: 800;
-    color: #0B1B2C;
-    margin: 0 0 12px;
-    letter-spacing: -0.02em;
-  }
-
-  .fundamento-card-desc {
-    font-size: 14.5px;
-    color: #4A5568;
-    line-height: 1.62;
-    margin: 0 0 24px;
-    text-align: left !important;
-    text-justify: inter-word;
-    hyphens: auto;
-    -webkit-hyphens: auto;
-  }
-
-  /* Sanfona / Acordeão dos Itens com Check */
-  .fundamento-accordion-box {
-    margin-top: auto;
-    width: 100%;
-  }
-
-  .fundamento-accordion-toggle {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 16px 0 6px;
-    background: transparent;
-    border: none;
-    border-top: 1px solid #EDE7DD;
-    cursor: pointer;
-    text-align: left;
-    transition: border-color 260ms ease, background-color 260ms ease;
-    user-select: none;
-  }
-
-  .fundamento-accordion-toggle:hover {
-    border-top-color: #C88A3B;
-  }
-
-  .fundamento-accordion-toggle.is-open {
-    border-top-color: #C88A3B;
-    padding-bottom: 10px;
-  }
-
-  .accordion-toggle-left {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .accordion-toggle-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 9999px;
-    background: #C88A3B;
-    transition: transform 250ms ease, background-color 250ms ease;
-  }
-
-  .fundamento-accordion-toggle:hover .accordion-toggle-dot,
-  .fundamento-accordion-toggle.is-open .accordion-toggle-dot {
-    transform: scale(1.3);
-    background: #9A621D;
-  }
-
-  .accordion-label-text {
-    font-size: 12.5px;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--final-gold-dark, #9A621D);
-    transition: color 250ms ease;
-  }
-
-  .fundamento-accordion-toggle:hover .accordion-label-text {
-    color: #01243E;
-  }
-
-  .accordion-chevron-circle {
-    width: 28px;
-    height: 28px;
-    border-radius: 9999px;
-    background: rgba(200, 138, 59, 0.1);
-    border: 1px solid rgba(200, 138, 59, 0.25);
-    color: #9A621D;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 280ms cubic-bezier(0.16, 1, 0.3, 1);
-    flex-shrink: 0;
-  }
-
-  .fundamento-accordion-toggle:hover .accordion-chevron-circle {
-    background: rgba(200, 138, 59, 0.2);
-    border-color: #C88A3B;
-    transform: scale(1.06);
-    color: #01243E;
-  }
-
-  .fundamento-accordion-toggle.is-open .accordion-chevron-circle {
-    background: var(--final-gold-gradient, linear-gradient(135deg, #CB9857 0%, #B87B2E 100%));
-    border-color: #B87B2E;
-    color: #FFFFFF;
-    box-shadow: 0 2px 8px rgba(184, 123, 46, 0.3);
-  }
-
-  .accordion-chevron-icon {
-    transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .fundamento-accordion-toggle.is-open .accordion-chevron-icon {
-    transform: rotate(180deg);
-  }
-
-  .fundamento-accordion-panel {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 320ms cubic-bezier(0.16, 1, 0.3, 1), opacity 240ms ease;
-    opacity: 0;
-  }
-
-  .fundamento-accordion-panel.is-open {
-    grid-template-rows: 1fr;
-    opacity: 1;
-  }
-
-  .fundamento-accordion-inner {
-    overflow: hidden;
-  }
-
-  .fundamento-highlights-list {
-    list-style: none;
-    padding: 10px 0 6px;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .fundamento-highlights-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    font-size: 13.5px;
-    font-weight: 600;
-    color: #1E293B;
-    line-height: 1.45;
-  }
-
-  .fundamento-highlights-list li span {
-    text-align: left !important;
-    text-justify: inter-word;
-    hyphens: auto;
-    -webkit-hyphens: auto;
-  }
-
-  .hl-check-icon {
-    flex-shrink: 0;
-    margin-top: 2px;
+  .mvv { z-index: 1; padding: 6.2rem 0 6.4rem; background: linear-gradient(90deg, #f8e6cb, #edd1a1); }
+  .mvv :global(.emblema) { color: rgb(224 160 70 / .2); }
+  .mvv .chapeu, .mvv .titulo em { color: #7d4f1d; }
+  .mvv .titulo { margin-top: 1rem; }
+  .mvv .lide { max-width: 44rem; margin: 1.1rem auto 0; color: #40505a; }
+  .mvv ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; margin: 3rem 0 0; padding: 0; list-style: none; }
+  .mvv li { padding: 2rem 2rem 2.1rem; border: 1px solid rgb(145 95 40 / .1); border-radius: 1.25rem; background: #fff; }
+  .mvv i { display: grid; place-items: center; width: 3.1rem; height: 3.1rem; border-radius: 50%; background: var(--marinho); color: var(--ouro); }
+  .mvv i :global(svg) { width: 1.5rem; }
+  .mvv h3 { margin: 1.3rem 0 .9rem; color: var(--tinta); font: 600 1.85rem/2.3rem var(--serifa); letter-spacing: -.03em; }
+  .mvv li p { margin: 0; color: var(--texto); font-size: 1.09rem; line-height: 1.7rem; text-align: left; hyphens: manual; }
+  .mvv-valores { display: grid; gap: .5rem; }
+  .mvv-valores p { display: flex; align-items: center; gap: .7rem; color: var(--tinta); font-size: 1.03rem; font-weight: 500; line-height: 1.5rem; }
+  .mvv-valores :global(svg) { flex: none; width: 1.15rem; color: var(--ouro-escuro); transition: translate .3s var(--curva); }
+  @media (hover: hover) { .mvv-valores p:hover :global(svg) { translate: .2rem 0; } }
+  @media (max-width: 1023px) {
+    .mvv { padding: 4.75rem 0 5.25rem; }
+    .mvv .lide { margin-top: .9rem; }
+    .mvv ul { grid-template-columns: 1fr; gap: 1rem; margin-top: 2rem; }
+    .mvv li { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr); align-items: center; gap: .9rem 1rem; padding: 1.5rem; }
+    .mvv h3 { margin: 0; font-size: 1.6rem; }
+    .mvv li > :nth-child(3) { grid-column: 1 / -1; }
+    .mvv li p { font-size: 1.0625rem; }
   }
 </style>

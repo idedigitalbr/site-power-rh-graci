@@ -1,0 +1,38 @@
+---
+// Topo da solução: texto à esquerda e a foto entrando pela direita, no tema da página.
+import Cta from '../ui/Cta.astro';
+import Emblema from '../ui/Emblema.astro';
+import Icone from '../ui/Icone.astro';
+import Recorte from '../ui/Recorte.astro';
+import Selo from '../ui/Selo.astro';
+import { servicosDetalhadosOficiais } from '../../data/servicosOficiais';
+import { fotoSolucao, solucoes, type SlugSolucao, type Textos } from '../../data/solucoesContent';
+
+interface Props { slug: SlugSolucao; s: Textos }
+const { slug, s: { t, ed, values } } = Astro.props;
+const { chave, altTopo } = solucoes[slug];
+---
+<section class="secao topo slc-topo" id="inicio-solucao">
+  <div class="recorta">
+    <Emblema x={-9.5} y={31.1} raio={20.5} lado="esquerda" />
+    <picture class="slc-topo-foto">
+      <source media="(max-width: 1023px)" srcset={fotoSolucao(values.heroPhotoMobile ?? values.heroPhoto, `topo-${chave}-celular`)} />
+      <img src={fotoSolucao(values.heroPhoto, `topo-${chave}`)} width="1220" height="971" alt={altTopo} fetchpriority="high" decoding="async" {...ed('heroPhoto')} />
+    </picture>
+  </div>
+  <div class="caixa">
+    <div class="topo-texto">
+      <p class="chapeu"><span {...ed('eyebrow')}>{t('eyebrow')}</span></p>
+      <h1 class="titulo">
+        {t('heroPrefix') && <span {...ed('heroPrefix')}>{t('heroPrefix')}</span>} <em {...ed('heroHighlight')}>{t('heroHighlight')}</em> {t('heroSuffix') && <span {...ed('heroSuffix')}>{t('heroSuffix')}</span>}
+      </h1>
+      <p class="lide" {...ed('heroLead')}>{t('heroLead')}</p>
+      <div class="slc-topo-acoes">
+        <Cta href={servicosDetalhadosOficiais[slug].hero.ctaHref} cor="tema" data-especialista><span {...ed('heroCta')}>{t('heroCta')}</span></Cta>
+        <a class="slc-topo-link" href="#frentes">Conhecer as soluções<Icone nome="abaixo" /></a>
+      </div>
+    </div>
+    <Selo class="slc-topo-selo" />
+  </div>
+  <Recorte fundo="var(--topo-fundo)" cor="var(--topo-ouro)" para="#desafios" />
+</section>

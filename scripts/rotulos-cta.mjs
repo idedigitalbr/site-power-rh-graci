@@ -8,18 +8,20 @@ const client = new EmDashClient(token ? { baseUrl, token } : { baseUrl, devBypas
 
 // Só valores iguais por inteiro: textos corridos que citam estas palavras não mudam.
 const trocas = new Map([
-  ['ADVISOR ESTRATÉGICO', 'FALAR COM A ESPECIALISTA'],
-  ['ADVISOR ESTRATÉGICO →', 'FALAR COM A ESPECIALISTA →'],
-  ['ENTRAR EM CONTATO', 'FALAR COM A ESPECIALISTA'],
+  ['FALAR COM A ESPECIALISTA', 'Falar com a especialista'],
+  ['FALAR COM A ESPECIALISTA →', 'Falar com a especialista'],
+  ['ADVISOR ESTRATÉGICO', 'Falar com a especialista'],
+  ['ADVISOR ESTRATÉGICO →', 'Falar com a especialista'],
+  ['ENTRAR EM CONTATO', 'Falar com a especialista'],
   ['Entrar em contato', 'Falar com a especialista'],
-  ['CONVERSAR SOBRE ESTA SOLUÇÃO', 'FALAR COM A ESPECIALISTA'],
-  ['FALAR COM A POWERRH', 'FALAR COM A ESPECIALISTA'],
+  ['CONVERSAR SOBRE ESTA SOLUÇÃO', 'Falar com a especialista'],
+  ['FALAR COM A POWERRH', 'Falar com a especialista'],
   ['Fale com a nossa especialista', 'Falar com a especialista'],
-  ['SOLICITAR DIAGNÓSTICO →', 'FALAR COM A ESPECIALISTA →'],
-  ['SOLICITAR REUNIÃO DE DIAGNÓSTICO →', 'FALAR COM A ESPECIALISTA →'],
+  ['SOLICITAR DIAGNÓSTICO →', 'Falar com a especialista'],
+  ['SOLICITAR REUNIÃO DE DIAGNÓSTICO →', 'Falar com a especialista'],
   ['Solicite uma Reunião de Diagnóstico', 'Falar com a especialista'],
   ['AGENDAMENTO EXECUTIVO', 'ATENDIMENTO ESTRATÉGICO'],
-  ['IR PARA CONTATO E DIAGNÓSTICO →', 'FALAR COM A ESPECIALISTA →'],
+  ['IR PARA CONTATO E DIAGNÓSTICO →', 'Falar com a especialista'],
 ]);
 let total = 0;
 for (const { slug } of await client.collections()) {

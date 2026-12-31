@@ -1,47 +1,53 @@
 ---
-import { editor } from '../../lib/cms';
-import Container from '../ui/Container.astro';
-import { sobrePropostaOficial } from '../../data/servicosOficiais';
-import { instanceSuffix } from '../../lib/sectionInstances';
-const suffix = instanceSuffix(typeof Astro.props.instanceId === 'string' ? Astro.props.instanceId : undefined);
-const proposta = { ...sobrePropostaOficial, eyebrow: Astro.props.eyebrow ?? sobrePropostaOficial.eyebrow, title: Astro.props.title ?? sobrePropostaOficial.title, tagline: Astro.props.tagline ?? 'Advisory de Negócios e Consultoria em Desenvolvimento Humano e Organizacional (DHO).', paragraphs: sobrePropostaOficial.paragraphs.map((value, index) => Astro.props[`paragraph${index + 1}`] ?? value) };
-const ed = editor(Astro.props.ed);
+// Sobre 2 — A PowerRH: apresentação da empresa, com o restante do texto em "Ver mais".
+import Emblema from '../ui/Emblema.astro';
+import { textosSobre } from '../../data/sobreContent';
+import type { Section } from '../../lib/cms';
+
+interface Props { dados: Section }
+const { dados } = Astro.props;
+const { ed } = dados;
+const t = textosSobre('proposta', dados);
 ---
-<section id={`sobre-powerrh${suffix}`} class="sobre-proposta">
-  <Container size="wide">
-    <div class="proposta-layout">
-      <div class="proposta-intro">
-        <span class="proposta-eyebrow" {...ed('eyebrow')}>{proposta.eyebrow}</span>
-        <h2 {...ed('title')}>{proposta.title}</h2>
-        <div class="proposta-mark" aria-hidden="true"></div>
-        <p {...ed('tagline')}>{proposta.tagline}</p>
-      </div>
-      <div class="proposta-textos">
-        <p class="proposta-lead" {...ed('paragraph1')}>{proposta.paragraphs[0]}</p>
-        <details class="proposta-mais">
-          <summary>Ver mais</summary>
-          {proposta.paragraphs.slice(1).map((paragraph, i) => (
-            <p {...ed(`paragraph${i + 2}`)}>{paragraph}</p>
-          ))}
-        </details>
-      </div>
+<section class="secao pro" id="sobre-powerrh">
+  <div class="recorta"><Emblema x={-9} y={14} raio={21} lado="esquerda" /></div>
+  <div class="caixa pro-grade">
+    <div>
+      <p class="chapeu"><span {...ed('eyebrow')}>{t('eyebrow')}</span></p>
+      <h2 class="titulo"><span {...ed('title')}>{t('title')}</span> <br /><em {...ed('titleHighlight')}>{t('titleHighlight')}</em></h2>
     </div>
-  </Container>
+    <div class="pro-texto">
+      <p class="lide" {...ed('paragraph1')}>{t('paragraph1')}</p>
+      <details class="proposta-mais">
+        <summary><span class="pro-abrir">Ver mais</span><span class="pro-fechar">Ver menos</span></summary>
+        <p class="lide" {...ed('paragraph2')}>{t('paragraph2')}</p>
+        <p class="lide" {...ed('paragraph3')}>{t('paragraph3')}</p>
+      </details>
+    </div>
+  </div>
 </section>
+
 <style>
-  .sobre-proposta { position:relative; background:#FAF7F2; padding:clamp(64px,8vw,116px) 0; }
-  .proposta-layout { display:grid; grid-template-columns:minmax(240px,.85fr) minmax(0,1.15fr); gap:clamp(36px,6vw,100px); align-items:start; }
-  .proposta-intro { position:sticky; top:110px; }
-  .proposta-eyebrow { display:block; font-size:12px; letter-spacing:.16em; color:#A57232; font-weight:800; margin-bottom:16px; }
-  .proposta-intro h2 { font-size:clamp(29px,3.2vw,48px); line-height:1.17; letter-spacing:-.035em; color:#01243E; font-weight:800; margin:0; }
-  .proposta-mark { width:54px; height:2px; background:#C88A3B; margin:26px 0; }
-  .proposta-intro p { color:#526273; line-height:1.7; font-size:16px; text-align: left; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; }
-  .proposta-textos { border-left:1px solid rgba(200,138,59,.35); padding-left:clamp(24px,3.5vw,50px); }
-  .proposta-textos p { color:#455363; font-size:clamp(15px,1.25vw,17px); line-height:1.9; margin:0 0 25px; text-align: left; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; }
-  .proposta-textos p:last-child { margin-bottom:0; }
-  .proposta-textos .proposta-lead { font-size:clamp(17px,1.45vw,20px); color:#092238; font-weight:500; line-height:1.75; text-align: left; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; }
-  @media(max-width:800px) { .proposta-layout { grid-template-columns:1fr; gap:30px; } .proposta-intro { position:static; } .proposta-textos { padding-left:20px; } }
-  .proposta-mais summary { cursor:pointer; color:#9A621D; font-weight:700; margin-bottom:22px; }
-  .proposta-mais[open] summary { font-size:0; }
-  .proposta-mais[open] summary::after { content:'Ver menos'; font-size:16px; }
+  .pro { padding: 5.6rem 0; background: var(--creme); }
+  .pro-grade { display: grid; grid-template-columns: 34rem minmax(0, 1fr); gap: 4rem; }
+  .pro .titulo { margin-top: 1.3rem; font-size: 2.55rem !important; line-height: 3.3rem !important; }
+  .pro-texto { padding-top: 2.35rem; }
+  .pro .lide { font-size: 1.15rem; }
+  .pro summary { display: inline-flex; align-items: center; gap: .6rem; margin-top: 1.1rem; padding: .4rem 0; color: var(--ouro-escuro); font-weight: 600; cursor: pointer; list-style: none; }
+  .pro summary::-webkit-details-marker { display: none; }
+  .pro summary::after { content: ''; width: .5rem; height: .5rem; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; translate: 0 -.15rem; transition: rotate .3s, translate .3s; }
+  .pro summary:hover::after { translate: 0 .05rem; }
+  .pro [open] summary::after { rotate: 225deg; translate: 0 .15rem; }
+  .pro-fechar, .pro [open] .pro-abrir { display: none; }
+  .pro [open] .pro-fechar { display: inline; }
+  .pro details .lide { padding-top: 1.1rem; }
+  @media (max-width: 1160px) and (min-width: 1024px) { .pro-grade { grid-template-columns: 31rem minmax(0, 1fr); gap: 2.5rem; } .pro .titulo { font-size: 2.2rem !important; line-height: 2.9rem !important; } }
+  @media (max-width: 1023px) {
+    .pro { padding: 4rem 0; }
+    .pro-grade { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+    .pro .titulo { margin-top: .9rem; font-size: clamp(1.4rem, 6.8vw, 2.55rem) !important; line-height: 1.25 !important; }
+    .pro-texto { padding-top: 0; }
+    .pro .lide { font-size: 1.0625rem; }
+    .pro summary { min-height: 2.75rem; margin-top: .4rem; }
+  }
 </style>

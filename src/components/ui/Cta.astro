@@ -1,0 +1,12 @@
+---
+// Botão de chamada: retângulo arredondado com a seta no círculo.
+// Links do WhatsApp abrem o pré-formulário (EspecialistaModal).
+import Icone from './Icone.astro';
+interface Props { href: string; cor?: 'marinho' | 'dourado' | 'tema'; menor?: boolean; class?: string; [attr: string]: unknown }
+const { href, cor = 'marinho', menor = false, class: classe, ...resto } = Astro.props;
+const externo = /^https?:/.test(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+---
+<a href={href} class:list={['cta', `cta--${cor}`, menor && 'cta--menor', classe]} {...externo} {...resto}>
+  <span class="cta-texto"><slot /></span>
+  <span class="cta-seta"><Icone nome="seta" /></span>
+</a>
