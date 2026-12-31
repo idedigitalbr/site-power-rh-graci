@@ -33,6 +33,8 @@ O carrossel do topo tem dois slides, e cada um muda a página inteira: `data-tem
 ## Páginas de soluções
 Estilos em `src/styles/solucoes.css` (`.slc-*`), peças em `src/components/servicos/` e textos e fotos de reserva em `src/data/solucoesContent.ts`. As seções alternam fundo creme, marinho e dourado, e cada página tem uma composição própria.
 
+**Regra (31/12/2026):** "Para quem é" é sempre a terceira seção, contando o topo (topo, "Quando investir em…", "Para quem é"), com um card por público (`SolPublico.astro`). Vale também para páginas de soluções novas.
+
 ## Movimento
 - `src/styles/movimento.css`: hover, clique, abrir e fechar, troca de página e profundidade. `src/scripts/movimento.ts`: entrada pela rolagem e contadores. `src/scripts/autoplay.ts`: relógio dos carrosséis.
 - Animar só `opacity`, `translate`, `scale` e `rotate`. Card novo entra nas listas de seletores desses arquivos.

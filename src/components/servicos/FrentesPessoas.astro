@@ -1,5 +1,5 @@
 ---
-// Pessoas: engenharia de equipes com foto, lideranças com o público atendido e performance em etapas.
+// Pessoas: engenharia de equipes com foto, lideranças e performance em etapas.
 import Cta from '../ui/Cta.astro';
 import Emblema from '../ui/Emblema.astro';
 import Icone from '../ui/Icone.astro';
@@ -9,8 +9,8 @@ import FotoFrente from './FotoFrente.astro';
 import { homeContent } from '../../data/homeContent';
 import type { Textos } from '../../data/solucoesContent';
 
-interface Props { s: Textos; publico: Textos }
-const { s, publico: p } = Astro.props;
+interface Props { s: Textos }
+const { s } = Astro.props;
 const { t, ed } = s;
 ---
 <section class="secao slc slc--claro" id="frentes">
@@ -21,20 +21,6 @@ const { t, ed } = s;
       <article class="slc-card slc-card--foto"><Frente s={s} n={1} /><FotoFrente s={s} n={1} foto="engenharia" /></article>
       <article class="slc-card slc-card--ouro slc-card--dividido">
         <Frente s={s} n={2}><Cta href={homeContent.cta.ctaUrl} menor data-especialista>{homeContent.cta.ctaText}</Cta></Frente>
-        <div>
-          <p class="chapeu"><span {...p.ed('audienceEyebrow')}>{p.t('audienceEyebrow')}</span></p>
-          <ul class="slc-itens">
-            {(['bussola', 'camadas', 'pessoas'] as const).map((icone, i) => (
-              <li>
-                <i><Icone nome={icone} /></i>
-                <div>
-                  <h4 {...p.ed(`audienceRole${i + 1}`)}>{p.t(`audienceRole${i + 1}`)}</h4>
-                  <p {...p.ed(`audienceDesc${i + 1}`)}>{p.t(`audienceDesc${i + 1}`)}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
       </article>
     </div>
   </div>

@@ -532,6 +532,16 @@
      "type": "string"
     },
     {
+     "slug": "more_text",
+     "label": "Texto do botão",
+     "type": "string"
+    },
+    {
+     "slug": "more_url",
+     "label": "Link do botão",
+     "type": "string"
+    },
+    {
      "slug": "photo1",
      "label": "Foto 1 do mosaico",
      "type": "image"
@@ -968,6 +978,11 @@
      "type": "string"
     },
     {
+     "slug": "solution_sub1x4",
+     "label": "Pilar 1 — subitem 4",
+     "type": "string"
+    },
+    {
      "slug": "solution_title2",
      "label": "Pilar 2 — título",
      "type": "string"
@@ -1349,6 +1364,11 @@
      "type": "text"
     },
     {
+     "slug": "milestone_logo1",
+     "label": "Marco 1 — logotipo",
+     "type": "image"
+    },
+    {
      "slug": "milestone_date2",
      "label": "Marco 2 — período",
      "type": "string"
@@ -1362,6 +1382,11 @@
      "slug": "milestone_desc2",
      "label": "Marco 2 — descrição",
      "type": "text"
+    },
+    {
+     "slug": "milestone_logo2",
+     "label": "Marco 2 — logotipo",
+     "type": "image"
     },
     {
      "slug": "milestone_date3",
@@ -1379,6 +1404,11 @@
      "type": "text"
     },
     {
+     "slug": "milestone_logo3",
+     "label": "Marco 3 — logotipo",
+     "type": "image"
+    },
+    {
      "slug": "milestone_date4",
      "label": "Marco 4 — período",
      "type": "string"
@@ -1392,6 +1422,11 @@
      "slug": "milestone_desc4",
      "label": "Marco 4 — descrição",
      "type": "text"
+    },
+    {
+     "slug": "milestone_logo4",
+     "label": "Marco 4 — logotipo",
+     "type": "image"
     },
     {
      "slug": "training_title",
@@ -1958,6 +1993,16 @@
      "type": "text"
     },
     {
+     "slug": "audience_role4",
+     "label": "Público 4 — nome",
+     "type": "string"
+    },
+    {
+     "slug": "audience_desc4",
+     "label": "Público 4 — descrição",
+     "type": "text"
+    },
+    {
      "slug": "method_photo",
      "label": "Como trabalhamos — foto",
      "type": "image"
@@ -2115,6 +2160,21 @@
      "slug": "audience_eyebrow",
      "label": "Para quem é — chamada",
      "type": "string"
+    },
+    {
+     "slug": "audience_heading",
+     "label": "Para quem é — título",
+     "type": "string"
+    },
+    {
+     "slug": "audience_heading_highlight",
+     "label": "Para quem é — título, destaque",
+     "type": "string"
+    },
+    {
+     "slug": "audience_subtitle",
+     "label": "Para quem é — descrição",
+     "type": "text"
     },
     {
      "slug": "audience_role1",
@@ -3145,7 +3205,9 @@
      "stat_number1": "30+",
      "stat_label1": "anos de experiência executiva",
      "stat_number2": "2.000+",
-     "stat_label2": "colaboradores em uma operação sob sua gestão"
+     "stat_label2": "colaboradores em uma operação sob sua gestão",
+     "more_text": "Saiba mais",
+     "more_url": "/sobre"
     }
    }
   ],
@@ -3228,6 +3290,7 @@
      "solution_sub1x1": "Planejamento estratégico",
      "solution_sub1x2": "Governança e sucessão familiar",
      "solution_sub1x3": "Cultura organizacional",
+     "solution_sub1x4": "Gestão de Pessoas",
      "solution_url2": "/servicos/pessoas-lideranca-performance",
      "solution_sub2x1": "Engenharia de equipes",
      "solution_sub2x2": "Desenvolvimento de lideranças e líderes de líderes",
@@ -3437,6 +3500,8 @@
      "audience_desc2": "Precisam alinhar papéis e preparar a continuidade do negócio.",
      "audience_role3": "CEOs e diretores",
      "audience_desc3": "Precisam conectar estratégia, cultura e pessoas.",
+     "audience_role4": "Líderes seniores de RH",
+     "audience_desc4": "Precisam conectar as práticas de RH às prioridades do negócio.",
      "question1": "Advisory de Negócios é apenas consultoria de RH?",
      "answer1": "Não. A atuação considera a empresa como um sistema integrado: pessoas, cultura, processos, estrutura e resultados.",
      "question2": "A sucessão familiar faz parte deste pilar?",
@@ -3462,6 +3527,9 @@
      "scenario_heading": "Quando investir em",
      "scenario_heading_highlight": "liderança e performance?",
      "audience_eyebrow": "PARA QUEM É",
+     "audience_heading": "Quem pode",
+     "audience_heading_highlight": "se beneficiar?",
+     "audience_subtitle": "Atuação adaptada ao contexto de cada empresa.",
      "faq_eyebrow": "DÚVIDAS FREQUENTES",
      "faq_title": "Perguntas sobre",
      "faq_title_highlight": "liderança e performance",

@@ -537,6 +537,11 @@ export const servicosDetalhadosOficiais = {
           "role": "CEOs e diretores",
           "challenge": "Precisam conectar estratégia, cultura e pessoas.",
           "transformation": "Maior clareza e acompanhamento das decisões de gestão."
+        },
+        {
+          "role": "Líderes seniores de RH",
+          "challenge": "Precisam conectar as práticas de RH às prioridades do negócio.",
+          "transformation": "Práticas alinhadas às prioridades do negócio."
         }
       ]
     },

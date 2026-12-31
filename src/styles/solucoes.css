@@ -46,7 +46,7 @@
 .slc-itens i { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid rgb(145 95 40 / .32); border-radius: 50%; color: var(--ouro-escuro); }
 .slc-itens i svg { width: 1.3rem; }
 .escuro .slc-itens i { border-color: rgb(235 197 141 / .45); background: #122938; color: var(--ouro); }
-.slc-itens :is(h3, h4) { margin: 0 0 .35rem; color: var(--tinta); font: 600 1.2rem/1.65rem var(--sem-serifa); letter-spacing: 0; }
+.slc-itens h3 { margin: 0 0 .35rem; color: var(--tinta); font: 600 1.2rem/1.65rem var(--sem-serifa); letter-spacing: 0; }
 .slc-itens p { margin: 0; color: var(--texto); font-size: 1.06rem; line-height: 1.62rem; text-align: left; hyphens: manual; }
 .escuro .slc-itens h3 { color: #fff; }
 .escuro .slc-itens p { color: #b8c7cf; }
@@ -87,8 +87,10 @@
 .slc-card--foto .slc-foto img { position: absolute; inset: 0; }
 .slc-card--foto .slc-foto { position: relative; }
 .slc-card--inverso .slc-foto { order: -1; }
-.slc-card--dividido { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; padding-right: 2.8rem; }
-.slc-card--dividido .slc-itens li:last-child { padding-bottom: 0; }
+/* Texto à esquerda e o que inclui à direita. */
+.slc-card--dividido > .slc-frente { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); justify-items: start; column-gap: 4rem; }
+.slc-card--dividido .chapeu { margin: 0; }
+.slc-card--dividido .slc-checks { grid-area: 1 / 2 / span 4; align-self: center; margin: 0; }
 .slc-foto-selo { position: relative; }
 .slc-foto-selo .slc-foto { height: 33rem; }
 .slc-botao { display: flex; justify-content: center; margin-top: 2.6rem; }
@@ -111,10 +113,11 @@
 
 /* ---------- Para quem é ---------- */
 .slc-perfis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; margin: 0; padding: 0; list-style: none; }
+.slc-perfis--4 { grid-template-columns: repeat(4, 1fr); }
 .slc-perfis li { padding: 2rem 1.9rem 2.1rem; border: 1px solid rgb(145 95 40 / .12); border-radius: 1.2rem; background: #fff; }
 .slc-perfis i { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--marinho); color: var(--ouro); }
 .slc-perfis i svg { width: 1.35rem; }
-.slc-perfis h3 { margin: 1.3rem 0 .6rem; color: var(--tinta); font: 600 1.45rem/1.9rem var(--serifa); letter-spacing: -.025em; }
+.slc-perfis h3 { text-wrap: balance; margin: 1.3rem 0 .6rem; color: var(--tinta); font: 600 1.45rem/1.9rem var(--serifa); letter-spacing: -.025em; }
 .slc-perfis p { margin: 0; color: var(--texto); font-size: 1.06rem; line-height: 1.6rem; text-align: left; hyphens: manual; }
 
 /* ---------- Como trabalhamos ---------- */
@@ -184,11 +187,9 @@
 
   .slc-frente > h3 { margin-top: .9rem; font-size: 1.62rem; line-height: 2.05rem; }
   .slc-card > .slc-frente { padding: 1.8rem 1.4rem 1.9rem; }
-  .slc-card--foto, .slc-card--dividido, .slc-cards--par { grid-template-columns: minmax(0, 1fr); }
+  .slc-card--foto, .slc-card--dividido > .slc-frente, .slc-cards--par { grid-template-columns: minmax(0, 1fr); }
   .slc-card--foto .slc-foto { order: -1; min-height: 0; height: auto; aspect-ratio: 1.45; }
-  .slc-card--dividido { padding: 0 1.4rem 1.9rem; }
-  .slc-card--dividido > .slc-frente { padding-inline: 0; }
-  .slc-card--dividido .chapeu { margin-top: .8rem; }
+  .slc-card--dividido .slc-checks { grid-area: auto; margin-top: 1.5rem; }
   .slc-foto-selo { order: -1; }
   .slc-foto-selo .slc-foto { height: auto; aspect-ratio: 1.2; }
   .slc-org { gap: 2.2rem .9rem; padding: 1.8rem 1.1rem; }
@@ -196,7 +197,7 @@
   .slc-org > span:not(.slc-org-topo, .slc-org-base)::before { top: -2.2rem; height: calc(2.2rem - 1px); }
   .slc-org > span:not(.slc-org-topo, .slc-org-base)::after { bottom: -2.2rem; height: calc(2.2rem - 1px); }
 
-  .slc-perfis { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
+  .slc-perfis, .slc-perfis--4 { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
   .slc-perfis li { display: flex; gap: 1rem; padding: 1.4rem 1.3rem; }
   .slc-perfis i { flex: none; }
   .slc-perfis h3 { margin: 0 0 .35rem; font-size: 1.3rem; line-height: 1.7rem; }
@@ -209,6 +210,7 @@
   .slc-metodo--pessoas .slc-graciete > div:last-child { padding: 1.5rem 1.4rem 1.6rem; }
 }
 @media (min-width: 640px) and (max-width: 1023px) {
+  .slc-perfis--4 { grid-template-columns: 1fr 1fr; }
   .slc-metodo--processos .slc-passos { grid-template-columns: 1fr 1fr; }
   .slc-metodo--processos .slc-passos li:nth-child(2)::before { display: none; }
 }

@@ -56,6 +56,7 @@ export const homeContent = {
     solutionSub1x1: 'Planejamento estratégico',
     solutionSub1x2: 'Governança e sucessão familiar',
     solutionSub1x3: 'Cultura organizacional',
+    solutionSub1x4: 'Gestão de Pessoas',
     solutionTitle2: 'Pessoas, Liderança e Performance',
     solutionUrl2: '/servicos/pessoas-lideranca-performance',
     solutionSub2x1: 'Engenharia de equipes',
@@ -124,6 +125,8 @@ export const homeContent = {
     statLabel1: 'anos de experiência executiva',
     statNumber2: '2.000+',
     statLabel2: 'colaboradores em uma operação sob sua gestão',
+    moreText: 'Saiba mais',
+    moreUrl: '/sobre',
   },
   depoimentos: {
     eyebrow: 'RECOMENDAÇÕES PROFISSIONAIS',

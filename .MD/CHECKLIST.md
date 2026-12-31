@@ -15,6 +15,17 @@
 
 **Ajustes da reunião de 19/11 (28/12/2026):** nova chamada “apoio de uma advisor estratégica”; “Mais de 30 anos transformando organizações”; categoria “Advisory de Negócios”; ícones no lugar de 01/02/03; frase do LinkedIn e “100% NDA” retirados; aviso dos formulários corrigido. Conferida a gravação: “Ver mais” na apresentação do Sobre, biografia da fundadora justificada, cards da Home sem o ícone principal e selo “Atuação em todo o Brasil” retirado. O formulário continua.
 
+## Atualização — 31/12/2026: ajustes nas soluções, na fundadora e na trajetória
+
+- [x] Home: item "Gestão de Pessoas" no card Advisory de Negócios e botão "Saiba mais" (leva a /sobre) na seção da fundadora.
+- [x] Sobre: logotipos da Extrafarma, da PowerRH, do Hospital Porto Dias e da ABRH-Pará na linha do tempo, tirados dos sites oficiais e trocáveis no painel.
+- [x] "Para quem é" passou a ser a terceira seção das três páginas de soluções, sempre em cards. Em Pessoas, o público saiu do card de lideranças e ganhou seção própria.
+- [x] Advisory: card novo "Líderes seniores de RH".
+- [x] Conferido de 320 a 1920 px, sem rolagem lateral nem erro no console.
+- [ ] **Edmundo:** validar a frase do card novo ("Precisam conectar as práticas de RH às prioridades do negócio."), escrita a partir do texto já aprovado de Processos.
+- [ ] **Edmundo/Graciete:** confirmar com as empresas a autorização de uso dos logotipos.
+- [ ] Site publicado: rodar o workflow "Atualizar conteúdo do site" para criar os campos novos no painel.
+
 ## Atualização — 31/12/2026: três páginas de soluções novas
 
 - [x] Advisory, Pessoas e Processos refeitas a partir das referências do Will, cada uma com composição própria: topo, desafios, frentes de atuação, para quem é, como trabalhamos, dúvidas e chamada final.

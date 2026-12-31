@@ -1,20 +1,24 @@
 ---
-// Para quem é: em cards (Advisory) ou em lista ao lado do título (Processos).
+// Para quem é: sempre a terceira seção das páginas de soluções, com um card por público.
 import Emblema from '../ui/Emblema.astro';
 import Icone from '../ui/Icone.astro';
 import Titulo from './Titulo.astro';
 import type { Textos } from '../../data/solucoesContent';
 
-interface Props { cards: boolean; s: Textos }
-const { cards, s } = Astro.props;
+interface Props { chave: 'advisory' | 'pessoas' | 'processos'; s: Textos }
+const { chave, s } = Astro.props;
 const { t, ed } = s;
-const icones = cards ? (['bussola', 'pessoas', 'grafico'] as const) : (['bussola', 'camadas', 'pessoas'] as const);
+const icones = ({
+  advisory: ['bussola', 'pessoas', 'grafico', 'gestor'],
+  pessoas: ['bussola', 'camadas', 'pessoas'],
+  processos: ['bussola', 'camadas', 'pessoas'],
+} as const)[chave];
 ---
 <section class="secao slc slc--dourado" id="para-quem">
   <div class="recorta"><Emblema x={2} y={16} raio={22} class="slc-emblema-ouro" /></div>
-  <div class:list={['caixa', !cards && 'slc-duas']}>
-    <Titulo s={s} chapeu="audienceEyebrow" titulo="audienceHeading" apoio="audienceSubtitle" centro={cards} />
-    <ul class={cards ? 'slc-perfis dif-cards' : 'slc-itens'}>
+  <div class="caixa">
+    <Titulo s={s} chapeu="audienceEyebrow" titulo="audienceHeading" apoio="audienceSubtitle" centro />
+    <ul class:list={['slc-perfis dif-cards', icones.length === 4 && 'slc-perfis--4']}>
       {icones.map((icone, i) => (
         <li>
           <i><Icone nome={icone} /></i>

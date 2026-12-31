@@ -1,8 +1,9 @@
 ---
 // S7 — Sobre a fundadora: mosaico com quatro fotos, biografia e números.
+import Cta from '../ui/Cta.astro';
 import Recorte from '../ui/Recorte.astro';
 import Selo from '../ui/Selo.astro';
-import { foto, textos } from '../../lib/homeSecao';
+import { foto, link, textos } from '../../lib/homeSecao';
 import type { Section } from '../../lib/cms';
 
 interface Props { dados: Section }
@@ -32,13 +33,14 @@ const fotos = [
       <ul>
         {[1, 2].map((n) => <li><strong {...ed(`statNumber${n}`)}>{t(`statNumber${n}`)}</strong><span {...ed(`statLabel${n}`)}>{t(`statLabel${n}`)}</span></li>)}
       </ul>
+      <Cta href={link(t('moreUrl'))} menor class="fun-mais"><span {...ed('moreText')}>{t('moreText')}</span></Cta>
     </div>
   </div>
   <Recorte fundo="var(--fun-fundo)" cor="var(--ouro-escuro)" para="#depoimentos" />
 </section>
 
 <style>
-  .fun { min-height: 45.3rem; background: var(--fun-fundo); z-index: 1; }
+  .fun { min-height: 45.3rem; padding-bottom: 4.5rem; background: var(--fun-fundo); z-index: 1; }
   .fun-grade { display: grid; grid-template-columns: 31.2rem minmax(0, 34.35rem); gap: 4.95rem; }
   .fun-fotos { position: relative; height: 40.4rem; }
   .fun-fotos img { position: absolute; border-radius: .9rem; object-fit: cover; }
@@ -57,6 +59,7 @@ const fotos = [
   .fun li { font-size: 1.01rem; line-height: 1.4rem; }
   .fun li:first-child { padding-right: 3rem; }
   .fun strong { display: block; margin-bottom: .75rem; color: var(--ouro-escuro); font: 600 2.83rem/2.3rem var(--serifa); letter-spacing: -.035em; }
+  .fun :global(.fun-mais) { margin-top: 2rem; }
   @media (max-width: 1160px) and (min-width: 1024px) { .fun-grade { gap: 3.5rem; } }
   @media (max-width: 1023px) {
     .fun { min-height: 0; padding: 4rem 0 5rem; }
