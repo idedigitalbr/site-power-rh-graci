@@ -79,7 +79,6 @@ export interface HomeFaq {
   status: string;
   eyebrow?: string;
   title?: string;
-  desc?: string;
   cta_text?: string;
   cta_url?: string;
   question1?: string;
@@ -110,25 +109,36 @@ export interface HomeDiagnostico {
   form_desc?: string;
   button_text?: string;
   security_text?: string;
-  help_placeholder?: string;
-  help_option1?: string;
-  help_option2?: string;
-  help_option3?: string;
-  help_option4?: string;
-  help_option5?: string;
-  help_option6?: string;
   metric_number1?: string;
   metric_label1?: string;
   metric_number2?: string;
   metric_label2?: string;
-  metric_number3?: string;
-  metric_label3?: string;
-  metric_number4?: string;
-  metric_label4?: string;
   strip1?: string;
   strip2?: string;
   strip3?: string;
   strip4?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface HomeConversa {
+  id: string;
+  slug: string | null;
+  status: string;
+  eyebrow?: string;
+  title?: string;
+  title_highlight?: string;
+  desc?: string;
+  item1?: string;
+  item2?: string;
+  item3?: string;
+  cta_text?: string;
+  cta_url?: string;
+  photo?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -171,14 +181,6 @@ export interface HomeFundadora {
   name?: string;
   title?: string;
   bio?: string;
-  cta_text?: string;
-  cta_url?: string;
-  photo?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
-  credential1?: string;
-  credential2?: string;
-  credential3?: string;
-  credential4?: string;
-  photo_mobile?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   stat_number1?: string;
   stat_label1?: string;
   stat_number2?: string;
@@ -202,9 +204,6 @@ export interface HomeDiferenciai {
   status: string;
   eyebrow?: string;
   title?: string;
-  highlight_title?: string;
-  highlight_desc?: string;
-  photo?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   item_name1?: string;
   item_desc1?: string;
   item_name2?: string;
@@ -213,7 +212,6 @@ export interface HomeDiferenciai {
   item_desc3?: string;
   item_name4?: string;
   item_desc4?: string;
-  photo_mobile?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   title_highlight?: string;
   cta_text?: string;
   cta_url?: string;
@@ -286,28 +284,22 @@ export interface HomeSolucoe {
   solution_title1?: string;
   solution_url1?: string;
   solution_image1?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
-  solution_alt1?: string;
   solution_sub1x1?: string;
   solution_sub1x2?: string;
   solution_sub1x3?: string;
   solution_title2?: string;
   solution_url2?: string;
   solution_image2?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
-  solution_alt2?: string;
+  solution_image2_mobile?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   solution_sub2x1?: string;
   solution_sub2x2?: string;
   solution_sub2x3?: string;
   solution_title3?: string;
   solution_url3?: string;
-  solution_image3?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
-  solution_alt3?: string;
   solution_sub3x1?: string;
   solution_sub3x2?: string;
   solution_sub3x3?: string;
   solution_sub3x4?: string;
-  solution_image1_mobile?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
-  solution_image2_mobile?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
-  solution_image3_mobile?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   subtitle?: string;
   solution_desc1?: string;
   cta_text?: string;
@@ -334,11 +326,11 @@ export interface HomeCta {
   cta_text?: string;
   cta_url?: string;
   photo?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  photo_mobile?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   photo_alt?: string;
   check1?: string;
   check2?: string;
   check3?: string;
-  photo_mobile?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -368,6 +360,18 @@ export interface SobreHero {
   badge3_line2?: string;
   badge4_line1?: string;
   badge4_line2?: string;
+  role?: string;
+  lead2?: string;
+  photo1?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  photo2?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  photo3?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  photo4?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  stat_number1?: string;
+  stat_label1?: string;
+  stat_number2?: string;
+  stat_label2?: string;
+  stat_number3?: string;
+  stat_label3?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -387,6 +391,7 @@ export interface SobreProposta {
   paragraph2?: string;
   paragraph3?: string;
   paragraph4?: string;
+  title_highlight?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -418,6 +423,32 @@ export interface SobreHistoria {
   indicator_label2?: string;
   indicator_number3?: string;
   indicator_label3?: string;
+  title?: string;
+  title_highlight?: string;
+  lead?: string;
+  photo_timeline?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  photo_alt?: string;
+  milestone_date1?: string;
+  milestone_title1?: string;
+  milestone_desc1?: string;
+  milestone_date2?: string;
+  milestone_title2?: string;
+  milestone_desc2?: string;
+  milestone_date3?: string;
+  milestone_title3?: string;
+  milestone_desc3?: string;
+  milestone_date4?: string;
+  milestone_title4?: string;
+  milestone_desc4?: string;
+  training_title?: string;
+  training_name1?: string;
+  training_desc1?: string;
+  training_name2?: string;
+  training_desc2?: string;
+  training_name3?: string;
+  training_desc3?: string;
+  training_name4?: string;
+  training_desc4?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -462,6 +493,14 @@ export interface SobreFundamento {
   highlight3x4?: string;
   highlight3x5?: string;
   highlight3x6?: string;
+  title?: string;
+  title_highlight?: string;
+  value1?: string;
+  value2?: string;
+  value3?: string;
+  value4?: string;
+  value5?: string;
+  value6?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -482,6 +521,28 @@ export interface SobreGaleria {
   photo_alt2?: string;
   photo3?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   photo_alt3?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface SobreTriade {
+  id: string;
+  slug: string | null;
+  status: string;
+  eyebrow?: string;
+  title?: string;
+  title_highlight?: string;
+  lead?: string;
+  item_name1?: string;
+  item_desc1?: string;
+  item_name2?: string;
+  item_desc2?: string;
+  item_name3?: string;
+  item_desc3?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -775,14 +836,11 @@ export interface SiteNavigation {
   home?: string;
   about?: string;
   solutions?: string;
-  contact?: string;
   cta_text?: string;
   cta_mobile?: string;
   cta_url?: string;
   logo?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   logo_alt?: string;
-  solutions_kicker?: string;
-  all_solutions_text?: string;
   faq?: string;
   logo_light?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   createdAt: Date;
@@ -841,28 +899,6 @@ export interface MetodoServico {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
-export interface HomeConversa {
-  id: string;
-  slug: string | null;
-  status: string;
-  eyebrow?: string;
-  title?: string;
-  title_highlight?: string;
-  desc?: string;
-  item1?: string;
-  item2?: string;
-  item3?: string;
-  cta_text?: string;
-  cta_url?: string;
-  photo?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
-  createdAt: Date;
-  updatedAt: Date;
-  publishedAt: Date | null;
-  byline?: BylineSummary | null;
-  bylines?: ContentBylineCredit[];
-  terms?: Record<string, TaxonomyTerm[]>;
-}
-
 declare module "emdash" {
   interface EmDashCollections {
     contatos: Contato;
@@ -870,6 +906,7 @@ declare module "emdash" {
     home_cenarios: HomeCenario;
     home_faq: HomeFaq;
     home_diagnostico: HomeDiagnostico;
+    home_conversa: HomeConversa;
     home_processo: HomeProcesso;
     home_fundadora: HomeFundadora;
     home_diferenciais: HomeDiferenciai;
@@ -881,6 +918,7 @@ declare module "emdash" {
     sobre_historia: SobreHistoria;
     sobre_fundamentos: SobreFundamento;
     sobre_galeria: SobreGaleria;
+    sobre_triade: SobreTriade;
     privacidade_conteudo: PrivacidadeConteudo;
     servico_depoimentos: ServicoDepoimento;
     servico_cta: ServicoCta;
@@ -893,6 +931,5 @@ declare module "emdash" {
     site_navigation: SiteNavigation;
     site_footer: SiteFooter;
     metodo_servicos: MetodoServico;
-    home_conversa: HomeConversa;
   }
 }

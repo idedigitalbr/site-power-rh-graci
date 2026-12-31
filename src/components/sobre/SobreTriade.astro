@@ -1,0 +1,86 @@
+---
+// Sobre 5 — A tríade: três círculos que se encontram com a rolagem. Passar pelo item acende o círculo dele.
+import Emblema from '../ui/Emblema.astro';
+import Icone from '../ui/Icone.astro';
+import { textosSobre } from '../../data/sobreContent';
+import type { Section } from '../../lib/cms';
+
+interface Props { dados: Section }
+const { dados } = Astro.props;
+const { ed } = dados;
+const t = textosSobre('triade', dados);
+---
+<section class="secao escuro tri" id="triade">
+  <div class="recorta"><Emblema x={-5} y={22} raio={27} /></div>
+  <div class="caixa tri-grade">
+    <div class="conversa">
+      <p class="chapeu"><span {...ed('eyebrow')}>{t('eyebrow')}</span></p>
+      <h2 class="titulo"><span {...ed('title')}>{t('title')}</span> <br /><em {...ed('titleHighlight')}>{t('titleHighlight')}</em></h2>
+      <p class="lide" {...ed('lead')}>{t('lead')}</p>
+      <ul>
+        {(['bussola', 'pessoas', 'grafico'] as const).map((icone, i) => (
+          <li>
+            <i><Icone nome={icone} /></i>
+            <div>
+              <h3 {...ed(`itemName${i + 1}`)}>{t(`itemName${i + 1}`)}</h3>
+              <p {...ed(`itemDesc${i + 1}`)}>{t(`itemDesc${i + 1}`)}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="tri-figura" aria-hidden="true">
+      {[1, 2, 3].map((n) => <div class={`tri-circulo tri-circulo--${n}`}><span>{t(`itemName${n}`)}</span></div>)}
+      <div class="tri-raio"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.500 2 5.500 13.200h5.300L9.300 22l9.200-11.700h-5.600z" /></svg></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tri { padding: 6.6rem 0 6rem; background: radial-gradient(46rem 36rem at 25% 75%, var(--marinho-luz), transparent) var(--marinho); }
+  .tri-grade { display: grid; grid-template-columns: 33rem minmax(0, 1fr); align-items: center; gap: 5rem; }
+  .tri .titulo { margin-top: 1.3rem; }
+  .tri .lide { margin: 1.3rem 0 1.6rem; }
+  .tri ul { margin: 0; padding: 0; list-style: none; }
+  .tri li { display: flex; gap: 1.2rem; padding: 1.35rem 0; }
+  .tri li + li { border-top: 1px solid rgb(235 197 141 / .18); }
+  .tri i { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid rgb(235 197 141 / .45); border-radius: 50%; background: #122938; color: var(--ouro); }
+  .tri i :global(svg) { width: 1.3rem; }
+  .tri h3 { margin: 0 0 .3rem; color: #fff; font: 600 1.2rem/1.6rem var(--sem-serifa); letter-spacing: 0; }
+  .tri li p { margin: 0; color: #b8c7cf; font-size: 1.08rem; line-height: 1.65rem; text-align: left; hyphens: manual; }
+  .tri-figura { --d: 17.4rem; position: relative; width: calc(var(--d) * 1.7); height: calc(var(--d) * 1.6); margin-inline: auto; }
+  .tri-circulo { position: absolute; display: grid; place-items: center; width: var(--d); height: var(--d); border: 1.5px solid var(--ouro); border-radius: 50%; background: radial-gradient(circle, rgb(235 197 141 / .12), rgb(235 197 141 / .03)); color: #f6dfbb; font: 500 1.4rem/1.2 var(--serifa); }
+  .tri-circulo::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: rgb(235 197 141 / .2); opacity: 0; transition: opacity .35s; }
+  .tri-circulo span { position: relative; transition: scale .35s var(--curva); }
+  .tri-circulo--1 { left: calc(50% - var(--d) / 2); top: 0; padding-bottom: 22%; }
+  .tri-circulo--2 { left: 0; bottom: 0; padding: 6% 18% 0 0; }
+  .tri-circulo--3 { right: 0; bottom: 0; padding: 6% 0 0 18%; }
+  .tri-raio { position: absolute; left: 50%; top: 56.5%; display: grid; place-items: center; width: 5rem; height: 5rem; margin: -2.5rem 0 0 -2.5rem; border: 1.5px solid #c9954f; border-radius: 50%; background: var(--marinho); color: var(--ouro); }
+  .tri-raio svg { width: 2.7rem; }
+  .tri-grade:has(li:nth-child(1):hover) .tri-circulo--1::before, .tri-grade:has(li:nth-child(2):hover) .tri-circulo--2::before, .tri-grade:has(li:nth-child(3):hover) .tri-circulo--3::before, .tri-circulo:hover::before { opacity: 1; }
+  .tri-grade:has(li:nth-child(1):hover) .tri-circulo--1 span, .tri-grade:has(li:nth-child(2):hover) .tri-circulo--2 span, .tri-grade:has(li:nth-child(3):hover) .tri-circulo--3 span, .tri-circulo:hover span { scale: 1.1; }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .tri-figura { view-timeline: --triade block; }
+      .tri-circulo, .tri-raio { animation: tri-junta linear both; animation-timeline: --triade; animation-range: entry 15% cover 45%; }
+      .tri-circulo--1 { --de: 0 -3rem; } .tri-circulo--2 { --de: -3rem 2rem; } .tri-circulo--3 { --de: 3rem 2rem; }
+      .tri-raio { animation-name: tri-raio; animation-range: cover 28% cover 48%; }
+      @keyframes tri-junta { from { opacity: 0; translate: var(--de); } }
+      @keyframes tri-raio { from { opacity: 0; scale: .4; } }
+    }
+  }
+  @media (max-width: 1160px) and (min-width: 1024px) { .tri-grade { grid-template-columns: 29rem minmax(0, 1fr); gap: 3rem; } .tri-figura { --d: 15rem; } }
+  @media (max-width: 1023px) {
+    .tri { padding: 5rem 0 4rem; }
+    .tri-grade { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+    .tri .titulo { margin-top: .9rem; }
+    .tri .lide { margin: 1rem 0 .8rem; }
+    .tri li { gap: 1rem; padding: 1.15rem 0; }
+    .tri li p { font-size: 1.0313rem; line-height: 1.6rem; }
+    .tri-figura { --d: min(50vw, 15rem); }
+    .tri-circulo { font-size: 1.15rem; }
+    .tri-circulo--1 { --de: 0 -1.25rem; } .tri-circulo--2 { --de: -1rem 1rem; } .tri-circulo--3 { --de: 1rem 1rem; }
+    .tri-raio { width: 3.9rem; height: 3.9rem; margin: -1.95rem 0 0 -1.95rem; }
+    .tri-raio svg { width: 2.1rem; }
+  }
+</style>

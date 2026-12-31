@@ -13,7 +13,8 @@
     "rotulos-cta": "node scripts/rotulos-cta.mjs",
     "curriculo": "node scripts/curriculo.mjs",
     "revisao-conteudo": "node scripts/revisao-conteudo.mjs",
-    "nova-home": "node scripts/nova-home.mjs"
+    "nova-home": "node scripts/nova-home.mjs",
+    "nova-sobre": "node scripts/nova-sobre.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "15.0.0",

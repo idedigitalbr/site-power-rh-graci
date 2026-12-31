@@ -1162,7 +1162,7 @@
     },
     {
      "slug": "title_first",
-     "label": "Título — primeira linha",
+     "label": "Título — primeira parte",
      "type": "string"
     },
     {
@@ -1171,13 +1171,18 @@
      "type": "string"
     },
     {
-     "slug": "motto",
-     "label": "Frase de manifesto",
-     "type": "text"
+     "slug": "role",
+     "label": "Cargo",
+     "type": "string"
     },
     {
      "slug": "lead",
-     "label": "Texto de apresentação",
+     "label": "Apresentação — parágrafo 1",
+     "type": "text"
+    },
+    {
+     "slug": "lead2",
+     "label": "Apresentação — parágrafo 2",
      "type": "text"
     },
     {
@@ -1191,61 +1196,61 @@
      "type": "string"
     },
     {
-     "slug": "photo",
-     "label": "Imagem de abertura",
+     "slug": "photo1",
+     "label": "Foto 1 do mosaico",
      "type": "image"
     },
     {
-     "slug": "photo_alt",
-     "label": "Descrição da imagem",
+     "slug": "photo2",
+     "label": "Foto 2 do mosaico",
+     "type": "image"
+    },
+    {
+     "slug": "photo3",
+     "label": "Foto 3 do mosaico",
+     "type": "image"
+    },
+    {
+     "slug": "photo4",
+     "label": "Foto 4 do mosaico",
+     "type": "image"
+    },
+    {
+     "slug": "stat_number1",
+     "label": "Número 1",
      "type": "string"
     },
     {
-     "slug": "badge1_line1",
-     "label": "Selo 1 — linha 1",
+     "slug": "stat_label1",
+     "label": "Número 1 — legenda",
      "type": "string"
     },
     {
-     "slug": "badge1_line2",
-     "label": "Selo 1 — linha 2",
+     "slug": "stat_number2",
+     "label": "Número 2",
      "type": "string"
     },
     {
-     "slug": "badge2_line1",
-     "label": "Selo 2 — linha 1",
+     "slug": "stat_label2",
+     "label": "Número 2 — legenda",
      "type": "string"
     },
     {
-     "slug": "badge2_line2",
-     "label": "Selo 2 — linha 2",
+     "slug": "stat_number3",
+     "label": "Número 3",
      "type": "string"
     },
     {
-     "slug": "badge3_line1",
-     "label": "Selo 3 — linha 1",
-     "type": "string"
-    },
-    {
-     "slug": "badge3_line2",
-     "label": "Selo 3 — linha 2",
-     "type": "string"
-    },
-    {
-     "slug": "badge4_line1",
-     "label": "Selo 4 — linha 1",
-     "type": "string"
-    },
-    {
-     "slug": "badge4_line2",
-     "label": "Selo 4 — linha 2",
+     "slug": "stat_label3",
+     "label": "Número 3 — legenda",
      "type": "string"
     }
    ]
   },
   {
    "slug": "sobre_proposta",
-   "label": "Sobre — proposta",
-   "labelSingular": "Sobre — proposta",
+   "label": "Sobre — a PowerRH",
+   "labelSingular": "Sobre — a PowerRH",
    "group": "Sobre",
    "sortOrder": 11,
    "routable": false,
@@ -1265,8 +1270,8 @@
      "type": "string"
     },
     {
-     "slug": "tagline",
-     "label": "Frase de apoio",
+     "slug": "title_highlight",
+     "label": "Título — destaque",
      "type": "string"
     },
     {
@@ -1283,18 +1288,13 @@
      "slug": "paragraph3",
      "label": "Parágrafo 3",
      "type": "text"
-    },
-    {
-     "slug": "paragraph4",
-     "label": "Parágrafo 4",
-     "type": "text"
     }
    ]
   },
   {
    "slug": "sobre_historia",
-   "label": "Sobre — história",
-   "labelSingular": "Sobre — história",
+   "label": "Sobre — trajetória",
+   "labelSingular": "Sobre — trajetória",
    "group": "Sobre",
    "sortOrder": 12,
    "routable": false,
@@ -1309,101 +1309,141 @@
      "type": "string"
     },
     {
-     "slug": "founder_name",
-     "label": "Nome",
+     "slug": "title",
+     "label": "Título",
      "type": "string"
     },
     {
-     "slug": "founder_role",
-     "label": "Cargo da fundadora",
+     "slug": "title_highlight",
+     "label": "Título — destaque",
      "type": "string"
     },
     {
-     "slug": "subtitle",
-     "label": "Subtítulo em dourado",
+     "slug": "lead",
+     "label": "Texto",
      "type": "text"
     },
     {
-     "slug": "quote",
-     "label": "Citação",
-     "type": "text"
-    },
-    {
-     "slug": "photo",
-     "label": "Foto da fundadora",
+     "slug": "photo_timeline",
+     "label": "Foto da trajetória",
      "type": "image"
     },
     {
-     "slug": "paragraph1",
-     "label": "Parágrafo 1",
+     "slug": "photo_alt",
+     "label": "Descrição da foto",
+     "type": "string"
+    },
+    {
+     "slug": "milestone_date1",
+     "label": "Marco 1 — período",
+     "type": "string"
+    },
+    {
+     "slug": "milestone_title1",
+     "label": "Marco 1 — título",
+     "type": "string"
+    },
+    {
+     "slug": "milestone_desc1",
+     "label": "Marco 1 — descrição",
      "type": "text"
     },
     {
-     "slug": "paragraph2",
-     "label": "Parágrafo 2",
+     "slug": "milestone_date2",
+     "label": "Marco 2 — período",
+     "type": "string"
+    },
+    {
+     "slug": "milestone_title2",
+     "label": "Marco 2 — título",
+     "type": "string"
+    },
+    {
+     "slug": "milestone_desc2",
+     "label": "Marco 2 — descrição",
      "type": "text"
     },
     {
-     "slug": "paragraph3",
-     "label": "Parágrafo 3",
+     "slug": "milestone_date3",
+     "label": "Marco 3 — período",
+     "type": "string"
+    },
+    {
+     "slug": "milestone_title3",
+     "label": "Marco 3 — título",
+     "type": "string"
+    },
+    {
+     "slug": "milestone_desc3",
+     "label": "Marco 3 — descrição",
      "type": "text"
     },
     {
-     "slug": "credential1",
-     "label": "Credencial 1",
+     "slug": "milestone_date4",
+     "label": "Marco 4 — período",
      "type": "string"
     },
     {
-     "slug": "credential2",
-     "label": "Credencial 2",
+     "slug": "milestone_title4",
+     "label": "Marco 4 — título",
      "type": "string"
     },
     {
-     "slug": "credential3",
-     "label": "Credencial 3",
+     "slug": "milestone_desc4",
+     "label": "Marco 4 — descrição",
+     "type": "text"
+    },
+    {
+     "slug": "training_title",
+     "label": "Formação — título",
      "type": "string"
     },
     {
-     "slug": "credential4",
-     "label": "Credencial 4",
+     "slug": "training_name1",
+     "label": "Formação 1 — nome",
      "type": "string"
     },
     {
-     "slug": "indicator_number1",
-     "label": "Indicador 1 — número",
+     "slug": "training_desc1",
+     "label": "Formação 1 — descrição",
      "type": "string"
     },
     {
-     "slug": "indicator_label1",
-     "label": "Indicador 1 — legenda",
+     "slug": "training_name2",
+     "label": "Formação 2 — nome",
      "type": "string"
     },
     {
-     "slug": "indicator_number2",
-     "label": "Indicador 2 — número",
+     "slug": "training_desc2",
+     "label": "Formação 2 — descrição",
      "type": "string"
     },
     {
-     "slug": "indicator_label2",
-     "label": "Indicador 2 — legenda",
+     "slug": "training_name3",
+     "label": "Formação 3 — nome",
      "type": "string"
     },
     {
-     "slug": "indicator_number3",
-     "label": "Indicador 3 — número",
+     "slug": "training_desc3",
+     "label": "Formação 3 — descrição",
      "type": "string"
     },
     {
-     "slug": "indicator_label3",
-     "label": "Indicador 3 — legenda",
+     "slug": "training_name4",
+     "label": "Formação 4 — nome",
+     "type": "string"
+    },
+    {
+     "slug": "training_desc4",
+     "label": "Formação 4 — descrição",
      "type": "string"
     }
    ]
   },
   {
    "slug": "sobre_fundamentos",
-   "label": "Sobre — fundamentos",
-   "labelSingular": "Sobre — fundamentos",
+   "label": "Sobre — missão, visão e valores",
+   "labelSingular": "Sobre — missão, visão e valores",
    "group": "Sobre",
    "sortOrder": 13,
    "routable": false,
@@ -1418,166 +1458,81 @@
      "type": "string"
     },
     {
+     "slug": "title",
+     "label": "Título",
+     "type": "string"
+    },
+    {
+     "slug": "title_highlight",
+     "label": "Título — destaque",
+     "type": "string"
+    },
+    {
      "slug": "subtitle",
      "label": "Subtítulo",
      "type": "text"
     },
     {
      "slug": "item_title1",
-     "label": "Fundamento 1 — título",
+     "label": "Card 1 — título",
      "type": "string"
     },
     {
      "slug": "item_desc1",
-     "label": "Fundamento 1 — descrição",
+     "label": "Card 1 — texto",
      "type": "text"
     },
     {
-     "slug": "accordion_label1",
-     "label": "Fundamento 1 — rótulo fechado",
-     "type": "string"
-    },
-    {
-     "slug": "accordion_label_open1",
-     "label": "Fundamento 1 — rótulo aberto",
-     "type": "string"
-    },
-    {
-     "slug": "highlight1x1",
-     "label": "Fundamento 1 — item 1",
-     "type": "string"
-    },
-    {
-     "slug": "highlight1x2",
-     "label": "Fundamento 1 — item 2",
-     "type": "string"
-    },
-    {
-     "slug": "highlight1x3",
-     "label": "Fundamento 1 — item 3",
-     "type": "string"
-    },
-    {
-     "slug": "highlight1x4",
-     "label": "Fundamento 1 — item 4",
-     "type": "string"
-    },
-    {
-     "slug": "highlight1x5",
-     "label": "Fundamento 1 — item 5",
-     "type": "string"
-    },
-    {
-     "slug": "highlight1x6",
-     "label": "Fundamento 1 — item 6",
-     "type": "string"
-    },
-    {
      "slug": "item_title2",
-     "label": "Fundamento 2 — título",
+     "label": "Card 2 — título",
      "type": "string"
     },
     {
      "slug": "item_desc2",
-     "label": "Fundamento 2 — descrição",
+     "label": "Card 2 — texto",
      "type": "text"
-    },
-    {
-     "slug": "accordion_label2",
-     "label": "Fundamento 2 — rótulo fechado",
-     "type": "string"
-    },
-    {
-     "slug": "accordion_label_open2",
-     "label": "Fundamento 2 — rótulo aberto",
-     "type": "string"
-    },
-    {
-     "slug": "highlight2x1",
-     "label": "Fundamento 2 — item 1",
-     "type": "string"
-    },
-    {
-     "slug": "highlight2x2",
-     "label": "Fundamento 2 — item 2",
-     "type": "string"
-    },
-    {
-     "slug": "highlight2x3",
-     "label": "Fundamento 2 — item 3",
-     "type": "string"
-    },
-    {
-     "slug": "highlight2x4",
-     "label": "Fundamento 2 — item 4",
-     "type": "string"
-    },
-    {
-     "slug": "highlight2x5",
-     "label": "Fundamento 2 — item 5",
-     "type": "string"
-    },
-    {
-     "slug": "highlight2x6",
-     "label": "Fundamento 2 — item 6",
-     "type": "string"
     },
     {
      "slug": "item_title3",
-     "label": "Fundamento 3 — título",
+     "label": "Card 3 — título",
      "type": "string"
     },
     {
-     "slug": "item_desc3",
-     "label": "Fundamento 3 — descrição",
-     "type": "text"
-    },
-    {
-     "slug": "accordion_label3",
-     "label": "Fundamento 3 — rótulo fechado",
+     "slug": "value1",
+     "label": "Valor 1",
      "type": "string"
     },
     {
-     "slug": "accordion_label_open3",
-     "label": "Fundamento 3 — rótulo aberto",
+     "slug": "value2",
+     "label": "Valor 2",
      "type": "string"
     },
     {
-     "slug": "highlight3x1",
-     "label": "Fundamento 3 — item 1",
+     "slug": "value3",
+     "label": "Valor 3",
      "type": "string"
     },
     {
-     "slug": "highlight3x2",
-     "label": "Fundamento 3 — item 2",
+     "slug": "value4",
+     "label": "Valor 4",
      "type": "string"
     },
     {
-     "slug": "highlight3x3",
-     "label": "Fundamento 3 — item 3",
+     "slug": "value5",
+     "label": "Valor 5",
      "type": "string"
     },
     {
-     "slug": "highlight3x4",
-     "label": "Fundamento 3 — item 4",
-     "type": "string"
-    },
-    {
-     "slug": "highlight3x5",
-     "label": "Fundamento 3 — item 5",
-     "type": "string"
-    },
-    {
-     "slug": "highlight3x6",
-     "label": "Fundamento 3 — item 6",
+     "slug": "value6",
+     "label": "Valor 6",
      "type": "string"
     }
    ]
   },
   {
-   "slug": "sobre_galeria",
-   "label": "Sobre — galeria",
-   "labelSingular": "Sobre — galeria",
+   "slug": "sobre_triade",
+   "label": "Sobre — tríade",
+   "labelSingular": "Sobre — tríade",
    "group": "Sobre",
    "sortOrder": 14,
    "routable": false,
@@ -1597,34 +1552,44 @@
      "type": "string"
     },
     {
-     "slug": "photo1",
-     "label": "Foto 1",
-     "type": "image"
-    },
-    {
-     "slug": "photo_alt1",
-     "label": "Foto 1 — descrição",
+     "slug": "title_highlight",
+     "label": "Título — destaque",
      "type": "string"
     },
     {
-     "slug": "photo2",
-     "label": "Foto 2",
-     "type": "image"
+     "slug": "lead",
+     "label": "Texto",
+     "type": "text"
     },
     {
-     "slug": "photo_alt2",
-     "label": "Foto 2 — descrição",
+     "slug": "item_name1",
+     "label": "Item 1 — nome",
      "type": "string"
     },
     {
-     "slug": "photo3",
-     "label": "Foto 3",
-     "type": "image"
+     "slug": "item_desc1",
+     "label": "Item 1 — descrição",
+     "type": "text"
     },
     {
-     "slug": "photo_alt3",
-     "label": "Foto 3 — descrição",
+     "slug": "item_name2",
+     "label": "Item 2 — nome",
      "type": "string"
+    },
+    {
+     "slug": "item_desc2",
+     "label": "Item 2 — descrição",
+     "type": "text"
+    },
+    {
+     "slug": "item_name3",
+     "label": "Item 3 — nome",
+     "type": "string"
+    },
+    {
+     "slug": "item_desc3",
+     "label": "Item 3 — descrição",
+     "type": "text"
     }
    ]
   },
@@ -3059,7 +3024,20 @@
     "slug": "principal",
     "status": "published",
     "data": {
-     "lead": "A PowerRH atua com Advisory de Negócios e Consultoria em DHO para desenvolver a visão estratégica das lideranças e conectar as decisões sobre pessoas, cultura, processos e estrutura aos resultados."
+     "eyebrow": "NOSSA HISTÓRIA · A FUNDADORA",
+     "title_first": "Graciete",
+     "title_highlight": "Corrêa",
+     "role": "Advisor de Negócios e CEO da PowerRH",
+     "lead": "Executiva de Gente e Gestão, com mais de 30 anos de carreira em telecomunicações, varejo farmacêutico e saúde.",
+     "lead2": "À frente da PowerRH, apoia empresários, sócios e lideranças em estratégia, cultura, sucessão e desenvolvimento de equipes.",
+     "cta_text": "Falar com a especialista",
+     "cta_url": "https://wa.me/5591998081949",
+     "stat_number1": "30+",
+     "stat_label1": "anos de experiência em Gente e Gestão",
+     "stat_number2": "2.000+",
+     "stat_label2": "colaboradores em uma operação sob sua gestão",
+     "stat_number3": "2015",
+     "stat_label3": "início da atuação na PowerRH"
     }
    }
   ],
@@ -3070,7 +3048,8 @@
     "status": "published",
     "data": {
      "eyebrow": "SOBRE A POWERRH",
-     "title": "Uma visão sistêmica para decisões mais consistentes.",
+     "title": "Uma visão sistêmica para",
+     "title_highlight": "decisões mais consistentes.",
      "paragraph1": "A PowerRH atua com Advisory de Negócios e Consultoria em Desenvolvimento Humano e Organizacional (DHO). Apoia empresários, sócios e executivos a desenvolver uma visão estratégica a partir do pensamento sistêmico, compreendendo como as decisões sobre pessoas, cultura, processos e estrutura afetam os resultados da empresa.",
      "paragraph2": "Na prática, ajudamos a liderança a construir um modelo de gestão a partir do pensamento estratégico para definir os resultados que deseja alcançar, identificar o que favorece ou limita essas entregas, estabelecer prioridades e acompanhar a execução. A partir dessa direção, apoiamos a empresa a estruturar seus processos, desenvolver pessoas e capacitar líderes para assumir responsabilidades e tomar decisões com mais autonomia.",
      "paragraph3": "Atuamos especialmente com empresas familiares e negócios liderados por seus proprietários que desejam profissionalizar a gestão, preparar sucessores e preservar seu legado. Nosso trabalho ajuda a criar as condições para que a empresa cresça de forma sustentável, mantenha a consistência dos resultados e esteja preparada para dar continuidade ao negócio ao longo das gerações."
@@ -3083,20 +3062,32 @@
     "slug": "principal",
     "status": "published",
     "data": {
-     "credential3": "Presidente do Conselho Deliberativo da ABRH-Pará",
-     "credential1": "Psicologia e Administração, MBAs pela FGV e Conselheira de Administração",
-     "founder_role": "Advisor de Negócios · CEO da PowerRH",
-     "eyebrow": "TRAJETÓRIA & AUTORIDADE",
-     "founder_name": "Graciete Corrêa",
-     "quote": "",
-     "paragraph1": "Graciete Corrêa é Advisor de Negócios, CEO da PowerRH Consultoria e Coaching Empresarial e estrategista em Desenvolvimento Humano, com mais de 30 anos de carreira executiva. Foi Diretora de RH da Extrafarma/Imifarma, com passagens por Souza Cruz, Compar, Amazônia/Telemig Celular e Hospital Porto Dias, e é Presidente do Conselho Deliberativo da ABRH-Pará.",
-     "paragraph2": "Possui formação em Psicologia e Administração de Empresas, MBAs pela FGV, formação de Conselheira de Administração e diversas formações em desenvolvimento humano organizacional. Apoia empresas familiares no planejamento estratégico, na gestão de indicadores, na gestão estratégica de pessoas, no fortalecimento e na evolução da cultura, em programas de sucessão e no desenvolvimento de equipes e líderes de alta performance.",
-     "paragraph3": "",
-     "credential2": "Diretora de RH da Extrafarma/Imifarma",
-     "credential4": "Apoio a empresas familiares em estratégia, pessoas e sucessão",
-     "indicator_label2": "COLABORADORES EM OPERAÇÃO SOB SUA GESTÃO",
-     "indicator_number3": "",
-     "indicator_label3": ""
+     "eyebrow": "NOSSA TRAJETÓRIA",
+     "title": "Uma trajetória construída",
+     "title_highlight": "dentro das empresas.",
+     "lead": "A PowerRH carrega a experiência de Graciete em empresas de diferentes setores, com passagens também por Souza Cruz, Compar e Amazônia/Telemig Celular, e o seu conhecimento de como as decisões sobre pessoas impactam a gestão.",
+     "photo_alt": "Graciete Corrêa conduz uma reunião com lideranças",
+     "milestone_date1": "2009 – 2015",
+     "milestone_title1": "Extrafarma / Imifarma",
+     "milestone_desc1": "Diretora de RH, incluindo a integração de culturas com o Grupo Ultrapar.",
+     "milestone_date2": "Desde 2015",
+     "milestone_title2": "PowerRH",
+     "milestone_desc2": "Advisory de Negócios e consultoria em Desenvolvimento Humano e Organizacional.",
+     "milestone_date3": "2020 – 2025",
+     "milestone_title3": "Hospital Porto Dias",
+     "milestone_desc3": "Liderança de Gente e Gestão no setor hospitalar.",
+     "milestone_date4": "Atuação institucional",
+     "milestone_title4": "ABRH-Pará",
+     "milestone_desc4": "Presidente do Conselho Deliberativo.",
+     "training_title": "Formação e desenvolvimento profissional",
+     "training_name1": "Psicologia e Administração",
+     "training_desc1": "Formações de graduação.",
+     "training_name2": "MBAs pela FGV",
+     "training_desc2": "Gestão Estratégica de Pessoas e Gestão Empresarial.",
+     "training_name3": "Conselheira de Administração",
+     "training_desc3": "Formação para atuar em conselhos e governança.",
+     "training_name4": "Advisor e Mentoria Executiva",
+     "training_desc4": "Formações em aconselhamento, comportamento e mentoria."
     }
    }
   ],
@@ -3106,23 +3097,41 @@
     "slug": "principal",
     "status": "published",
     "data": {
-     "eyebrow": "O QUE NOS GUIA",
-     "subtitle": "Princípios inegociáveis que norteiam cada diagnóstico, mentoria e projeto desenvolvido pela PowerRH.",
+     "eyebrow": "NOSSO PROPÓSITO",
+     "title": "Honrar o passado.",
+     "title_highlight": "Estruturar o futuro.",
+     "subtitle": "Respeitamos a história de cada empresa e unimos sensibilidade humana e firmeza técnica para que ela siga crescendo.",
      "item_title1": "Missão",
-     "item_desc1": "Potencializar o legado comportamental e os resultados de empresas familiares através da profissionalização da gestão, do desenvolvimento estratégico das lideranças e da preparação segura de herdeiros e sucessores, equilibrando a racionalidade do negócio com a preservação da harmonia familiar.",
+     "item_desc1": "Potencializar os resultados e o legado de empresas familiares, profissionalizando a gestão, desenvolvendo lideranças e preparando sucessores.",
      "item_title2": "Visão",
-     "item_desc2": "Ser a consultoria de referência em Desenvolvimento Humano e Organizacional (Cultura, Design Organizacional e Sucessão Estratégica), reconhecida pela senioridade na atuação, pelo pragmatismo nos resultados e pela discrição na blindagem do legado de nossos clientes.",
+     "item_desc2": "Ser a consultoria de referência em Desenvolvimento Humano e Organizacional, reconhecida pela senioridade, pelo pragmatismo e pela discrição.",
      "item_title3": "Valores",
-     "item_desc3": "Princípios que definem como nos relacionamos com cada cliente, líder e colaborador:"
+     "value1": "Transparência e pragmatismo",
+     "value2": "Foco em resultados",
+     "value3": "Senioridade e autoridade",
+     "value4": "Confidencialidade e discrição",
+     "value5": "Conexão humana",
+     "value6": "Perenidade e foco no futuro"
     }
    }
   ],
-  "sobre_galeria": [
+  "sobre_triade": [
    {
-    "id": "sobre_galeria",
+    "id": "sobre_triade",
     "slug": "principal",
     "status": "published",
-    "data": {}
+    "data": {
+     "eyebrow": "NOSSA FORMA DE ATUAR",
+     "title": "A tríade estratégica",
+     "title_highlight": "da PowerRH.",
+     "lead": "O pensamento sistêmico orienta a atuação de Graciete: estratégia, pessoas e resultados são trabalhados em conjunto.",
+     "item_name1": "Estratégia",
+     "item_desc1": "Apoio a empresários e líderes na definição de prioridades e na tomada de decisões.",
+     "item_name2": "Pessoas",
+     "item_desc2": "Desenvolvimento humano, cultura e preparação de lideranças.",
+     "item_name3": "Resultados",
+     "item_desc3": "Alinhamento dos processos e do trabalho das equipes aos objetivos do negócio."
+    }
    }
   ],
   "privacidade_conteudo": [
