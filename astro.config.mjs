@@ -3,7 +3,7 @@ import cloudflare from '@astrojs/cloudflare';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 import emdash from 'emdash/astro';
-import { d1, r2 } from '@emdash-cms/cloudflare';
+import { d1 } from '@emdash-cms/cloudflare';
 import { contatosPlugin } from './src/plugins/contatos.ts';
 
 // https://astro.build/config
@@ -17,7 +17,9 @@ export default defineConfig({
     react(), // exigido pelo painel do EmDash
     emdash({
       database: d1({ binding: 'DB', session: 'auto', coalesce: true }),
-      storage: r2({ binding: 'MEDIA' }),
+      // R2 com trava de gasto (custo zero): ver src/storage/r2Guard.ts
+      storage: { entrypoint: '/src/storage/r2Guard.ts', config: { binding: 'MEDIA' } },
+      maxUploadSize: 10 * 1000 * 1000,
       plugins: [contatosPlugin()],
     }),
   ],
