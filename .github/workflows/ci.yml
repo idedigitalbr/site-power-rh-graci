@@ -1,6 +1,6 @@
 name: Validar site PowerRH
 
-# Só valida o build. A publicação na Cloudflare ainda não foi configurada.
+# Build no GitHub. Deploy Cloudflare habilitado explicitamente após configurar a conta e os recursos.
 on:
   push:
     branches: [main]
@@ -12,7 +12,7 @@ permissions:
 
 concurrency:
   group: powerrh-ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   build:
@@ -31,4 +31,42 @@ jobs:
         run: npm ci
 
       - name: Compilar
+        env:
+          POWERRH_D1_DATABASE_ID: ${{ github.ref == 'refs/heads/main' && vars.POWERRH_DEPLOY_ENABLED == 'true' && vars.POWERRH_D1_DATABASE_ID || '' }}
         run: npm run build
+
+      - name: Validar saída prebuilt da Cloudflare
+        run: npx --no-install cf deploy --prebuilt --dry-run
+
+      - name: Publicar build na Cloudflare
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.POWERRH_DEPLOY_ENABLED == 'true'
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          POWERRH_D1_DATABASE_ID: ${{ vars.POWERRH_D1_DATABASE_ID }}
+          POWERRH_PUBLIC_URL: ${{ vars.POWERRH_PUBLIC_URL }}
+        run: |
+          set -euo pipefail
+          : "${CLOUDFLARE_ACCOUNT_ID:?Configure a conta Cloudflare aprovada}"
+          : "${CLOUDFLARE_API_TOKEN:?Configure o token Cloudflare aprovado}"
+          [[ "$CLOUDFLARE_ACCOUNT_ID" =~ ^[a-fA-F0-9]{32}$ ]]
+          [[ "$POWERRH_D1_DATABASE_ID" =~ ^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$ ]]
+          [[ "$POWERRH_PUBLIC_URL" =~ ^https://[A-Za-z0-9.-]+/?$ ]]
+          # Não deixar a CLI provisionar banco ou bucket por engano.
+          API="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID"
+          curl --fail --silent --show-error --connect-timeout 10 --max-time 30 \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "$API/d1/database/$POWERRH_D1_DATABASE_ID" \
+            | jq -e --arg id "$POWERRH_D1_DATABASE_ID" '.success == true and .result.name == "powerrh" and .result.uuid == $id' >/dev/null
+          curl --fail --silent --show-error --connect-timeout 10 --max-time 30 \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "$API/r2/buckets/powerrh-media" \
+            | jq -e '.success == true and .result.name == "powerrh-media"' >/dev/null
+          npx --no-install cf deploy --prebuilt --no-provision
+          for i in $(seq 1 12); do
+            code=$(curl --silent --show-error --connect-timeout 10 --max-time 20 -o /dev/null -w '%{http_code}' "$POWERRH_PUBLIC_URL" || true)
+            if [ "$code" = 200 ]; then exit 0; fi
+            sleep 10
+          done
+          echo "A URL pública ainda não respondeu HTTP 200" >&2
+          exit 1

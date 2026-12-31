@@ -1,5 +1,7 @@
 import { bindings, defineConfig, exports, triggers } from "cf/config";
 
+const approvedDatabaseId = process.env.POWERRH_D1_DATABASE_ID?.trim();
+
 export default defineConfig({
 	worker: {
 		name: "powerrh",
@@ -15,6 +17,7 @@ export default defineConfig({
 		env: {
 			DB: bindings.d1({
 				name: "powerrh",
+				...(approvedDatabaseId ? { id: approvedDatabaseId } : {}),
 			}),
 			MEDIA: bindings.r2({
 				name: "powerrh-media",
